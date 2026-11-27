@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 295" width="680" height="295" role="img" aria-label="M3 Max 329.1 GB/s roofline and 41.25 ms width-8 verification breakdown">
+  <title>M3 Max 329.1 GB/s roofline and 41.25 ms width-8 verification breakdown</title>
+  <desc>Left panel shows measured DRAM bandwidth utilization across lm_head, fused qkvg, and isolated attention projections; right panel breaks down all 41.25 ms of a width-8 verification forward plus DFlash 2 drafter latency.</desc>
+  <text x="6" y="20" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="13.5" font-weight="600" fill="var(--fig-ink, #121014)">M3 Max hardware roofline (329.1 GB/s) and the 41.25 ms verification budget</text>
+  <line x1="6" y1="30" x2="674" y2="30" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.7"/>
+  <text x="8" y="48" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">A · MEASURED DRAM UTILIZATION VS. 329.1 GB/s PEAK</text>
+  <line x1="299.0" y1="60" x2="299.0" y2="232" stroke="var(--fig-crimson, #9B0F1B)" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="299.0" y="244" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.8" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">329.1 GB/s</text>
+  <text x="110" y="80" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" fill="var(--fig-ink, #121014)">lm_head (bf16)</text>
+  <rect x="118" y="70" width="173.8" height="14" rx="1.5" fill="var(--fig-crimson, #9B0F1B)" fill-opacity="0.88"/>
+  <text x="286.8" y="80" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-paper, #F7F2E8)">316</text>
+  <text x="118" y="94" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">96% — saturated</text>
+  <text x="110" y="113" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" fill="var(--fig-ink, #121014)">Fused qkvg (bf16)</text>
+  <rect x="118" y="103" width="149.6" height="14" rx="1.5" fill="var(--fig-teal, #1E5C5E)" fill-opacity="0.88"/>
+  <text x="272.6" y="113" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-teal, #1E5C5E)">272</text>
+  <text x="118" y="127" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">83% — fused</text>
+  <text x="110" y="146" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" fill="var(--fig-ink, #121014)">Isolated q_proj</text>
+  <rect x="118" y="136" width="97.3" height="14" rx="1.5" fill="var(--fig-gold-deep, #B57308)" fill-opacity="0.88"/>
+  <text x="220.3" y="146" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-gold-deep, #B57308)">177</text>
+  <text x="118" y="160" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">54% — stalled</text>
+  <text x="110" y="179" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" fill="var(--fig-ink, #121014)">Isolated o_proj</text>
+  <rect x="118" y="169" width="92.4" height="14" rx="1.5" fill="var(--fig-gold-deep, #B57308)" fill-opacity="0.88"/>
+  <text x="215.4" y="179" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-gold-deep, #B57308)">168</text>
+  <text x="118" y="193" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">51% — stalled</text>
+  <text x="110" y="212" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" fill="var(--fig-ink, #121014)">Isolated k_proj</text>
+  <rect x="118" y="202" width="85.8" height="14" rx="1.5" fill="var(--fig-dune, #6A5A4E)" fill-opacity="0.88"/>
+  <text x="208.8" y="212" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-dune, #6A5A4E)">156</text>
+  <text x="118" y="226" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">47% — stalled</text>
+  <text x="8" y="268" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.3" fill="var(--fig-muted, #3B373E)">Quantizing lm_head (8b gs64) cuts saturated DRAM bytes in half;</text>
+  <text x="8" y="280" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.3" fill="var(--fig-muted, #3B373E)">fusing [q;r;sink;gate] + qvgo8 lifts attention out of the 50% trough.</text>
+  <line x1="348" y1="42" x2="348" y2="283" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.7"/>
+  <text x="364" y="48" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">B · ONE WIDTH-8 VERIFY ROUND (41.25 ms) + DRAFTER</text>
+  <text x="488" y="75" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.0" fill="var(--fig-ink, #121014)">Routed MoE (48 visits, 7.05 GB)</text>
+  <rect x="496" y="66" width="115.1" height="12" rx="1.5" fill="var(--fig-crimson, #9B0F1B)" fill-opacity="0.88"/>
+  <text x="616.1" y="75.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">21.47 ms</text>
+  <text x="496" y="88" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">→ L2-resident MegaMoESConvOp</text>
+  <text x="488" y="108" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.0" fill="var(--fig-ink, #121014)">Attention dense projections</text>
+  <rect x="496" y="99" width="40.4" height="12" rx="1.5" fill="var(--fig-gold-deep, #B57308)" fill-opacity="0.88"/>
+  <text x="541.4" y="108.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-gold-deep, #B57308)">7.54 ms</text>
+  <text x="496" y="121" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">→ fuse_qrsg + qvgo8 (k_proj bf16)</text>
+  <text x="488" y="141" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.0" fill="var(--fig-ink, #121014)">lm_head (200k vocab)</text>
+  <rect x="496" y="132" width="14.7" height="12" rx="1.5" fill="var(--fig-teal, #1E5C5E)" fill-opacity="0.88"/>
+  <text x="515.7" y="141.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-teal, #1E5C5E)">2.75 ms</text>
+  <text x="496" y="154" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">→ 8b gs64 fp32 scales (-521 MB)</text>
+  <text x="488" y="174" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.0" fill="var(--fig-ink, #121014)">Controllers, sconv &amp; norms</text>
+  <rect x="496" y="165" width="26.3" height="12" rx="1.5" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.88"/>
+  <text x="527.3" y="174.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-slate, #4E5D6C)">4.91 ms</text>
+  <text x="496" y="187" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">→ batched_ctrl_norm_3 + fused sconv</text>
+  <text x="488" y="207" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.0" fill="var(--fig-ink, #121014)">SDPA, KV &amp; dispatch glue</text>
+  <rect x="496" y="198" width="24.5" height="12" rx="1.5" fill="var(--fig-dune, #6A5A4E)" fill-opacity="0.88"/>
+  <text x="525.5" y="207.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-dune, #6A5A4E)">4.58 ms</text>
+  <text x="496" y="220" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">→ PACKED_MIN_KEYS=64 + lazy_sink</text>
+  <line x1="364" y1="225" x2="672" y2="225" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.6" stroke-dasharray="2,2"/>
+  <text x="488" y="243" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.0" fill="var(--fig-ink, #121014)">DFlash 2 drafter (separate)</text>
+  <rect x="496" y="234" width="23.6" height="12" rx="1.5" fill="var(--fig-gold, #E89C19)" fill-opacity="0.88"/>
+  <text x="524.6" y="243.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-gold, #E89C19)">4.41 ms</text>
+  <text x="496" y="256" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="7.8" fill="var(--fig-muted, #3B373E)">→ Turbo grouped-conv → 3.98 ms</text>
+  <text x="364" y="280" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.6" fill="var(--fig-muted, #3B373E)">Verify: 41.25 ms (31.76 weights + 9.49 glue) + 3.98 ms draft</text>
+</svg>

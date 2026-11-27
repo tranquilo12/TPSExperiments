@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="2x2 ablation separating fused Metal kernels from speculative drafting">
+  <title>2x2 ablation separating fused Metal kernels from speculative drafting</title>
+  <desc>Left panel shows 2x2 ablation of Stock MLX vs Fused Metal with and without DSpark drafter on identical bf16 weights; right panel explains how pass compression and fused verify kernels multiply.</desc>
+  <text x="6" y="20" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="13.5" font-weight="600" fill="var(--fig-ink, #121014)">Why throughput more than doubled: isolating Metal kernels vs. speculative drafting</text>
+  <line x1="6" y1="30" x2="674" y2="30" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.7"/>
+  <text x="8" y="50" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">A · 2×2 ABLATION ON IDENTICAL BF16 WEIGHTS (T=0.0)</text>
+  <text x="124" y="80" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.8" font-weight="400" fill="var(--fig-ink, #121014)">Stock mlx-vlm</text>
+  <text x="124" y="91.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8" fill="var(--fig-muted, #3B373E)">no drafter</text>
+  <rect x="132" y="72" width="61.2" height="18" rx="1.5" fill="var(--fig-rule, #D8D2BF)" fill-opacity="0.75"/>
+  <text x="199.2" y="84.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9" font-weight="600" fill="var(--fig-ink, #121014)">30.2</text>
+  <text x="124" y="124" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.8" font-weight="400" fill="var(--fig-ink, #121014)">Stock + DSpark</text>
+  <text x="124" y="135.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8" fill="var(--fig-muted, #3B373E)">+5.6 tok/s (drafter only)</text>
+  <rect x="132" y="116" width="72.6" height="18" rx="1.5" fill="var(--fig-gold, #E89C19)" fill-opacity="0.92"/>
+  <text x="210.6" y="128.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9" font-weight="600" fill="var(--fig-gold-deep, #B57308)">35.8</text>
+  <text x="124" y="168" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.8" font-weight="400" fill="var(--fig-ink, #121014)">Fused Metal only</text>
+  <text x="124" y="179.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8" fill="var(--fig-muted, #3B373E)">+16.7 tok/s (kernels only)</text>
+  <rect x="132" y="160" width="95.2" height="18" rx="1.5" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.92"/>
+  <text x="233.2" y="172.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9" font-weight="600" fill="var(--fig-slate, #4E5D6C)">46.9</text>
+  <text x="124" y="212" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.8" font-weight="600" fill="var(--fig-ink, #121014)">Fused Metal + DSpark</text>
+  <text x="124" y="223.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8" fill="var(--fig-muted, #3B373E)">+44.2 tok/s (both)</text>
+  <rect x="132" y="204" width="150.8" height="18" rx="1.5" fill="var(--fig-crimson, #9B0F1B)" fill-opacity="0.92"/>
+  <text x="288.8" y="216.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">74.4</text>
+  <rect x="10" y="250" width="194.1" height="14" rx="1.5" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="206.1" y="250" width="113.9" height="14" rx="1.5" fill="var(--fig-gold, #E89C19)"/>
+  <text x="107.0" y="260" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-paper, #F7F2E8)">Fused Metal: 63%</text>
+  <text x="262.0" y="260" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-ink, #121014)">Draft: 37%</text>
+  <text x="10" y="277" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.3" fill="var(--fig-muted, #3B373E)">Shapley attribution of total +44.2 tok/s gain on identical bf16 weights</text>
+  <line x1="358" y1="42" x2="358" y2="278" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.7"/>
+  <text x="374" y="50" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">B · HOW SPECULATIVE PASSES &amp; FUSED KERNELS MULTIPLY</text>
+  <text x="374" y="72" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" font-weight="600" fill="var(--fig-ink, #121014)">1. Plain autoregressive decode (1 token per full pass)</text>
+  <text x="374" y="84" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.8" fill="var(--fig-muted, #3B373E)">256 passes × 33.1 ms (unfused Python + Metal launches)</text>
+  <rect x="374.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="383.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="392.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="401.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="410.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="419.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="428.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="437.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="446.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="455.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="464.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="473.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="482.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="491.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="500.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="509.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="518.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="527.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="536.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="545.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="554.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="563.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="572.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="581.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="590.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="599.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="608.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="617.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="626.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="635.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="644.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <rect x="653.0" y="91" width="6.5" height="22" rx="1" fill="var(--fig-rule, #D8D2BF)"/>
+  <text x="668" y="106" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8" fill="var(--fig-muted, #3B373E)">…</text>
+  <text x="374" y="135" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" font-weight="600" fill="var(--fig-slate, #4E5D6C)">2. Fused Metal kernels cut every pass (33.1 → 21.3 ms)</text>
+  <text x="374" y="147" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.3" fill="var(--fig-muted, #3B373E)">Fewer dispatches · in-place KV reads · fused short-conv &amp; norms</text>
+  <rect x="374.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="383.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="392.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="401.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="410.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="419.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="428.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="437.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="446.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="455.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="464.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="473.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="482.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="491.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="500.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="509.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="518.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="527.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="536.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="545.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="554.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="563.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="572.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="581.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="590.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="599.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="608.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="617.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="626.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="635.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="644.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <rect x="653.0" y="155" width="6.5" height="12" rx="1" fill="var(--fig-slate, #4E5D6C)" fill-opacity="0.82"/>
+  <text x="374" y="191" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="9.5" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">3. Drafter cuts pass count (256 → 86 passes on short code)</text>
+  <text x="374" y="203" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.3" fill="var(--fig-muted, #3B373E)">Drafter guesses 4–7 tokens; target verifies the batch in one pass (41.1 ms)</text>
+  <rect x="374.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="380.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="402.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="408.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="430.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="436.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="458.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="464.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="486.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="492.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="514.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="520.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="542.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="548.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="570.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="576.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="598.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="604.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="626.0" y="212" width="5" height="14" rx="1" fill="var(--fig-gold, #E89C19)"/>
+  <rect x="632.5" y="212" width="16" height="14" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>
+  <rect x="374" y="236" width="8" height="8" rx="1" fill="var(--fig-gold, #E89C19)"/>  <text x="386" y="243" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8" fill="var(--fig-muted, #3B373E)">cheap draft (~4 ms)</text>  <rect x="496" y="236" width="12" height="8" rx="1" fill="var(--fig-crimson, #9B0F1B)"/>  <text x="512" y="243" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8" fill="var(--fig-muted, #3B373E)">batched verify (reuses MoE weights)</text>
+  <text x="374" y="264" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.5" fill="var(--fig-ink, #121014)">Tokens/sec = (accepted tokens per round) ÷ (round latency).</text>
+  <text x="374" y="276" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.5" fill="var(--fig-muted, #3B373E)">Fused kernels lowered the denominator; drafting raised the numerator.</text>
+</svg>

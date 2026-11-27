@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 453" width="680" height="453" role="img" aria-label="Unified single-stream decode throughput trajectory">
+  <title>Unified single-stream decode throughput trajectory</title>
+  <desc>Dumbbell range-frame plot comparing greedy (T=0.0) and sampled (T=1.0) single-stream decode throughput across all milestones on Apple M3 Max.</desc>
+  <text x="6" y="19" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="13.5" font-weight="600" fill="var(--fig-ink, #121014)">Unified single-stream decode throughput (4-prompt mean, 256 tokens)</text>
+  <circle cx="12" cy="34" r="4.0" fill="var(--fig-crimson, #9B0F1B)"/>  <text x="21" y="37.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.6" fill="var(--fig-muted, #3B373E)">T=0.0 greedy (2-pass mean)</text>  <circle cx="192" cy="34" r="4.0" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>  <text x="201" y="37.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.6" fill="var(--fig-muted, #3B373E)">T=1.0 sampled (3 seeds: 42, 137, 999)</text>
+  <line x1="6" y1="45" x2="674" y2="45" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.7"/>
+  <line x1="208.0" y1="56" x2="208.0" y2="405" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.5" stroke-opacity="0.65"/>
+  <line x1="279.3" y1="56" x2="279.3" y2="405" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.5" stroke-opacity="0.65"/>
+  <line x1="350.7" y1="56" x2="350.7" y2="405" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.5" stroke-opacity="0.65"/>
+  <line x1="422.0" y1="56" x2="422.0" y2="405" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.5" stroke-opacity="0.65"/>
+  <line x1="493.3" y1="56" x2="493.3" y2="405" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.5" stroke-opacity="0.65"/>
+  <line x1="564.7" y1="56" x2="564.7" y2="405" stroke="var(--fig-gold, #E89C19)" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="564.7" y="52" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="600" fill="var(--fig-gold-deep, #B57308)">100 tok/s target</text>
+  <line x1="636.0" y1="56" x2="636.0" y2="405" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.5" stroke-opacity="0.65"/>
+  <line x1="208" y1="82" x2="636" y2="82" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="81" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Unsloth Desktop (b12629)</text>
+  <text x="196" y="92.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">AD-Q4_K + ngram-mod</text>
+  <line x1="208.0" y1="82" x2="302.4" y2="82" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="302.4" y1="82" x2="314.4" y2="82" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="302.4" cy="82" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="314.4" cy="82" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="321.4" y="85.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" fill="var(--fig-ink, #121014)">29.8 / 26.5</text>
+  <line x1="208" y1="113" x2="636" y2="113" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="112" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Unsloth b12649 + DSpark</text>
+  <text x="196" y="123.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">AD-Q4_K, n_max=2 (Metal)</text>
+  <line x1="208.0" y1="113" x2="330.8" y2="113" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="330.8" y1="113" x2="345.0" y2="113" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="330.8" cy="113" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="345.0" cy="113" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="352.0" y="116.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" fill="var(--fig-ink, #121014)">38.4 / 34.4</text>
+  <line x1="208" y1="144" x2="636" y2="144" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="143" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Stock mlx-vlm (no drafter)</text>
+  <text x="196" y="154.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">Official bf16, unfused</text>
+  <line x1="208.0" y1="144" x2="315.7" y2="144" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="315.7" y1="144" x2="315.7" y2="144" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="315.7" cy="144" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="315.7" cy="144" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="322.7" y="147.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" fill="var(--fig-ink, #121014)">30.2 / 30.2</text>
+  <line x1="208" y1="175" x2="636" y2="175" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="174" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Stock mlx-vlm + DSpark</text>
+  <text x="196" y="185.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">Drafter only (unfused)</text>
+  <line x1="208.0" y1="175" x2="328.3" y2="175" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="328.3" y1="175" x2="335.7" y2="175" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="328.3" cy="175" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="335.7" cy="175" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="342.7" y="178.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" fill="var(--fig-ink, #121014)">35.8 / 33.7</text>
+  <line x1="208" y1="206" x2="636" y2="206" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="205" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Fused Metal (no drafter)</text>
+  <text x="196" y="216.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">Custom Metal kernels only</text>
+  <line x1="208.0" y1="206" x2="374.8" y2="206" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="374.8" y1="206" x2="375.4" y2="206" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="374.8" cy="206" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="375.4" cy="206" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="382.4" y="209.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" fill="var(--fig-ink, #121014)">46.9 / 46.8</text>
+  <line x1="208" y1="237" x2="636" y2="237" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="236" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Fused Metal + DSpark</text>
+  <text x="196" y="247.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">Both combined (cap=5)</text>
+  <line x1="208.0" y1="237" x2="449.5" y2="237" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="449.5" y1="237" x2="473.4" y2="237" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="449.5" cy="237" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="473.4" cy="237" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="480.4" y="240.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" fill="var(--fig-ink, #121014)">74.4 / 67.7</text>
+  <line x1="208" y1="268" x2="636" y2="268" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="267" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-dune, #6A5A4E)">Naive 8-bit + DFlash 2</text>
+  <text x="196" y="278.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">Fails Tier 2 KL (0.63-nat flip)</text>
+  <line x1="208.0" y1="268" x2="521.6" y2="268" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="521.6" y1="268" x2="548.9" y2="268" stroke="var(--fig-dune, #6A5A4E)" stroke-width="1.6"/>
+  <circle cx="521.6" cy="268" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="548.9" cy="268" r="3.8" fill="var(--fig-dune, #6A5A4E)" fill-opacity="0.7"/>
+  <text x="514.6" y="271.2" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.3" fill="var(--fig-gold-deep, #B57308)">87.9</text>
+  <rect x="553.9" y="262.0" width="26" height="12" rx="1.5" fill="var(--fig-paper, #F7F2E8)"/>
+  <text x="555.9" y="271.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="400" fill="var(--fig-dune, #6A5A4E)">95.6</text>
+  <line x1="208" y1="299" x2="636" y2="299" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="298" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Fused Metal + DFlash 2</text>
+  <text x="196" y="309.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">Released bf16, chain</text>
+  <line x1="208.0" y1="299" x2="495.8" y2="299" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="495.8" y1="299" x2="552.3" y2="299" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="495.8" cy="299" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="552.3" cy="299" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="488.8" y="302.2" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.3" fill="var(--fig-gold-deep, #B57308)">80.7</text>
+  <rect x="557.3" y="293.0" width="26" height="12" rx="1.5" fill="var(--fig-paper, #F7F2E8)"/>
+  <text x="559.3" y="302.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="400" fill="var(--fig-ink, #121014)">96.5</text>
+  <line x1="208" y1="330" x2="636" y2="330" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="329" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Cand A: Turbo (bf16)</text>
+  <text x="196" y="340.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">L2-MegaMoE + GPU Tree</text>
+  <line x1="208.0" y1="330" x2="519.2" y2="330" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="519.2" y1="330" x2="561.4" y2="330" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="519.2" cy="330" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="561.4" cy="330" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="512.2" y="333.2" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.3" fill="var(--fig-gold-deep, #B57308)">87.2</text>
+  <rect x="566.4" y="324.0" width="26" height="12" rx="1.5" fill="var(--fig-paper, #F7F2E8)"/>
+  <text x="568.4" y="333.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="400" fill="var(--fig-ink, #121014)">99.1</text>
+  <line x1="208" y1="361" x2="636" y2="361" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="360" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #121014)">Cand B: Turbo + head8</text>
+  <text x="196" y="371.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">Shared 8b lm_head (-521 MB)</text>
+  <line x1="208.0" y1="361" x2="522.4" y2="361" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="522.4" y1="361" x2="565.1" y2="361" stroke="var(--fig-muted, #3B373E)" stroke-width="1.6"/>
+  <circle cx="522.4" cy="361" r="3.8" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="565.1" cy="361" r="3.8" fill="var(--fig-ink, #121014)"/>
+  <text x="515.4" y="364.2" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.3" fill="var(--fig-gold-deep, #B57308)">88.2</text>
+  <text x="572.1" y="364.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="400" fill="var(--fig-ink, #121014)">100.1</text>
+  <rect x="4" y="377" width="672" height="29" rx="2" fill="var(--fig-tint, #EFE8D8)" fill-opacity="0.85"/>
+  <line x1="208" y1="392" x2="636" y2="392" stroke="var(--fig-rule, #D8D2BF)" stroke-width="0.4" stroke-opacity="0.5"/>
+  <text x="196" y="391" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-size="10.2" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">Cand C: Turbo + qvgo8</text>
+  <text x="196" y="402.5" text-anchor="end" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="8.2" fill="var(--fig-muted, #3B373E)">k_proj bf16 · 22/22 Tier 4</text>
+  <line x1="208.0" y1="392" x2="537.8" y2="392" stroke="var(--fig-rule, #D8D2BF)" stroke-width="1.0"/>
+  <line x1="537.8" y1="392" x2="586.0" y2="392" stroke="var(--fig-crimson, #9B0F1B)" stroke-width="2.2"/>
+  <circle cx="537.8" cy="392" r="4.5" fill="var(--fig-paper, #F7F2E8)" stroke="var(--fig-gold-deep, #B57308)" stroke-width="1.8"/>
+  <circle cx="586.0" cy="392" r="4.8" fill="var(--fig-crimson, #9B0F1B)"/>
+  <text x="530.8" y="395.2" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.3" fill="var(--fig-gold-deep, #B57308)">92.5</text>
+  <text x="593.0" y="395.2" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="600" fill="var(--fig-crimson, #9B0F1B)">106.0</text>
+  <line x1="302.4" y1="411" x2="586.0" y2="411" stroke="var(--fig-ink, #121014)" stroke-width="0.9"/>
+  <line x1="208.0" y1="411" x2="208.0" y2="415" stroke="var(--fig-muted, #3B373E)" stroke-width="0.7"/>
+  <text x="208.0" y="426" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #3B373E)">0</text>
+  <line x1="279.3" y1="411" x2="279.3" y2="415" stroke="var(--fig-muted, #3B373E)" stroke-width="0.7"/>
+  <text x="279.3" y="426" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #3B373E)">20</text>
+  <line x1="350.7" y1="411" x2="350.7" y2="415" stroke="var(--fig-muted, #3B373E)" stroke-width="0.7"/>
+  <text x="350.7" y="426" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #3B373E)">40</text>
+  <line x1="422.0" y1="411" x2="422.0" y2="415" stroke="var(--fig-muted, #3B373E)" stroke-width="0.7"/>
+  <text x="422.0" y="426" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #3B373E)">60</text>
+  <line x1="493.3" y1="411" x2="493.3" y2="415" stroke="var(--fig-muted, #3B373E)" stroke-width="0.7"/>
+  <text x="493.3" y="426" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #3B373E)">80</text>
+  <line x1="564.7" y1="411" x2="564.7" y2="415" stroke="var(--fig-muted, #3B373E)" stroke-width="0.7"/>
+  <text x="564.7" y="426" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #3B373E)">100</text>
+  <line x1="636.0" y1="411" x2="636.0" y2="415" stroke="var(--fig-muted, #3B373E)" stroke-width="0.7"/>
+  <text x="636.0" y="426" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #3B373E)">120</text>
+  <text x="422.0" y="440" text-anchor="middle" font-family="'Newsreader', Palatino, 'Palatino Linotype', serif" font-style="italic" font-size="9.5" fill="var(--fig-muted, #3B373E)">Decode throughput (tokens / second) · Apple M3 Max 128 GB · quiet host, AC power</text>
+</svg>

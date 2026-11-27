@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent !important;
+    color: var(--foreground);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2.5px;
+    flex-shrink: 0;
+  }
+  .chart-box {
+    width: 100%;
+    overflow: hidden;
+  }
+  svg.chart {
+    width: 100%;
+    display: block;
+  }
+  .roof-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .roof-row {
+    display: grid;
+    grid-template-columns: 145px 1fr 112px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  @media (max-width: 520px) {
+    .roof-row {
+      grid-template-columns: 110px 1fr 86px;
+      font-size: 11px;
+      gap: 6px;
+    }
+  }
+  .roof-lbl {
+    font-weight: 500;
+    color: var(--foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .roof-track {
+    position: relative;
+    height: 18px;
+    background: var(--secondary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .roof-floor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    opacity: 0.25;
+  }
+  .roof-bar {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    border-radius: 3px;
+  }
+  .roof-mark {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--foreground);
+    opacity: 0.7;
+  }
+  .roof-val {
+    text-align: right;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    color: var(--foreground);
+    white-space: nowrap;
+  }
+  .roof-note {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 2px;
+  }
+  @media (max-width: 520px) {
+    .badges { grid-template-columns: 1fr; }
+  }
+  .badge {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 11px;
+  }
+  .badge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .badge-name {
+    font-weight: 600;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .pill {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 99px;
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--success, #22c55e) 18%, transparent);
+    color: var(--success, #22c55e);
+  }
+  .badge-meta {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Panel 1: T=0.0 Greedy Decode Throughput -->
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">T = 0.0 Greedy Decode Throughput (tok/s, 256 tok, DFlash 2)</span>
+      <span class="panel-sub">Apple M3 Max · Quiet-host paired passes</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground);opacity:.55"></span>Baseline (bf16, stock)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Cand A (bf16 + Turbo + L2-MegaMoE)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Cand B (head 8b gs64 + Turbo)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>Cand C (head + qvgo 8b gs32 + Turbo)</span>
+    </div>
+    <div class="chart-box">
+      <svg id="svg-t0" class="chart" viewBox="0 0 680 198" height="198"></svg>
+    </div>
+  </div>
+
+  <!-- Panel 2: T=1.0 Sampled Decode Throughput -->
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">T = 1.0 Lossless Sampled Throughput (tok/s, 3-seed mean: 42 / 137 / 999)</span>
+      <span class="panel-sub">Baseline Chain vs ONE-SYNC GPU Sampled Tree (N=7, max_b=3, pT=0.85)</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground);opacity:.55"></span>Base Chain</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>Cand A Chain</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Cand A Tree</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Cand B Tree</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>Cand C Tree</span>
+    </div>
+    <div class="chart-box">
+      <svg id="svg-t1" class="chart" viewBox="0 0 680 198" height="198"></svg>
+    </div>
+  </div>
+
+  <!-- Panel 3: Round Latency vs M3 Max Hardware DRAM Roofline + 4-Tier Quality Badges -->
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Verify + Draft Round Latency vs. M3 Max Sustained DRAM Roofline (~335 GB/s)</span>
+      <span class="panel-sub">Lower is faster · vertical tick = DRAM floor</span>
+    </div>
+    <div class="roof-grid">
+      <div class="roof-row">
+        <div class="roof-lbl">Baseline (bf16)</div>
+        <div class="roof-track">
+          <div class="roof-bar" style="width:90.4%;background:var(--muted-foreground);opacity:.55"></div>
+          <div class="roof-mark" style="left:67.4%" title="33.7 ms DRAM floor (~11.3 GB @ 335 GB/s)"></div>
+        </div>
+        <div class="roof-val">45.2 ms (75%)</div>
+      </div>
+      <div class="roof-row">
+        <div class="roof-lbl">Cand A (bf16 Turbo)</div>
+        <div class="roof-track">
+          <div class="roof-bar" style="width:86.6%;background:var(--chart-1)"></div>
+          <div class="roof-mark" style="left:67.4%" title="33.7 ms DRAM floor (~11.3 GB @ 335 GB/s)"></div>
+        </div>
+        <div class="roof-val">43.3 ms (78%)</div>
+      </div>
+      <div class="roof-row">
+        <div class="roof-lbl">Cand B (head 8b)</div>
+        <div class="roof-track">
+          <div class="roof-bar" style="width:83.4%;background:var(--chart-2)"></div>
+          <div class="roof-mark" style="left:64.8%" title="32.4 ms DRAM floor (~10.85 GB @ 335 GB/s)"></div>
+        </div>
+        <div class="roof-val">41.7 ms (78%)</div>
+      </div>
+      <div class="roof-row">
+        <div class="roof-lbl">Cand C (head+qvgo 8b)</div>
+        <div class="roof-track">
+          <div class="roof-bar" style="width:78.6%;background:var(--chart-3)"></div>
+          <div class="roof-mark" style="left:60.6%" title="30.3 ms DRAM floor (~10.15 GB @ 335 GB/s)"></div>
+        </div>
+        <div class="roof-val">39.3 ms (77%)</div>
+      </div>
+    </div>
+    <div class="roof-note">
+      <span>Tick = empirical DRAM-only lower bound (33.7 / 32.4 / 30.3 ms); gap covers MoE FP4 dequant, KV attn, &amp; DFlash 2 (4.0 ms).</span>
+      <span>Scale: 0–50 ms/round</span>
+    </div>
+
+    <div class="badges" style="margin-top:12px">
+      <div class="badge">
+        <div class="badge-top">
+          <span class="badge-name" style="color:var(--chart-1)">Cand A · bf16</span>
+          <span class="pill">4/4 PASS</span>
+        </div>
+        <div class="badge-meta">T1 bit-exact · T2 KL 0.0019 · T3 +0.17pp · T4 21/22</div>
+      </div>
+      <div class="badge">
+        <div class="badge-top">
+          <span class="badge-name" style="color:var(--chart-2)">Cand B · head 8b</span>
+          <span class="pill">4/4 PASS</span>
+        </div>
+        <div class="badge-meta">−521 MB RAM · T2 KL 0.0019 · T3 +0.00pp · T4 21/22</div>
+      </div>
+      <div class="badge">
+        <div class="badge-top">
+          <span class="badge-name" style="color:var(--chart-3)">Cand C · +qvgo 8b</span>
+          <span class="pill">4/4 PASS</span>
+        </div>
+        <div class="badge-meta">k_proj bf16 · T2 KL 0.0024 · T3 0 large · T4 22/22</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function renderGrouped(svgId, groups, series, yMax, yTicks) {
+    const svg = document.getElementById(svgId);
+    const W = 680, H = 198;
+    const mL = 36, mR = 10, mT = 16, mB = 26;
+    const pW = W - mL - mR, pH = H - mT - mB;
+
+    // Gridlines + y-axis labels
+    yTicks.forEach(yv => {
+      const y = mT + pH * (1 - yv / yMax);
+      svg.appendChild(el("line", {
+        x1: mL, y1: y, x2: W - mR, y2: y,
+        stroke: "var(--border)", "stroke-width": 1,
+        "stroke-dasharray": yv === 0 ? "" : "2,3"
+      }));
+      svg.appendChild(el("text", {
+        x: mL - 6, y: y + 3.5, "text-anchor": "end",
+        fill: "var(--muted-foreground)", "font-size": 10,
+        "font-family": "var(--font-mono, monospace)"
+      }, String(yv)));
+    });
+
+    // Reference 100 tok/s line
+    const y100 = mT + pH * (1 - 100 / yMax);
+    svg.appendChild(el("line", {
+      x1: mL, y1: y100, x2: W - mR, y2: y100,
+      stroke: "var(--foreground)", "stroke-width": 1,
+      "stroke-opacity": 0.28, "stroke-dasharray": "4,3"
+    }));
+
+    const gStep = pW / groups.length;
+    const nS = series.length;
+    const padInner = 16;
+    const barGap = 3;
+    const barW = Math.min(24, (gStep - padInner - (nS - 1) * barGap) / nS);
+    const clusterW = nS * barW + (nS - 1) * barGap;
+
+    groups.forEach((g, gi) => {
+      const cx = mL + gi * gStep + gStep / 2;
+      const x0 = cx - clusterW / 2;
+
+      // Subtle highlight behind "MEAN" column
+      if (g.highlight) {
+        svg.appendChild(el("rect", {
+          x: mL + gi * gStep + 4, y: mT - 4,
+          width: gStep - 8, height: pH + 8, rx: 6,
+          fill: "var(--secondary)", opacity: 0.55
+        }));
+      }
+
+      series.forEach((s, si) => {
+        const val = g.vals[si];
+        const bh = Math.max(1, (val / yMax) * pH);
+        const bx = x0 + si * (barW + barGap);
+        const by = mT + pH - bh;
+        svg.appendChild(el("rect", {
+          x: bx, y: by, width: barW, height: bh, rx: 3,
+          fill: s.color, opacity: s.opacity || 1
+        }));
+        svg.appendChild(el("text", {
+          x: bx + barW / 2, y: by - 3.5, "text-anchor": "middle",
+          fill: si === nS - 1 ? "var(--foreground)" : "var(--muted-foreground)",
+          "font-size": 9.2,
+          "font-weight": si === nS - 1 ? 600 : 500,
+          "font-family": "var(--font-mono, monospace)"
+        }, val.toFixed(0)));
+      });
+
+      svg.appendChild(el("text", {
+        x: cx, y: H - 7, "text-anchor": "middle",
+        fill: g.highlight ? "var(--foreground)" : "var(--muted-foreground)",
+        "font-size": 11, "font-weight": g.highlight ? 700 : 500
+      }, g.label));
+    });
+  }
+
+  renderGrouped("svg-t0", [
+    { label: "short_code", vals: [87.3, 96.9, 99.9, 101.9] },
+    { label: "long_code",  vals: [108.8, 96.7, 101.1, 108.8] },
+    { label: "math_reason",vals: [124.6, 135.0, 134.7, 137.6] },
+    { label: "chat_prose", vals: [70.8, 72.0, 76.2, 85.3] },
+    { label: "MEAN",       vals: [97.9, 100.2, 102.9, 108.4], highlight: true }
+  ], [
+    { color: "var(--muted-foreground)", opacity: 0.55 },
+    { color: "var(--chart-1)" },
+    { color: "var(--chart-2)" },
+    { color: "var(--chart-3)" }
+  ], 150, [0, 50, 100, 150]);
+
+  renderGrouped("svg-t1", [
+    { label: "short_code", vals: [66.3, 73.4, 76.2, 79.3, 84.1] },
+    { label: "long_code",  vals: [90.4, 82.4, 87.3, 83.7, 96.2] },
+    { label: "math_reason",vals: [112.8, 120.3, 115.1, 119.3, 127.2] },
+    { label: "chat_prose", vals: [61.0, 63.7, 67.0, 67.9, 63.8] },
+    { label: "MEAN",       vals: [82.6, 85.0, 86.4, 87.5, 92.8], highlight: true }
+  ], [
+    { color: "var(--muted-foreground)", opacity: 0.55 },
+    { color: "var(--chart-4)" },
+    { color: "var(--chart-1)" },
+    { color: "var(--chart-2)" },
+    { color: "var(--chart-3)" }
+  ], 140, [0, 35, 70, 105, 140]);
+})();
+</script>
+</body>
+</html>

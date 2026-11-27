@@ -1,0 +1,899 @@
+{
+  "method": "Shared anchors only, before first token divergence. One fixed-cap control history at each anchor. Excludes rounds that would extend beyond the common prefix. Different choices change future anchors, so these rows do not predict an exact policy run.",
+  "rows": [
+    {
+      "case": "short_code",
+      "matched_prefix": 192,
+      "measured_shared_anchors": [
+        {
+          "position": 1,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": null,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": null,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 25,
+          "cap7": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 46.83679103618488,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 42.03279200010002,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 31,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 45.67274998407811,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 39.78087496943772,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 55,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 44.94350001914427,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 41.11312504392117,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 79,
+          "cap7": {
+            "accepted": 6,
+            "committed": 7,
+            "interval_ms": 44.61404198082164,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 39.439584012143314,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 107,
+          "cap7": {
+            "accepted": 6,
+            "committed": 7,
+            "interval_ms": 44.0662499750033,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 39.40779197728261,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 114,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 44.889917015098035,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 39.358582987915725,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 118,
+          "cap7": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 44.65729097137228,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 39.428125019185245,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 132,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 44.84704200876877,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 41.51570895919576,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 136,
+          "cap7": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 47.088833001907915,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 41.629625018686056,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 139,
+          "cap7": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 57.14612500742078,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 39.95083301560953,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 141,
+          "cap7": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 44.58299995167181,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 39.994833001401275,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 145,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 91.72979200957343,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 40.99920904263854,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 149,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 43.58579096151516,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 39.76666595553979,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 153,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 44.255209038965404,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 39.88512500654906,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 158,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 42.995625000912696,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 39.74595898762345,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 163,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 44.465582992415875,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 40.04824999719858,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 167,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 43.7050829641521,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 39.44820800097659,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 172,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 45.36141699645668,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 39.52120803296566,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 180,
+          "cap7": {
+            "accepted": 6,
+            "committed": 7,
+            "interval_ms": 45.323583006393164,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 40.182124997954816,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 187,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 43.53629203978926,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 39.024416997563094,
+            "lag_choice": 7
+          }
+        }
+      ]
+    },
+    {
+      "case": "long_code",
+      "matched_prefix": 178,
+      "measured_shared_anchors": [
+        {
+          "position": 1,
+          "cap7": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": null,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": null,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 7,
+          "cap7": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 45.4681669943966,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 42.61574998963624,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 9,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 48.871500010136515,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 44.775540998671204,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 13,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 47.51158301951364,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 42.78633400099352,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 18,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 49.11008395720273,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 44.7360830148682,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 33,
+          "cap7": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 48.50129201076925,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 43.90495800180361,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 36,
+          "cap7": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 48.45850000856444,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 43.376834015361965,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 37,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 47.748624987434596,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 43.089665996376425,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 50,
+          "cap7": {
+            "accepted": 6,
+            "committed": 7,
+            "interval_ms": 46.633832971565425,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 40.65654199803248,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 73,
+          "cap7": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 48.31316601485014,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 44.989666959736496,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 79,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 50.0087920227088,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 45.22941604955122,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 103,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 48.52333304006606,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 44.02266698889434,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 127,
+          "cap7": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 49.18991698650643,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 44.7782080154866,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 141,
+          "cap7": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 46.80833301972598,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 45.387917023617774,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 144,
+          "cap7": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 46.30120797082782,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 43.0686249746941,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 145,
+          "cap7": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 45.792584016453475,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 41.70825000619516,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 146,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 44.42304099211469,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 41.582166973967105,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 150,
+          "cap7": {
+            "accepted": 6,
+            "committed": 7,
+            "interval_ms": 48.72374999104068,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 43.787083006463945,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 167,
+          "cap7": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 46.41154204728082,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 42.68675000639632,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 169,
+          "cap7": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 45.97537498921156,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 41.467208007816225,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 172,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 47.41804098011926,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 43.545166961848736,
+            "lag_choice": 5
+          }
+        }
+      ]
+    },
+    {
+      "case": "math_reasoning",
+      "matched_prefix": 31,
+      "measured_shared_anchors": [
+        {
+          "position": 1,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": null,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": null,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 5,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 43.99124998599291,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 40.91133299516514,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 10,
+          "cap7": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 44.39875000389293,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 39.06091704266146,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 13,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 42.81012498540804,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 39.720417000353336,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 18,
+          "cap7": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 43.36333303945139,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 0,
+            "committed": 1,
+            "interval_ms": 38.09354099212214,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 19,
+          "cap7": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 41.456041974015534,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 38.29816699726507,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 21,
+          "cap7": {
+            "accepted": 2,
+            "committed": 3,
+            "interval_ms": 42.378999991342425,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 37.83912496874109,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 24,
+          "cap7": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 43.539625010453165,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 37.99862501909956,
+            "lag_choice": 5
+          }
+        },
+        {
+          "position": 26,
+          "cap7": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 41.945583012420684,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 3,
+            "committed": 4,
+            "interval_ms": 37.326165998820215,
+            "lag_choice": 5
+          }
+        }
+      ]
+    },
+    {
+      "case": "chat_prose",
+      "matched_prefix": 52,
+      "measured_shared_anchors": [
+        {
+          "position": 1,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": null,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": null,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 6,
+          "cap7": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 44.996207987423986,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 40.625875000841916,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 12,
+          "cap7": {
+            "accepted": 7,
+            "committed": 8,
+            "interval_ms": 44.21470902161673,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 39.56633299821988,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 32,
+          "cap7": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 44.02595799183473,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 4,
+            "committed": 5,
+            "interval_ms": 39.64241599896923,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 37,
+          "cap7": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 44.572875020094216,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 1,
+            "committed": 2,
+            "interval_ms": 40.44591699494049,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 39,
+          "cap7": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 46.3003339827992,
+            "lag_choice": 7
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 41.34529200382531,
+            "lag_choice": 7
+          }
+        },
+        {
+          "position": 45,
+          "cap7": {
+            "accepted": 6,
+            "committed": 7,
+            "interval_ms": 44.5049160043709,
+            "lag_choice": 5
+          },
+          "cap5": {
+            "accepted": 5,
+            "committed": 6,
+            "interval_ms": 39.63454096810892,
+            "lag_choice": 7
+          }
+        }
+      ]
+    }
+  ]
+}

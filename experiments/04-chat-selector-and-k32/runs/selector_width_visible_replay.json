@@ -1,0 +1,112 @@
+{
+ "status": "complete",
+ "start": "2026-11-25T12:40:48.478139+00:00",
+ "reference": "3e267f5bc4eaf57d4b56a573ac6558319839c071144bb2eb2dec40d8461781dd",
+ "cells": [
+  {
+   "case": "neighbour",
+   "temp": 0,
+   "seed": 87103,
+   "tokens": 232,
+   "start": 265,
+   "end": 497,
+   "k16": {
+    "optimistic_rounds": 39,
+    "support_rounds": 39
+   },
+   "k32": {
+    "optimistic_rounds": 36,
+    "support_rounds": 36
+   }
+  },
+  {
+   "case": "neighbour",
+   "temp": 1,
+   "seed": 87103,
+   "tokens": 344,
+   "start": 300,
+   "end": 644,
+   "k16": {
+    "optimistic_rounds": 83,
+    "support_rounds": 83
+   },
+   "k32": {
+    "optimistic_rounds": 72,
+    "support_rounds": 73
+   }
+  },
+  {
+   "case": "cold_glass",
+   "temp": 0,
+   "seed": 87103,
+   "tokens": 239,
+   "start": 859,
+   "end": 1098,
+   "k16": {
+    "optimistic_rounds": 35,
+    "support_rounds": 36
+   },
+   "k32": {
+    "optimistic_rounds": 33,
+    "support_rounds": 34
+   }
+  },
+  {
+   "case": "cold_glass",
+   "temp": 1,
+   "seed": 87103,
+   "tokens": 424,
+   "start": 399,
+   "end": 823,
+   "k16": {
+    "optimistic_rounds": 89,
+    "support_rounds": 92
+   },
+   "k32": {
+    "optimistic_rounds": 80,
+    "support_rounds": 81
+   }
+  }
+ ],
+ "device": "Apple M3 Max",
+ "versions": {
+  "mlx": "0.32.5",
+  "mlx-metal": "0.32.5",
+  "mlx-dspark": "0.21.3",
+  "mlx-vlm": "0.8.1"
+ },
+ "revisions": [
+  "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "4f9088ea66c21f2b99ed657d1941c306b03e84d2"
+ ],
+ "source_sha256": "8d760ef7ba34087c0a9745804c3f310f0504d11b94cb269c3967c1eb8588f442",
+ "runtime_sources": {
+  "mlx_dspark.dflash_model": "78b7e17177ee392f203d62ac1ece2985b950af0447c61eb869a491ede365d0bb",
+  "mlx_dspark.generate": "810f46e8f8e4699629ed1e32d4630c32400558ae45496c432544ffc4ef13be69"
+ },
+ "before_files": {
+  "/Users/shriramsunder/Library/LaunchAgents/local.inkling-mlx.plist": "e4415f5983565a071d2570f67b857191a84045f04db04cc42e1686ed32a61efd",
+  "/Users/shriramsunder/.cache/mlx_dspark/calibration.json": "ac93af0af77991154f102dcf2fc7ec6dbca111b8cd2f7a8415676cbb3f1b2fba",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/generate.py": "810f46e8f8e4699629ed1e32d4630c32400558ae45496c432544ffc4ef13be69",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/dflash_model.py": "78b7e17177ee392f203d62ac1ece2985b950af0447c61eb869a491ede365d0bb",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/inkling_kernels.py": "ee977c2bb9fd2bf4aa94295b51dfefa2a16ff8a3cc95d9f66b7a1d923842128b",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/inkling_fused.py": "b6f36050913402901b7052f1b7f9d29483050984e90ccefb547ca78ebaa33e55",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/load.py": "28e56ae9004043fd65275e8e5da983622499116abed8a57e1f5ab1913636839c",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/calibrate.py": "b9e5abe58be1358f34f8664675e9f19a2ee003ece4107bf91c4cb616dd076515",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/sampling.py": "8b149dbd64af0125997a3ee4249f83dbc4d63d23f4837ea1e153c5e4baabffd6"
+ },
+ "after_files": {
+  "/Users/shriramsunder/Library/LaunchAgents/local.inkling-mlx.plist": "e4415f5983565a071d2570f67b857191a84045f04db04cc42e1686ed32a61efd",
+  "/Users/shriramsunder/.cache/mlx_dspark/calibration.json": "ac93af0af77991154f102dcf2fc7ec6dbca111b8cd2f7a8415676cbb3f1b2fba",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/generate.py": "810f46e8f8e4699629ed1e32d4630c32400558ae45496c432544ffc4ef13be69",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/dflash_model.py": "78b7e17177ee392f203d62ac1ece2985b950af0447c61eb869a491ede365d0bb",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/inkling_kernels.py": "ee977c2bb9fd2bf4aa94295b51dfefa2a16ff8a3cc95d9f66b7a1d923842128b",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/inkling_fused.py": "b6f36050913402901b7052f1b7f9d29483050984e90ccefb547ca78ebaa33e55",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/load.py": "28e56ae9004043fd65275e8e5da983622499116abed8a57e1f5ab1913636839c",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/calibrate.py": "b9e5abe58be1358f34f8664675e9f19a2ee003ece4107bf91c4cb616dd076515",
+  "/Users/shriramsunder/.local/share/inkling-mlx/venv/lib/python3.13/site-packages/mlx_dspark/sampling.py": "8b149dbd64af0125997a3ee4249f83dbc4d63d23f4837ea1e153c5e4baabffd6"
+ },
+ "traces_sha256": "4682b4ac33be35e61bf96317aa24188a9cca85c79ab148a7baa288a6b5a3edad",
+ "collector_sha256": "eabbedd4b79e77e0b80f9811d1e38383339558412da1bf54ab4237c66c378be9",
+ "end": "2026-11-25T12:51:00.003847+00:00"
+}

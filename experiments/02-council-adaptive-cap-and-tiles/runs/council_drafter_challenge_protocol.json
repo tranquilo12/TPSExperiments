@@ -1,0 +1,13 @@
+{
+  "registered": "2026-11-25T10:23:43.528761+00:00",
+  "reason": "The independent eight-bit backbone ranked first on mean and narrowly second on worst cell in the original screen. Supplementary held-out challenge before any eight-bit confirmation result.",
+  "seeds": [
+    60901,
+    60913,
+    60917,
+    60923
+  ],
+  "pairs_per_cell": 4,
+  "schedule": "Two independent orders per arm: native/8 then 8/native then 8/native then native/8. All 8 cells from the primary protocol, 192 tokens, same target dispatch. Calibrate each precision separately.",
+  "escalation": "Extend on a new independent seed set only if four held-out pairs show geometric mean ratio >=1.03 and every cell median ratio >=0.98. Otherwise report the measured per-prompt tradeoff, without promotion. No single-cell tuning."
+}

@@ -1,0 +1,514 @@
+[
+  {
+    "tag": "auto-chat_prose-0-49313",
+    "arm": "auto",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-chat_prose-0-49313",
+    "arm": "fixed7",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-chat_prose-0-49313",
+    "arm": "lagged",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-chat_prose-0-49313",
+    "arm": "fixed5",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-long_code-0-49313",
+    "arm": "fixed7",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-long_code-0-49313",
+    "arm": "fixed5",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "auto-long_code-0-49313",
+    "arm": "auto",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-long_code-0-49313",
+    "arm": "lagged",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "auto-math_reasoning-0-49313",
+    "arm": "auto",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-math_reasoning-0-49313",
+    "arm": "fixed5",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-math_reasoning-0-49313",
+    "arm": "fixed7",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-math_reasoning-0-49313",
+    "arm": "lagged",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "auto-long_code-1-49313",
+    "arm": "auto",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-long_code-1-49313",
+    "arm": "fixed7",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-long_code-1-49313",
+    "arm": "fixed5",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-long_code-1-49313",
+    "arm": "lagged",
+    "workload": "long_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-short_code-0-49313",
+    "arm": "auto",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-short_code-0-49313",
+    "arm": "fixed7",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-short_code-0-49313",
+    "arm": "fixed5",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-short_code-0-49313",
+    "arm": "lagged",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-math_reasoning-1-49313",
+    "arm": "lagged",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-math_reasoning-1-49313",
+    "arm": "fixed5",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-math_reasoning-1-49313",
+    "arm": "auto",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-math_reasoning-1-49313",
+    "arm": "fixed7",
+    "workload": "math_reasoning",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-chat_prose-1-49313",
+    "arm": "fixed5",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-chat_prose-1-49313",
+    "arm": "auto",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-chat_prose-1-49313",
+    "arm": "fixed7",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-chat_prose-1-49313",
+    "arm": "lagged",
+    "workload": "chat_prose",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-short_code-1-49313",
+    "arm": "fixed5",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-short_code-1-49313",
+    "arm": "auto",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-short_code-1-49313",
+    "arm": "lagged",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-short_code-1-49313",
+    "arm": "fixed7",
+    "workload": "short_code",
+    "seed": 49313,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-short_code-0-49331",
+    "arm": "fixed5",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-short_code-0-49331",
+    "arm": "lagged",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-short_code-0-49331",
+    "arm": "fixed7",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "auto-short_code-0-49331",
+    "arm": "auto",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-long_code-1-49331",
+    "arm": "lagged",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-long_code-1-49331",
+    "arm": "fixed5",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-long_code-1-49331",
+    "arm": "auto",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-long_code-1-49331",
+    "arm": "fixed7",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-chat_prose-0-49331",
+    "arm": "lagged",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-chat_prose-0-49331",
+    "arm": "fixed5",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-chat_prose-0-49331",
+    "arm": "fixed7",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "auto-chat_prose-0-49331",
+    "arm": "auto",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "auto-chat_prose-1-49331",
+    "arm": "auto",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-chat_prose-1-49331",
+    "arm": "fixed5",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-chat_prose-1-49331",
+    "arm": "lagged",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-chat_prose-1-49331",
+    "arm": "fixed7",
+    "workload": "chat_prose",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-math_reasoning-1-49331",
+    "arm": "fixed7",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-math_reasoning-1-49331",
+    "arm": "lagged",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-math_reasoning-1-49331",
+    "arm": "auto",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-math_reasoning-1-49331",
+    "arm": "fixed5",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-math_reasoning-0-49331",
+    "arm": "auto",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-math_reasoning-0-49331",
+    "arm": "lagged",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-math_reasoning-0-49331",
+    "arm": "fixed7",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-math_reasoning-0-49331",
+    "arm": "fixed5",
+    "workload": "math_reasoning",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "auto-short_code-1-49331",
+    "arm": "auto",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-short_code-1-49331",
+    "arm": "lagged",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-short_code-1-49331",
+    "arm": "fixed5",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-short_code-1-49331",
+    "arm": "fixed7",
+    "workload": "short_code",
+    "seed": 49331,
+    "temp": 1,
+    "budget": 192
+  },
+  {
+    "tag": "auto-long_code-0-49331",
+    "arm": "auto",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed5-long_code-0-49331",
+    "arm": "fixed5",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "lagged-long_code-0-49331",
+    "arm": "lagged",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  },
+  {
+    "tag": "fixed7-long_code-0-49331",
+    "arm": "fixed7",
+    "workload": "long_code",
+    "seed": 49331,
+    "temp": 0,
+    "budget": 192
+  }
+]

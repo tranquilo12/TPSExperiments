@@ -1,0 +1,110 @@
+{
+  "health": {
+    "status": "ok",
+    "router": "mlx-pool-router",
+    "port": 18128,
+    "ready_backends": 2,
+    "fan_control": {
+      "label": "60% active",
+      "rpm": [
+        3207,
+        3489
+      ],
+      "target_rpm": [
+        3209,
+        3466
+      ]
+    },
+    "total_backends": 2,
+    "models": {
+      "Inkling-2-Mini": {
+        "id": "Inkling-2-Mini",
+        "mode": "dflash",
+        "precision": "qvgo8",
+        "context_window": 65536,
+        "max_output_tokens": 32768,
+        "reasoning": true,
+        "replicas": 2,
+        "ports": [
+          18129,
+          18130
+        ]
+      }
+    },
+    "backends": [
+      {
+        "port": 18129,
+        "pid": 27641,
+        "status": "ok",
+        "model": "Inkling-2-Mini",
+        "mode": "dflash",
+        "precision": "qvgo8",
+        "context_window": 65536,
+        "in_flight": 0,
+        "reported_active": 0,
+        "ready": true
+      },
+      {
+        "port": 18130,
+        "pid": 36498,
+        "status": "ok",
+        "model": "Inkling-2-Mini",
+        "mode": "dflash",
+        "precision": "qvgo8",
+        "context_window": 65536,
+        "in_flight": 0,
+        "reported_active": 0,
+        "ready": true
+      }
+    ]
+  },
+  "hardware": {
+    "temperatures": {
+      "Tp05": 48,
+      "TCDX": 41.4,
+      "TMVR": 38.4,
+      "Tg0L": 38.3,
+      "TPDX": 43.7,
+      "TCHP": 40.9,
+      "Tp0L": 47.9,
+      "Tp0V": 50.8,
+      "TRDX": 42.4,
+      "Te0S": 45.7,
+      "TS0P": 39.3,
+      "TCMb": 53.8,
+      "Tp0C": 41.5,
+      "Tp0S": 46.8,
+      "Te05": 44.8,
+      "TB0T": 31.3,
+      "TH0x": 30,
+      "Tp0b": 50.2,
+      "Tp06": 52.7,
+      "Tg0D": 38.6,
+      "TAOL": 29.1,
+      "Tp04": 42.1,
+      "Tp0W": 59.9,
+      "Tp0T": 48.2,
+      "Tp0D": 47.4,
+      "Tg05": 44.4
+    },
+    "fans": [
+      {
+        "mode": "manual",
+        "min_rpm": 1350,
+        "max_rpm": 5349,
+        "target_rpm": 3209,
+        "actual_rpm": 3221,
+        "index": 0
+      },
+      {
+        "mode": "manual",
+        "min_rpm": 1458,
+        "max_rpm": 5777,
+        "target_rpm": 3466,
+        "actual_rpm": 3441,
+        "index": 1
+      }
+    ]
+  },
+  "idle_s": 171.64914524997585
+}

@@ -1,0 +1,16 @@
+Block 1 automatic, settle start
+32/32, 92.278 s, 55.48 tok/s, 0 cached tokens, {'18129': 16, '18130': 16}
+Block 1 automatic, measured start
+64/64, 185.846 s, 55.1 tok/s, 0 cached tokens, {'18129': 33, '18130': 31}
+Block 2 policy, settle start
+32/32, 90.382 s, 56.65 tok/s, 0 cached tokens, {'18129': 16, '18130': 16}
+Block 2 policy, measured start
+64/64, 182.269 s, 56.18 tok/s, 0 cached tokens, {'18129': 31, '18130': 33}
+Block 3 policy, settle start
+32/32, 91.647 s, 55.87 tok/s, 0 cached tokens, {'18129': 16, '18130': 16}
+Block 3 policy, measured start
+64/64, 178.489 s, 57.37 tok/s, 0 cached tokens, {'18129': 32, '18130': 32}
+Block 4 automatic, settle start
+32/32, 90.367 s, 56.66 tok/s, 0 cached tokens, {'18129': 17, '18130': 15}
+Block 4 automatic, measured start
+64/64, 183.599 s, 55.77 tok/s, 0 cached tokens, {'18129': 31, '18130': 33}

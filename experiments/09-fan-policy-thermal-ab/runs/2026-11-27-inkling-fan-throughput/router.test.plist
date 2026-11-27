@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>MLX_ROUTER_HOST</key>
+		<string>127.0.0.1</string>
+		<key>MLX_ROUTER_PORT</key>
+		<string>18128</string>
+		<key>PYTHONUNBUFFERED</key>
+		<string>1</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>local.inkling-mlx.router</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python</string>
+		<string>/Users/shriramsunder/Projects/Research/runs/2026-11-27-inkling-fan-throughput/router_for_test.py</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/shriramsunder/.local/share/inkling-mlx/router.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/shriramsunder/.local/share/inkling-mlx/router.log</string>
+	<key>ThrottleInterval</key>
+	<integer>5</integer>
+</dict>
+</plist>

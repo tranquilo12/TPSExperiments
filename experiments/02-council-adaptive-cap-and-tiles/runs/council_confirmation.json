@@ -1,0 +1,266 @@
+{
+  "block_health_verified": true,
+  "repeated_seeds": [],
+  "control_noise": {
+    "block_ratios": [
+      0.9975865242909374,
+      0.9944564868845306
+    ],
+    "maximum_block_deviation": 0.005543513115469412,
+    "maximum_pair_deviation": 0.07483277905364494
+  },
+  "in_session_noise": {
+    "block_ratios": [
+      0.9931562096343147,
+      1.013752777794051
+    ],
+    "maximum_block_deviation": 0.01375277779405093,
+    "maximum_pair_deviation": 0.05811034929325609
+  },
+  "control": "fixed7",
+  "candidate": "lagged",
+  "cells": [
+    {
+      "case": "short_code",
+      "temp": 0,
+      "pairs": 6,
+      "control": 115.38537995559304,
+      "candidate": 122.3882138339717,
+      "pooled_control": 115.06197130474571,
+      "pooled_candidate": 117.45437528673307,
+      "ratio": 1.0641411817174395,
+      "primary_ratio": 1.0641411817174395,
+      "min_candidate": 96.81050416319142,
+      "min_control": 111.53188279785618,
+      "common_prefix_tokens": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ]
+    },
+    {
+      "case": "short_code",
+      "temp": 1,
+      "pairs": 16,
+      "control": 83.96734687412928,
+      "candidate": 89.69952500894486,
+      "pooled_control": 81.8883122619787,
+      "pooled_candidate": 88.51107708593157,
+      "ratio": 1.0573790181381466,
+      "primary_ratio": 1.0444887303559467,
+      "min_candidate": 68.34367473386659,
+      "min_control": 63.02144042411928,
+      "common_prefix_tokens": [
+        109,
+        26,
+        96,
+        17,
+        109,
+        98,
+        114,
+        102,
+        95,
+        28,
+        29,
+        107,
+        45,
+        119,
+        105,
+        109
+      ]
+    },
+    {
+      "case": "long_code",
+      "temp": 0,
+      "pairs": 6,
+      "control": 97.49503470093353,
+      "candidate": 101.32139389251695,
+      "pooled_control": 97.7088234163477,
+      "pooled_candidate": 99.43000556863716,
+      "ratio": 1.023471341770654,
+      "primary_ratio": 1.023471341770654,
+      "min_candidate": 92.36817228770285,
+      "min_control": 95.18065246630941,
+      "common_prefix_tokens": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ]
+    },
+    {
+      "case": "long_code",
+      "temp": 1,
+      "pairs": 16,
+      "control": 86.11620328351214,
+      "candidate": 87.07235201467256,
+      "pooled_control": 83.36903188600206,
+      "pooled_candidate": 85.54476287787122,
+      "ratio": 1.0269620343719734,
+      "primary_ratio": 0.9554608790188651,
+      "min_candidate": 69.56658176725537,
+      "min_control": 61.11755583924563,
+      "common_prefix_tokens": [
+        14,
+        64,
+        19,
+        114,
+        36,
+        104,
+        27,
+        14,
+        14,
+        15,
+        27,
+        151,
+        24,
+        12,
+        17,
+        15
+      ]
+    },
+    {
+      "case": "math_reasoning",
+      "temp": 0,
+      "pairs": 6,
+      "control": 97.88617800140744,
+      "candidate": 96.90470615216785,
+      "pooled_control": 97.38772480145299,
+      "pooled_candidate": 92.65031925642408,
+      "ratio": 0.9864183078831371,
+      "primary_ratio": 0.9864183078831371,
+      "min_candidate": 78.45646747799086,
+      "min_control": 93.34299960277669,
+      "common_prefix_tokens": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ]
+    },
+    {
+      "case": "math_reasoning",
+      "temp": 1,
+      "pairs": 16,
+      "control": 99.62174397221725,
+      "candidate": 97.89694940925844,
+      "pooled_control": 100.0354166735085,
+      "pooled_candidate": 101.52871326761088,
+      "ratio": 1.0208220045970615,
+      "primary_ratio": 0.9164090820391444,
+      "min_candidate": 79.12680075178218,
+      "min_control": 79.98283436741755,
+      "common_prefix_tokens": [
+        52,
+        15,
+        15,
+        14,
+        17,
+        16,
+        192,
+        183,
+        78,
+        44,
+        44,
+        192,
+        30,
+        76,
+        16,
+        55
+      ]
+    },
+    {
+      "case": "chat_prose",
+      "temp": 0,
+      "pairs": 6,
+      "control": 63.429244924030904,
+      "candidate": 65.10215195622214,
+      "pooled_control": 62.82482520799458,
+      "pooled_candidate": 64.91204040716366,
+      "ratio": 1.034469244740146,
+      "primary_ratio": 1.034469244740146,
+      "min_candidate": 62.288155273482516,
+      "min_control": 59.35156499545636,
+      "common_prefix_tokens": [
+        94,
+        94,
+        94,
+        94,
+        94,
+        94
+      ]
+    },
+    {
+      "case": "chat_prose",
+      "temp": 1,
+      "pairs": 16,
+      "control": 66.01917868841693,
+      "candidate": 68.20551465219924,
+      "pooled_control": 64.33366130352684,
+      "pooled_candidate": 69.04050921238078,
+      "ratio": 1.0507301763635497,
+      "primary_ratio": 1.1196550571180008,
+      "min_candidate": 54.74352815680141,
+      "min_control": 53.702414288877094,
+      "common_prefix_tokens": [
+        101,
+        32,
+        62,
+        37,
+        82,
+        85,
+        52,
+        48,
+        41,
+        71,
+        25,
+        25,
+        52,
+        33,
+        31,
+        87
+      ]
+    }
+  ],
+  "joint": {
+    "ratio": 1.0162907971543178,
+    "lower": 0.9831033898727792,
+    "upper": 1.0644021398929158
+  },
+  "sampled": {
+    "ratio": 1.0388589274518558,
+    "lower": 1.0022463930926635,
+    "upper": 1.0928357551886259
+  },
+  "mean_cell_median": 91.07385086499421,
+  "worst_cell_median": 65.10215195622214,
+  "control_mean_cell_median": 88.74003880003006,
+  "worst_trial": 54.74352815680141,
+  "floor_100": false,
+  "numeric_speed_criteria": false,
+  "twins": [
+    {
+      "session": 0,
+      "seed": 51671,
+      "repeat": 0,
+      "ratio": 0.9931562096343146,
+      "identical": true
+    },
+    {
+      "session": 1,
+      "seed": 51679,
+      "repeat": 0,
+      "ratio": 1.013752777794051,
+      "identical": true
+    }
+  ],
+  "protocol": "council_protocol.json",
+  "raw": "council_confirmation_raw.json.gz"
+}

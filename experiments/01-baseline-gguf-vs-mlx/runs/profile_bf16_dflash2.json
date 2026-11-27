@@ -1,0 +1,123 @@
+{
+  "chip": {
+    "name": "Apple M3 Max",
+    "generation": "M3",
+    "family": "M3 Max",
+    "gpu_cores": 40,
+    "bandwidth_gb_s": 410.0,
+    "bandwidth_source": "table-binned"
+  },
+  "measured_bandwidth_gb_s": 297.4,
+  "theoretical_bandwidth_gb_s": 410.0,
+  "target_bits": 0,
+  "fused_kinds": [
+    "attn",
+    "ctrl",
+    "layer",
+    "model",
+    "moe",
+    "res",
+    "sconv"
+  ],
+  "active_bytes_m1_gb": {
+    "attn_dense_proj": 2.491,
+    "attn_small_proj": 0.09,
+    "routed_experts_top8": 1.839,
+    "router_gates": 0.028,
+    "loop_controllers": 0.17,
+    "lm_head": 0.926,
+    "total_m1": 5.546
+  },
+  "roofline_m1_tps": {
+    "at_theoretical_bw": 73.9,
+    "at_measured_bw": 53.6,
+    "achieved_m1": 44.7
+  },
+  "full_forward_ms": {
+    "M=1": {
+      "median_ms": 22.38,
+      "min_ms": 21.6,
+      "max_ms": 22.98
+    },
+    "M=4": {
+      "median_ms": 29.74,
+      "min_ms": 29.17,
+      "max_ms": 30.25
+    },
+    "M=7": {
+      "median_ms": 38.44,
+      "min_ms": 37.68,
+      "max_ms": 40.2
+    },
+    "M=8": {
+      "median_ms": 45.92,
+      "min_ms": 41.18,
+      "max_ms": 144.8
+    }
+  },
+  "components_by_width": {
+    "M=1": {
+      "full_forward_ms": 22.38,
+      "attn_dense_proj_ms": 27.28,
+      "moe_all_48_ms": 13.092,
+      "lm_head_ms": 3.384,
+      "loop_controllers_ms": 3.967,
+      "attn_residuals_ms": 1.213,
+      "attn_core_sconv_kv_other_ms": 0.0,
+      "avg_distinct_experts_per_visit": 8.0,
+      "expert_dedup_ratio": 1.0,
+      "est_expert_bytes_gb": 1.839
+    },
+    "M=4": {
+      "full_forward_ms": 29.74,
+      "attn_dense_proj_ms": 10.158,
+      "moe_all_48_ms": 13.143,
+      "lm_head_ms": 2.961,
+      "loop_controllers_ms": 2.617,
+      "attn_residuals_ms": 1.067,
+      "attn_core_sconv_kv_other_ms": 0.0,
+      "avg_distinct_experts_per_visit": 20.0,
+      "expert_dedup_ratio": 0.626,
+      "est_expert_bytes_gb": 4.603
+    },
+    "M=7": {
+      "full_forward_ms": 38.44,
+      "attn_dense_proj_ms": 10.61,
+      "moe_all_48_ms": 22.835,
+      "lm_head_ms": 3.307,
+      "loop_controllers_ms": 3.01,
+      "attn_residuals_ms": 0.992,
+      "attn_core_sconv_kv_other_ms": 0.0,
+      "avg_distinct_experts_per_visit": 26.6,
+      "expert_dedup_ratio": 0.474,
+      "est_expert_bytes_gb": 6.107
+    },
+    "M=8": {
+      "full_forward_ms": 45.92,
+      "attn_dense_proj_ms": 10.4,
+      "moe_all_48_ms": 23.1,
+      "lm_head_ms": 3.099,
+      "loop_controllers_ms": 2.862,
+      "attn_residuals_ms": 0.91,
+      "attn_core_sconv_kv_other_ms": 5.549,
+      "avg_distinct_experts_per_visit": 29.7,
+      "expert_dedup_ratio": 0.464,
+      "est_expert_bytes_gb": 6.826
+    }
+  },
+  "drafter_profile": {
+    "block_size": 8,
+    "full_select_block_ms": 5.91,
+    "backbone_only_ms": 4.08,
+    "head_plus_selector_ms": 1.83
+  },
+  "meta": {
+    "timestamp": "2026-11-25T08:50:44.742654+00:00",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "mode": "dflash",
+    "target_bits": 0,
+    "static_cap": 7,
+    "static_tree": 0,
+    "no_fused": false
+  }
+}

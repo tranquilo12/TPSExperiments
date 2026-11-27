@@ -1,0 +1,4 @@
+Block 5 policy, settle start
+32/32, 89.896 s, 56.95 tok/s, 0 cached tokens, {'18129': 16, '18130': 16}
+Block 5 policy, measured start
+64/64, 192.354 s, 53.24 tok/s, 0 cached tokens, {'18129': 32, '18130': 32}

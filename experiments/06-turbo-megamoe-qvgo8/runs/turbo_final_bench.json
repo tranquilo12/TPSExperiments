@@ -1,0 +1,1044 @@
+{
+  "timestamp": "2026-11-25T21:53:02+0400",
+  "telemetry_start": {
+    "swap": "total = 22528.00M  used = 21175.88M  free = 1352.12M  (encrypted)",
+    "power": "Now drawing from 'AC Power'",
+    "loadavg_1m": 30.55,
+    "loadavg_5m": 81.53
+  },
+  "max_tokens": 256,
+  "seeds_t1": [
+    42,
+    137,
+    999
+  ],
+  "arms": {
+    "base": "Installed Baseline (bf16, stock kernels)",
+    "A": "Cand A: 100% Released bf16 + Turbo + L2-MegaMoE",
+    "B": "Cand B: head_only 8b gs64 + Turbo + L2-MegaMoE",
+    "C": "Cand C: head 8b gs64 + qvgo 8b gs32 + Turbo"
+  },
+  "t0": {
+    "base": {
+      "short_code": {
+        "tps": 85.44,
+        "accept": 3.938,
+        "ms_per_round": 46.09,
+        "runs": [
+          {
+            "tps": 84.71,
+            "accept": 3.938,
+            "ms_per_round": 46.49,
+            "rounds": 65,
+            "tokens": 256
+          },
+          {
+            "tps": 86.17,
+            "accept": 3.938,
+            "ms_per_round": 45.7,
+            "rounds": 65,
+            "tokens": 256
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 108.06,
+        "accept": 5.224,
+        "ms_per_round": 48.36,
+        "runs": [
+          {
+            "tps": 106.47,
+            "accept": 5.224,
+            "ms_per_round": 49.07,
+            "rounds": 49,
+            "tokens": 256
+          },
+          {
+            "tps": 109.64,
+            "accept": 5.224,
+            "ms_per_round": 47.65,
+            "rounds": 49,
+            "tokens": 256
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 126.13,
+        "accept": 5.447,
+        "ms_per_round": 43.19,
+        "runs": [
+          {
+            "tps": 125.42,
+            "accept": 5.447,
+            "ms_per_round": 43.43,
+            "rounds": 47,
+            "tokens": 256
+          },
+          {
+            "tps": 126.85,
+            "accept": 5.447,
+            "ms_per_round": 42.94,
+            "rounds": 47,
+            "tokens": 256
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 66.7,
+        "accept": 3.122,
+        "ms_per_round": 46.87,
+        "runs": [
+          {
+            "tps": 69.2,
+            "accept": 3.122,
+            "ms_per_round": 45.11,
+            "rounds": 82,
+            "tokens": 256
+          },
+          {
+            "tps": 64.2,
+            "accept": 3.122,
+            "ms_per_round": 48.63,
+            "rounds": 82,
+            "tokens": 256
+          }
+        ]
+      },
+      "mean_tps": 96.58,
+      "mean_ms_per_round": 46.13
+    },
+    "A": {
+      "short_code": {
+        "tps": 95.97,
+        "accept": 4.197,
+        "ms_per_round": 43.75,
+        "runs": [
+          {
+            "tps": 94.05,
+            "accept": 4.197,
+            "ms_per_round": 44.62,
+            "rounds": 61,
+            "tokens": 256
+          },
+          {
+            "tps": 97.88,
+            "accept": 4.197,
+            "ms_per_round": 42.88,
+            "rounds": 61,
+            "tokens": 256
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 84.89,
+        "accept": 4.571,
+        "ms_per_round": 54.52,
+        "runs": [
+          {
+            "tps": 75.48,
+            "accept": 4.571,
+            "ms_per_round": 60.57,
+            "rounds": 56,
+            "tokens": 256
+          },
+          {
+            "tps": 94.29,
+            "accept": 4.571,
+            "ms_per_round": 48.48,
+            "rounds": 56,
+            "tokens": 256
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 123.53,
+        "accept": 5.565,
+        "ms_per_round": 45.63,
+        "runs": [
+          {
+            "tps": 109.57,
+            "accept": 5.565,
+            "ms_per_round": 50.79,
+            "rounds": 46,
+            "tokens": 256
+          },
+          {
+            "tps": 137.5,
+            "accept": 5.565,
+            "ms_per_round": 40.47,
+            "rounds": 46,
+            "tokens": 256
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 64.78,
+        "accept": 3.084,
+        "ms_per_round": 48.31,
+        "runs": [
+          {
+            "tps": 57.0,
+            "accept": 3.084,
+            "ms_per_round": 54.11,
+            "rounds": 83,
+            "tokens": 256
+          },
+          {
+            "tps": 72.55,
+            "accept": 3.084,
+            "ms_per_round": 42.51,
+            "rounds": 83,
+            "tokens": 256
+          }
+        ]
+      },
+      "mean_tps": 92.29,
+      "mean_ms_per_round": 48.05
+    },
+    "B": {
+      "short_code": {
+        "tps": 97.62,
+        "accept": 4.197,
+        "ms_per_round": 43.03,
+        "runs": [
+          {
+            "tps": 94.93,
+            "accept": 4.197,
+            "ms_per_round": 44.21,
+            "rounds": 61,
+            "tokens": 256
+          },
+          {
+            "tps": 100.31,
+            "accept": 4.197,
+            "ms_per_round": 41.84,
+            "rounds": 61,
+            "tokens": 256
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 100.44,
+        "accept": 4.571,
+        "ms_per_round": 45.53,
+        "runs": [
+          {
+            "tps": 99.02,
+            "accept": 4.571,
+            "ms_per_round": 46.17,
+            "rounds": 56,
+            "tokens": 256
+          },
+          {
+            "tps": 101.85,
+            "accept": 4.571,
+            "ms_per_round": 44.89,
+            "rounds": 56,
+            "tokens": 256
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 132.39,
+        "accept": 5.333,
+        "ms_per_round": 40.3,
+        "runs": [
+          {
+            "tps": 129.17,
+            "accept": 5.333,
+            "ms_per_round": 41.29,
+            "rounds": 48,
+            "tokens": 256
+          },
+          {
+            "tps": 135.62,
+            "accept": 5.333,
+            "ms_per_round": 39.32,
+            "rounds": 48,
+            "tokens": 256
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 75.44,
+        "accept": 3.122,
+        "ms_per_round": 41.4,
+        "runs": [
+          {
+            "tps": 74.11,
+            "accept": 3.122,
+            "ms_per_round": 42.13,
+            "rounds": 82,
+            "tokens": 256
+          },
+          {
+            "tps": 76.77,
+            "accept": 3.122,
+            "ms_per_round": 40.67,
+            "rounds": 82,
+            "tokens": 256
+          }
+        ]
+      },
+      "mean_tps": 101.47,
+      "mean_ms_per_round": 42.56
+    },
+    "C": {
+      "short_code": {
+        "tps": 96.03,
+        "accept": 4.063,
+        "ms_per_round": 42.42,
+        "runs": [
+          {
+            "tps": 100.87,
+            "accept": 4.063,
+            "ms_per_round": 40.28,
+            "rounds": 63,
+            "tokens": 256
+          },
+          {
+            "tps": 91.2,
+            "accept": 4.063,
+            "ms_per_round": 44.56,
+            "rounds": 63,
+            "tokens": 256
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 106.17,
+        "accept": 4.655,
+        "ms_per_round": 43.87,
+        "runs": [
+          {
+            "tps": 108.83,
+            "accept": 4.655,
+            "ms_per_round": 42.77,
+            "rounds": 55,
+            "tokens": 256
+          },
+          {
+            "tps": 103.51,
+            "accept": 4.655,
+            "ms_per_round": 44.97,
+            "rounds": 55,
+            "tokens": 256
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 136.19,
+        "accept": 5.02,
+        "ms_per_round": 36.88,
+        "runs": [
+          {
+            "tps": 138.98,
+            "accept": 5.02,
+            "ms_per_round": 36.12,
+            "rounds": 51,
+            "tokens": 256
+          },
+          {
+            "tps": 133.41,
+            "accept": 5.02,
+            "ms_per_round": 37.63,
+            "rounds": 51,
+            "tokens": 256
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 83.41,
+        "accept": 3.325,
+        "ms_per_round": 39.86,
+        "runs": [
+          {
+            "tps": 82.8,
+            "accept": 3.325,
+            "ms_per_round": 40.15,
+            "rounds": 77,
+            "tokens": 256
+          },
+          {
+            "tps": 84.03,
+            "accept": 3.325,
+            "ms_per_round": 39.57,
+            "rounds": 77,
+            "tokens": 256
+          }
+        ]
+      },
+      "mean_tps": 105.45,
+      "mean_ms_per_round": 40.76
+    }
+  },
+  "t1": {
+    "base_chain": {
+      "short_code": {
+        "tps": 66.27,
+        "tps_std": 10.54,
+        "accept": 3.095,
+        "ms_per_round": 46.72,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 62.49,
+            "accept": 2.876,
+            "ms_per_round": 46.03,
+            "tree_rounds": 0,
+            "rounds": 89
+          },
+          {
+            "seed": 137,
+            "tps": 58.14,
+            "accept": 2.753,
+            "ms_per_round": 47.35,
+            "tree_rounds": 0,
+            "rounds": 93
+          },
+          {
+            "seed": 999,
+            "tps": 78.18,
+            "accept": 3.657,
+            "ms_per_round": 46.78,
+            "tree_rounds": 0,
+            "rounds": 70
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 90.44,
+        "tps_std": 17.74,
+        "accept": 4.401,
+        "ms_per_round": 48.48,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 70.8,
+            "accept": 3.325,
+            "ms_per_round": 46.96,
+            "tree_rounds": 0,
+            "rounds": 77
+          },
+          {
+            "seed": 137,
+            "tps": 95.22,
+            "accept": 4.655,
+            "ms_per_round": 48.88,
+            "tree_rounds": 0,
+            "rounds": 55
+          },
+          {
+            "seed": 999,
+            "tps": 105.31,
+            "accept": 5.224,
+            "ms_per_round": 49.61,
+            "tree_rounds": 0,
+            "rounds": 49
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 112.84,
+        "tps_std": 3.66,
+        "accept": 4.924,
+        "ms_per_round": 43.66,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 115.94,
+            "accept": 4.923,
+            "ms_per_round": 42.46,
+            "tree_rounds": 0,
+            "rounds": 52
+          },
+          {
+            "seed": 137,
+            "tps": 108.8,
+            "accept": 4.83,
+            "ms_per_round": 44.4,
+            "tree_rounds": 0,
+            "rounds": 53
+          },
+          {
+            "seed": 999,
+            "tps": 113.78,
+            "accept": 5.02,
+            "ms_per_round": 44.12,
+            "tree_rounds": 0,
+            "rounds": 51
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 60.99,
+        "tps_std": 8.52,
+        "accept": 2.775,
+        "ms_per_round": 45.42,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 51.55,
+            "accept": 2.265,
+            "ms_per_round": 43.94,
+            "tree_rounds": 0,
+            "rounds": 113
+          },
+          {
+            "seed": 137,
+            "tps": 63.31,
+            "accept": 2.977,
+            "ms_per_round": 47.02,
+            "tree_rounds": 0,
+            "rounds": 86
+          },
+          {
+            "seed": 999,
+            "tps": 68.11,
+            "accept": 3.084,
+            "ms_per_round": 45.29,
+            "tree_rounds": 0,
+            "rounds": 83
+          }
+        ]
+      },
+      "mean_tps": 82.64,
+      "mean_ms_per_round": 46.07
+    },
+    "A_chain": {
+      "short_code": {
+        "tps": 73.38,
+        "tps_std": 4.93,
+        "accept": 3.33,
+        "ms_per_round": 45.43,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 78.97,
+            "accept": 3.507,
+            "ms_per_round": 44.41,
+            "tree_rounds": 0,
+            "rounds": 73
+          },
+          {
+            "seed": 137,
+            "tps": 71.49,
+            "accept": 3.2,
+            "ms_per_round": 44.76,
+            "tree_rounds": 0,
+            "rounds": 80
+          },
+          {
+            "seed": 999,
+            "tps": 69.67,
+            "accept": 3.282,
+            "ms_per_round": 47.11,
+            "tree_rounds": 0,
+            "rounds": 78
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 82.39,
+        "tps_std": 1.66,
+        "accept": 3.902,
+        "ms_per_round": 47.36,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 80.47,
+            "accept": 3.765,
+            "ms_per_round": 46.78,
+            "tree_rounds": 0,
+            "rounds": 68
+          },
+          {
+            "seed": 137,
+            "tps": 83.33,
+            "accept": 4.063,
+            "ms_per_round": 48.76,
+            "tree_rounds": 0,
+            "rounds": 63
+          },
+          {
+            "seed": 999,
+            "tps": 83.37,
+            "accept": 3.879,
+            "ms_per_round": 46.53,
+            "tree_rounds": 0,
+            "rounds": 66
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 120.29,
+        "tps_std": 7.22,
+        "accept": 5.058,
+        "ms_per_round": 42.08,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 123.13,
+            "accept": 5.12,
+            "ms_per_round": 41.58,
+            "tree_rounds": 0,
+            "rounds": 50
+          },
+          {
+            "seed": 137,
+            "tps": 112.09,
+            "accept": 4.83,
+            "ms_per_round": 43.09,
+            "tree_rounds": 0,
+            "rounds": 53
+          },
+          {
+            "seed": 999,
+            "tps": 125.66,
+            "accept": 5.224,
+            "ms_per_round": 41.58,
+            "tree_rounds": 0,
+            "rounds": 49
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 63.72,
+        "tps_std": 7.26,
+        "accept": 2.804,
+        "ms_per_round": 43.97,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 56.18,
+            "accept": 2.415,
+            "ms_per_round": 42.99,
+            "tree_rounds": 0,
+            "rounds": 106
+          },
+          {
+            "seed": 137,
+            "tps": 70.67,
+            "accept": 3.122,
+            "ms_per_round": 44.18,
+            "tree_rounds": 0,
+            "rounds": 82
+          },
+          {
+            "seed": 999,
+            "tps": 64.31,
+            "accept": 2.876,
+            "ms_per_round": 44.73,
+            "tree_rounds": 0,
+            "rounds": 89
+          }
+        ]
+      },
+      "mean_tps": 84.94,
+      "mean_ms_per_round": 44.71
+    },
+    "A_tree": {
+      "short_code": {
+        "tps": 70.42,
+        "tps_std": 13.17,
+        "accept": 3.468,
+        "ms_per_round": 50.27,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 73.85,
+            "accept": 3.325,
+            "ms_per_round": 45.02,
+            "tree_rounds": 48,
+            "rounds": 77
+          },
+          {
+            "seed": 137,
+            "tps": 55.87,
+            "accept": 3.368,
+            "ms_per_round": 60.29,
+            "tree_rounds": 42,
+            "rounds": 76
+          },
+          {
+            "seed": 999,
+            "tps": 81.53,
+            "accept": 3.71,
+            "ms_per_round": 45.5,
+            "tree_rounds": 33,
+            "rounds": 69
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 82.15,
+        "tps_std": 22.54,
+        "accept": 4.271,
+        "ms_per_round": 53.01,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 80.23,
+            "accept": 3.879,
+            "ms_per_round": 48.35,
+            "tree_rounds": 26,
+            "rounds": 66
+          },
+          {
+            "seed": 137,
+            "tps": 60.63,
+            "accept": 3.71,
+            "ms_per_round": 61.2,
+            "tree_rounds": 36,
+            "rounds": 69
+          },
+          {
+            "seed": 999,
+            "tps": 105.59,
+            "accept": 5.224,
+            "ms_per_round": 49.48,
+            "tree_rounds": 10,
+            "rounds": 49
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 107.9,
+        "tps_std": 13.66,
+        "accept": 4.861,
+        "ms_per_round": 45.55,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 118.13,
+            "accept": 4.923,
+            "ms_per_round": 41.68,
+            "tree_rounds": 19,
+            "rounds": 52
+          },
+          {
+            "seed": 137,
+            "tps": 92.39,
+            "accept": 4.83,
+            "ms_per_round": 52.28,
+            "tree_rounds": 19,
+            "rounds": 53
+          },
+          {
+            "seed": 999,
+            "tps": 113.17,
+            "accept": 4.83,
+            "ms_per_round": 42.68,
+            "tree_rounds": 15,
+            "rounds": 53
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 64.18,
+        "tps_std": 15.87,
+        "accept": 2.931,
+        "ms_per_round": 46.48,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 73.11,
+            "accept": 3.2,
+            "ms_per_round": 43.77,
+            "tree_rounds": 48,
+            "rounds": 80
+          },
+          {
+            "seed": 137,
+            "tps": 45.85,
+            "accept": 2.393,
+            "ms_per_round": 52.18,
+            "tree_rounds": 88,
+            "rounds": 107
+          },
+          {
+            "seed": 999,
+            "tps": 73.57,
+            "accept": 3.2,
+            "ms_per_round": 43.49,
+            "tree_rounds": 43,
+            "rounds": 80
+          }
+        ]
+      },
+      "mean_tps": 81.16,
+      "mean_ms_per_round": 48.83
+    },
+    "B_tree": {
+      "short_code": {
+        "tps": 77.48,
+        "tps_std": 5.89,
+        "accept": 3.468,
+        "ms_per_round": 44.79,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 74.7,
+            "accept": 3.325,
+            "ms_per_round": 44.51,
+            "tree_rounds": 48,
+            "rounds": 77
+          },
+          {
+            "seed": 137,
+            "tps": 73.5,
+            "accept": 3.368,
+            "ms_per_round": 45.83,
+            "tree_rounds": 42,
+            "rounds": 76
+          },
+          {
+            "seed": 999,
+            "tps": 84.25,
+            "accept": 3.71,
+            "ms_per_round": 44.04,
+            "tree_rounds": 33,
+            "rounds": 69
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 83.21,
+        "tps_std": 27.08,
+        "accept": 4.058,
+        "ms_per_round": 49.58,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 59.41,
+            "accept": 3.241,
+            "ms_per_round": 54.55,
+            "tree_rounds": 46,
+            "rounds": 79
+          },
+          {
+            "seed": 137,
+            "tps": 77.55,
+            "accept": 3.71,
+            "ms_per_round": 47.84,
+            "tree_rounds": 36,
+            "rounds": 69
+          },
+          {
+            "seed": 999,
+            "tps": 112.68,
+            "accept": 5.224,
+            "ms_per_round": 46.36,
+            "tree_rounds": 10,
+            "rounds": 49
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 117.58,
+        "tps_std": 3.72,
+        "accept": 4.861,
+        "ms_per_round": 41.37,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 116.1,
+            "accept": 4.923,
+            "ms_per_round": 42.4,
+            "tree_rounds": 19,
+            "rounds": 52
+          },
+          {
+            "seed": 137,
+            "tps": 114.83,
+            "accept": 4.83,
+            "ms_per_round": 42.06,
+            "tree_rounds": 19,
+            "rounds": 53
+          },
+          {
+            "seed": 999,
+            "tps": 121.81,
+            "accept": 4.83,
+            "ms_per_round": 39.65,
+            "tree_rounds": 15,
+            "rounds": 53
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 66.44,
+        "tps_std": 12.44,
+        "accept": 2.892,
+        "ms_per_round": 43.76,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 71.22,
+            "accept": 3.084,
+            "ms_per_round": 43.31,
+            "tree_rounds": 44,
+            "rounds": 83
+          },
+          {
+            "seed": 137,
+            "tps": 52.32,
+            "accept": 2.393,
+            "ms_per_round": 45.73,
+            "tree_rounds": 88,
+            "rounds": 107
+          },
+          {
+            "seed": 999,
+            "tps": 75.78,
+            "accept": 3.2,
+            "ms_per_round": 42.23,
+            "tree_rounds": 43,
+            "rounds": 80
+          }
+        ]
+      },
+      "mean_tps": 86.18,
+      "mean_ms_per_round": 44.88
+    },
+    "C_tree": {
+      "short_code": {
+        "tps": 78.43,
+        "tps_std": 6.41,
+        "accept": 3.376,
+        "ms_per_round": 43.29,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 77.71,
+            "accept": 3.16,
+            "ms_per_round": 40.67,
+            "tree_rounds": 46,
+            "rounds": 81
+          },
+          {
+            "seed": 137,
+            "tps": 72.41,
+            "accept": 3.556,
+            "ms_per_round": 49.11,
+            "tree_rounds": 33,
+            "rounds": 72
+          },
+          {
+            "seed": 999,
+            "tps": 85.16,
+            "accept": 3.413,
+            "ms_per_round": 40.08,
+            "tree_rounds": 39,
+            "rounds": 75
+          }
+        ]
+      },
+      "long_code": {
+        "tps": 93.6,
+        "tps_std": 14.31,
+        "accept": 4.183,
+        "ms_per_round": 44.79,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 80.58,
+            "accept": 3.556,
+            "ms_per_round": 44.13,
+            "tree_rounds": 43,
+            "rounds": 72
+          },
+          {
+            "seed": 137,
+            "tps": 91.3,
+            "accept": 4.339,
+            "ms_per_round": 47.52,
+            "tree_rounds": 28,
+            "rounds": 59
+          },
+          {
+            "seed": 999,
+            "tps": 108.93,
+            "accept": 4.655,
+            "ms_per_round": 42.73,
+            "tree_rounds": 21,
+            "rounds": 55
+          }
+        ]
+      },
+      "math_reasoning": {
+        "tps": 125.68,
+        "tps_std": 14.28,
+        "accept": 5.003,
+        "ms_per_round": 39.98,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 109.22,
+            "accept": 4.655,
+            "ms_per_round": 42.62,
+            "tree_rounds": 26,
+            "rounds": 55
+          },
+          {
+            "seed": 137,
+            "tps": 133.13,
+            "accept": 5.333,
+            "ms_per_round": 40.06,
+            "tree_rounds": 14,
+            "rounds": 48
+          },
+          {
+            "seed": 999,
+            "tps": 134.69,
+            "accept": 5.02,
+            "ms_per_round": 37.27,
+            "tree_rounds": 16,
+            "rounds": 51
+          }
+        ]
+      },
+      "chat_prose": {
+        "tps": 62.71,
+        "tps_std": 9.27,
+        "accept": 2.56,
+        "ms_per_round": 40.9,
+        "runs": [
+          {
+            "seed": 42,
+            "tps": 67.63,
+            "accept": 2.844,
+            "ms_per_round": 42.06,
+            "tree_rounds": 63,
+            "rounds": 90
+          },
+          {
+            "seed": 137,
+            "tps": 52.02,
+            "accept": 2.169,
+            "ms_per_round": 41.7,
+            "tree_rounds": 90,
+            "rounds": 118
+          },
+          {
+            "seed": 999,
+            "tps": 68.49,
+            "accept": 2.667,
+            "ms_per_round": 38.93,
+            "tree_rounds": 63,
+            "rounds": 96
+          }
+        ]
+      },
+      "mean_tps": 90.11,
+      "mean_ms_per_round": 42.24
+    }
+  },
+  "telemetry_end": {
+    "swap": "total = 22528.00M  used = 21175.88M  free = 1352.12M  (encrypted)",
+    "power": "Now drawing from 'AC Power'",
+    "loadavg_1m": 6.26,
+    "loadavg_5m": 20.66
+  },
+  "elapsed_seconds": 560.5
+}

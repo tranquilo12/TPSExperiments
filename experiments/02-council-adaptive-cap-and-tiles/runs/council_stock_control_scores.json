@@ -1,0 +1,385 @@
+{
+  "target_revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "method": "Each committed token scored on its actual prefix. Stock prefill width 512, then continuation width 1 for greedy and 16 for sampled trajectories. Values above 0.50 are a greedy diagnostic only. NLL values at T=1 describe samples, not sequence identity.",
+  "scores": {
+    "short_code-d5af4234f99eeb088486c30531c53fb206716d168fb231c4dbaaf8af0bafe1ad": {
+      "tokens": 192,
+      "mean_nll": 0.4358240266640981,
+      "nll_sum": 83.67821311950684,
+      "max_margin": 5.170684814453125,
+      "large_margin_events": 22,
+      "non_argmax": 26,
+      "margin_over_0.25": 25,
+      "continuation_scoring_width": 16
+    },
+    "chat_prose-0bf08240f1743d158b78c3fa4734cc1f94fbe90e179c63a02a8f941d45420ac3": {
+      "tokens": 192,
+      "mean_nll": 0.25851114590962726,
+      "nll_sum": 49.63414001464844,
+      "max_margin": 0.07461929321289062,
+      "large_margin_events": 0,
+      "non_argmax": 5,
+      "margin_over_0.25": 0,
+      "continuation_scoring_width": 1
+    },
+    "long_code-7f3d5831bc363c5429b00cf70e37022cae0b1e27b38648a3d13911161dff3a3d": {
+      "tokens": 192,
+      "mean_nll": 0.17833520968755087,
+      "nll_sum": 34.240360260009766,
+      "max_margin": 0.0,
+      "large_margin_events": 0,
+      "non_argmax": 0,
+      "margin_over_0.25": 0,
+      "continuation_scoring_width": 1
+    },
+    "chat_prose-015f170877f6ce5ce2c254425b66abef64d48d8e824aaf3071b40c66bc967f8a": {
+      "tokens": 192,
+      "mean_nll": 0.2410852611064911,
+      "nll_sum": 46.28837013244629,
+      "max_margin": 3.1213226318359375,
+      "large_margin_events": 15,
+      "non_argmax": 21,
+      "margin_over_0.25": 18,
+      "continuation_scoring_width": 16
+    },
+    "math_reasoning-1fc5d83a889da4522e1951d64dc807eedac90070c3bc623110434b42ff91e992": {
+      "tokens": 192,
+      "mean_nll": 0.26691412925720215,
+      "nll_sum": 51.24751281738281,
+      "max_margin": 0.0,
+      "large_margin_events": 0,
+      "non_argmax": 0,
+      "margin_over_0.25": 0,
+      "continuation_scoring_width": 1
+    },
+    "short_code-bfc42fa7376369b300d2f7fb5c701132a10c92c3eba128e55b718f23b7fd1ae5": {
+      "tokens": 192,
+      "mean_nll": 0.08681092659632365,
+      "nll_sum": 16.66769790649414,
+      "max_margin": 0.0,
+      "large_margin_events": 0,
+      "non_argmax": 0,
+      "margin_over_0.25": 0,
+      "continuation_scoring_width": 1
+    },
+    "long_code-1fe103ca06267049fbd5b793e8d7d468c60dbd4c43e9766084978ba0376c1fe6": {
+      "tokens": 192,
+      "mean_nll": 0.16108072797457376,
+      "nll_sum": 30.927499771118164,
+      "max_margin": 3.0544185638427734,
+      "large_margin_events": 7,
+      "non_argmax": 12,
+      "margin_over_0.25": 9,
+      "continuation_scoring_width": 16
+    },
+    "math_reasoning-1d86a445797646ddc7d6d794bcaa45c48aa753e99c9ef888156e736981b5778a": {
+      "tokens": 192,
+      "mean_nll": 0.07057774066925049,
+      "nll_sum": 13.550926208496094,
+      "max_margin": 4.274749755859375,
+      "large_margin_events": 3,
+      "non_argmax": 4,
+      "margin_over_0.25": 4,
+      "continuation_scoring_width": 16
+    },
+    "short_code-0593b5802d6a7291be1439585cdfaa0b12728810a099cf9d0b119fcac41e3dc9": {
+      "tokens": 192,
+      "mean_nll": 0.26215092341105145,
+      "nll_sum": 50.332977294921875,
+      "max_margin": 3.5995426177978516,
+      "large_margin_events": 13,
+      "non_argmax": 20,
+      "margin_over_0.25": 14,
+      "continuation_scoring_width": 16
+    },
+    "chat_prose-7f716b7420bfd608ffee3b5998da797eb955586fb97750dde769ab372d2065f4": {
+      "tokens": 192,
+      "mean_nll": 0.45518069465955097,
+      "nll_sum": 87.39469337463379,
+      "max_margin": 5.0158233642578125,
+      "large_margin_events": 25,
+      "non_argmax": 35,
+      "margin_over_0.25": 29,
+      "continuation_scoring_width": 16
+    },
+    "math_reasoning-d6e8312479d4def7c79850bcc529c4224e2fa44638f5839157d49037a3804c8d": {
+      "tokens": 192,
+      "mean_nll": 0.25291038552920025,
+      "nll_sum": 48.558794021606445,
+      "max_margin": 4.201171875,
+      "large_margin_events": 12,
+      "non_argmax": 18,
+      "margin_over_0.25": 13,
+      "continuation_scoring_width": 16
+    },
+    "long_code-bb07f723ef3972de74b5df8144c8c64efcde3a57a999e207b95c0c96cb7ac99f": {
+      "tokens": 192,
+      "mean_nll": 0.11094620823860168,
+      "nll_sum": 21.301671981811523,
+      "max_margin": 5.343679428100586,
+      "large_margin_events": 4,
+      "non_argmax": 6,
+      "margin_over_0.25": 6,
+      "continuation_scoring_width": 16
+    }
+  },
+  "rows": [
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "short_code-d5af4234f99eeb088486c30531c53fb206716d168fb231c4dbaaf8af0bafe1ad"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "short_code-d5af4234f99eeb088486c30531c53fb206716d168fb231c4dbaaf8af0bafe1ad"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "chat_prose-0bf08240f1743d158b78c3fa4734cc1f94fbe90e179c63a02a8f941d45420ac3"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "chat_prose-0bf08240f1743d158b78c3fa4734cc1f94fbe90e179c63a02a8f941d45420ac3"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "long_code-7f3d5831bc363c5429b00cf70e37022cae0b1e27b38648a3d13911161dff3a3d"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "long_code-7f3d5831bc363c5429b00cf70e37022cae0b1e27b38648a3d13911161dff3a3d"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "chat_prose-015f170877f6ce5ce2c254425b66abef64d48d8e824aaf3071b40c66bc967f8a"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "chat_prose-015f170877f6ce5ce2c254425b66abef64d48d8e824aaf3071b40c66bc967f8a"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "math_reasoning-1fc5d83a889da4522e1951d64dc807eedac90070c3bc623110434b42ff91e992"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "math_reasoning-1fc5d83a889da4522e1951d64dc807eedac90070c3bc623110434b42ff91e992"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "short_code-bfc42fa7376369b300d2f7fb5c701132a10c92c3eba128e55b718f23b7fd1ae5"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 0.0,
+      "seed": 78233,
+      "score_key": "short_code-bfc42fa7376369b300d2f7fb5c701132a10c92c3eba128e55b718f23b7fd1ae5"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "long_code-1fe103ca06267049fbd5b793e8d7d468c60dbd4c43e9766084978ba0376c1fe6"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "long_code-1fe103ca06267049fbd5b793e8d7d468c60dbd4c43e9766084978ba0376c1fe6"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "math_reasoning-1d86a445797646ddc7d6d794bcaa45c48aa753e99c9ef888156e736981b5778a"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 1.0,
+      "seed": 78233,
+      "score_key": "math_reasoning-1d86a445797646ddc7d6d794bcaa45c48aa753e99c9ef888156e736981b5778a"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "short_code-0593b5802d6a7291be1439585cdfaa0b12728810a099cf9d0b119fcac41e3dc9"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "short_code-0593b5802d6a7291be1439585cdfaa0b12728810a099cf9d0b119fcac41e3dc9"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "long_code-7f3d5831bc363c5429b00cf70e37022cae0b1e27b38648a3d13911161dff3a3d"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "long_code-7f3d5831bc363c5429b00cf70e37022cae0b1e27b38648a3d13911161dff3a3d"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "chat_prose-7f716b7420bfd608ffee3b5998da797eb955586fb97750dde769ab372d2065f4"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "chat_prose-7f716b7420bfd608ffee3b5998da797eb955586fb97750dde769ab372d2065f4"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "short_code-bfc42fa7376369b300d2f7fb5c701132a10c92c3eba128e55b718f23b7fd1ae5"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "short_code",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "short_code-bfc42fa7376369b300d2f7fb5c701132a10c92c3eba128e55b718f23b7fd1ae5"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "math_reasoning-1fc5d83a889da4522e1951d64dc807eedac90070c3bc623110434b42ff91e992"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "math_reasoning-1fc5d83a889da4522e1951d64dc807eedac90070c3bc623110434b42ff91e992"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "chat_prose-0bf08240f1743d158b78c3fa4734cc1f94fbe90e179c63a02a8f941d45420ac3"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "chat_prose",
+      "temperature": 0.0,
+      "seed": 78241,
+      "score_key": "chat_prose-0bf08240f1743d158b78c3fa4734cc1f94fbe90e179c63a02a8f941d45420ac3"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "math_reasoning-d6e8312479d4def7c79850bcc529c4224e2fa44638f5839157d49037a3804c8d"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "math_reasoning",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "math_reasoning-d6e8312479d4def7c79850bcc529c4224e2fa44638f5839157d49037a3804c8d"
+    },
+    {
+      "source_tag": "B",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "long_code-bb07f723ef3972de74b5df8144c8c64efcde3a57a999e207b95c0c96cb7ac99f"
+    },
+    {
+      "source_tag": "A",
+      "arm": "control",
+      "case": "long_code",
+      "temperature": 1.0,
+      "seed": 78241,
+      "score_key": "long_code-bb07f723ef3972de74b5df8144c8c64efcde3a57a999e207b95c0c96cb7ac99f"
+    }
+  ],
+  "source_sha256": "34114538e7e8e2b314e2c5880e13bc5ca2aab65dc0e5f1397d75ada6420d65f3"
+}

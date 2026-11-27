@@ -1,0 +1,552 @@
+{
+  "cells": {
+    "roofline_control/T0/K16/short": {
+      "tps": 66.16041584528197,
+      "round_ms": 47.5743833135386,
+      "tokens_per_round": 3.1475409836065573,
+      "num_tokens": 192,
+      "rounds": 61,
+      "optimistic_max_round_ms": 44.651162790697676,
+      "support_rounds": 43,
+      "optimistic_rounds": 43,
+      "optimistic_tps": 93.8554736409814,
+      "support_tps": 93.8554736409814
+    },
+    "roofline_control/T0/K32/short": {
+      "tps": 61.82228815967451,
+      "round_ms": 50.09154927346014,
+      "tokens_per_round": 3.096774193548387,
+      "num_tokens": 192,
+      "rounds": 62,
+      "optimistic_max_round_ms": 50.526315789473685,
+      "support_rounds": 39,
+      "optimistic_rounds": 38,
+      "optimistic_tps": 100.86794383946894,
+      "support_tps": 98.28158630512358
+    },
+    "roofline_control/T1/K16/short": {
+      "tps": 62.4860314733842,
+      "round_ms": 52.23506992189293,
+      "tokens_per_round": 3.1794871794871797,
+      "num_tokens": 192.0,
+      "rounds": 62.0,
+      "optimistic_max_round_ms": 48.29813664596273,
+      "support_rounds": 41.0,
+      "optimistic_rounds": 40.5,
+      "optimistic_tps": 94.99538227251472,
+      "support_tps": 93.53732076199059
+    },
+    "roofline_control/T1/K32/short": {
+      "tps": 62.3107832862275,
+      "round_ms": 50.09840418895085,
+      "tokens_per_round": 3.1794871794871797,
+      "num_tokens": 192.0,
+      "rounds": 62.0,
+      "optimistic_max_round_ms": 51.94805194805195,
+      "support_rounds": 38.0,
+      "optimistic_rounds": 37.5,
+      "optimistic_tps": 102.48455470760553,
+      "support_tps": 101.3963976490829
+    },
+    "neighbour/T0/K16/short": {
+      "tps": 62.4980980643515,
+      "round_ms": 48.76338867914109,
+      "tokens_per_round": 3.0476190476190474,
+      "num_tokens": 192,
+      "rounds": 63,
+      "optimistic_max_round_ms": 43.63636363636363,
+      "support_rounds": 45,
+      "optimistic_rounds": 44,
+      "optimistic_tps": 89.48591313759421,
+      "support_tps": 87.4973372900921
+    },
+    "neighbour/T0/K32/short": {
+      "tps": 62.58015220075163,
+      "round_ms": 48.699450871301075,
+      "tokens_per_round": 3.0476190476190474,
+      "num_tokens": 192,
+      "rounds": 63,
+      "optimistic_max_round_ms": 50.526315789473685,
+      "support_rounds": 39,
+      "optimistic_rounds": 38,
+      "optimistic_tps": 103.75130496440401,
+      "support_tps": 101.09101509352185
+    },
+    "neighbour/T1/K16/short": {
+      "tps": 55.71642534790652,
+      "round_ms": 49.402600354042605,
+      "tokens_per_round": 2.742857142857143,
+      "num_tokens": 192.0,
+      "rounds": 70.0,
+      "optimistic_max_round_ms": 40.017368649587496,
+      "support_rounds": 48.5,
+      "optimistic_rounds": 48.0,
+      "optimistic_tps": 79.59489335415216,
+      "support_tps": 78.03588737006768
+    },
+    "neighbour/T1/K32/short": {
+      "tps": 54.691103163291004,
+      "round_ms": 50.51475245019664,
+      "tokens_per_round": 2.7627329192546584,
+      "num_tokens": 192.0,
+      "rounds": 69.5,
+      "optimistic_max_round_ms": 45.714285714285715,
+      "support_rounds": 43.0,
+      "optimistic_rounds": 42.0,
+      "optimistic_tps": 91.70193463780066,
+      "support_tps": 89.5870039325084
+    },
+    "repair_cafe/T0/K16/short": {
+      "tps": 61.290519254378914,
+      "round_ms": 50.526153656744185,
+      "tokens_per_round": 3.096774193548387,
+      "num_tokens": 192,
+      "rounds": 62,
+      "optimistic_max_round_ms": 50.526315789473685,
+      "support_rounds": 39,
+      "optimistic_rounds": 38,
+      "optimistic_tps": 100.0003208887235,
+      "support_tps": 97.43621009670494
+    },
+    "repair_cafe/T0/K32/short": {
+      "tps": 72.31289785024155,
+      "round_ms": 48.27505458484996,
+      "tokens_per_round": 3.4909090909090907,
+      "num_tokens": 192,
+      "rounds": 55,
+      "optimistic_max_round_ms": 58.18181818181818,
+      "support_rounds": 33,
+      "optimistic_rounds": 33,
+      "optimistic_tps": 120.52149641706927,
+      "support_tps": 120.52149641706927
+    },
+    "repair_cafe/T1/K16/short": {
+      "tps": 60.96610445522966,
+      "round_ms": 50.668193685965505,
+      "tokens_per_round": 3.0880082346886257,
+      "num_tokens": 192.0,
+      "rounds": 62.5,
+      "optimistic_max_round_ms": 44.675324675324674,
+      "support_rounds": 44.0,
+      "optimistic_rounds": 43.0,
+      "optimistic_tps": 88.7884473979338,
+      "support_tps": 86.72889863590194
+    },
+    "repair_cafe/T1/K32/short": {
+      "tps": 62.81572945488232,
+      "round_ms": 50.16382014165159,
+      "tokens_per_round": 3.1475409836065573,
+      "num_tokens": 192.0,
+      "rounds": 61.0,
+      "optimistic_max_round_ms": 48.0,
+      "support_rounds": 40.0,
+      "optimistic_rounds": 40.0,
+      "optimistic_tps": 96.57561931341957,
+      "support_tps": 96.57561931341957
+    },
+    "cold_glass/T0/K16/short": {
+      "tps": 58.82671888004981,
+      "round_ms": 52.642306973857266,
+      "tokens_per_round": 3.096774193548387,
+      "num_tokens": 192,
+      "rounds": 62,
+      "optimistic_max_round_ms": 49.23076923076923,
+      "support_rounds": 40,
+      "optimistic_rounds": 39,
+      "optimistic_tps": 93.51939924520738,
+      "support_tps": 91.1814142640772
+    },
+    "cold_glass/T0/K32/short": {
+      "tps": 60.439364966144694,
+      "round_ms": 51.23770236968994,
+      "tokens_per_round": 3.096774193548387,
+      "num_tokens": 192,
+      "rounds": 62,
+      "optimistic_max_round_ms": 54.857142857142854,
+      "support_rounds": 37,
+      "optimistic_rounds": 35,
+      "optimistic_tps": 107.06401794002774,
+      "support_tps": 101.27677372705327
+    },
+    "cold_glass/T1/K16/short": {
+      "tps": 48.85950203645522,
+      "round_ms": 49.56023451857325,
+      "tokens_per_round": 2.415954415954416,
+      "num_tokens": 192.0,
+      "rounds": 79.5,
+      "optimistic_max_round_ms": 38.023529411764706,
+      "support_rounds": 51.5,
+      "optimistic_rounds": 50.5,
+      "optimistic_tps": 75.90923574173564,
+      "support_tps": 74.43485942338378
+    },
+    "cold_glass/T1/K32/short": {
+      "tps": 47.12864452475648,
+      "round_ms": 50.95797074519521,
+      "tokens_per_round": 2.401500938086304,
+      "num_tokens": 192.0,
+      "rounds": 80.0,
+      "optimistic_max_round_ms": 47.472527472527474,
+      "support_rounds": 41.5,
+      "optimistic_rounds": 40.5,
+      "optimistic_tps": 94.3761492032875,
+      "support_tps": 92.02887617833237
+    },
+    "invite_revision/T0/K16/short": {
+      "tps": 70.58407072199755,
+      "round_ms": 47.72211375989412,
+      "tokens_per_round": 3.3684210526315788,
+      "num_tokens": 192,
+      "rounds": 57,
+      "visible_tps": 90.9748082928598,
+      "visible_round_ms": 46.716229247977026,
+      "visible_tokens": 17,
+      "optimistic_max_round_ms": 54.857142857142854,
+      "support_rounds": 35,
+      "optimistic_rounds": 35,
+      "optimistic_tps": 114.95120089011029,
+      "support_tps": 114.95120089011029
+    },
+    "invite_revision/T0/K32/short": {
+      "tps": 70.49217407814135,
+      "round_ms": 48.63761791161129,
+      "tokens_per_round": 3.4285714285714284,
+      "num_tokens": 192,
+      "rounds": 56,
+      "visible_tps": 88.78199281651754,
+      "visible_round_ms": 47.87006762489909,
+      "visible_tokens": 17,
+      "optimistic_max_round_ms": 58.18181818181818,
+      "support_rounds": 34,
+      "optimistic_rounds": 33,
+      "optimistic_tps": 119.62308328411865,
+      "support_tps": 116.10475730517399
+    },
+    "invite_revision/T1/K16/short": {
+      "tps": 54.04357609408363,
+      "round_ms": 50.769288896810245,
+      "tokens_per_round": 2.78494849695186,
+      "num_tokens": 192.0,
+      "rounds": 69.0,
+      "optimistic_max_round_ms": 42.20289855072464,
+      "support_rounds": 46.5,
+      "optimistic_rounds": 45.5,
+      "optimistic_tps": 83.71512520584982,
+      "support_tps": 81.60766170518525
+    },
+    "invite_revision/T1/K32/short": {
+      "tps": 57.965219011448326,
+      "round_ms": 50.02463606114571,
+      "tokens_per_round": 2.8886877828054303,
+      "num_tokens": 192.0,
+      "rounds": 66.5,
+      "optimistic_max_round_ms": 47.41463414634146,
+      "support_rounds": 41.5,
+      "optimistic_rounds": 40.5,
+      "optimistic_tps": 94.78033377021139,
+      "support_tps": 92.4958638959516
+    },
+    "neighbour/T0/K16/visible": {
+      "tps": 65.48007250157136,
+      "round_ms": 52.509962695918674,
+      "tokens_per_round": 3.4383561643835616,
+      "num_tokens": 502,
+      "rounds": 146,
+      "visible_tps": 71.88158439929647,
+      "visible_round_ms": 54.703905356167894,
+      "visible_tokens": 232,
+      "optimistic_max_round_ms": 59.48717948717949,
+      "support_rounds": 39,
+      "optimistic_rounds": 39,
+      "optimistic_tps": 108.74393537329465,
+      "support_tps": 108.74393537329465
+    },
+    "neighbour/T0/K32/visible": {
+      "tps": 66.39261618090838,
+      "round_ms": 51.65405507468007,
+      "tokens_per_round": 3.4294478527607364,
+      "num_tokens": 559,
+      "rounds": 163,
+      "visible_tps": 72.52423742093173,
+      "visible_round_ms": 53.18419047629475,
+      "visible_tokens": 243,
+      "optimistic_max_round_ms": 64.44444444444444,
+      "support_rounds": 36,
+      "optimistic_rounds": 36,
+      "optimistic_tps": 121.17218268682421,
+      "support_tps": 121.17218268682421
+    },
+    "neighbour/T1/K16/visible": {
+      "tps": 49.210992564554175,
+      "round_ms": 52.41440875189645,
+      "tokens_per_round": 2.5793650793650795,
+      "num_tokens": 650,
+      "rounds": 252,
+      "visible_tps": 48.756065551385795,
+      "visible_round_ms": 53.04911575950612,
+      "visible_tokens": 344,
+      "optimistic_max_round_ms": 41.44578313253012,
+      "support_rounds": 83,
+      "optimistic_rounds": 83,
+      "optimistic_tps": 78.12718937752183,
+      "support_tps": 78.12718937752183
+    },
+    "neighbour/T1/K32/visible": {
+      "tps": 52.86929844223418,
+      "round_ms": 51.86252824721798,
+      "tokens_per_round": 2.7419354838709675,
+      "num_tokens": 680,
+      "rounds": 248,
+      "visible_tps": 53.520997673776264,
+      "visible_round_ms": 52.06195489804089,
+      "visible_tokens": 287,
+      "optimistic_max_round_ms": 47.77777777777778,
+      "support_rounds": 73,
+      "optimistic_rounds": 72,
+      "optimistic_tps": 91.77100220563494,
+      "support_tps": 90.5138651891194
+    },
+    "cold_glass/T0/K16/visible": {
+      "tps": 62.83952692476311,
+      "round_ms": 52.34845645392119,
+      "tokens_per_round": 3.28955223880597,
+      "num_tokens": 1102,
+      "rounds": 335,
+      "visible_tps": 78.14663005247984,
+      "visible_round_ms": 53.65532017598876,
+      "visible_tokens": 239,
+      "optimistic_max_round_ms": 68.28571428571429,
+      "support_rounds": 36,
+      "optimistic_rounds": 35,
+      "optimistic_tps": 127.26736894261,
+      "support_tps": 123.73216424975973
+    },
+    "cold_glass/T0/K32/visible": {
+      "tps": 62.422406344026676,
+      "round_ms": 51.95804195259007,
+      "tokens_per_round": 3.2433460076045626,
+      "num_tokens": 853,
+      "rounds": 263,
+      "visible_tps": 68.56657408673446,
+      "visible_round_ms": 53.69698327294,
+      "visible_tokens": 243,
+      "optimistic_max_round_ms": 72.42424242424242,
+      "support_rounds": 34,
+      "optimistic_rounds": 33,
+      "optimistic_tps": 134.87581240106613,
+      "support_tps": 130.90887674221125
+    },
+    "cold_glass/T1/K16/visible": {
+      "tps": 48.35087540240218,
+      "round_ms": 54.29884781913152,
+      "tokens_per_round": 2.6253968253968254,
+      "num_tokens": 827,
+      "rounds": 315,
+      "visible_tps": 49.985403973213266,
+      "visible_round_ms": 56.549841393328585,
+      "visible_tokens": 424,
+      "optimistic_max_round_ms": 47.640449438202246,
+      "support_rounds": 92,
+      "optimistic_rounds": 89,
+      "optimistic_tps": 84.24506287620214,
+      "support_tps": 81.4979412606738
+    },
+    "cold_glass/T1/K32/visible": {
+      "tps": 44.80388828725404,
+      "round_ms": 55.29603729018936,
+      "tokens_per_round": 2.4774774774774775,
+      "num_tokens": 825,
+      "rounds": 333,
+      "visible_tps": 45.12946665112972,
+      "visible_round_ms": 56.372069948083855,
+      "visible_tokens": 491,
+      "optimistic_max_round_ms": 53.0,
+      "support_rounds": 81,
+      "optimistic_rounds": 80,
+      "optimistic_tps": 94.01819030028634,
+      "support_tps": 92.85747190151737
+    }
+  },
+  "micro_median_ms": {
+    "T0/K16": 1.1333545,
+    "T0/K32": 1.2377085,
+    "T1/K16": 0.7393955,
+    "T1/K32": 0.755625
+  },
+  "slots": {
+    "1": {
+      "n": 1071,
+      "miss16": 77,
+      "recovered": 33,
+      "hits_lost": 0,
+      "mass16": 0.9268019542925887,
+      "mass32": 0.9575460530420979,
+      "overlap16": 0.7101776516465009,
+      "overlap32": 0.7116570386463423
+    },
+    "2": {
+      "n": 994,
+      "miss16": 199,
+      "recovered": 58,
+      "hits_lost": 0,
+      "mass16": 0.7852185082514638,
+      "mass32": 0.8516557339567398,
+      "overlap16": 0.5984171602090357,
+      "overlap32": 0.6091993435295474
+    },
+    "3": {
+      "n": 795,
+      "miss16": 202,
+      "recovered": 51,
+      "hits_lost": 0,
+      "mass16": 0.7277582819830738,
+      "mass32": 0.8016838964842405,
+      "overlap16": 0.5471548760735911,
+      "overlap32": 0.5635559959502224
+    },
+    "4": {
+      "n": 593,
+      "miss16": 175,
+      "recovered": 51,
+      "hits_lost": 0,
+      "mass16": 0.6968851685548366,
+      "mass32": 0.801338441641262,
+      "overlap16": 0.5212498964451586,
+      "overlap32": 0.554454773932624
+    },
+    "5": {
+      "n": 418,
+      "miss16": 152,
+      "recovered": 35,
+      "hits_lost": 0,
+      "mass16": 0.654117571064734,
+      "mass32": 0.7504954558469187,
+      "overlap16": 0.48584041419301033,
+      "overlap32": 0.5126999079887283
+    },
+    "6": {
+      "n": 266,
+      "miss16": 81,
+      "recovered": 21,
+      "hits_lost": 0,
+      "mass16": 0.6906184264987838,
+      "mass32": 0.7785021293682051,
+      "overlap16": 0.5063418834525432,
+      "overlap32": 0.5311150342112231
+    },
+    "7": {
+      "n": 185,
+      "miss16": 45,
+      "recovered": 11,
+      "hits_lost": 0,
+      "mass16": 0.7356943241441815,
+      "mass32": 0.8156315423173445,
+      "overlap16": 0.5347159418764321,
+      "overlap32": 0.5445688520560965
+    }
+  },
+  "non_nested_ids": 0,
+  "stock": {
+    "short/T1/K16": {
+      "paths": 16,
+      "tokens": 3072,
+      "mean_nll": 1.0475078259284298,
+      "argmax_disagreements": null,
+      "gaps_above_025": null,
+      "max_gap": null
+    },
+    "short/T1/K32": {
+      "paths": 16,
+      "tokens": 3072,
+      "mean_nll": 1.1056629472101729,
+      "argmax_disagreements": null,
+      "gaps_above_025": null,
+      "max_gap": null
+    },
+    "short/T0/K16": {
+      "paths": 4,
+      "tokens": 768,
+      "mean_nll": 0.4946412518620491,
+      "argmax_disagreements": 18,
+      "gaps_above_025": 0,
+      "max_gap": 0.1835346221923828
+    },
+    "short/T0/K32": {
+      "paths": 4,
+      "tokens": 768,
+      "mean_nll": 0.447519026696682,
+      "argmax_disagreements": 14,
+      "gaps_above_025": 1,
+      "max_gap": 0.2834930419921875
+    },
+    "visible/T0/K16": {
+      "paths": 2,
+      "tokens": 384,
+      "mean_nll": 0.24519005914529166,
+      "argmax_disagreements": 5,
+      "gaps_above_025": 1,
+      "max_gap": 0.2500457763671875
+    },
+    "visible/T0/K32": {
+      "paths": 2,
+      "tokens": 384,
+      "mean_nll": 0.2662341594696045,
+      "argmax_disagreements": 3,
+      "gaps_above_025": 0,
+      "max_gap": 0.12926864624023438
+    },
+    "visible/T1/K32": {
+      "paths": 2,
+      "tokens": 384,
+      "mean_nll": 0.8646621257066727,
+      "argmax_disagreements": null,
+      "gaps_above_025": null,
+      "max_gap": null
+    },
+    "visible/T1/K16": {
+      "paths": 2,
+      "tokens": 384,
+      "mean_nll": 0.8071938852469126,
+      "argmax_disagreements": null,
+      "gaps_above_025": null,
+      "max_gap": null
+    }
+  },
+  "sampled_stock_screen": {
+    "paired_seed_differences": [
+      0.017956146349509483,
+      0.05335202068090428,
+      0.09821324547131827,
+      0.06309907262523962
+    ],
+    "delta_nats": 0.05815512128174291,
+    "upper_95": 0.08065615904827894,
+    "note": "Four-seed diagnostic bootstrap. Release confirmation uses 16 seeds."
+  },
+  "greedy_first_difference": {
+    "roofline_control": {
+      "position": 69,
+      "stock_gap_16": 0.07461929321289062,
+      "stock_gap_32": 0.0
+    },
+    "invite_revision": {
+      "position": null
+    },
+    "neighbour": {
+      "position": 133,
+      "stock_gap_16": 0.11220741271972656,
+      "stock_gap_32": 0.0
+    },
+    "repair_cafe": {
+      "position": 82,
+      "stock_gap_16": 0.0,
+      "stock_gap_32": 0.017652511596679688
+    },
+    "cold_glass": {
+      "position": null
+    }
+  },
+  "valid_pairs": 58,
+  "all_pairs": 58,
+  "collector_sha256": "dd365ea278d36a4fc7e4954beecbcbe7476fe1e7ab49cb777c01e1f088667fdd"
+}

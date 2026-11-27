@@ -1,0 +1,179 @@
+{
+  "mode": "dflash",
+  "max_draft": 7,
+  "tree": 0,
+  "temperature": 0.0,
+  "target_tps_goal": 100.0,
+  "mean_median_decode_tps": 102.44,
+  "meets_goal_mean": true,
+  "system_memory_before": {
+    "total_bytes": 137438953472,
+    "pressure": "warn",
+    "pressure_level": 2,
+    "free_percent": 29,
+    "swap_used_bytes": 15007481856,
+    "swap_total_bytes": 16106127360,
+    "wired_limit_mb": null
+  },
+  "system_memory_after": {
+    "total_bytes": 137438953472,
+    "pressure": "warn",
+    "pressure_level": 2,
+    "free_percent": 29,
+    "swap_used_bytes": 15007481856,
+    "swap_total_bytes": 16106127360,
+    "wired_limit_mb": null
+  },
+  "prompts": {
+    "short_code": {
+      "prompt_tokens": 110,
+      "median_decode_tps": 129.67,
+      "max_decode_tps": 129.71,
+      "median_e2e_tps": 112.31,
+      "median_accept_len": 5.818,
+      "meets_target_tps": true,
+      "trials": [
+        {
+          "decode_tps": 129.63,
+          "e2e_tps": 112.25,
+          "prefill_s": 0.229,
+          "decode_s": 1.481,
+          "tokens": 192,
+          "rounds": 33,
+          "target_forwards": 34,
+          "accept_len": 5.818,
+          "tree_rounds": 11,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        },
+        {
+          "decode_tps": 129.71,
+          "e2e_tps": 112.37,
+          "prefill_s": 0.228,
+          "decode_s": 1.48,
+          "tokens": 192,
+          "rounds": 33,
+          "target_forwards": 34,
+          "accept_len": 5.818,
+          "tree_rounds": 11,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        }
+      ]
+    },
+    "long_code": {
+      "prompt_tokens": 4530,
+      "median_decode_tps": 105.11,
+      "max_decode_tps": 107.18,
+      "median_e2e_tps": 22.81,
+      "median_accept_len": 5.189,
+      "meets_target_tps": true,
+      "trials": [
+        {
+          "decode_tps": 107.18,
+          "e2e_tps": 23.48,
+          "prefill_s": 6.386,
+          "decode_s": 1.791,
+          "tokens": 192,
+          "rounds": 37,
+          "target_forwards": 38,
+          "accept_len": 5.189,
+          "tree_rounds": 19,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        },
+        {
+          "decode_tps": 103.03,
+          "e2e_tps": 22.14,
+          "prefill_s": 6.808,
+          "decode_s": 1.863,
+          "tokens": 192,
+          "rounds": 37,
+          "target_forwards": 38,
+          "accept_len": 5.189,
+          "tree_rounds": 19,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        }
+      ]
+    },
+    "math_reasoning": {
+      "prompt_tokens": 59,
+      "median_decode_tps": 104.47,
+      "max_decode_tps": 105.58,
+      "median_e2e_tps": 95.71,
+      "median_accept_len": 4.571,
+      "meets_target_tps": true,
+      "trials": [
+        {
+          "decode_tps": 105.58,
+          "e2e_tps": 96.7,
+          "prefill_s": 0.167,
+          "decode_s": 1.818,
+          "tokens": 192,
+          "rounds": 42,
+          "target_forwards": 43,
+          "accept_len": 4.571,
+          "tree_rounds": 26,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        },
+        {
+          "decode_tps": 103.35,
+          "e2e_tps": 94.72,
+          "prefill_s": 0.169,
+          "decode_s": 1.858,
+          "tokens": 192,
+          "rounds": 42,
+          "target_forwards": 43,
+          "accept_len": 4.571,
+          "tree_rounds": 26,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        }
+      ]
+    },
+    "chat_prose": {
+      "prompt_tokens": 73,
+      "median_decode_tps": 70.53,
+      "max_decode_tps": 70.69,
+      "median_e2e_tps": 65.66,
+      "median_accept_len": 3.148,
+      "meets_target_tps": false,
+      "trials": [
+        {
+          "decode_tps": 70.69,
+          "e2e_tps": 65.82,
+          "prefill_s": 0.201,
+          "decode_s": 2.716,
+          "tokens": 192,
+          "rounds": 61,
+          "target_forwards": 62,
+          "accept_len": 3.148,
+          "tree_rounds": 47,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        },
+        {
+          "decode_tps": 70.36,
+          "e2e_tps": 65.49,
+          "prefill_s": 0.203,
+          "decode_s": 2.729,
+          "tokens": 192,
+          "rounds": 61,
+          "target_forwards": 62,
+          "accept_len": 3.148,
+          "tree_rounds": 47,
+          "pressure": "warn",
+          "swap_delta_mb": 0.0
+        }
+      ]
+    }
+  },
+  "meta": {
+    "timestamp": "2026-11-25T08:48:10.113119+00:00",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "target_bits": 0,
+    "no_fused": false
+  }
+}

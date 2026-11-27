@@ -1,0 +1,63 @@
+{
+  "cells": [
+    {
+      "case": "short_code",
+      "temp": 0,
+      "control": 115.67501777401107,
+      "candidate": 118.11429935049235,
+      "ratio": 1.0166917321614166
+    },
+    {
+      "case": "short_code",
+      "temp": 1,
+      "control": 91.75486680160311,
+      "candidate": 92.73216915934697,
+      "ratio": 1.0647159346747044
+    },
+    {
+      "case": "long_code",
+      "temp": 0,
+      "control": 96.70534726385381,
+      "candidate": 93.82724530247911,
+      "ratio": 0.9712589386472839
+    },
+    {
+      "case": "long_code",
+      "temp": 1,
+      "control": 82.98369778015287,
+      "candidate": 80.90212387519493,
+      "ratio": 1.024270589537255
+    },
+    {
+      "case": "math_reasoning",
+      "temp": 0,
+      "control": 97.77632023738924,
+      "candidate": 102.38710893143578,
+      "ratio": 1.0450071003000296
+    },
+    {
+      "case": "math_reasoning",
+      "temp": 1,
+      "control": 114.68484770179911,
+      "candidate": 106.30979630968159,
+      "ratio": 0.9702952830303198
+    },
+    {
+      "case": "chat_prose",
+      "temp": 0,
+      "control": 65.75546190877427,
+      "candidate": 65.78531048854808,
+      "ratio": 0.9961878344172019
+    },
+    {
+      "case": "chat_prose",
+      "temp": 1,
+      "control": 64.57338681819903,
+      "candidate": 64.25619493807662,
+      "ratio": 1.0103370901865873
+    }
+  ],
+  "aggregate": 1.0118716623945214,
+  "lowest_ratio": 0.9702952830303198,
+  "extend": false
+}

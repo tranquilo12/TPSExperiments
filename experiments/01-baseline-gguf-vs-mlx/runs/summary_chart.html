@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inkling-2-Mini M3 Max Throughput & Kernel Breakdown</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    color: var(--foreground);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono, monospace);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .swatch-line {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed var(--success);
+    display: inline-block;
+  }
+  .chart-wrap {
+    width: 100%;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 19px;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    color: var(--foreground);
+  }
+  .kpi-val.ok { color: var(--success); }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .bar-stack {
+    display: flex;
+    width: 100%;
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    gap: 1.5px;
+    margin: 8px 0 12px 0;
+  }
+  .seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: var(--font-mono, monospace);
+    color: #0b0d11;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+    font-size: 12px;
+  }
+  @media (max-width: 560px) {
+    .breakdown-grid { grid-template-columns: 1fr; }
+  }
+  .b-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .b-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .b-name {
+    color: var(--foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .b-val {
+    font-family: var(--font-mono, monospace);
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+<div class="stack">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">DFlash 2 Mean (T=0, Tree)</div>
+      <div class="kpi-val ok">102.4 tok/s</div>
+      <div class="kpi-sub">+80.5% vs DSpark (56.8)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Peak Decode (Short Code)</div>
+      <div class="kpi-val ok">129.7 tok/s</div>
+      <div class="kpi-sub">5.82 accept / round</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Live Server (27 reqs)</div>
+      <div class="kpi-val">98.9 tok/s</div>
+      <div class="kpi-sub">11,290 tok · 4.97 accept</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">2048-Rung Prefix Reuse</div>
+      <div class="kpi-val ok">4.67× faster</div>
+      <div class="kpi-sub">23.09s → 4.94s (12,288 cached)</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Decode Throughput by Workload — Apple M3 Max (Released bf16, mlx 0.32.5)</div>
+      <div class="panel-sub">Goal: ≥ 100 tok/s</div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background:var(--chart-1)"></span>DFlash 2 (T=0, tree=auto)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--chart-2)"></span>DFlash 2 (T=1.0, live default)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--chart-4)"></span>Bundled DSpark (T=0)</span>
+      <span class="legend-item"><span class="swatch-line"></span>100 tok/s target</span>
+    </div>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 680 264" height="264" aria-label="Decode throughput comparison">
+        <!-- Grid lines: x from 118 to 650 (width 532), max=140 tok/s -> 3.8 px/tps -->
+        <g stroke="var(--border)" stroke-width="1">
+          <line x1="118" y1="16" x2="118" y2="238" />
+          <line x1="270" y1="16" x2="270" y2="238" stroke-opacity="0.45" />
+          <line x1="422" y1="16" x2="422" y2="238" stroke-opacity="0.45" />
+          <line x1="574" y1="16" x2="574" y2="238" stroke-opacity="0.45" />
+        </g>
+        <!-- 100 TPS target line: 118 + 100*3.8 = 498 -->
+        <line x1="498" y1="14" x2="498" y2="240" stroke="var(--success)" stroke-width="1.8" stroke-dasharray="5 4" />
+        <text x="498" y="10" text-anchor="middle" fill="var(--success)" font-size="10.5" font-weight="600" font-family="var(--font-mono, monospace)">100 tok/s goal</text>
+
+        <!-- X-axis labels -->
+        <g fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" text-anchor="middle">
+          <text x="118" y="254">0</text>
+          <text x="270" y="254">40</text>
+          <text x="422" y="254">80</text>
+          <text x="498" y="254" fill="var(--success)">100</text>
+          <text x="574" y="254">120</text>
+          <text x="650" y="254">140</text>
+        </g>
+
+        <!-- Row 1: Short Code (y=24) -->
+        <text x="110" y="45" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="500">Short Code</text>
+        <rect x="118" y="24" width="492.7" height="10" rx="2" fill="var(--chart-1)" />
+        <text x="615" y="32.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="600">129.7</text>
+        <rect x="118" y="36" width="370.3" height="10" rx="2" fill="var(--chart-2)" />
+        <text x="493" y="44.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">97.4</text>
+        <rect x="118" y="48" width="290.5" height="10" rx="2" fill="var(--chart-4)" />
+        <text x="413" y="56.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">76.5</text>
+
+        <!-- Row 2: Long Code 4.5k (y=70) -->
+        <text x="110" y="91" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="500">Long Code 4.5k</text>
+        <rect x="118" y="70" width="399.4" height="10" rx="2" fill="var(--chart-1)" />
+        <text x="522" y="78.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="600">105.1</text>
+        <rect x="118" y="82" width="389.4" height="10" rx="2" fill="var(--chart-2)" />
+        <text x="512" y="90.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">102.5</text>
+        <rect x="118" y="94" width="211.1" height="10" rx="2" fill="var(--chart-4)" />
+        <text x="334" y="102.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">55.6</text>
+
+        <!-- Row 3: Math Reasoning (y=116) -->
+        <text x="110" y="137" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="500">Math Reasoning</text>
+        <rect x="118" y="116" width="397.0" height="10" rx="2" fill="var(--chart-1)" />
+        <text x="520" y="124.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="600">104.5</text>
+        <rect x="118" y="128" width="418.9" height="10" rx="2" fill="var(--chart-2)" />
+        <text x="542" y="136.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">110.2</text>
+        <rect x="118" y="140" width="202.3" height="10" rx="2" fill="var(--chart-4)" />
+        <text x="325" y="148.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">53.2</text>
+
+        <!-- Row 4: Chat Prose (y=162) -->
+        <text x="110" y="183" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="500">Chat Prose</text>
+        <rect x="118" y="162" width="268.0" height="10" rx="2" fill="var(--chart-1)" />
+        <text x="391" y="170.5" fill="var(--warning)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="600">70.5</text>
+        <rect x="118" y="174" width="218.6" height="10" rx="2" fill="var(--chart-2)" />
+        <text x="342" y="182.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">57.5</text>
+        <rect x="118" y="186" width="158.7" height="10" rx="2" fill="var(--chart-4)" />
+        <text x="282" y="194.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">41.8</text>
+
+        <!-- Row 5: Mean Across 4 (y=204) -->
+        <line x1="118" y1="202" x2="650" y2="202" stroke="var(--border)" stroke-width="1" />
+        <text x="110" y="224" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="700">4-Task Mean</text>
+        <rect x="118" y="207" width="389.3" height="10" rx="2" fill="var(--chart-1)" />
+        <text x="512" y="215.5" fill="var(--success)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">102.4</text>
+        <rect x="118" y="219" width="349.3" height="10" rx="2" fill="var(--chart-2)" />
+        <text x="472" y="227.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">91.9</text>
+        <rect x="118" y="231" width="215.7" height="10" rx="2" fill="var(--chart-4)" />
+        <text x="339" y="239.5" fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)">56.8</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Where One Cap-7 DFlash 2 Round Spends Its Time (~50.1 ms total on M3 Max)</div>
+      <div class="panel-sub">Verify M=8 (45.9 ms) + Draft (4.1–5.3 ms) · 29.7 distinct experts/visit</div>
+    </div>
+    <div class="bar-stack">
+      <div class="seg" style="width:46.1%;background:var(--chart-1)" title="MoE Experts">MoE 46%</div>
+      <div class="seg" style="width:20.8%;background:var(--chart-2)" title="Attn Dense Projs">Attn 21%</div>
+      <div class="seg" style="width:11.1%;background:var(--chart-3)" title="SDPA/sconv/KV">11%</div>
+      <div class="seg" style="width:8.3%;background:var(--chart-4)" title="DFlash 2 Draft">8%</div>
+      <div class="seg" style="width:6.2%;background:var(--chart-5)" title="lm_head">6%</div>
+      <div class="seg" style="width:7.5%;background:var(--chart-6)" title="Controllers + Residuals">8%</div>
+    </div>
+    <div class="breakdown-grid">
+      <div class="b-row">
+        <span class="b-left"><span class="swatch" style="background:var(--chart-1)"></span><span class="b-name">MoE Experts (6.83 GB / 48 visits)</span></span>
+        <span class="b-val">23.1 ms (46.1%)</span>
+      </div>
+      <div class="b-row">
+        <span class="b-left"><span class="swatch" style="background:var(--chart-2)"></span><span class="b-name">Attn Dense Projs (2.49 GB)</span></span>
+        <span class="b-val">10.4 ms (20.8%)</span>
+      </div>
+      <div class="b-row">
+        <span class="b-left"><span class="swatch" style="background:var(--chart-3)"></span><span class="b-name">Attn Core / sconv / KV Cache</span></span>
+        <span class="b-val">5.5 ms (11.1%)</span>
+      </div>
+      <div class="b-row">
+        <span class="b-left"><span class="swatch" style="background:var(--chart-4)"></span><span class="b-name">DFlash 2 Drafter (5L + head)</span></span>
+        <span class="b-val">4.1 ms (8.3%)</span>
+      </div>
+      <div class="b-row">
+        <span class="b-left"><span class="swatch" style="background:var(--chart-5)"></span><span class="b-name">Output lm_head (0.93 GB)</span></span>
+        <span class="b-val">3.1 ms (6.2%)</span>
+      </div>
+      <div class="b-row">
+        <span class="b-left"><span class="swatch" style="background:var(--chart-6)"></span><span class="b-name">Loop Controllers + Residuals</span></span>
+        <span class="b-val">3.8 ms (7.5%)</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

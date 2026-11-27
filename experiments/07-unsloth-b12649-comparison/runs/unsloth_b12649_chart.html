@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent !important;
+    color: var(--foreground);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2.5px;
+    flex-shrink: 0;
+  }
+  .chart-box {
+    width: 100%;
+    overflow: hidden;
+  }
+  svg.chart {
+    width: 100%;
+    display: block;
+  }
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 540px) {
+    .callout-grid { grid-template-columns: 1fr; }
+  }
+  .stat {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .stat-k {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 2px;
+  }
+  .stat-v {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .stat-sub {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Panel 1: Parent Run 1 Delta (b12631 vs b12649) -->
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Parent Run 1 Prompts: llama.cpp b12631 vs b12649 (192 tok, effort=high)</span>
+      <span class="panel-sub">AtomicChat AD-Q4_K · M3 Max · median of 3 trials</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground);opacity:.45"></span>b12631 DSpark Off</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>b12649 DSpark Off</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2);opacity:.75"></span>b12631 DSpark On (n=2)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>b12649 DSpark On (n=2)</span>
+    </div>
+    <div class="chart-box">
+      <svg id="svg-p1" class="chart" viewBox="0 0 680 175" height="175"></svg>
+    </div>
+    <div class="callout-grid">
+      <div class="stat">
+        <div class="stat-k">4,347-tok Total Time (T=0)</div>
+        <div class="stat-v">20.03s → 17.09s (−14.7%)</div>
+        <div class="stat-sub">Prefill 14.55s → 12.21s (−16.1%)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Short Code T=0 vs Estimate</div>
+        <div class="stat-v">40.99 tok/s (+8.2%)</div>
+        <div class="stat-sub">Below 46–50 est. (fusions CUDA-only)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">DSpark Drafter Load &amp; Peak RSS</div>
+        <div class="stat-v">0 errors · 17.4 / 18.4 GiB</div>
+        <div class="stat-sub">Both fused (41.0) &amp; f_rnn (35.4) load</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 2: inkling-bench 4-Workload Comparison vs MLX Candidate C -->
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">inkling-bench (256 tok, effort=none): b12649 GGUF vs MLX Candidate C</span>
+      <span class="panel-sub">T=0.0 (top) &amp; T=1.0 (bottom) · M3 Max · median of 3 trials</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground);opacity:.55"></span>b12649 DSpark Off</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>b12649 DSpark On (fused, n=2)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>MLX Candidate C (qvgo8 + DFlash 2 + Turbo)</span>
+    </div>
+    <div class="chart-box">
+      <svg id="svg-ib0" class="chart" viewBox="0 0 680 176" height="176"></svg>
+    </div>
+    <div style="height:8px"></div>
+    <div class="chart-box">
+      <svg id="svg-ib1" class="chart" viewBox="0 0 680 176" height="176"></svg>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function renderGrouped(svgId, H, groups, series, yMax, yTicks, tagText, refLine) {
+    const svg = document.getElementById(svgId);
+    const W = 680;
+    const mL = 36, mR = 10, mT = 18, mB = 26;
+    const pW = W - mL - mR, pH = H - mT - mB;
+
+    if (tagText) {
+      svg.appendChild(el("text", {
+        x: mL + 2, y: 11, fill: "var(--muted-foreground)",
+        "font-size": 10.5, "font-weight": 600,
+        "font-family": "var(--font-mono, monospace)"
+      }, tagText));
+    }
+
+    yTicks.forEach(yv => {
+      const y = mT + pH * (1 - yv / yMax);
+      svg.appendChild(el("line", {
+        x1: mL, y1: y, x2: W - mR, y2: y,
+        stroke: "var(--border)", "stroke-width": 1,
+        "stroke-dasharray": yv === 0 ? "" : "2,3"
+      }));
+      svg.appendChild(el("text", {
+        x: mL - 6, y: y + 3.5, "text-anchor": "end",
+        fill: "var(--muted-foreground)", "font-size": 10,
+        "font-family": "var(--font-mono, monospace)"
+      }, String(yv)));
+    });
+
+    if (refLine) {
+      const yr = mT + pH * (1 - refLine.y / yMax);
+      svg.appendChild(el("line", {
+        x1: mL, y1: yr, x2: W - mR, y2: yr,
+        stroke: "var(--warning, #f59e0b)", "stroke-width": 1.2,
+        "stroke-opacity": 0.75, "stroke-dasharray": "4,3"
+      }));
+      svg.appendChild(el("text", {
+        x: W - mR - 2, y: yr - 3.5, "text-anchor": "end",
+        fill: "var(--warning, #f59e0b)", "font-size": 9.5,
+        "font-family": "var(--font-mono, monospace)"
+      }, refLine.label));
+    }
+
+    const gStep = pW / groups.length;
+    const nS = series.length;
+    const padInner = 18;
+    const barGap = 4;
+    const barW = Math.min(28, (gStep - padInner - (nS - 1) * barGap) / nS);
+    const clusterW = nS * barW + (nS - 1) * barGap;
+
+    groups.forEach((g, gi) => {
+      const cx = mL + gi * gStep + gStep / 2;
+      const x0 = cx - clusterW / 2;
+
+      if (g.highlight) {
+        svg.appendChild(el("rect", {
+          x: mL + gi * gStep + 4, y: mT - 2,
+          width: gStep - 8, height: pH + 6, rx: 6,
+          fill: "var(--secondary)", opacity: 0.6
+        }));
+      }
+
+      series.forEach((s, si) => {
+        const val = g.vals[si];
+        if (val == null) return;
+        const bh = Math.max(1, (val / yMax) * pH);
+        const bx = x0 + si * (barW + barGap);
+        const by = mT + pH - bh;
+        svg.appendChild(el("rect", {
+          x: bx, y: by, width: barW, height: bh, rx: 3,
+          fill: s.color, opacity: s.opacity || 1
+        }));
+        svg.appendChild(el("text", {
+          x: bx + barW / 2, y: by - 3.5, "text-anchor": "middle",
+          fill: si === nS - 1 ? "var(--foreground)" : "var(--muted-foreground)",
+          "font-size": 9.3,
+          "font-weight": si === nS - 1 ? 600 : 500,
+          "font-family": "var(--font-mono, monospace)"
+        }, (Math.round(val * 10) / 10).toFixed(1)));
+      });
+
+      svg.appendChild(el("text", {
+        x: cx, y: H - 7, "text-anchor": "middle",
+        fill: g.highlight ? "var(--foreground)" : "var(--muted-foreground)",
+        "font-size": 10.8, "font-weight": g.highlight ? 700 : 500
+      }, g.label));
+    });
+  }
+
+  renderGrouped("svg-p1", 175, [
+    { label: "Short Code T=0", vals: [28.07, 28.44, 37.89, 40.99] },
+    { label: "4,347-tok T=0",  vals: [26.96, 27.56, 34.91, 37.87] },
+    { label: "Short Code T=1", vals: [27.58, 28.20, 36.68, 37.78] },
+    { label: "Chat T=1",       vals: [27.58, 28.12, 27.11, 27.79] }
+  ], [
+    { color: "var(--muted-foreground)", opacity: 0.45 },
+    { color: "var(--chart-4)" },
+    { color: "var(--chart-2)", opacity: 0.75 },
+    { color: "var(--chart-1)" }
+  ], 55, [0, 15, 30, 45], "Decode tok/s (higher is faster)", { y: 48, label: "prior ~46–50 tok/s est." });
+
+  renderGrouped("svg-ib0", 176, [
+    { label: "short_code",  vals: [28.68, 38.50, 101.9] },
+    { label: "long_code",   vals: [27.73, 40.86, 108.8] },
+    { label: "math_reason", vals: [28.15, 40.98, 137.6] },
+    { label: "chat_prose",  vals: [29.00, 33.27, 85.3] },
+    { label: "MEAN (2.82×)",vals: [28.39, 38.40, 108.4], highlight: true }
+  ], [
+    { color: "var(--muted-foreground)", opacity: 0.55 },
+    { color: "var(--chart-1)" },
+    { color: "var(--chart-3)" }
+  ], 150, [0, 50, 100, 150], "T = 0.0 Greedy (tok/s)");
+
+  renderGrouped("svg-ib1", 176, [
+    { label: "short_code",  vals: [28.08, 35.78, 77.71] },
+    { label: "long_code",   vals: [27.03, 32.74, 91.30] },
+    { label: "math_reason", vals: [27.96, 38.75, 133.13] },
+    { label: "chat_prose",  vals: [28.07, 31.95, 67.63] },
+    { label: "MEAN (2.66×)",vals: [27.79, 34.80, 92.44], highlight: true }
+  ], [
+    { color: "var(--muted-foreground)", opacity: 0.55 },
+    { color: "var(--chart-1)" },
+    { color: "var(--chart-3)" }
+  ], 150, [0, 50, 100, 150], "T = 1.0 Sampled (tok/s · 3-seed median)");
+})();
+</script>
+</body>
+</html>

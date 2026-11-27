@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-25T09:48:37.310342+00:00",
+  "target": "Unmodified released checkpoint, target_bits=0, revision c9d028302cd0f035fdf8e7e91f089a4ce94d2195.",
+  "control": "Inco DFlash 2, default 4-bit drafter projections, cap 7, tree 0 (greedy same-width tree), top_p 1, top_k 0; no lookup.",
+  "policy": "Fresh state per request, cap starts at 7. After each completed neural round, save the last four accepted/offered fractions; wait for four completions. Use cap 5 when their unweighted mean is <=0.50, cap 7 when it is >=0.75, else retain the previous cap. Never read the current draw or current lattice. Reset per request; do not share state between arms.",
+  "alternatives": "Fixed cap 5, optional per-width drafter kernel only for verified draft-layer affine projections, alternative drafter precision using the same released target. Compare selected arm against real control. An eight-bit target is ineligible.",
+  "screen": "Separate from confirmation. Two previously unused screen seeds across eight cells. Compare all arms or reject an arm with a failed microkernel check. Select by highest worst-cell paired performance subject to screened geometric mean ratio >=0.98; if none passes, validate the strongest noncontrol candidate to bound the result.",
+  "confirmation": "Four prompt IDs x two temperatures, high reasoning, 192 output tokens or explicit EOS. Six paired blocks, split into two groups of three. Fixed seeds 51671, 51673, 51677, 51679, 51683, 51691. Alternate control-candidate order and rotate the prompt order per block. Add at least two control-control pairs to measure repeat noise. Never reuse exploratory seeds for confirmation. Do not stop early on a win or discard slow valid trials. Flag shared-memory pressure, swap changes or interfering requests. Extend T=1 to exactly 16 fresh seeded pairs, selected before confirmation. The extra ten seeds are 51713, 51719, 51721, 51749, 51767, 51769, 51787, 51797, 51803, 51817. Use the six complete eight-cell blocks for the primary joint interval; use all 16 sampled pairs for a separate sampled robustness estimate. Scope claims to these four prompts.",
+  "metrics": "Report all eight medians, mean and min of those medians, minimum trial, plus paired speed ratios. Aggregate = geometric mean across cells of median paired TPS ratios. Use 95% block-bootstrap interval for aggregate by resampling complete seed blocks. Floor claim is all eight measured medians >=100, distinct from an every-trial floor or population guarantee.",
+  "decision": "A universal candidate requires aggregate gain >=3%, lower 95% interval >1, gain larger than A/A noise, and all per-cell median ratios >=0.98. Report an inconclusive or rejected candidate and workload-specific wins when any condition fails. Quality failure always blocks promotion. Do not change live defaults. A/A noise = larger of absolute geometric mean B/A ratio minus one across either full A/A block; also report worst-cell A/A spread. If uncertainty covers a material regression, report uncertainty and require independent evidence before deployment. For a four-prompt win, the geometric mean of the four sampled-cell median ratios over all 16 seeds must also have a 95% lower seed-block bootstrap bound >1 and each sampled-cell median ratio >=0.98. If greedy outputs diverge, describe free-decode gains after that token as continuation-specific. Require repeatable matched-prefix evidence before attributing any speed gain there to a kernel or width change. Classify a promotion that depends on an unverified greedy gain as inconclusive. Disallow universal claims outside this test suite.",
+  "quality": "Single candidate factory for timing and correctness, no stochastic identity demand. Greedy compare all four on matched 512-token prefill; independently replay candidate-generated trajectories on common prefixes and report candidate/reference distribution drift. Compare complete corrected 22 tasks and fixed public ARC fixtures on qualifying finalist. For proposals changed at T=1, verify unchanged sampler/target and valid proposal probabilities, and report limited sampled evidence. No universal proof from finite tasks. Flag first divergence margin <=0.25 as a close decision; replay all positions on the candidate path. Review 0.25\u20130.50 margins and block promotion for an unexplained >0.50 margin or new task loss. Do not infer causality from the two free-generation continuations. On the 768 greedy positions, allow no increase in the >0.50 gap count relative to control, and at most one additional position in the 0.25\u20130.50 band. Use a candidate-specific scorer and paired artifact IDs. For sampled evidence, require the one-sided 95% upper block-bootstrap bound for pooled mean NLL(candidate) minus NLL(control) <=0.05 nats/token over 16 seed blocks as a diagnostic, plus unchanged sampling implementation. Classify inadequate evidence as inconclusive. No global quality claim. A qualified target kernel must be exactly equal to stock optimized arm on matched-ref prefixes at widths 6/8, both expert types and affected paths.",
+  "controls": "Record live requests and memory-guard sheds before/after every timed block, plus pressure and swap. Report contaminated blocks and repeat them once, retaining originals. Use separate processes and private calibration caches for distinct kernel/precision arms. Never import live calibrated cost curves for a new kernel/precision. Default native (4-bit draft backbone, 8-bit private draft head); test draft 8-bit backbone/head 8 and unquantized backbone/head 8 separately with same target. Explicitly pin all other runtime values. Include the stock CapController at defaults in screening. Reset it per request and label the scope. Include fixed cap 5 and control. For an eight-bit or native drafter use an explicit fixed cap 7 and tree 0. Sum output tokens divided by sum decode time as a secondary rate. Use no more than one concurrent experiment model.",
+  "kernel_diagnostics": "Direct width-8 skinny QMM microtest on q/o and gate/up/down drafter layers only. Stop the custom dispatch arm if sum of eligible serial savings <1.5 ms or numerics fail. Measure target verify at widths 6/7/8 on same real prefixes. Count expert runs per visit at width 8: if using 8 instead of 4 rows per tile could remove >=5% of tile passes on both measured real workloads, test one isolated target kernel variant, report parity and whole-loop cost or rejection. No sampled-tree fork.",
+  "updated_after_critique": "Before confirm, after the exploratory cap screen and before the adaptive or drafter-precision screen.",
+  "noise_reference": "Two complete A/A blocks completed under normal pressure with no other requests. Aggregate A/A deviations were 0.24% and 0.55%; a single pair deviated up to 7.48%. Retain the fixed 3% aggregate minimum. Check in-session control twins to detect subsequent drift. The second A/A block used 8 MiB less swap. Use median matched-anchor times to limit outlier influence. If an in-session A/A geometric mean differs by >3% or health counters change, retain the invalid evidence and repeat that block once. If it fails again, report it as inconclusive.",
+  "prior_kernel_test": "Width-eight skinny QMM lost for all four tested shapes. Width-eight runs on two genuine fixed prefixes passed the 5% tile-reuse trigger (7.42% chat, 8.67% code). Test one isolated larger MoE reuse tile, with exact parity, measured standalone replay and end-to-end timing; stop after a failed parity or whole-forward speed test.",
+  "limits": "This test uses one fixed prompt per workload and lengths up to 4,530 prompt tokens. Report measured per-prompt results only. More favorable text can increase acceptance after a close token choice. Use matched-prefix kernel replays for causal attribution. A perfect predictor is not an observed bound. A narrower drafter alone is unlikely to give chat the full 47% gain.",
+  "timeboxes": "Maximum two critique passes. For costly target-kernel development test one scoped exact-tile candidate; if whole-verify median improvement is less than 3% on either matched prefix or exact parity fails, stop that kernel path and retain the negative evidence. No live promotion in this run.",
+  "independent_drafter": "Secondary comparison with Intuit\u2019s independently trained DSpark head, revision 826a1be5896e36e3c4d26d7f9f9e1b7eca76c9b0. Use its native static calibration and the native DFlash 2 control, seeds 49313 and 49331, separate fresh process and local cache per head. Include all four prompts at both temperatures. Limits and controls match the main screen. If competitive, confirm it separately. The predeclared DFlash experiment keeps its original selection rule.",
+  "target_dispatch": {
+    "small_m": false,
+    "sdpa_split": {
+      "min_q": 9,
+      "max_q": 16,
+      "min_kv": 4096,
+      "max_chunk": 8
+    },
+    "attention_windows": [
+      {
+        "hq": 24,
+        "hk": 8,
+        "d": 128,
+        "min_q": 2,
+        "max_q": 16,
+        "min_kv": 4096
+      },
+      {
+        "hq": 32,
+        "hk": 8,
+        "d": 128,
+        "min_q": 2,
+        "max_q": 16,
+        "min_kv": 4096
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "description": "Machine-readable transcription of the original council protocol. Entered after measurement for offline replay.",
+  "workloads": [
+    "short_code",
+    "long_code",
+    "math_reasoning",
+    "chat_prose"
+  ],
+  "primary_seeds": [
+    51671,
+    51673,
+    51677,
+    51679,
+    51683,
+    51691
+  ],
+  "sampled_seeds": [
+    51671,
+    51673,
+    51677,
+    51679,
+    51683,
+    51691,
+    51713,
+    51719,
+    51721,
+    51749,
+    51767,
+    51769,
+    51787,
+    51797,
+    51803,
+    51817
+  ],
+  "output_budget": 192,
+  "baseline_noise_file": "council_control_noise.json",
+  "noise_seeds": [
+    78233,
+    78241
+  ],
+  "control_twin_seeds": [
+    51671,
+    51679
+  ]
+}

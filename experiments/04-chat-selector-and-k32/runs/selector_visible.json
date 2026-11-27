@@ -1,0 +1,3152 @@
+{
+ "status": "complete",
+ "cases": [
+  "neighbour",
+  "cold_glass"
+ ],
+ "budget": 1280,
+ "seed": 87103,
+ "temps": [
+  0,
+  1
+ ],
+ "source_sha256": "c0545ce49225ba76eb012833c69741b48caac8a3eaaba13064843e23d1c6e2ea",
+ "diagnostic_source_sha256": "1d321982038182cd2de8f042b878badc4d9eea809b6e886b285811881b7bab2b",
+ "cells": [
+  {
+   "case": "neighbour",
+   "temp": 0,
+   "seed": 87103,
+   "generated": 502,
+   "finish": "stop",
+   "text_marker_index": 262,
+   "tokens": 232,
+   "rounds": 59,
+   "round_ms": 67.66357768565747,
+   "actual_tps": 58.114033048891095,
+   "support_rounds": 39,
+   "optimistic_rounds": 39,
+   "support_tps": 87.91610127909166,
+   "optimistic_tps": 87.91610127909166,
+   "max_round_ms_at_100": 59.48717948717949
+  },
+  {
+   "case": "neighbour",
+   "temp": 1,
+   "seed": 87103,
+   "generated": 650,
+   "finish": "stop",
+   "text_marker_index": 300,
+   "tokens": 344,
+   "rounds": 133,
+   "round_ms": 66.01925673688888,
+   "actual_tps": 39.177450538735336,
+   "support_rounds": 83,
+   "optimistic_rounds": 83,
+   "support_tps": 62.77832435725061,
+   "optimistic_tps": 62.77832435725061,
+   "max_round_ms_at_100": 41.44578313253012
+  },
+  {
+   "case": "cold_glass",
+   "temp": 0,
+   "seed": 87103,
+   "generated": 1102,
+   "finish": "stop",
+   "text_marker_index": 856,
+   "tokens": 239,
+   "rounds": 57,
+   "round_ms": 62.51076059650809,
+   "actual_tps": 67.0761708244928,
+   "support_rounds": 36,
+   "optimistic_rounds": 35,
+   "support_tps": 106.20393713878029,
+   "optimistic_tps": 109.23833534274543,
+   "max_round_ms_at_100": 68.28571428571429
+  },
+  {
+   "case": "cold_glass",
+   "temp": 1,
+   "seed": 87103,
+   "generated": 827,
+   "finish": "stop",
+   "text_marker_index": 396,
+   "tokens": 424,
+   "rounds": 150,
+   "round_ms": 67.99390874647845,
+   "actual_tps": 41.57235138821263,
+   "support_rounds": 92,
+   "optimistic_rounds": 89,
+   "support_tps": 67.78100769817277,
+   "optimistic_tps": 70.06576076665051,
+   "max_round_ms_at_100": 47.640449438202246
+  }
+ ],
+ "health": [
+  {
+   "case": "neighbour",
+   "temp": 0,
+   "repeat": 0,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:25:38.759272+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23998627840,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23998627840,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:25:48.158432+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  },
+  {
+   "case": "neighbour",
+   "temp": 0,
+   "repeat": 1,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:25:48.165473+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:25:58.552429+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 58,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 58,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  },
+  {
+   "case": "neighbour",
+   "temp": 1,
+   "repeat": 0,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:26:11.415739+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 57,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 57,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:26:28.092851+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  },
+  {
+   "case": "neighbour",
+   "temp": 1,
+   "repeat": 1,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:26:28.099962+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:26:44.686688+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  },
+  {
+   "case": "cold_glass",
+   "temp": 0,
+   "repeat": 0,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:27:04.220995+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 56,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 56,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:27:25.795739+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  },
+  {
+   "case": "cold_glass",
+   "temp": 0,
+   "repeat": 1,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:27:25.803192+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23981850624,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23981850624,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:27:47.340615+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23973462016,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23973462016,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  },
+  {
+   "case": "cold_glass",
+   "temp": 1,
+   "repeat": 0,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:28:14.831143+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 55,
+     "swap_used_bytes": 23973462016,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 55,
+      "swap_used_bytes": 23973462016,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:28:38.316365+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 58,
+     "swap_used_bytes": 23973462016,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 58,
+      "swap_used_bytes": 23973462016,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  },
+  {
+   "case": "cold_glass",
+   "temp": 1,
+   "repeat": 1,
+   "attempt": 0,
+   "valid": true,
+   "before": {
+    "time": "2026-11-25T12:28:38.325014+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 58,
+     "swap_used_bytes": 23973462016,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 58,
+      "swap_used_bytes": 23973462016,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   },
+   "after": {
+    "time": "2026-11-25T12:28:58.740659+00:00",
+    "memory": {
+     "total_bytes": 137438953472,
+     "pressure": "normal",
+     "pressure_level": 1,
+     "free_percent": 59,
+     "swap_used_bytes": 23973462016,
+     "swap_total_bytes": 25769803776,
+     "wired_limit_mb": null
+    },
+    "health": {
+     "status": "ok",
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "target": "thinkingmachines/Inkling-2-Mini",
+     "drafter": "incoai/Inkling-2-Mini-DFlash2",
+     "max_draft": "7",
+     "lookup_drafts": false,
+     "tree": {
+      "setting": "auto",
+      "nodes": 0
+     },
+     "confidence_threshold": 0.0,
+     "race_arm_confidence": true,
+     "race_stock": "mlx-vlm 0.8.1",
+     "small_m": false,
+     "sdpa_split": true,
+     "multirow_attn": true,
+     "drafter_window": null,
+     "cpu_split": null,
+     "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+       "2048": 0.1
+      },
+      "speedup": {
+       "2048": 1.051
+      }
+     },
+     "warmup": true,
+     "context_window": 65536,
+     "kv_bits": 0,
+     "target_bits": 0,
+     "target_bits_supported": true,
+     "warnings": [],
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     },
+     "max_output_tokens": 32768,
+     "supports_reasoning_effort": true,
+     "thinking_default": "on",
+     "reasoning_effort": "high"
+    },
+    "metrics": {
+     "model": "Inkling-2-Mini",
+     "mode": "dflash",
+     "requests": 86,
+     "prompt_tokens": 123538,
+     "completion_tokens": 30156,
+     "mean_accept_len": 4.897,
+     "mean_tokens_per_sec": 65.6,
+     "mean_decode_tokens_per_sec": 99.3,
+     "prefix_cache": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "cached_tokens": 2161,
+      "slots": [
+       {
+        "tokens": 2161,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048,
+         2158,
+         2160
+        ]
+       },
+       {
+        "tokens": 2160,
+        "spilled": false,
+        "kind": "checkpoint",
+        "rungs": [
+         2048
+        ]
+       }
+      ],
+      "hits": 16,
+      "partial_hits": 4,
+      "reused_tokens": 34586,
+      "l2": false
+     },
+     "auto_cap": null,
+     "rounds": {
+      "rounds": 6344,
+      "committed_tokens": 30205,
+      "mean_accept_len": 4.761,
+      "draft_acceptance": 0.5373,
+      "lookup_rounds": 0,
+      "position_acceptance": [
+       0.8961,
+       0.7454,
+       0.6138,
+       0.4972,
+       0.4018,
+       0.3277,
+       0.2792
+      ],
+      "position_offered": [
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344,
+       6344
+      ],
+      "accept_histogram": {
+       "1": 659,
+       "2": 956,
+       "3": 835,
+       "4": 740,
+       "5": 605,
+       "6": 470,
+       "7": 308,
+       "8": 1771
+      }
+     },
+     "memory": {
+      "available": true,
+      "active_bytes": 24644704996,
+      "peak_bytes": 29677268236,
+      "cache_bytes": 2254770334
+     },
+     "system": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 59,
+      "swap_used_bytes": 23973462016,
+      "swap_total_bytes": 25769803776,
+      "wired_limit_mb": null
+     },
+     "verdict": {
+      "level": "info",
+      "headline": "No decode measured yet.",
+      "findings": [
+       "Speculative decoding (dflash) is at 1.04x the roofline: near parity with plain decoding on this content."
+      ],
+      "levers": []
+     },
+     "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+       "level": "critical",
+       "at": 1795596674.6355588,
+       "freed_bytes": 1444020804,
+       "allocator_before": 25003149632,
+       "allocator_after": 23559128828,
+       "action": "emptied",
+       "prefix_bytes_freed": 1852496904,
+       "slots_dropped": 2,
+       "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+     }
+    }
+   }
+  }
+ ],
+ "trace_sha256": "3e267f5bc4eaf57d4b56a573ac6558319839c071144bb2eb2dec40d8461781dd"
+}

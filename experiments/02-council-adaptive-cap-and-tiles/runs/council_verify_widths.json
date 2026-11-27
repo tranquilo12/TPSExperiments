@@ -1,0 +1,425 @@
+{
+  "method": "Target chain verify only, same stock continuation and anchor at position 49. Six synchronized repeats per width, fresh prefilled cache. Separate route capture. Equal routes shared per expert; each 4-row tile is one weight pass in the current kernel.",
+  "rows": [
+    {
+      "repeat": 1,
+      "case": "chat_prose",
+      "width": 7,
+      "ms": 40.238749992568046,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 1,
+      "case": "chat_prose",
+      "width": 6,
+      "ms": 40.022916975431144,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 1,
+      "case": "chat_prose",
+      "width": 8,
+      "ms": 42.470915999729186,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 2,
+      "case": "chat_prose",
+      "width": 6,
+      "ms": 38.451582950074226,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 2,
+      "case": "chat_prose",
+      "width": 7,
+      "ms": 39.93045800598338,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 2,
+      "case": "chat_prose",
+      "width": 8,
+      "ms": 42.58387500885874,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 3,
+      "case": "chat_prose",
+      "width": 6,
+      "ms": 39.16870802640915,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 3,
+      "case": "chat_prose",
+      "width": 8,
+      "ms": 41.60533397225663,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 3,
+      "case": "chat_prose",
+      "width": 7,
+      "ms": 40.029834024608135,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 4,
+      "case": "chat_prose",
+      "width": 8,
+      "ms": 42.61649999534711,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 4,
+      "case": "chat_prose",
+      "width": 7,
+      "ms": 40.34399997908622,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 4,
+      "case": "chat_prose",
+      "width": 6,
+      "ms": 37.73300000466406,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 5,
+      "case": "chat_prose",
+      "width": 7,
+      "ms": 40.69054196588695,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 5,
+      "case": "chat_prose",
+      "width": 8,
+      "ms": 44.06383400782943,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 5,
+      "case": "chat_prose",
+      "width": 6,
+      "ms": 39.323292032349855,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 6,
+      "case": "chat_prose",
+      "width": 7,
+      "ms": 40.498583985026926,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 6,
+      "case": "chat_prose",
+      "width": 8,
+      "ms": 44.84412499004975,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 6,
+      "case": "chat_prose",
+      "width": 6,
+      "ms": 40.09408300044015,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "case": "chat_prose",
+      "width": 6,
+      "ms": 44.334583973977715,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {
+        "1": 780,
+        "4": 74,
+        "2": 260,
+        "5": 48,
+        "3": 106,
+        "6": 25
+      },
+      "instrumented": true
+    },
+    {
+      "case": "chat_prose",
+      "width": 7,
+      "ms": 43.11354202218354,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {
+        "1": 783,
+        "4": 85,
+        "2": 308,
+        "5": 44,
+        "3": 154,
+        "6": 27,
+        "7": 15
+      },
+      "instrumented": true
+    },
+    {
+      "case": "chat_prose",
+      "width": 8,
+      "ms": 46.62987496703863,
+      "prefix_tokens": 121,
+      "expert_run_histogram": {
+        "1": 750,
+        "5": 50,
+        "2": 315,
+        "3": 172,
+        "4": 117,
+        "7": 22,
+        "6": 32,
+        "8": 14
+      },
+      "instrumented": true
+    },
+    {
+      "repeat": 1,
+      "case": "short_code",
+      "width": 7,
+      "ms": 39.2120000324212,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 1,
+      "case": "short_code",
+      "width": 6,
+      "ms": 37.62725001433864,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 1,
+      "case": "short_code",
+      "width": 8,
+      "ms": 41.94249998545274,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 2,
+      "case": "short_code",
+      "width": 6,
+      "ms": 38.41404098784551,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 2,
+      "case": "short_code",
+      "width": 7,
+      "ms": 42.29574999772012,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 2,
+      "case": "short_code",
+      "width": 8,
+      "ms": 40.912624972406775,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 3,
+      "case": "short_code",
+      "width": 6,
+      "ms": 40.270208031870425,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 3,
+      "case": "short_code",
+      "width": 8,
+      "ms": 40.93716701027006,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 3,
+      "case": "short_code",
+      "width": 7,
+      "ms": 39.1122919972986,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 4,
+      "case": "short_code",
+      "width": 8,
+      "ms": 42.81883401563391,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 4,
+      "case": "short_code",
+      "width": 7,
+      "ms": 39.58183398935944,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 4,
+      "case": "short_code",
+      "width": 6,
+      "ms": 39.17016601189971,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 5,
+      "case": "short_code",
+      "width": 7,
+      "ms": 40.67470895824954,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 5,
+      "case": "short_code",
+      "width": 8,
+      "ms": 43.09341701446101,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 5,
+      "case": "short_code",
+      "width": 6,
+      "ms": 38.99762500077486,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 6,
+      "case": "short_code",
+      "width": 7,
+      "ms": 39.0340419835411,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 6,
+      "case": "short_code",
+      "width": 8,
+      "ms": 44.245083001442254,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "repeat": 6,
+      "case": "short_code",
+      "width": 6,
+      "ms": 38.69520901935175,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {},
+      "instrumented": false
+    },
+    {
+      "case": "short_code",
+      "width": 6,
+      "ms": 37.26733400253579,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {
+        "1": 632,
+        "2": 318,
+        "3": 161,
+        "5": 27,
+        "6": 25,
+        "4": 67
+      },
+      "instrumented": true
+    },
+    {
+      "case": "short_code",
+      "width": 7,
+      "ms": 39.345833007246256,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {
+        "1": 632,
+        "2": 304,
+        "3": 181,
+        "6": 23,
+        "4": 81,
+        "7": 24,
+        "5": 55
+      },
+      "instrumented": true
+    },
+    {
+      "case": "short_code",
+      "width": 8,
+      "ms": 41.326832957565784,
+      "prefix_tokens": 158,
+      "expert_run_histogram": {
+        "1": 661,
+        "2": 309,
+        "3": 190,
+        "6": 36,
+        "4": 108,
+        "8": 18,
+        "5": 61,
+        "7": 18
+      },
+      "instrumented": true
+    }
+  ]
+}

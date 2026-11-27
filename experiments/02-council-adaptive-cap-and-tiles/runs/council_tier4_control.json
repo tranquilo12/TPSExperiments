@@ -1,0 +1,464 @@
+{
+  "timestamp": "2026-11-25T08:42:44.673938+00:00",
+  "server": "http://127.0.0.1:18129",
+  "temperature": 0.0,
+  "reasoning_effort": "low",
+  "tier4_capability": {
+    "score": "21/22",
+    "pass_rate": 0.9545,
+    "by_category": {
+      "coding": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate": 0.875
+      },
+      "math": {
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      },
+      "structured": {
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      },
+      "long_context": {
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "tasks": [
+      {
+        "category": "coding",
+        "id": "code_01_merge_intervals",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 3.084,
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 321,
+            "total_tokens": 439,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "coding",
+        "id": "code_02_toposort_lex",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 6.876,
+          "usage": {
+            "prompt_tokens": 108,
+            "completion_tokens": 581,
+            "total_tokens": 689,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "coding",
+        "id": "code_03_rle_nested_decode",
+        "passed": false,
+        "detail": "AssertionError",
+        "meta": {
+          "usage": {
+            "prompt_tokens": 108,
+            "completion_tokens": 734,
+            "total_tokens": 842,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      {
+        "category": "coding",
+        "id": "code_04_sliding_window_max",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 3.624,
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 456,
+            "total_tokens": 557,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "coding",
+        "id": "code_05_eval_rpn_strict",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 9.123,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 830,
+            "total_tokens": 940,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "coding",
+        "id": "code_06_lru_cache",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 4.456,
+          "usage": {
+            "prompt_tokens": 104,
+            "completion_tokens": 449,
+            "total_tokens": 553,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "coding",
+        "id": "code_07_fix_bug_semver",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 12.791,
+          "usage": {
+            "prompt_tokens": 177,
+            "completion_tokens": 977,
+            "total_tokens": 1154,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "coding",
+        "id": "code_08_speculative_accept",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 4.727,
+          "usage": {
+            "prompt_tokens": 182,
+            "completion_tokens": 440,
+            "total_tokens": 622,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "math",
+        "id": "math_01_diophantine",
+        "passed": true,
+        "detail": "got='15' expected='15'",
+        "meta": {
+          "wall_s": 5.434,
+          "usage": {
+            "prompt_tokens": 57,
+            "completion_tokens": 585,
+            "total_tokens": 642,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "math",
+        "id": "math_02_modular",
+        "passed": true,
+        "detail": "got='49' expected='49'",
+        "meta": {
+          "wall_s": 2.555,
+          "usage": {
+            "prompt_tokens": 44,
+            "completion_tokens": 294,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "math",
+        "id": "math_03_combinatorics",
+        "passed": true,
+        "detail": "got='12' expected='12'",
+        "meta": {
+          "wall_s": 5.092,
+          "usage": {
+            "prompt_tokens": 56,
+            "completion_tokens": 447,
+            "total_tokens": 503,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "math",
+        "id": "math_04_roofline_calc",
+        "passed": true,
+        "detail": "got='120' expected='120'",
+        "meta": {
+          "wall_s": 9.421,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 799,
+            "total_tokens": 904,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "math",
+        "id": "math_05_probability",
+        "passed": true,
+        "detail": "got='3/2' expected='3/2'",
+        "meta": {
+          "wall_s": 7.909,
+          "usage": {
+            "prompt_tokens": 87,
+            "completion_tokens": 839,
+            "total_tokens": 926,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "math",
+        "id": "math_06_recurrence",
+        "passed": true,
+        "detail": "got='1024' expected='1024'",
+        "meta": {
+          "usage": {
+            "prompt_tokens": 83,
+            "completion_tokens": 278,
+            "total_tokens": 361,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      {
+        "category": "structured",
+        "id": "struct_01_tool_call_json",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 2.06,
+          "usage": {
+            "prompt_tokens": 143,
+            "completion_tokens": 206,
+            "total_tokens": 349,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "structured",
+        "id": "struct_02_schema_constraints",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 1.708,
+          "usage": {
+            "prompt_tokens": 91,
+            "completion_tokens": 151,
+            "total_tokens": 242,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "structured",
+        "id": "struct_03_patch_plan_json",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 1.723,
+          "usage": {
+            "prompt_tokens": 102,
+            "completion_tokens": 162,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "structured",
+        "id": "struct_04_constraint_list",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 1.906,
+          "usage": {
+            "prompt_tokens": 83,
+            "completion_tokens": 169,
+            "total_tokens": 252,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "long_context",
+        "id": "long_01_early_needle_past_swa",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 11.96,
+          "usage": {
+            "prompt_tokens": 4577,
+            "completion_tokens": 304,
+            "total_tokens": 4881,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "long_context",
+        "id": "long_02_multi_needle_synthesis",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 10.853,
+          "usage": {
+            "prompt_tokens": 5303,
+            "completion_tokens": 177,
+            "total_tokens": 5480,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "long_context",
+        "id": "long_03_cross_code_lookup",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 9.78,
+          "usage": {
+            "prompt_tokens": 4499,
+            "completion_tokens": 184,
+            "total_tokens": 4683,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      },
+      {
+        "category": "long_context",
+        "id": "long_04_early_late_arithmetic",
+        "passed": true,
+        "detail": "ok",
+        "meta": {
+          "wall_s": 11.678,
+          "usage": {
+            "prompt_tokens": 5028,
+            "completion_tokens": 191,
+            "total_tokens": 5219,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "spec": {}
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "base_report": "tier4_live_dflash2.json",
+    "base_sha256": "48133398d07986be7961838ad94cf424b654178448a90984e8c3155a9caadb5f",
+    "method": "Twenty results from the original run. Two new live responses with corrected fixtures and original low reasoning effort. The original run stored 20/22.",
+    "correction_time": "2026-11-25T09:36:31.405358+00:00",
+    "reruns": [
+      {
+        "task": "code_03_rle_nested_decode",
+        "prompt": "Write a Python function `decode_expr(s: str) -> str` that decodes nested run-length expressions like `'3[a2[c]]'` -> `'accaccacc'` and `'2[ab]3[cd]ef'` -> `'ababcdcdcdef'`. Counts can be multi-digit positive integers. Output ONLY valid Python code in a single ```python``` block.",
+        "answer": "```python\ndef decode_expr(s: str) -> str:\n    def parse(i):\n        parts = []\n        while i < len(s) and s[i] != ']':\n            if s[i].isdigit():\n                j = i\n                while j < len(s) and s[j].isdigit():\n                    j += 1\n                n = int(s[i:j])\n                inner, i = parse(j + 1)\n                parts.append(inner * n)\n            elif s[i] == '[':\n                inner, i = parse(i + 1)\n                parts.append(inner)\n            else:\n                parts.append(s[i])\n                i += 1\n        return ''.join(parts), i\n\n    result, _ = parse(0)\n    return result\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 108,
+          "completion_tokens": 734,
+          "total_tokens": 842,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "task": "math_06_recurrence",
+        "prompt": "A sequence satisfies a_0 = 1, a_1 = 2, and a_n = 3*a_{n-1} - 2*a_{n-2} for n >= 2. Compute a_10. End your response with `FINAL_ANSWER: <integer>`.",
+        "answer": "The recurrence has characteristic equation \\(r^2-3r+2=0\\), so \\(r=1,2\\). With \\(a_0=1\\) and \\(a_1=2\\), we get \\(a_n=2^n\\). Thus \\(a_{10}=2^{10}=1024\\).\n\nFINAL_ANSWER: 1024",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 83,
+          "completion_tokens": 278,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "greedy": {
+    "fixed7": {
+      "tokens": 768,
+      "disagreements": 5,
+      "medium": 0,
+      "large": 0
+    },
+    "lagged": {
+      "tokens": 768,
+      "disagreements": 4,
+      "medium": 0,
+      "large": 0
+    }
+  },
+  "greedy_pass": true,
+  "control_nll": 0.37244360129504156,
+  "candidate_nll": 0.386853887195078,
+  "delta_nats": 0.014410285900036457,
+  "upper_one_sided_95": 0.040559456349971386,
+  "lower_one_sided_95": -0.011739546064442644,
+  "sampled_pass": true,
+  "sampled_tokens_per_arm": [
+    12288,
+    12288
+  ]
+}

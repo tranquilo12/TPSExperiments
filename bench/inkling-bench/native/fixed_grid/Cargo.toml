@@ -1,0 +1,9 @@
+[package]
+name = "inkling_metal_core"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "planner.rs"
+crate-type = ["staticlib"]

@@ -1,0 +1,444 @@
+{
+  "cold_prompts": [
+    {
+      "uid": "S1_single_c1_cold-rep1-r00",
+      "class": "medium",
+      "sha256": "e2925315794d35d5511c382372d6db0a6641c01b43cb449ef01143013edc03b8"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep1-r01",
+      "class": "long",
+      "sha256": "df88b9b99834ac689fa5fc87d91f40fe8f9d2d702369186b2d95deb39265acaa"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep1-r02",
+      "class": "medium",
+      "sha256": "6cc9488839819a03c5008274cbf3b1ae86d7148890a14ed2c4890194998f5b5d"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep1-r03",
+      "class": "long",
+      "sha256": "ea76b6c69bc8300fb818fca70159e2e58956ba3e1a1a3918ed05a02f21d0656a"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep2-r00",
+      "class": "medium",
+      "sha256": "f8805e0dc99437a47fb6687c3593e60d37108ca606cb4d7f7d7e7b8c069f3ae8"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep2-r01",
+      "class": "long",
+      "sha256": "a90a09c148839756b115dfe803c470e99eb74c0ceab418e5172bad1a9acaf576"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep2-r02",
+      "class": "medium",
+      "sha256": "7a89fa2d7aac00e33f3d89fc266332784624744c87d2944a5b4dd4ab8206a061"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep2-r03",
+      "class": "long",
+      "sha256": "1f1be5ad1ead54358880c933e086dcc938f7ae900df0f7f73a328855d77387ad"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep3-r00",
+      "class": "medium",
+      "sha256": "234f96af6fa2f9a02415a5a4e1e8685a90c240eb84d34f794e08b134be315a6b"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep3-r01",
+      "class": "long",
+      "sha256": "ff843e4f0105ce79b7d60d5e72468e9e5fb7d8653361dbb07a2ed56c636f0091"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep3-r02",
+      "class": "medium",
+      "sha256": "4cc751d187756a6dfa566d0ab6378b029ff778bac6d247ad54c36f3e9408ea7f"
+    },
+    {
+      "uid": "S1_single_c1_cold-rep3-r03",
+      "class": "long",
+      "sha256": "205579718236cdbf0e0127bded3b98df40805000eae2231941e238adb8a1298b"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep1-r00",
+      "class": "medium",
+      "sha256": "be21abc3292195ff50a68db9fe8e3eba9e343fd85faa7a8543291212d3688468"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep1-r01",
+      "class": "long",
+      "sha256": "15545e32ed9b807f080c2438c6c40d8fa915b92bb7639b3a191b73c5b4a6b764"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep1-r02",
+      "class": "medium",
+      "sha256": "8fc08a5c521011d7dd00253cd689fc1022152bc2de0661313097bd7c713b205f"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep1-r03",
+      "class": "long",
+      "sha256": "41ca5175f881fc185c0217f5b960c8547b9a4155607446eac5fc08419403a74d"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep2-r00",
+      "class": "medium",
+      "sha256": "c1eb3b59313d728da37781d8376af4383d1d27eeb9b8ffc4c2dd2a6b9f87a696"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep2-r01",
+      "class": "long",
+      "sha256": "b41808a0f30722f98cb28b3cac2cbceda49fae4e8adc85d211be4665d8a83198"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep2-r02",
+      "class": "medium",
+      "sha256": "525f6e982e30f52dd4a1bde4d47d5e3bbe91076c6c654a61ec757e6f5cb3fddc"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep2-r03",
+      "class": "long",
+      "sha256": "fd09f2d5be081c92558fce86d7047a0ac320b1a238abaacca5e8028d76e5ec01"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep3-r00",
+      "class": "medium",
+      "sha256": "248136d00c10d320e63a3d6fb36ca227f408c300975cd07b33aea8552fe60a76"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep3-r01",
+      "class": "long",
+      "sha256": "cd3beb0f8d64605944d30cb37c153604530b0c485f9c6b18fa2565039ebde58b"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep3-r02",
+      "class": "medium",
+      "sha256": "3b05bb7181ad7744f7ca09d266df90c9eafb436786344fb0a382036c1789a450"
+    },
+    {
+      "uid": "S2_single_c2_cold-rep3-r03",
+      "class": "long",
+      "sha256": "cde93f5ae91e7cafa37d75306b81446ea7300f04ef9af6c972e66cab0a240a8d"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep1-r00",
+      "class": "medium",
+      "sha256": "00888527389d1c3584574a26db98df210243b180ea623ac8d993d2d45a338dcf"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep1-r01",
+      "class": "long",
+      "sha256": "60e2adb4f22bfa1662ee80c9e5e9a339d74eec1da7416eed6bc94470a5e9d64a"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep1-r02",
+      "class": "medium",
+      "sha256": "adacf43579875cb3c85a5fdae15dafe3e8084ce6a0dc4c58dd05090af6151770"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep1-r03",
+      "class": "long",
+      "sha256": "b96f27248e1373076d9abdc48059e2e458442b9782f053a5934ab220d4990d29"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep2-r00",
+      "class": "medium",
+      "sha256": "da841fce0df4bab0cb69b7fcdd123e771bf7b40aefb2d119a159c561a0643577"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep2-r01",
+      "class": "long",
+      "sha256": "461a5288830477cd59f4a91f2686cc48dcc7888abd835ff3c76562be372ed9f7"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep2-r02",
+      "class": "medium",
+      "sha256": "0f6689f61101bf7604dc5084def620b22d409c3ab735d75b7f88c70de6871003"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep2-r03",
+      "class": "long",
+      "sha256": "2e2efcc1644429cf58583182892247071ca35698ad128a65bddf786b72ede7c8"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep3-r00",
+      "class": "medium",
+      "sha256": "3044a899b44eb3da5f16fea83dad8b3935434415de0f50c2dffacf0acaf5f454"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep3-r01",
+      "class": "long",
+      "sha256": "684a5ff0ee3fab68ee3513aa1befe3332524076201786b588fa4c8973f69a5d3"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep3-r02",
+      "class": "medium",
+      "sha256": "7a164710b1cb15334e6fed3373f48e8fde014621e1156567f6a2e4f2d256240b"
+    },
+    {
+      "uid": "S3_pool2_c2_cold-rep3-r03",
+      "class": "long",
+      "sha256": "c062dd64331f6cbe5454c83c623691e76b72eb2aab2b9f1e911355ae57fb2d52"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r00",
+      "class": "medium",
+      "sha256": "3e35df58e156f6e50f2fb47725b65460d5a6040db6ced36b6d593e8084b18b4c"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r01",
+      "class": "long",
+      "sha256": "ec8de57aa2e53c98b7b287f9c953acec7b4fcca47ffdb539a415a3eeaa895fd3"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r02",
+      "class": "medium",
+      "sha256": "2b72b763c44c8b49dfe22362ebb4cf245ab4a8c6481c9e52e89f9fa075b7f5f4"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r03",
+      "class": "long",
+      "sha256": "204c8eb856d0cc1e1829d86dee2e04ba1e7f1eebb8a56ee52609864b873351ed"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r04",
+      "class": "medium",
+      "sha256": "c183b3a536dab6e6b3d0ec3abe10e907a49fef7c1c07790d45fb6e4aad972e0f"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r05",
+      "class": "long",
+      "sha256": "9d06e7071f0e3bee95ffe0393dc67ed076c08c4434434c64b717f160e544e0b0"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r06",
+      "class": "medium",
+      "sha256": "39f33612b36960f8eb4410e5b2bccf9e450b44d7a27bae0028ab0b962b1725b6"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep1-r07",
+      "class": "long",
+      "sha256": "76d504df503c54af9cac2d7eecd0ae665396ad6aa3d7f15bee732cf9b3e9437f"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r00",
+      "class": "medium",
+      "sha256": "eda0fdc279c2634ef42608980a30af26f8d8e6f4f33973f79c2b840ac0758bb9"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r01",
+      "class": "long",
+      "sha256": "0e0b23b6990701da5b5d033003d54711a64c495c03dc9c9b83bc373414fcb14f"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r02",
+      "class": "medium",
+      "sha256": "3dc3ac09f8be9363ae544c028f9965ec892c8844f8ca56901bcacab62d298435"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r03",
+      "class": "long",
+      "sha256": "1cb0ca7403f3b8c570269262fb6c9b30f7f0b49e06419d0abbf9c82833cf6f24"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r04",
+      "class": "medium",
+      "sha256": "d3bbd6538073115111d3e64dc09a7a638ef51a9bf78858b41e03ae12f59dc43b"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r05",
+      "class": "long",
+      "sha256": "4736bccf8f4a39374577e5391b166c575d3328d11a8c5e3b8e2a297831a6a8ed"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r06",
+      "class": "medium",
+      "sha256": "4120aa0d50831445978c0399b00954715e1ca66a9e12b780c5fc05d68401a799"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep2-r07",
+      "class": "long",
+      "sha256": "1cd1b4a54822181437fb2a06b10f5b14a2d99b43b18ab29131df6d7bbcd970a9"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r00",
+      "class": "medium",
+      "sha256": "a8b52193a916f68dcd9fda60f27ddd9aecc8f0ed33363e1c53cdc6388ca288bc"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r01",
+      "class": "long",
+      "sha256": "b071bae1ddc18442e00adfc35c046db4058839474c4798cb57192de3a16247fc"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r02",
+      "class": "medium",
+      "sha256": "9eacd4b83ca2bbd46c7649d487d2e927e26fa75a42ecf93f8c3694cacb8314e1"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r03",
+      "class": "long",
+      "sha256": "9bef63ba891055daef610ed00b896221e1c4f77b0916ad1a3366abbc0050b87f"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r04",
+      "class": "medium",
+      "sha256": "79445cf4543676ea589a2358ef32e5508217f6ab865e4ea8dab594a09aa26925"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r05",
+      "class": "long",
+      "sha256": "b36c1b5fe7f7776e7090ac6b863ea07be785555812b32e9377dd05d345806090"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r06",
+      "class": "medium",
+      "sha256": "9e4330f6dddd318916e5243d85da519efd0897a8652fa43e56052c06f223e6e8"
+    },
+    {
+      "uid": "S4_pool2_c4_cold-rep3-r07",
+      "class": "long",
+      "sha256": "ff901e6fbfbf0211b3d7a7daaa49d1028530eddf1792b9637c0d1f9c96902cb0"
+    },
+    {
+      "uid": "S6_poisson-rep1-r00",
+      "class": "medium",
+      "sha256": "44c23b5fbc499c2921f590b7b6d7b27d0724b267ac7f05b938396d98b50c09dc"
+    },
+    {
+      "uid": "S6_poisson-rep1-r01",
+      "class": "long",
+      "sha256": "2f710cb61d95c1923a13830b64eb307a0aee2b9518934203b68f52e01f37905e"
+    },
+    {
+      "uid": "S6_poisson-rep1-r02",
+      "class": "medium",
+      "sha256": "41b09a75a7e1f5bb3cefd74441f7d6b5bfca0284a959cbbd10cc98105aadeedf"
+    },
+    {
+      "uid": "S6_poisson-rep1-r03",
+      "class": "long",
+      "sha256": "39624dff90b5b6d5d884b57569992b33a73b08ee63587713753bce20b9212a89"
+    },
+    {
+      "uid": "S6_poisson-rep1-r04",
+      "class": "medium",
+      "sha256": "0f85b9d49335e8de0b668f9248ddd130369cf4f7ef2cc6ffaffd3ac6fe25995d"
+    },
+    {
+      "uid": "S6_poisson-rep1-r05",
+      "class": "long",
+      "sha256": "f4fb648d5a1ed622a9740c7f93856d63b23b8394f0d7c83a1b1f920e05df881b"
+    },
+    {
+      "uid": "S6_poisson-rep2-r00",
+      "class": "medium",
+      "sha256": "773cc2ec1c309c9fee5860797b2b2fb5d75bc719afd43da57bc6516f1fbbcda7"
+    },
+    {
+      "uid": "S6_poisson-rep2-r01",
+      "class": "long",
+      "sha256": "4c62877760095a13a5e946779c67c5b5746161e3937c4439704abef1cace55bb"
+    },
+    {
+      "uid": "S6_poisson-rep2-r02",
+      "class": "medium",
+      "sha256": "20488ca03420223ea456ff9dfa29f1070ea04428117d9b71676633b2dc1f1f27"
+    },
+    {
+      "uid": "S6_poisson-rep2-r03",
+      "class": "long",
+      "sha256": "a86cd73ad66726a8df2c4fad178644584d60e7fe927e3f6c4a28767d25e98207"
+    },
+    {
+      "uid": "S6_poisson-rep2-r04",
+      "class": "medium",
+      "sha256": "272bac6ffb48e3c33ddd63c8dd179e543540562bef8c51ef713459a6dfbabe77"
+    },
+    {
+      "uid": "S6_poisson-rep2-r05",
+      "class": "long",
+      "sha256": "9b41923efc9a2dfc906554a963b358fe9cdd7d2d159522fa04a7d824275873ca"
+    },
+    {
+      "uid": "S6_poisson-rep3-r00",
+      "class": "medium",
+      "sha256": "84c4f671215afccf8950ebbcc5a9c503c24068661a060cec8cc833ca4cfc6d39"
+    },
+    {
+      "uid": "S6_poisson-rep3-r01",
+      "class": "long",
+      "sha256": "56e9ee81e5ae90dc947d0ac1d5680864d2bcbbb6b7c5a96f663fd77a8f7c0afd"
+    },
+    {
+      "uid": "S6_poisson-rep3-r02",
+      "class": "medium",
+      "sha256": "8c9fe27921a8aea5921ee21c563600471e1821339695304983d8b0d8f30cddae"
+    },
+    {
+      "uid": "S6_poisson-rep3-r03",
+      "class": "long",
+      "sha256": "0c837acdfae131146ec50cdf2c4584d04484d49c8c8b6f7aa275c2fc3b12b44c"
+    },
+    {
+      "uid": "S6_poisson-rep3-r04",
+      "class": "medium",
+      "sha256": "760aa1418878ace8ff274e4124a47136c808b1e13c927f1f51ef3e128f7d234d"
+    },
+    {
+      "uid": "S6_poisson-rep3-r05",
+      "class": "long",
+      "sha256": "1f8a9b627af84dbd3acafc576d88722db487e5a13ed3f2f02e78aaa2ae9ec159"
+    }
+  ],
+  "warm_prefix_prompts": [
+    {
+      "uid": "s5-rep1-a0",
+      "sha256": "4bd3d820d69456fc1ebc6fa9642e5f69494433b409f808abe0a4c3f18f64abd8"
+    },
+    {
+      "uid": "s5-rep1-b0",
+      "sha256": "7781c2a8c385e1fb2d1ac8a817c29e658821410cb844101498bade9c24f22715"
+    },
+    {
+      "uid": "s5-rep1-a1",
+      "sha256": "53c7d19cb621b86d07478077583cf275c39a5fd2c2800365eceec8d92bbbac11"
+    },
+    {
+      "uid": "s5-rep1-b1",
+      "sha256": "a8065a3d575c30c41e4799d9d4f515b833bcfc9c2e9abcad36e71ea9dcef1462"
+    },
+    {
+      "uid": "s5-rep2-a0",
+      "sha256": "b85e39de2cdea1e7027f5092ae3e26671a65ad6f55f2663d04b61dfb3ab2ac50"
+    },
+    {
+      "uid": "s5-rep2-b0",
+      "sha256": "61ec55e69d001c3d40887e60be030026a248941e183487e237353b7c1bea1082"
+    },
+    {
+      "uid": "s5-rep2-a1",
+      "sha256": "382e968c314b483c905c201ec4b324ee79fdcd478ed89f972874bcc85f06f8b8"
+    },
+    {
+      "uid": "s5-rep2-b1",
+      "sha256": "a2c37158e16957d16650557086f996074f154d5aeff7b080431cf34e5d74b7f7"
+    },
+    {
+      "uid": "s5-rep3-a0",
+      "sha256": "ccf35ae6f89a23250b2475729cf6660cb6fc2a6f5fd0519d57761f590d2866e3"
+    },
+    {
+      "uid": "s5-rep3-b0",
+      "sha256": "220d0bf7480676dc76d70c5e5ff10ada1d9aa0202d589377e652c1dcb143fc8b"
+    },
+    {
+      "uid": "s5-rep3-a1",
+      "sha256": "dc759ffd08f016975f71953b11c024f919e134f6527e41639e2982c9cad784b9"
+    },
+    {
+      "uid": "s5-rep3-b1",
+      "sha256": "f0e438284f9167337b1c440a26f049b46cbe58e7ac9111864859026ae4d6125d"
+    }
+  ]
+}

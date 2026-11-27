@@ -1,0 +1,534 @@
+{
+  "timestamp": "2026-11-25T21:24:59+0400",
+  "candidates": {
+    "A_bf16_turbo": {
+      "tier2": {
+        "passed": true,
+        "by_width": {
+          "M=1": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0010753,
+            "kl_max": 0.019976,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2661,
+            "rel_ppl_delta_pct": -0.2166,
+            "top1_agree_rate": 0.99518,
+            "top1_mismatches": 3,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.18903
+          },
+          "M=4": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0018433,
+            "kl_max": 0.087412,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2758,
+            "rel_ppl_delta_pct": 0.0792,
+            "top1_agree_rate": 0.98714,
+            "top1_mismatches": 8,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.26963
+          },
+          "M=8": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0018574,
+            "kl_max": 0.038211,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2752,
+            "rel_ppl_delta_pct": 0.0629,
+            "top1_agree_rate": 0.99196,
+            "top1_mismatches": 5,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.30739
+          }
+        }
+      },
+      "tier3_token_force": {
+        "passed": true,
+        "verdict": {
+          "passed": true,
+          "rate": {
+            "name": "rate",
+            "passed": true,
+            "observed": -0.006796889835651115,
+            "threshold": 0.005,
+            "detail": "rate 0.868% vs ref 0.694% (diff +0.17pp, one-sided 95% lower bound -0.68pp, z=-0.63) vs tolerance 0.50pp"
+          },
+          "events": {
+            "name": "events",
+            "passed": true,
+            "observed": 0.0,
+            "threshold": 2.995732273553991,
+            "detail": "0 large-margin events vs ref 0 (allowance 3.00 = 95% Poisson upper limit of the ref count at the candidate's exposure)"
+          }
+        },
+        "reference": {
+          "positions": 576,
+          "mismatches": 4,
+          "mismatch_rate": 0.006944444444444444,
+          "delta": 0.25,
+          "near_ties": 4,
+          "gray": 0,
+          "large_events": 0,
+          "max_margin": 0.09039115905761719
+        },
+        "candidate": {
+          "positions": 576,
+          "mismatches": 5,
+          "mismatch_rate": 0.008680555555555556,
+          "delta": 0.25,
+          "near_ties": 5,
+          "gray": 0,
+          "large_events": 0,
+          "max_margin": 0.09039115905761719
+        },
+        "candidate_mismatches_sample": [
+          {
+            "sample": 1,
+            "position": 31,
+            "committed": 151217,
+            "argmax": 170289,
+            "margin": 0.008991241455078125
+          },
+          {
+            "sample": 1,
+            "position": 60,
+            "committed": 196977,
+            "argmax": 30,
+            "margin": 0.05040168762207031
+          },
+          {
+            "sample": 2,
+            "position": 52,
+            "committed": 145054,
+            "argmax": 16,
+            "margin": 0.09039115905761719
+          },
+          {
+            "sample": 2,
+            "position": 117,
+            "committed": 16,
+            "argmax": 12,
+            "margin": 0.026704788208007812
+          },
+          {
+            "sample": 2,
+            "position": 154,
+            "committed": 23,
+            "argmax": 68346,
+            "margin": 0.06294441223144531
+          }
+        ],
+        "prompts": [
+          {
+            "prompt": "short_code",
+            "cand_tokens": 192,
+            "exact_prefix_match": 192,
+            "decode_tps": 136.2,
+            "accept_len": 6.0
+          },
+          {
+            "prompt": "math_reasoning",
+            "cand_tokens": 192,
+            "exact_prefix_match": 60,
+            "decode_tps": 106.8,
+            "accept_len": 4.27
+          },
+          {
+            "prompt": "chat_prose",
+            "cand_tokens": 192,
+            "exact_prefix_match": 135,
+            "decode_tps": 88.4,
+            "accept_len": 3.76
+          }
+        ]
+      }
+    },
+    "B_head8_gs64_turbo": {
+      "tier2": {
+        "passed": true,
+        "by_width": {
+          "M=1": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0010896,
+            "kl_max": 0.019523,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2658,
+            "rel_ppl_delta_pct": -0.2246,
+            "top1_agree_rate": 0.99357,
+            "top1_mismatches": 4,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.30739
+          },
+          "M=4": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0018523,
+            "kl_max": 0.086758,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2755,
+            "rel_ppl_delta_pct": 0.0711,
+            "top1_agree_rate": 0.98714,
+            "top1_mismatches": 8,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.26963
+          },
+          "M=8": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0018696,
+            "kl_max": 0.037673,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.275,
+            "rel_ppl_delta_pct": 0.0562,
+            "top1_agree_rate": 0.99196,
+            "top1_mismatches": 5,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.30739
+          }
+        }
+      },
+      "tier3_token_force": {
+        "passed": true,
+        "verdict": {
+          "passed": true,
+          "rate": {
+            "name": "rate",
+            "passed": true,
+            "observed": -0.008048900145033162,
+            "threshold": 0.005,
+            "detail": "rate 0.694% vs ref 0.694% (diff +0.00pp, one-sided 95% lower bound -0.80pp, z=-1.02) vs tolerance 0.50pp"
+          },
+          "events": {
+            "name": "events",
+            "passed": true,
+            "observed": 0.0,
+            "threshold": 2.995732273553991,
+            "detail": "0 large-margin events vs ref 0 (allowance 3.00 = 95% Poisson upper limit of the ref count at the candidate's exposure)"
+          }
+        },
+        "reference": {
+          "positions": 576,
+          "mismatches": 4,
+          "mismatch_rate": 0.006944444444444444,
+          "delta": 0.25,
+          "near_ties": 4,
+          "gray": 0,
+          "large_events": 0,
+          "max_margin": 0.09039115905761719
+        },
+        "candidate": {
+          "positions": 576,
+          "mismatches": 4,
+          "mismatch_rate": 0.006944444444444444,
+          "delta": 0.25,
+          "near_ties": 4,
+          "gray": 0,
+          "large_events": 0,
+          "max_margin": 0.09039115905761719
+        },
+        "candidate_mismatches_sample": [
+          {
+            "sample": 1,
+            "position": 31,
+            "committed": 151217,
+            "argmax": 170289,
+            "margin": 0.008991241455078125
+          },
+          {
+            "sample": 2,
+            "position": 52,
+            "committed": 145054,
+            "argmax": 16,
+            "margin": 0.09039115905761719
+          },
+          {
+            "sample": 2,
+            "position": 117,
+            "committed": 16,
+            "argmax": 12,
+            "margin": 0.026704788208007812
+          },
+          {
+            "sample": 2,
+            "position": 154,
+            "committed": 23,
+            "argmax": 68346,
+            "margin": 0.06294441223144531
+          }
+        ],
+        "prompts": [
+          {
+            "prompt": "short_code",
+            "cand_tokens": 192,
+            "exact_prefix_match": 192,
+            "decode_tps": 140.8,
+            "accept_len": 6.0
+          },
+          {
+            "prompt": "math_reasoning",
+            "cand_tokens": 192,
+            "exact_prefix_match": 192,
+            "decode_tps": 118.1,
+            "accept_len": 4.57
+          },
+          {
+            "prompt": "chat_prose",
+            "cand_tokens": 192,
+            "exact_prefix_match": 135,
+            "decode_tps": 90.9,
+            "accept_len": 3.76
+          }
+        ]
+      }
+    },
+    "C_head_qvgo8_gs32_turbo": {
+      "tier2": {
+        "passed": true,
+        "by_width": {
+          "M=1": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0016052,
+            "kl_max": 0.082399,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2817,
+            "rel_ppl_delta_pct": 0.2616,
+            "top1_agree_rate": 0.99035,
+            "top1_mismatches": 6,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.26963
+          },
+          "M=4": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0024175,
+            "kl_max": 0.090502,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2714,
+            "rel_ppl_delta_pct": -0.0544,
+            "top1_agree_rate": 0.98553,
+            "top1_mismatches": 9,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.26963
+          },
+          "M=8": {
+            "passed": true,
+            "positions": 622,
+            "kl_mean": 0.0023881,
+            "kl_max": 0.138711,
+            "ref_ppl": 3.2732,
+            "cand_ppl": 3.2704,
+            "rel_ppl_delta_pct": -0.0836,
+            "top1_agree_rate": 0.99035,
+            "top1_mismatches": 6,
+            "large_margin_mismatches": 0,
+            "max_disagree_margin": 0.26963
+          }
+        }
+      },
+      "tier3_token_force": {
+        "passed": true,
+        "verdict": {
+          "passed": true,
+          "rate": {
+            "name": "rate",
+            "passed": true,
+            "observed": -0.004214075238071028,
+            "threshold": 0.005,
+            "detail": "rate 1.215% vs ref 0.694% (diff +0.52pp, one-sided 95% lower bound -0.42pp, z=0.04) vs tolerance 0.50pp"
+          },
+          "events": {
+            "name": "events",
+            "passed": true,
+            "observed": 0.0,
+            "threshold": 2.995732273553991,
+            "detail": "0 large-margin events vs ref 0 (allowance 3.00 = 95% Poisson upper limit of the ref count at the candidate's exposure)"
+          }
+        },
+        "reference": {
+          "positions": 576,
+          "mismatches": 4,
+          "mismatch_rate": 0.006944444444444444,
+          "delta": 0.25,
+          "near_ties": 4,
+          "gray": 0,
+          "large_events": 0,
+          "max_margin": 0.09039115905761719
+        },
+        "candidate": {
+          "positions": 576,
+          "mismatches": 7,
+          "mismatch_rate": 0.012152777777777778,
+          "delta": 0.25,
+          "near_ties": 6,
+          "gray": 1,
+          "large_events": 0,
+          "max_margin": 0.38912010192871094
+        },
+        "candidate_mismatches_sample": [
+          {
+            "sample": 0,
+            "position": 117,
+            "committed": 25,
+            "argmax": 150207,
+            "margin": 0.1330242156982422
+          },
+          {
+            "sample": 0,
+            "position": 140,
+            "committed": 150230,
+            "argmax": 198528,
+            "margin": 0.013696670532226562
+          },
+          {
+            "sample": 1,
+            "position": 31,
+            "committed": 151217,
+            "argmax": 170289,
+            "margin": 0.008991241455078125
+          },
+          {
+            "sample": 1,
+            "position": 60,
+            "committed": 196977,
+            "argmax": 30,
+            "margin": 0.05040168762207031
+          },
+          {
+            "sample": 2,
+            "position": 52,
+            "committed": 145054,
+            "argmax": 16,
+            "margin": 0.09039115905761719
+          },
+          {
+            "sample": 2,
+            "position": 125,
+            "committed": 149888,
+            "argmax": 155058,
+            "margin": 0.38912010192871094
+          },
+          {
+            "sample": 2,
+            "position": 176,
+            "committed": 198957,
+            "argmax": 198531,
+            "margin": 0.0066318511962890625
+          }
+        ],
+        "prompts": [
+          {
+            "prompt": "short_code",
+            "cand_tokens": 192,
+            "exact_prefix_match": 117,
+            "decode_tps": 142.7,
+            "accept_len": 5.65
+          },
+          {
+            "prompt": "math_reasoning",
+            "cand_tokens": 192,
+            "exact_prefix_match": 60,
+            "decode_tps": 122.5,
+            "accept_len": 4.47
+          },
+          {
+            "prompt": "chat_prose",
+            "cand_tokens": 192,
+            "exact_prefix_match": 117,
+            "decode_tps": 91.6,
+            "accept_len": 3.56
+          }
+        ]
+      }
+    }
+  },
+  "tier1": {
+    "passed": true,
+    "seconds": 1.29,
+    "kinds": {
+      "mask": true,
+      "sconv": true,
+      "layer": true,
+      "attn": true,
+      "kv": true,
+      "vattn": true,
+      "moe": true,
+      "res": true,
+      "ctrl": true,
+      "model": true,
+      "wide": true,
+      "chunk": true
+    },
+    "tree_selftest": true,
+    "enabled_kinds": [
+      "attn",
+      "ctrl",
+      "layer",
+      "model",
+      "moe",
+      "res",
+      "sconv"
+    ],
+    "turbo_48visit_bit_exact": {
+      "M=1": {
+        "bit_eq": true,
+        "max_abs": 0.0
+      },
+      "M=4": {
+        "bit_eq": true,
+        "max_abs": 0.0
+      },
+      "M=8": {
+        "bit_eq": true,
+        "max_abs": 0.0
+      },
+      "TREE": {
+        "bit_eq": true,
+        "max_abs": 0.0
+      }
+    }
+  },
+  "tier3b_sampled_tree_nll": {
+    "passed": true,
+    "n_rollouts": 12,
+    "chain_mean_nll": 0.4298,
+    "tree_mean_nll": 0.4343,
+    "delta_nll": 0.0045,
+    "se_delta": 0.0823,
+    "z_stat": 0.054,
+    "chain_nlls": [
+      0.6094,
+      0.9126,
+      0.2895,
+      0.6307,
+      0.2259,
+      0.1658,
+      0.3701,
+      0.185,
+      0.4345,
+      0.5561,
+      0.2624,
+      0.5157
+    ],
+    "tree_nlls": [
+      0.6995,
+      0.6327,
+      0.3514,
+      0.5045,
+      0.7737,
+      0.1643,
+      0.347,
+      0.2094,
+      0.2114,
+      0.2206,
+      0.7913,
+      0.3058
+    ]
+  },
+  "elapsed_seconds": 282.9
+}

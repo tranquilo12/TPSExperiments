@@ -1,0 +1,330 @@
+{
+  "health": {
+    "status": "ok",
+    "model": "Inkling-2-Mini",
+    "mode": "dflash",
+    "target": "thinkingmachines/Inkling-2-Mini",
+    "drafter": "incoai/Inkling-2-Mini-DFlash2",
+    "max_draft": "7",
+    "lookup_drafts": false,
+    "tree": {
+      "setting": "auto",
+      "nodes": 0
+    },
+    "confidence_threshold": 0.0,
+    "race_arm_confidence": true,
+    "race_stock": "mlx-vlm 0.8.1",
+    "small_m": false,
+    "sdpa_split": true,
+    "multirow_attn": true,
+    "drafter_window": null,
+    "cpu_split": {
+      "min_rows": 2048,
+      "fracs": {
+        "2048": 0.1
+      },
+      "speedup": {
+        "2048": 1.051
+      }
+    },
+    "cpu_split_suspended": null,
+    "warmup": true,
+    "context_window": 65536,
+    "kv_bits": 0,
+    "target_bits": 0,
+    "target_bits_supported": true,
+    "warnings": [],
+    "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": null,
+      "sheds": 0,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+    },
+    "max_output_tokens": 32768,
+    "supports_reasoning_effort": true,
+    "thinking_default": "on",
+    "reasoning_effort": "high"
+  },
+  "machine": {
+    "chip": {
+      "name": "Apple M3 Max",
+      "generation": "M3",
+      "family": "M3 Max",
+      "gpu_cores": 40,
+      "bandwidth_gb_s": 410.0,
+      "bandwidth_source": "table-binned"
+    },
+    "bandwidth": {
+      "gb_s": 297.4,
+      "measured_at": 1795595712.409483,
+      "method": "fp16 matvec, 512 MB weights, median of 10",
+      "source": "measured",
+      "reference_gb_s": 273.0
+    },
+    "memory": {
+      "total_bytes": 137438953472,
+      "pressure": "normal",
+      "pressure_level": 1,
+      "free_percent": 61,
+      "swap_used_bytes": 12562726912,
+      "swap_total_bytes": 12884901888,
+      "wired_limit_mb": null,
+      "allocator": {
+        "available": true,
+        "active_bytes": 20524805376,
+        "peak_bytes": 24793177628,
+        "cache_bytes": 0
+      }
+    },
+    "model": {
+      "target": "thinkingmachines/Inkling-2-Mini",
+      "drafter": "incoai/Inkling-2-Mini-DFlash2",
+      "mode": "dflash",
+      "target_weights": {
+        "total_bytes": 19525880832,
+        "active_bytes": 3908492160,
+        "expert_bytes": 15670474752,
+        "embed_bytes": 926318592,
+        "is_moe": true,
+        "n_experts": 128,
+        "experts_per_tok": 8,
+        "active_is_estimate": false
+      },
+      "drafter_weights": {
+        "total_bytes": 446480896,
+        "active_bytes": 446480896,
+        "expert_bytes": 0,
+        "embed_bytes": 0,
+        "is_moe": false,
+        "n_experts": null,
+        "experts_per_tok": null,
+        "active_is_estimate": false,
+        "may_include_bound_target_tensors": true
+      },
+      "kv_bytes_per_token": 32768,
+      "context_window": 65536
+    },
+    "roofline": {
+      "at_zero": {
+        "context": 0,
+        "bytes_per_token": 3908492160,
+        "ceiling_tps": 76.09072445983875
+      },
+      "at_last_request": {
+        "context": 0,
+        "bytes_per_token": 3908492160,
+        "ceiling_tps": 76.09072445983875
+      },
+      "at_context_window": {
+        "context": 65536,
+        "bytes_per_token": 6055975808,
+        "ceiling_tps": 49.10851849955078
+      }
+    },
+    "baseline": null,
+    "verdict": null,
+    "guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": null,
+      "sheds": 0,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+    }
+  },
+  "short_code_greedy": {
+    "wall_s": 2.033,
+    "usage": {
+      "prompt_tokens": 110,
+      "completion_tokens": 192,
+      "total_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {},
+    "finish_reason": "length",
+    "content_preview": "The user wants a clean, well-typed Python implementation of an LRU cache with TTL expiration. Requirements:\n- `LRUTTLCache` class\n- `get(key)`, `put(key, value,"
+  },
+  "short_code_sampled_t1": {
+    "wall_s": 2.083,
+    "usage": {
+      "prompt_tokens": 110,
+      "completion_tokens": 192,
+      "total_tokens": 302,
+      "prompt_tokens_details": {
+        "cached_tokens": 109
+      }
+    },
+    "timings": {},
+    "finish_reason": "length",
+    "content_preview": "The user wants a clean, well-typed Python implementation of an LRU cache with TTL expiration, supporting:\n- `get(key)`\n- `put(key, value, ttl_sec)`\n- `delete(ke"
+  },
+  "math_greedy": {
+    "wall_s": 1.984,
+    "usage": {
+      "prompt_tokens": 59,
+      "completion_tokens": 192,
+      "total_tokens": 251,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {},
+    "finish_reason": "length",
+    "content_preview": "We need solve. Need provide clear algebra, verify. Need be careful. Let n positive integer, expression perfect square presumably nonnegative integer square. Let"
+  },
+  "prefix_turn1_cold": {
+    "wall_s": 23.088,
+    "usage": {
+      "prompt_tokens": 13758,
+      "completion_tokens": 192,
+      "total_tokens": 13950,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {},
+    "finish_reason": "length",
+    "content_preview": "We need answer question about services/worker_17.py. Need inspect code. In aggregate_worker_17: total_tok = sum(... if error_code is None), total_ms = sum(... i"
+  },
+  "prefix_turn2_cached": {
+    "wall_s": 4.942,
+    "usage": {
+      "prompt_tokens": 13763,
+      "completion_tokens": 192,
+      "total_tokens": 13955,
+      "prompt_tokens_details": {
+        "cached_tokens": 12288
+      }
+    },
+    "timings": {},
+    "finish_reason": "length",
+    "content_preview": "We need answer user asks: \"Question 2: Write a concise Python function `fleet_health_summary(results)` that takes the outputs of `aggregate_worker_00` through `"
+  },
+  "extra_endpoints": {
+    "/metrics": {
+      "model": "Inkling-2-Mini",
+      "mode": "dflash",
+      "requests": 5,
+      "prompt_tokens": 27800,
+      "completion_tokens": 960,
+      "mean_accept_len": 5.223,
+      "mean_tokens_per_sec": 28.2,
+      "mean_decode_tokens_per_sec": 100.7,
+      "prefix_cache": {
+        "enabled": true,
+        "mode": "checkpoint",
+        "cached_tokens": 13762,
+        "slots": [
+          {
+            "tokens": 13762,
+            "spilled": false,
+            "kind": "checkpoint",
+            "rungs": [
+              2048,
+              4096,
+              6144,
+              8192,
+              10240,
+              12288,
+              13703
+            ]
+          },
+          {
+            "tokens": 13757,
+            "spilled": false,
+            "kind": "checkpoint",
+            "rungs": [
+              2048,
+              4096,
+              6144,
+              8192,
+              10240,
+              12288
+            ]
+          }
+        ],
+        "hits": 2,
+        "partial_hits": 1,
+        "reused_tokens": 12397,
+        "l2": false
+      },
+      "auto_cap": null,
+      "rounds": {
+        "rounds": 185,
+        "committed_tokens": 963,
+        "mean_accept_len": 5.205,
+        "draft_acceptance": 0.6008,
+        "lookup_rounds": 0,
+        "position_acceptance": [
+          0.9243,
+          0.8,
+          0.7135,
+          0.5784,
+          0.4432,
+          0.3892,
+          0.3568
+        ],
+        "position_offered": [
+          185,
+          185,
+          185,
+          185,
+          185,
+          185,
+          185
+        ],
+        "accept_histogram": {
+          "1": 14,
+          "2": 23,
+          "3": 16,
+          "4": 25,
+          "5": 25,
+          "6": 10,
+          "7": 6,
+          "8": 66
+        }
+      },
+      "memory": {
+        "available": true,
+        "active_bytes": 27224909112,
+        "peak_bytes": 27871777456,
+        "cache_bytes": 1077005422
+      },
+      "system": {
+        "total_bytes": 137438953472,
+        "pressure": "normal",
+        "pressure_level": 1,
+        "free_percent": 45,
+        "swap_used_bytes": 12562726912,
+        "swap_total_bytes": 12884901888,
+        "wired_limit_mb": null
+      },
+      "verdict": {
+        "level": "info",
+        "headline": "No decode measured yet.",
+        "findings": [
+          "Speculative decoding (dflash) is delivering 1.38x the single-stream roofline \u2014 several tokens per weight read.",
+          "Decode slowed to 64% of its early rate within this generation \u2014 growing context cost or thermal throttling; pronounced on a short output points at thermals."
+        ],
+        "levers": [
+          "Content decides acceptance: code and math accept far more than open chat, so the same model runs much faster there."
+        ]
+      },
+      "memory_guard": {
+        "enabled": true,
+        "level": "normal",
+        "pending": null,
+        "last_shed": null,
+        "sheds": 0,
+        "rearm_s": 120.0,
+        "defer_s": 60.0
+      }
+    }
+  }
+}

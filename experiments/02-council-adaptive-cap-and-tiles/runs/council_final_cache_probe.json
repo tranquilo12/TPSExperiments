@@ -1,0 +1,150 @@
+{
+  "at": "2026-11-25T10:58:59.864054+00:00",
+  "rows": [
+    {
+      "prompt_tokens": 2161,
+      "cached_tokens": 0,
+      "prefill_seconds": 3.106,
+      "answer": "101",
+      "finish": "stop",
+      "response_sha256": "6d465be44667a9303b51c36b7b80a8c2d51f455fc933c4779267bf2222b17854"
+    },
+    {
+      "prompt_tokens": 2161,
+      "cached_tokens": 2048,
+      "prefill_seconds": 0.285,
+      "answer": "103",
+      "finish": "stop",
+      "response_sha256": "c79fd645208b6eced29338955f80c1a20c428586400b167edde8584cea4076b1"
+    },
+    {
+      "prompt_tokens": 2161,
+      "cached_tokens": 2160,
+      "prefill_seconds": 0.033,
+      "answer": "103",
+      "finish": "stop",
+      "response_sha256": "c79fd645208b6eced29338955f80c1a20c428586400b167edde8584cea4076b1"
+    }
+  ],
+  "passed": true,
+  "requests_before": 83,
+  "requests_after": 86,
+  "before": {
+    "status": "ok",
+    "model": "Inkling-2-Mini",
+    "mode": "dflash",
+    "target": "thinkingmachines/Inkling-2-Mini",
+    "drafter": "incoai/Inkling-2-Mini-DFlash2",
+    "max_draft": "7",
+    "lookup_drafts": false,
+    "tree": {
+      "setting": "auto",
+      "nodes": 0
+    },
+    "confidence_threshold": 0.0,
+    "race_arm_confidence": true,
+    "race_stock": "mlx-vlm 0.8.1",
+    "small_m": false,
+    "sdpa_split": true,
+    "multirow_attn": true,
+    "drafter_window": null,
+    "cpu_split": null,
+    "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+        "2048": 0.1
+      },
+      "speedup": {
+        "2048": 1.051
+      }
+    },
+    "warmup": true,
+    "context_window": 65536,
+    "kv_bits": 0,
+    "target_bits": 0,
+    "target_bits_supported": true,
+    "warnings": [],
+    "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+        "level": "critical",
+        "at": 1795596674.6355588,
+        "freed_bytes": 1444020804,
+        "allocator_before": 25003149632,
+        "allocator_after": 23559128828,
+        "action": "emptied",
+        "prefix_bytes_freed": 1852496904,
+        "slots_dropped": 2,
+        "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+    },
+    "max_output_tokens": 32768,
+    "supports_reasoning_effort": true,
+    "thinking_default": "on",
+    "reasoning_effort": "high"
+  },
+  "after": {
+    "status": "ok",
+    "model": "Inkling-2-Mini",
+    "mode": "dflash",
+    "target": "thinkingmachines/Inkling-2-Mini",
+    "drafter": "incoai/Inkling-2-Mini-DFlash2",
+    "max_draft": "7",
+    "lookup_drafts": false,
+    "tree": {
+      "setting": "auto",
+      "nodes": 0
+    },
+    "confidence_threshold": 0.0,
+    "race_arm_confidence": true,
+    "race_stock": "mlx-vlm 0.8.1",
+    "small_m": false,
+    "sdpa_split": true,
+    "multirow_attn": true,
+    "drafter_window": null,
+    "cpu_split": null,
+    "cpu_split_suspended": {
+      "min_rows": 2048,
+      "fracs": {
+        "2048": 0.1
+      },
+      "speedup": {
+        "2048": 1.051
+      }
+    },
+    "warmup": true,
+    "context_window": 65536,
+    "kv_bits": 0,
+    "target_bits": 0,
+    "target_bits_supported": true,
+    "warnings": [],
+    "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": {
+        "level": "critical",
+        "at": 1795596674.6355588,
+        "freed_bytes": 1444020804,
+        "allocator_before": 25003149632,
+        "allocator_after": 23559128828,
+        "action": "emptied",
+        "prefix_bytes_freed": 1852496904,
+        "slots_dropped": 2,
+        "rungs_dropped": 4
+      },
+      "sheds": 2,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+    },
+    "max_output_tokens": 32768,
+    "supports_reasoning_effort": true,
+    "thinking_default": "on",
+    "reasoning_effort": "high"
+  }
+}

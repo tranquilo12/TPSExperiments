@@ -1,0 +1,268 @@
+{
+  "arm": "lagged",
+  "grade_image": "python@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e",
+  "reasoning_effort": "low",
+  "score": 22,
+  "regressions": [],
+  "improvements": [
+    "code_03_rle_nested_decode"
+  ],
+  "rows": [
+    {
+      "id": "code_01_merge_intervals",
+      "category": "coding",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "```python\ndef merge_weighted_intervals(intervals):\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = []\n    cur_start, cur_end, cur_weight = intervals[0]\n    for start, end, weight in intervals[1:]:\n        if start <= cur_end:\n            cur_end = max(cur_end, end)\n            cur_weight += weight\n        else:\n            merged.append((cur_start, cur_end, cur_weight))\n            cur_start, cur_end, cur_weight = start, end, weight\n    merged.append((cur_start, cur_end, cur_weight))\n    return merged\n```",
+      "finish": "stop",
+      "tokens": 298,
+      "prompt_sha256": "ef00cca9ad9479ce69b85902af7eca991e426827814e3e5883ec5591a995a930"
+    },
+    {
+      "id": "code_02_toposort_lex",
+      "category": "coding",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "```python\nimport heapq\n\ndef lex_toposort(nodes, edges):\n    indegree = {n: 0 for n in nodes}\n    adj = {n: [] for n in nodes}\n\n    for u, v in edges:\n        if u in indegree and v in indegree:\n            adj[u].append(v)\n            indegree[v] += 1\n\n    heap = [n for n, d in indegree.items() if d == 0]\n    heapq.heapify(heap)\n\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(order) != len(nodes):\n        raise ValueError(\"cycle detected\")\n\n    return order\n```",
+      "finish": "stop",
+      "tokens": 421,
+      "prompt_sha256": "240f1e635c04353e8e042bbfbf41218e28395b71c6846d85ff4f25f3f8664e17"
+    },
+    {
+      "id": "code_03_rle_nested_decode",
+      "category": "coding",
+      "passed": true,
+      "control_passed": false,
+      "detail": "ok",
+      "answer": "```python\ndef decode_expr(s: str) -> str:\n    def parse(i):\n        parts = []\n        while i < len(s):\n            ch = s[i]\n            if ch.isdigit():\n                j = i\n                while j < len(s) and s[j].isdigit():\n                    j += 1\n                n = int(s[i:j])\n                inner, i = parse(j + 1)\n                i += 1\n                parts.append(inner * n)\n            elif ch == ']':\n                return ''.join(parts), i\n            else:\n                parts.append(ch)\n                i += 1\n        return ''.join(parts), i\n    return parse(0)[0]\n```",
+      "finish": "stop",
+      "tokens": 684,
+      "prompt_sha256": "193268a72c5f55de3f44758949c0b787fd97c7c2f93525e2d72ed555fac4957c"
+    },
+    {
+      "id": "code_04_sliding_window_max",
+      "category": "coding",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "```python\nfrom collections import deque\n\ndef sliding_max(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0 or k > len(nums):\n        return []\n    dq = deque()\n    res = []\n    for i, x in enumerate(nums):\n        while dq and nums[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if dq[0] <= i - k:\n            dq.popleft()\n        if i >= k - 1:\n            res.append(nums[dq[0]])\n    return res\n```",
+      "finish": "stop",
+      "tokens": 456,
+      "prompt_sha256": "565dc7304c636905085534458ce41bbab30610273b63b3ef4de91e41d42d6941"
+    },
+    {
+      "id": "code_05_eval_rpn_strict",
+      "category": "coding",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "```python\nimport re\n\ndef eval_rpn(tokens: list[str]) -> int:\n    stack = []\n    for tok in tokens:\n        if tok in ('+', '-', '*', '/'):\n            if len(stack) < 2:\n                raise ValueError('malformed expression')\n            b = stack.pop()\n            a = stack.pop()\n            if tok == '+':\n                stack.append(a + b)\n            elif tok == '-':\n                stack.append(a - b)\n            elif tok == '*':\n                stack.append(a * b)\n            else:\n                if b == 0:\n                    raise ValueError('division by zero')\n                q = abs(a) // abs(b)\n                if (a < 0) != (b < 0):\n                    q = -q\n                stack.append(q)\n        else:\n            if not re.fullmatch(r'[+-]?[0-9]+', tok):\n                raise ValueError('malformed expression')\n            stack.append(int(tok, 10))\n    if len(stack) != 1:\n        raise ValueError('malformed expression')\n    return stack[0]\n```",
+      "finish": "stop",
+      "tokens": 1231,
+      "prompt_sha256": "5d74b3bea8016c435acc2b69d6272d2796bcdfa0454645eb04a8c24933fef1af"
+    },
+    {
+      "id": "code_06_lru_cache",
+      "category": "coding",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if self.capacity == 0:\n            return\n        if key in self.cache:\n            self.cache[key] = value\n            self.cache.move_to_end(key)\n            return\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```",
+      "finish": "stop",
+      "tokens": 345,
+      "prompt_sha256": "d1fdadc72c2a4dc6ee73074398d2c75336d831c87dc87f8ac7f873d523357774"
+    },
+    {
+      "id": "code_07_fix_bug_semver",
+      "category": "coding",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "```python\nimport re\n\ndef sort_semver(versions: list[str]) -> list[str]:\n    pattern = re.compile(r'^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$')\n\n    def key(version: str):\n        match = pattern.match(version)\n        if not match:\n            raise ValueError(f'Invalid semantic version: {version}')\n        major, minor, patch = map(int, match.group(1, 2, 3))\n        prerelease = match.group(4)\n        if prerelease is None:\n            return (major, minor, patch, 1, ())\n        identifiers = []\n        for ident in prerelease.split('.'):\n            if ident.isdigit():\n                identifiers.append((0, int(ident)))\n            else:\n                identifiers.append((1, ident))\n        return (major, minor, patch, 0, tuple(identifiers))\n\n    return sorted(versions, key=key)\n```",
+      "finish": "stop",
+      "tokens": 1653,
+      "prompt_sha256": "2b6b5a8fdef84320d450ba5dedcb797439b7adcdc4fcf96996ac49fd8a5f4975"
+    },
+    {
+      "id": "code_08_speculative_accept",
+      "category": "coding",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "```python\ndef simulate_greedy_verify(draft_tokens: list[int], target_argmax: list[int]) -> list[int]:\n    committed = []\n    for i, token in enumerate(draft_tokens):\n        if token == target_argmax[i]:\n            committed.append(token)\n        else:\n            committed.append(target_argmax[i])\n            return committed\n    committed.append(target_argmax[len(draft_tokens)])\n    return committed\n```",
+      "finish": "stop",
+      "tokens": 481,
+      "prompt_sha256": "29d843afbf7807790967421e8c8bb16018f30d31b2ae4283858ff62667cde1a5"
+    },
+    {
+      "id": "math_01_diophantine",
+      "category": "math",
+      "passed": true,
+      "control_passed": true,
+      "detail": "got='15' expected='15'",
+      "answer": "\\(1/a+1/b=1/12\\) implies \\(12(a+b)=ab\\), so \\((a-12)(b-12)=144\\).\n\nThe positive factor pairs of 144 give \\(\\tau(144)=(4+1)(2+1)=15\\) ordered pairs. Negative factor pairs do not yield positive \\(a,b\\).\n\nFINAL_ANSWER: 15",
+      "finish": "stop",
+      "tokens": 680,
+      "prompt_sha256": "fec1464d238bf73355274994c80ad55e9eea96da4bb8446c2964abc267e5ce43"
+    },
+    {
+      "id": "math_02_modular",
+      "category": "math",
+      "passed": true,
+      "control_passed": true,
+      "detail": "got='49' expected='49'",
+      "answer": "Since \\(7^4 = 2401 \\equiv 1 \\pmod{100}\\), and \\(2026 \\equiv 2 \\pmod 4\\),\n\n\\[\n7^{2026} \\equiv 7^2 \\equiv 49 \\pmod{100}.\n\\]\n\nFINAL_ANSWER: 49",
+      "finish": "stop",
+      "tokens": 287,
+      "prompt_sha256": "124dee9420f3ddb52b1d242cddd7d5a5dbf5fd0c30a072c8160561289de40f07"
+    },
+    {
+      "id": "math_03_combinatorics",
+      "category": "math",
+      "passed": true,
+      "control_passed": true,
+      "detail": "got='12' expected='12'",
+      "answer": "Arrange the non-A letters B, N, N: \\(3!/2! = 3\\) ways.  \nThese create 4 gaps (including ends), and we place the 3 identical A\u2019s in 3 different gaps: \\(\\binom{4}{3}=4\\) ways.\n\nTotal: \\(3 \\times 4 = 12\\).\n\nFINAL_ANSWER: 12",
+      "finish": "stop",
+      "tokens": 444,
+      "prompt_sha256": "c923f34a638ee89d562563ae039aff740887a9ef9b90d7d229599c53885d9ef2"
+    },
+    {
+      "id": "math_04_roofline_calc",
+      "category": "math",
+      "passed": true,
+      "control_passed": true,
+      "detail": "got='120' expected='120'",
+      "answer": "Throughput = 4.8 tokens / 0.040 s = 120 tokens/s.\n\nFINAL_ANSWER: 120",
+      "finish": "stop",
+      "tokens": 773,
+      "prompt_sha256": "17490f7512a5091b9c04ac1ef73769a6bcb4a2afdc7bd52b8a1438f3dfcebaa3"
+    },
+    {
+      "id": "math_05_probability",
+      "category": "math",
+      "passed": true,
+      "control_passed": true,
+      "detail": "got='3/2' expected='3/2'",
+      "answer": "Before the first 6, the only allowed even rolls are 2 and 4, with probability \\(2/6=1/3\\) each roll. The probability of exactly \\(k\\) such rolls followed by a 6 is \\((1/3)^k(1/6)\\).\n\nConditioning on this event gives a geometric distribution with mean \\(k=1/2\\). Including the final 6, the expected number of rolls is\n\n\\[\n\\frac12+1=\\frac32.\n\\]\n\nFINAL_ANSWER: 3/2",
+      "finish": "stop",
+      "tokens": 822,
+      "prompt_sha256": "d3eea089b328764848552ecae2a38e864b782246c486f15cd9dc5b457e286254"
+    },
+    {
+      "id": "math_06_recurrence",
+      "category": "math",
+      "passed": true,
+      "control_passed": true,
+      "detail": "got='1024' expected='1024'",
+      "answer": "The recurrence has characteristic equation \\(r^2-3r+2=0\\), so \\(r=1,2\\). With \\(a_0=1\\) and \\(a_1=2\\), we get \\(a_n=2^n\\). Thus \\(a_{10}=2^{10}=1024\\).\n\nFINAL_ANSWER: 1024",
+      "finish": "stop",
+      "tokens": 278,
+      "prompt_sha256": "02b18c29f5be15f732096361955f106022c2e91f4479c41911c4611651df9eba"
+    },
+    {
+      "id": "struct_01_tool_call_json",
+      "category": "structured",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "{\"calls\":[{\"name\":\"read_file\",\"arguments\":{\"path\":\"/app/kernel.py\",\"start_line\":10,\"end_line\":80}},{\"name\":\"run_pytest\",\"arguments\":{\"target\":\"tests/test_k.py\",\"keyword\":\"parity\"}}]}",
+      "finish": "stop",
+      "tokens": 206,
+      "prompt_sha256": "491db0e29ca1a5b56de8da52115e6712cc63895cd6e24e5a5dc12893ee98a233"
+    },
+    {
+      "id": "struct_02_schema_constraints",
+      "category": "structured",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "{\"model\":\"Inkling-2-Mini\",\"target_tps\":120,\"gates\":[\"accuracy\",\"latency\",\"safety\"],\"lossless\":true}",
+      "finish": "stop",
+      "tokens": 159,
+      "prompt_sha256": "02f4e56938b4cdfed21228734b65869577413a2846f74a61578997c669555aa1"
+    },
+    {
+      "id": "struct_03_patch_plan_json",
+      "category": "structured",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "{\"ranked\":[\"moe_qmv\",\"attn_proj\",\"head_f32\"],\"total_ms\":32.4}",
+      "finish": "stop",
+      "tokens": 163,
+      "prompt_sha256": "02a4ab41bdcb8ebd8b861c80b2990e038e60887f396f0be70fab1cea362f8172"
+    },
+    {
+      "id": "struct_04_constraint_list",
+      "category": "structured",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "[{\"code\":200,\"is_error\":false},{\"code\":201,\"is_error\":false},{\"code\":400,\"is_error\":true},{\"code\":404,\"is_error\":true},{\"code\":503,\"is_error\":true}]",
+      "finish": "stop",
+      "tokens": 169,
+      "prompt_sha256": "4b36db6d1da344bfc9dace57ed8e66e696537b8efe29f778088472e1ef70fa30"
+    },
+    {
+      "id": "long_01_early_needle_past_swa",
+      "category": "long_context",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "QUARTZ-7419-DELTA",
+      "finish": "stop",
+      "tokens": 312,
+      "prompt_sha256": "242941d02f8555e51e79bcbdcb879f9bd825d137fc86f1ddfbaa8ab5e6e77fcd"
+    },
+    {
+      "id": "long_02_multi_needle_synthesis",
+      "category": "long_context",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "max_draft_override=6, target_quant_bits=8, prefix_rung_step=2048",
+      "finish": "stop",
+      "tokens": 172,
+      "prompt_sha256": "c5f6421cf85fa9711b37c8109a70d278568ab3c584c465cfe55760cf9cb2a627"
+    },
+    {
+      "id": "long_03_cross_code_lookup",
+      "category": "long_context",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "- `aggregate_worker_03` default `max_error_rate`: `0.05`\n- `BatchMetric_09.accept_ratio()`: `self.accepted_tokens / max(1, self.verify_passes)`",
+      "finish": "stop",
+      "tokens": 184,
+      "prompt_sha256": "e29e4636bad8d6b3ac97012ba74f3af323d0789c9fb9d2700644cc5fdfac47b5"
+    },
+    {
+      "id": "long_04_early_late_arithmetic",
+      "category": "long_context",
+      "passed": true,
+      "control_passed": true,
+      "detail": "ok",
+      "answer": "FINAL_ANSWER: 17600",
+      "finish": "stop",
+      "tokens": 180,
+      "prompt_sha256": "1311de639f04c1f766b3697251db02b4c809901d5573bb6661a4d2f24c537c2d"
+    }
+  ],
+  "public_arc": [
+    {
+      "task": "arc-00576224-0",
+      "correct": true,
+      "answer": "[[3,2,3,2,3,2],[7,8,7,8,7,8],[2,3,2,3,2,3],[8,7,8,7,8,7],[3,2,3,2,3,2],[7,8,7,8,7,8]]",
+      "finish": "stop"
+    },
+    {
+      "task": "arc-009d5c81-0",
+      "correct": true,
+      "answer": "[[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,7,7,7,7,7,7,7,7,7],[0,0,0,0,0,7,0,0,0,7,0,7,0,7],[0,0,0,0,0,7,0,7,0,7,0,0,0,7],[0,0,0,0,0,7,7,7,7,7,7,7,7,7],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0]]",
+      "finish": "stop"
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .kpi-unit {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 3px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .card-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    align-items: center;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--secondary);
+    padding: 3px;
+    border-radius: var(--radius);
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: calc(var(--radius) - 2px);
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .grid-line {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+  }
+  .axis-text {
+    fill: var(--muted-foreground);
+    font-size: 10px;
+    font-family: var(--font-mono);
+  }
+  .label-text {
+    fill: var(--foreground);
+    font-size: 11px;
+    font-family: var(--font-sans);
+  }
+  .val-text {
+    fill: var(--foreground);
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .note {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 8px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="stack">
+
+  <!-- KPI strip -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Silent DVFS Drop (Run 1)</div>
+      <div class="kpi-val" style="color:var(--warning)">1354 → 615 <span class="kpi-unit">MHz</span></div>
+      <div class="kpi-sub">-55% clock while thermalState="nominal"</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Matched Full-Clock A/B</div>
+      <div class="kpi-val" style="color:var(--chart-1)">48.6 vs 46.4 <span class="kpi-unit">t/s</span></div>
+      <div class="kpi-sub">2-rep c=2 (+4.9% agg, 2.18× lower TTFT vs S2)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Warm Prefix Cache (S5)</div>
+      <div class="kpi-val" style="color:var(--success)">17.9s → 0.53s</div>
+      <div class="kpi-sub">33.5× TTFT speedup · 99.1% token reuse</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Peak GPU Efficiency</div>
+      <div class="kpi-val" style="color:var(--chart-3)">4.36 <span class="kpi-unit">tok/J</span></div>
+      <div class="kpi-sub">S5 warm prefix vs 1.16–1.18 tok/J cold</div>
+    </div>
+  </div>
+
+  <!-- Panel 1: Thermal DVFS trajectory -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">GPU Frequency &amp; Power Trajectory Across All 24 Measured Windows</div>
+        <div class="card-sub">Silent DVFS dip before fans ramped (S1→S4), recovery in S6, and full clocks in interleaved A/B</div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:var(--chart-1)"></span>GPU Freq (MHz)</span>
+        <span class="legend-item"><span class="dot" style="background:var(--chart-2)"></span>GPU Power (W)</span>
+      </div>
+    </div>
+    <svg id="trajChart" viewBox="0 0 680 190" style="height:190px"></svg>
+  </div>
+
+  <!-- Panel 2: Interactive Scenario Comparison -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Scenario Comparison (Apple M3 Max 128 GB · Inkling-2-Mini DFlash)</div>
+        <div class="card-sub" id="compSub">Aggregate output throughput (tok/s) across all measured scenarios</div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="tps">Throughput</button>
+        <button class="tab" data-mode="ttft">TTFT p50/p95</button>
+        <button class="tab" data-mode="tpot">TPOT p50/p95</button>
+        <button class="tab" data-mode="tpj">Tokens/Joule</button>
+      </div>
+    </div>
+    <svg id="compChart" viewBox="0 0 680 225" style="height:225px"></svg>
+  </div>
+
+  <!-- Panel 3: Distribution whisker plots (TTFT + TPOT) -->
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Client TTFT Distribution (ms)</div>
+          <div class="card-sub">min — p50 (dot) — p95 — p99</div>
+        </div>
+      </div>
+      <svg id="ttftDist" viewBox="0 0 320 185" style="height:185px"></svg>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Client TPOT Distribution (ms/tok)</div>
+          <div class="card-sub">min — p50 (dot) — p95 — p99</div>
+        </div>
+      </div>
+      <svg id="tpotDist" viewBox="0 0 320 185" style="height:185px"></svg>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const TRAJ = [
+  {lbl:"S1.1", g:"S1", freq:1354, w:40.3},
+  {lbl:"S1.2", g:"S1", freq:1300, w:37.6},
+  {lbl:"S1.3", g:"S1", freq:1255, w:35.2},
+  {lbl:"S2.1", g:"S2", freq:1176, w:31.6},
+  {lbl:"S2.2", g:"S2", freq:1168, w:30.6},
+  {lbl:"S2.3", g:"S2", freq:1092, w:27.1},
+  {lbl:"S3.1", g:"S3", freq:832,  w:20.6},
+  {lbl:"S3.2", g:"S3", freq:718,  w:16.4},
+  {lbl:"S3.3", g:"S3", freq:615,  w:13.2},
+  {lbl:"S4.1", g:"S4", freq:645,  w:14.2},
+  {lbl:"S4.2", g:"S4", freq:773,  w:18.1},
+  {lbl:"S4.3", g:"S4", freq:821,  w:19.8},
+  {lbl:"S5.1", g:"S5", freq:739,  w:16.2},
+  {lbl:"S5.2", g:"S5", freq:699,  w:15.2},
+  {lbl:"S5.3", g:"S5", freq:742,  w:16.5},
+  {lbl:"S6.1", g:"S6", freq:836,  w:20.5},
+  {lbl:"S6.2", g:"S6", freq:871,  w:21.6},
+  {lbl:"S6.3", g:"S6", freq:929,  w:21.7},
+  {lbl:"A1",   g:"AB", freq:1347, w:38.8},
+  {lbl:"B1",   g:"AB", freq:1267, w:40.6},
+  {lbl:"A2",   g:"AB", freq:1357, w:39.9},
+  {lbl:"B2",   g:"AB", freq:1277, w:42.2},
+  {lbl:"A3",   g:"AB", freq:1368, w:41.5},
+  {lbl:"B3",   g:"AB", freq:1243, w:40.8},
+];
+
+const SCENARIOS = [
+  {name:"1 rep c=1 (AB full clk)",   tps:46.36, ttft:[710,1722,2687,2752], tpot:[10.4,11.29,12.28,12.36], tpj:1.16, color:"var(--chart-1)"},
+  {name:"2 rep c=2 (AB full clk)",   tps:48.61, ttft:[1380,2477,3899,3904],tpot:[17.2,24.99,30.33,31.01], tpj:1.18, color:"var(--chart-2)"},
+  {name:"1 rep c=2 (queued)",        tps:42.60, ttft:[790,5399,6166,6259], tpot:[10.4,11.72,15.25,16.05], tpj:1.43, color:"var(--chart-4)"},
+  {name:"2 rep c=2 (S3 DVFS dip)",   tps:31.95, ttft:[1441,3652,6379,6448],tpot:[18.8,37.38,52.03,54.82], tpj:1.95, color:"var(--warning)"},
+  {name:"2 rep c=4 (saturated)",     tps:33.13, ttft:[1650,10451,17920,18419],tpot:[19.1,36.82,51.51,55.19],tpj:1.94,color:"var(--destructive)"},
+  {name:"2 rep Poisson 0.6/s",       tps:39.72, ttft:[1200,6271,15594,18415],tpot:[14.8,29.47,40.57,40.62],tpj:1.87, color:"var(--chart-5)"},
+  {name:"2 rep c=2 (warm prefix)",   tps:69.48, ttft:[348,535,649,653],    tpot:[22.8,24.76,29.24,30.63], tpj:4.36, color:"var(--success)"},
+];
+
+function el(tag, attrs={}, text=null) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+  if (text !== null) n.textContent = text;
+  return n;
+}
+
+// 1. Render Trajectory Chart
+(function renderTraj() {
+  const svg = document.getElementById("trajChart");
+  const L=44, R=636, T=24, B=164, W=R-L, H=B-T;
+  const maxF = 1700, maxW = 55;
+  const x = i => L + (i / (TRAJ.length - 1)) * W;
+  const yF = f => B - (f / maxF) * H;
+  const yW = w => B - (w / maxW) * H;
+
+  // Shaded DVFS valley S3..S4.1
+  svg.appendChild(el("rect", {
+    x: x(6) - 6, y: T, width: (x(10) - x(6)) + 12, height: H,
+    fill: "var(--warning)", opacity: 0.10, rx: 4
+  }));
+  svg.appendChild(el("text", {
+    x: (x(6)+x(10))/2, y: T + 13, "text-anchor":"middle",
+    class:"axis-text", fill:"var(--warning)"
+  }, "DVFS dip (615 MHz)"));
+
+  // Shaded Interleaved AB zone
+  svg.appendChild(el("rect", {
+    x: x(18) - 6, y: T, width: (x(23) - x(18)) + 12, height: H,
+    fill: "var(--success)", opacity: 0.08, rx: 4
+  }));
+  svg.appendChild(el("text", {
+    x: (x(18)+x(23))/2, y: T + 13, "text-anchor":"middle",
+    class:"axis-text", fill:"var(--success)"
+  }, "Fans up (A/B)"));
+
+  // Horizontal grid + left/right axes
+  [0, 500, 1000, 1500].forEach(f => {
+    const yy = yF(f);
+    svg.appendChild(el("line", {x1:L, y1:yy, x2:R, y2:yy, class:"grid-line"}));
+    svg.appendChild(el("text", {x:L-6, y:yy+3, "text-anchor":"end", class:"axis-text"}, f + ""));
+  });
+  [0, 25, 50].forEach(w => {
+    const yy = yW(w);
+    svg.appendChild(el("text", {x:R+6, y:yy+3, "text-anchor":"start", class:"axis-text"}, w + "W"));
+  });
+  svg.appendChild(el("text", {x:L-6, y:11, "text-anchor":"end", class:"axis-text"}, "MHz"));
+  svg.appendChild(el("text", {x:R+6, y:11, "text-anchor":"start", class:"axis-text"}, "GPU"));
+
+  // Lines
+  const ptsF = TRAJ.map((d,i) => `${x(i).toFixed(1)},${yF(d.freq).toFixed(1)}`).join(" ");
+  const ptsW = TRAJ.map((d,i) => `${x(i).toFixed(1)},${yW(d.w).toFixed(1)}`).join(" ");
+  svg.appendChild(el("polyline", {points:ptsF, fill:"none", stroke:"var(--chart-1)", "stroke-width":2.2, "stroke-linejoin":"round"}));
+  svg.appendChild(el("polyline", {points:ptsW, fill:"none", stroke:"var(--chart-2)", "stroke-width":1.8, "stroke-dasharray":"4 3", "stroke-linejoin":"round"}));
+
+  // Dots & group ticks
+  const groupStarts = [
+    {i:1, lbl:"S1 (c=1)"}, {i:4, lbl:"S2 (c=2)"}, {i:7, lbl:"S3 (2×c=2)"},
+    {i:10, lbl:"S4 (c=4)"}, {i:13, lbl:"S5 (warm)"}, {i:16, lbl:"S6 (Pois)"},
+    {i:20.5, lbl:"AB (matched)"}
+  ];
+  TRAJ.forEach((d,i) => {
+    svg.appendChild(el("circle", {cx:x(i), cy:yF(d.freq), r:2.8, fill:"var(--chart-1)"}));
+    svg.appendChild(el("circle", {cx:x(i), cy:yW(d.w), r:2.3, fill:"var(--chart-2)"}));
+  });
+  groupStarts.forEach(g => {
+    svg.appendChild(el("text", {x:x(g.i), y:B+16, "text-anchor":"middle", class:"axis-text"}, g.lbl));
+  });
+})();
+
+// 2. Render Interactive Comparison Chart
+const compSub = document.getElementById("compSub");
+function renderComp(mode) {
+  const svg = document.getElementById("compChart");
+  svg.innerHTML = "";
+  const L=168, R=572, T=10, rowH=29, barH=16;
+
+  if (mode === "tps") {
+    compSub.textContent = "Aggregate output throughput (tok/s) — higher is better";
+    const maxV = 75;
+    SCENARIOS.forEach((s, i) => {
+      const y = T + i * rowH;
+      const bw = (s.tps / maxV) * (R - L);
+      svg.appendChild(el("text", {x:L-8, y:y+12, "text-anchor":"end", class:"label-text"}, s.name));
+      svg.appendChild(el("rect", {x:L, y:y, width:R-L, height:barH, rx:3, fill:"var(--secondary)"}));
+      svg.appendChild(el("rect", {x:L, y:y, width:bw, height:barH, rx:3, fill:s.color}));
+      svg.appendChild(el("text", {x:L+bw+6, y:y+12, class:"val-text"}, s.tps.toFixed(1) + " tok/s"));
+    });
+  } else if (mode === "tpj") {
+    compSub.textContent = "Measured GPU energy efficiency (output tokens / Joule) — higher is better";
+    const maxV = 4.8;
+    SCENARIOS.forEach((s, i) => {
+      const y = T + i * rowH;
+      const bw = (s.tpj / maxV) * (R - L);
+      svg.appendChild(el("text", {x:L-8, y:y+12, "text-anchor":"end", class:"label-text"}, s.name));
+      svg.appendChild(el("rect", {x:L, y:y, width:R-L, height:barH, rx:3, fill:"var(--secondary)"}));
+      svg.appendChild(el("rect", {x:L, y:y, width:bw, height:barH, rx:3, fill:s.color}));
+      svg.appendChild(el("text", {x:L+bw+6, y:y+12, class:"val-text"}, s.tpj.toFixed(2) + " tok/J"));
+    });
+  } else if (mode === "ttft") {
+    compSub.textContent = "Client TTFT p50 (solid) & p95 (translucent) in ms — lower is better";
+    const maxV = 19000;
+    SCENARIOS.forEach((s, i) => {
+      const y = T + i * rowH;
+      const w50 = (s.ttft[1] / maxV) * (R - L);
+      const w95 = (s.ttft[2] / maxV) * (R - L);
+      svg.appendChild(el("text", {x:L-8, y:y+12, "text-anchor":"end", class:"label-text"}, s.name));
+      svg.appendChild(el("rect", {x:L, y:y, width:R-L, height:barH, rx:3, fill:"var(--secondary)"}));
+      svg.appendChild(el("rect", {x:L, y:y, width:w95, height:barH, rx:3, fill:s.color, opacity:0.35}));
+      svg.appendChild(el("rect", {x:L, y:y, width:w50, height:barH, rx:3, fill:s.color}));
+      svg.appendChild(el("text", {x:L+w95+6, y:y+12, class:"val-text"}, `${(s.ttft[1]/1000).toFixed(2)}s / ${(s.ttft[2]/1000).toFixed(2)}s`));
+    });
+  } else {
+    compSub.textContent = "Client TPOT p50 (solid) & p95 (translucent) in ms/tok — lower is better";
+    const maxV = 58;
+    SCENARIOS.forEach((s, i) => {
+      const y = T + i * rowH;
+      const w50 = (s.tpot[1] / maxV) * (R - L);
+      const w95 = (s.tpot[2] / maxV) * (R - L);
+      svg.appendChild(el("text", {x:L-8, y:y+12, "text-anchor":"end", class:"label-text"}, s.name));
+      svg.appendChild(el("rect", {x:L, y:y, width:R-L, height:barH, rx:3, fill:"var(--secondary)"}));
+      svg.appendChild(el("rect", {x:L, y:y, width:w95, height:barH, rx:3, fill:s.color, opacity:0.35}));
+      svg.appendChild(el("rect", {x:L, y:y, width:w50, height:barH, rx:3, fill:s.color}));
+      svg.appendChild(el("text", {x:L+w95+6, y:y+12, class:"val-text"}, `${s.tpot[1].toFixed(1)} / ${s.tpot[2].toFixed(1)} ms`));
+    });
+  }
+}
+renderComp("tps");
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderComp(btn.dataset.mode);
+  });
+});
+
+// 3. Distribution whisker plots (min, p50, p95, p99)
+function renderWhisker(svgId, key, maxV, ticks, unit) {
+  const svg = document.getElementById(svgId);
+  const L=112, R=306, T=8, rowH=22, B=T + SCENARIOS.length * rowH;
+  const x = v => L + (v / maxV) * (R - L);
+
+  ticks.forEach(t => {
+    const xx = x(t);
+    svg.appendChild(el("line", {x1:xx, y1:T, x2:xx, y2:B, class:"grid-line"}));
+    svg.appendChild(el("text", {x:xx, y:B+13, "text-anchor":"middle", class:"axis-text"}, t + unit));
+  });
+
+  const shortNames = ["1rep c=1 (AB)", "2rep c=2 (AB)", "1rep c=2 (q)", "2rep c=2 (dip)", "2rep c=4", "Poisson 0.6/s", "Warm prefix"];
+  SCENARIOS.forEach((s, i) => {
+    const y = T + i * rowH + 10;
+    const [mn, p50, p95, p99] = s[key];
+    svg.appendChild(el("text", {x:L-6, y:y+3, "text-anchor":"end", class:"axis-text"}, shortNames[i]));
+    // min..p99 whisker
+    svg.appendChild(el("line", {x1:x(mn), y1:y, x2:x(p99), y2:y, stroke:s.color, "stroke-width":1.5, opacity:0.55}));
+    // p50..p95 thick bar
+    svg.appendChild(el("line", {x1:x(p50), y1:y, x2:x(p95), y2:y, stroke:s.color, "stroke-width":5, "stroke-linecap":"round", opacity:0.85}));
+    // p50 dot
+    svg.appendChild(el("circle", {cx:x(p50), cy:y, r:3.6, fill:s.color, stroke:"var(--card)", "stroke-width":1.2}));
+    // p99 tick
+    svg.appendChild(el("line", {x1:x(p99), y1:y-4, x2:x(p99), y2:y+4, stroke:s.color, "stroke-width":1.5}));
+  });
+}
+renderWhisker("ttftDist", "ttft", 19000, [0, 5000, 10000, 15000], "");
+renderWhisker("tpotDist", "tpot", 60, [0, 20, 40, 60], "");
+</script>
+</body>
+</html>

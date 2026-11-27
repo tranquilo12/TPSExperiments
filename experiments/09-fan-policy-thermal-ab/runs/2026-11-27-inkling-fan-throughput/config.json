@@ -1,0 +1,31 @@
+{
+  "captured": "2026-11-27T07:45:51.312569+00:00",
+  "model_identifier": "Mac15,9",
+  "chip": "Apple M3 Max",
+  "ram_bytes": 137438953472,
+  "os": "27.2.1",
+  "power_configuration": "Battery Power:\n Sleep On Power Button 1\n powermode            1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            0\nAC Power:\n Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                0\n tcpkeepalive         1\n disksleep            10",
+  "power_start": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t91%; charging; (no estimate) present: true",
+  "dspark_git": "26347337450810c91a681d3c9691ac0c868637b1",
+  "macfanpro": "0.2.3.68",
+  "original_harness": "/Users/shriramsunder/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/19f0a012-9c38-4e78-bf93-0f36069acbec/scratch/bench/benchmark.py",
+  "original_harness_sha256": "9d9496576d830ecaeaac5cc1fb42eadea214013ac39bd92ef1238b08a49c80b1",
+  "hardware_sampler_sha256": "f331299d0c19aa7aeac90f205ac999ba86473ebc0c8c31dbb5e5a799b9b1edd3",
+  "policy_sha256": "8e81dee6c11dcc125c293727fc6cf6179e239ef0e92126e9691eb5e5e1109e08",
+  "concurrency": 2,
+  "output_limit": 160,
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "replica_ports": [
+    18129,
+    18130
+  ],
+  "order": [
+    "automatic",
+    "policy",
+    "policy",
+    "automatic"
+  ],
+  "settling_requests": 32,
+  "scored_requests_per_block": 64
+}

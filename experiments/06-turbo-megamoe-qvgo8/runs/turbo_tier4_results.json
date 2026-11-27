@@ -1,0 +1,1297 @@
+{
+  "timestamp": "2026-11-25T21:30:01+0400",
+  "arms": {
+    "base": {
+      "capability": {
+        "score": "20/22",
+        "pass_rate": 0.9091,
+        "by_category": {
+          "coding": {
+            "passed": 6,
+            "total": 8,
+            "pass_rate": 0.75
+          },
+          "math": {
+            "passed": 6,
+            "total": 6,
+            "pass_rate": 1.0
+          },
+          "structured": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          },
+          "long_context": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          }
+        },
+        "tasks": [
+          {
+            "category": "coding",
+            "id": "code_01_merge_intervals",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 2.908,
+              "decode_tps": 113.06,
+              "accept_len": 5.52,
+              "tokens": 298
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_02_toposort_lex",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.032,
+              "decode_tps": 104.17,
+              "accept_len": 5.11,
+              "tokens": 813
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_03_rle_nested_decode",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 6.349,
+              "decode_tps": 108.47,
+              "accept_len": 5.34,
+              "tokens": 662
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_04_sliding_window_max",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 4.362,
+              "decode_tps": 123.62,
+              "accept_len": 6.08,
+              "tokens": 511
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_05_eval_rpn_strict",
+            "passed": false,
+            "detail": "SyntaxError: invalid syntax",
+            "meta": {
+              "wall_s": 9.857,
+              "decode_tps": 106.67,
+              "accept_len": 5.2,
+              "tokens": 1024
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_06_lru_cache",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 3.478,
+              "decode_tps": 104.23,
+              "accept_len": 5.18,
+              "tokens": 337
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_07_fix_bug_semver",
+            "passed": false,
+            "detail": "SyntaxError: unterminated string literal (detected at line 1)",
+            "meta": {
+              "wall_s": 14.63,
+              "decode_tps": 71.5,
+              "accept_len": 3.72,
+              "tokens": 1024
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_08_speculative_accept",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 4.854,
+              "decode_tps": 107.46,
+              "accept_len": 5.08,
+              "tokens": 488
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_01_diophantine",
+            "passed": true,
+            "detail": "got='15' expected='15'",
+            "meta": {
+              "wall_s": 5.195,
+              "decode_tps": 116.38,
+              "accept_len": 5.32,
+              "tokens": 585
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_02_modular",
+            "passed": true,
+            "detail": "got='49' expected='49'",
+            "meta": {
+              "wall_s": 2.459,
+              "decode_tps": 126.88,
+              "accept_len": 5.65,
+              "tokens": 294
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_03_combinatorics",
+            "passed": true,
+            "detail": "got='12' expected='12'",
+            "meta": {
+              "wall_s": 4.861,
+              "decode_tps": 95.21,
+              "accept_len": 4.34,
+              "tokens": 447
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_04_roofline_calc",
+            "passed": true,
+            "detail": "got='120' expected='120'",
+            "meta": {
+              "wall_s": 8.276,
+              "decode_tps": 85.25,
+              "accept_len": 4.57,
+              "tokens": 686
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_05_probability",
+            "passed": true,
+            "detail": "got='3/2' expected='3/2'",
+            "meta": {
+              "wall_s": 7.211,
+              "decode_tps": 104.01,
+              "accept_len": 4.87,
+              "tokens": 726
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_06_recurrence",
+            "passed": true,
+            "detail": "got='1024' expected='1024'",
+            "meta": {
+              "wall_s": 2.508,
+              "decode_tps": 121.25,
+              "accept_len": 5.67,
+              "tokens": 278
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_01_tool_call_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.92,
+              "decode_tps": 125.77,
+              "accept_len": 6.24,
+              "tokens": 206
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_02_schema_constraints",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.623,
+              "decode_tps": 114.08,
+              "accept_len": 5.3,
+              "tokens": 159
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_03_patch_plan_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.552,
+              "decode_tps": 122.78,
+              "accept_len": 5.82,
+              "tokens": 163
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_04_constraint_list",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.746,
+              "decode_tps": 112.22,
+              "accept_len": 5.31,
+              "tokens": 170
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_01_early_needle_past_swa",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 10.612,
+              "decode_tps": 73.12,
+              "accept_len": 3.7,
+              "tokens": 303
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_02_multi_needle_synthesis",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 9.321,
+              "decode_tps": 126.13,
+              "accept_len": 6.62,
+              "tokens": 172
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_03_cross_code_lookup",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.912,
+              "decode_tps": 84.63,
+              "accept_len": 6.34,
+              "tokens": 184
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_04_early_late_arithmetic",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 10.543,
+              "decode_tps": 67.55,
+              "accept_len": 4.51,
+              "tokens": 185
+            }
+          }
+        ]
+      },
+      "diff_vs_live_baseline": {
+        "no_regressions": false,
+        "complete": true,
+        "missing": [],
+        "extra": [],
+        "duplicate": [],
+        "regressions": [
+          {
+            "id": "code_05_eval_rpn_strict",
+            "detail": "SyntaxError: invalid syntax"
+          },
+          {
+            "id": "code_07_fix_bug_semver",
+            "detail": "SyntaxError: unterminated string literal (detected at line 1)"
+          }
+        ],
+        "improvements": [
+          "code_03_rle_nested_decode",
+          "math_06_recurrence"
+        ],
+        "cand_pass_rate": 0.9091,
+        "base_pass_rate": 0.9091
+      }
+    },
+    "A": {
+      "capability": {
+        "score": "21/22",
+        "pass_rate": 0.9545,
+        "by_category": {
+          "coding": {
+            "passed": 7,
+            "total": 8,
+            "pass_rate": 0.875
+          },
+          "math": {
+            "passed": 6,
+            "total": 6,
+            "pass_rate": 1.0
+          },
+          "structured": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          },
+          "long_context": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          }
+        },
+        "tasks": [
+          {
+            "category": "coding",
+            "id": "code_01_merge_intervals",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 3.273,
+              "decode_tps": 97.74,
+              "accept_len": 5.62,
+              "tokens": 298
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_02_toposort_lex",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 5.187,
+              "decode_tps": 85.31,
+              "accept_len": 5.1,
+              "tokens": 423
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_03_rle_nested_decode",
+            "passed": false,
+            "detail": "AssertionError",
+            "meta": {
+              "wall_s": 7.341,
+              "decode_tps": 105.63,
+              "accept_len": 5.51,
+              "tokens": 750
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_04_sliding_window_max",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 3.819,
+              "decode_tps": 126.66,
+              "accept_len": 5.92,
+              "tokens": 456
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_05_eval_rpn_strict",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 7.916,
+              "decode_tps": 101.51,
+              "accept_len": 4.73,
+              "tokens": 780
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_06_lru_cache",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 4.23,
+              "decode_tps": 110.26,
+              "accept_len": 5.19,
+              "tokens": 441
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_07_fix_bug_semver",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 10.436,
+              "decode_tps": 99.03,
+              "accept_len": 4.64,
+              "tokens": 1003
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_08_speculative_accept",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 4.439,
+              "decode_tps": 106.65,
+              "accept_len": 5.0,
+              "tokens": 440
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_01_diophantine",
+            "passed": true,
+            "detail": "got='15' expected='15'",
+            "meta": {
+              "wall_s": 4.938,
+              "decode_tps": 123.07,
+              "accept_len": 5.44,
+              "tokens": 588
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_02_modular",
+            "passed": true,
+            "detail": "got='49' expected='49'",
+            "meta": {
+              "wall_s": 2.365,
+              "decode_tps": 129.43,
+              "accept_len": 5.63,
+              "tokens": 287
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_03_combinatorics",
+            "passed": true,
+            "detail": "got='12' expected='12'",
+            "meta": {
+              "wall_s": 3.962,
+              "decode_tps": 101.76,
+              "accept_len": 4.6,
+              "tokens": 386
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_04_roofline_calc",
+            "passed": true,
+            "detail": "got='120' expected='120'",
+            "meta": {
+              "wall_s": 9.7,
+              "decode_tps": 96.88,
+              "accept_len": 4.49,
+              "tokens": 916
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_05_probability",
+            "passed": true,
+            "detail": "got='3/2' expected='3/2'",
+            "meta": {
+              "wall_s": 7.437,
+              "decode_tps": 97.27,
+              "accept_len": 4.65,
+              "tokens": 698
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_06_recurrence",
+            "passed": true,
+            "detail": "got='1024' expected='1024'",
+            "meta": {
+              "wall_s": 2.449,
+              "decode_tps": 125.66,
+              "accept_len": 5.67,
+              "tokens": 278
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_01_tool_call_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.972,
+              "decode_tps": 123.45,
+              "accept_len": 6.24,
+              "tokens": 206
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_02_schema_constraints",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.588,
+              "decode_tps": 116.56,
+              "accept_len": 5.45,
+              "tokens": 158
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_03_patch_plan_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.637,
+              "decode_tps": 119.46,
+              "accept_len": 5.82,
+              "tokens": 163
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_04_constraint_list",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.675,
+              "decode_tps": 118.35,
+              "accept_len": 5.48,
+              "tokens": 170
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_01_early_needle_past_swa",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 10.443,
+              "decode_tps": 69.05,
+              "accept_len": 3.26,
+              "tokens": 280
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_02_multi_needle_synthesis",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 9.056,
+              "decode_tps": 130.18,
+              "accept_len": 6.52,
+              "tokens": 176
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_03_cross_code_lookup",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 7.716,
+              "decode_tps": 130.12,
+              "accept_len": 6.39,
+              "tokens": 179
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_04_early_late_arithmetic",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.903,
+              "decode_tps": 95.52,
+              "accept_len": 4.64,
+              "tokens": 181
+            }
+          }
+        ]
+      },
+      "diff_vs_live_baseline": {
+        "no_regressions": true,
+        "complete": true,
+        "missing": [],
+        "extra": [],
+        "duplicate": [],
+        "regressions": [],
+        "improvements": [
+          "math_06_recurrence"
+        ],
+        "cand_pass_rate": 0.9545,
+        "base_pass_rate": 0.9091
+      },
+      "diff_vs_inproc_baseline": {
+        "no_regressions": false,
+        "complete": true,
+        "missing": [],
+        "extra": [],
+        "duplicate": [],
+        "regressions": [
+          {
+            "id": "code_03_rle_nested_decode",
+            "detail": "AssertionError"
+          }
+        ],
+        "improvements": [
+          "code_05_eval_rpn_strict",
+          "code_07_fix_bug_semver"
+        ],
+        "cand_pass_rate": 0.9545,
+        "base_pass_rate": 0.9091
+      }
+    },
+    "B": {
+      "capability": {
+        "score": "21/22",
+        "pass_rate": 0.9545,
+        "by_category": {
+          "coding": {
+            "passed": 7,
+            "total": 8,
+            "pass_rate": 0.875
+          },
+          "math": {
+            "passed": 6,
+            "total": 6,
+            "pass_rate": 1.0
+          },
+          "structured": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          },
+          "long_context": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          }
+        },
+        "tasks": [
+          {
+            "category": "coding",
+            "id": "code_01_merge_intervals",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 2.543,
+              "decode_tps": 128.45,
+              "accept_len": 5.62,
+              "tokens": 298
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_02_toposort_lex",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 3.887,
+              "decode_tps": 115.69,
+              "accept_len": 5.1,
+              "tokens": 423
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_03_rle_nested_decode",
+            "passed": false,
+            "detail": "AssertionError",
+            "meta": {
+              "wall_s": 6.411,
+              "decode_tps": 121.01,
+              "accept_len": 5.51,
+              "tokens": 750
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_04_sliding_window_max",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 3.908,
+              "decode_tps": 126.43,
+              "accept_len": 5.81,
+              "tokens": 465
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_05_eval_rpn_strict",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.665,
+              "decode_tps": 92.62,
+              "accept_len": 4.73,
+              "tokens": 780
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_06_lru_cache",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 5.025,
+              "decode_tps": 93.52,
+              "accept_len": 4.93,
+              "tokens": 449
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_07_fix_bug_semver",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 10.306,
+              "decode_tps": 100.44,
+              "accept_len": 4.64,
+              "tokens": 1003
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_08_speculative_accept",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 4.347,
+              "decode_tps": 108.33,
+              "accept_len": 5.0,
+              "tokens": 440
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_01_diophantine",
+            "passed": true,
+            "detail": "got='15' expected='15'",
+            "meta": {
+              "wall_s": 4.983,
+              "decode_tps": 121.77,
+              "accept_len": 5.44,
+              "tokens": 588
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_02_modular",
+            "passed": true,
+            "detail": "got='49' expected='49'",
+            "meta": {
+              "wall_s": 2.417,
+              "decode_tps": 126.13,
+              "accept_len": 5.63,
+              "tokens": 287
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_03_combinatorics",
+            "passed": true,
+            "detail": "got='12' expected='12'",
+            "meta": {
+              "wall_s": 3.983,
+              "decode_tps": 101.18,
+              "accept_len": 4.6,
+              "tokens": 386
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_04_roofline_calc",
+            "passed": true,
+            "detail": "got='120' expected='120'",
+            "meta": {
+              "wall_s": 9.399,
+              "decode_tps": 100.12,
+              "accept_len": 4.49,
+              "tokens": 916
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_05_probability",
+            "passed": true,
+            "detail": "got='3/2' expected='3/2'",
+            "meta": {
+              "wall_s": 6.667,
+              "decode_tps": 107.82,
+              "accept_len": 4.65,
+              "tokens": 698
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_06_recurrence",
+            "passed": true,
+            "detail": "got='1024' expected='1024'",
+            "meta": {
+              "wall_s": 2.324,
+              "decode_tps": 131.83,
+              "accept_len": 5.67,
+              "tokens": 278
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_01_tool_call_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.757,
+              "decode_tps": 139.64,
+              "accept_len": 6.24,
+              "tokens": 206
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_02_schema_constraints",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.537,
+              "decode_tps": 122.32,
+              "accept_len": 5.45,
+              "tokens": 158
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_03_patch_plan_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.575,
+              "decode_tps": 126.53,
+              "accept_len": 5.52,
+              "tokens": 171
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_04_constraint_list",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.584,
+              "decode_tps": 123.18,
+              "accept_len": 5.48,
+              "tokens": 170
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_01_early_needle_past_swa",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 10.07,
+              "decode_tps": 80.6,
+              "accept_len": 3.65,
+              "tokens": 310
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_02_multi_needle_synthesis",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.618,
+              "decode_tps": 136.59,
+              "accept_len": 6.52,
+              "tokens": 176
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_03_cross_code_lookup",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 7.708,
+              "decode_tps": 125.13,
+              "accept_len": 6.39,
+              "tokens": 179
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_04_early_late_arithmetic",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.776,
+              "decode_tps": 99.8,
+              "accept_len": 4.64,
+              "tokens": 181
+            }
+          }
+        ]
+      },
+      "diff_vs_live_baseline": {
+        "no_regressions": true,
+        "complete": true,
+        "missing": [],
+        "extra": [],
+        "duplicate": [],
+        "regressions": [],
+        "improvements": [
+          "math_06_recurrence"
+        ],
+        "cand_pass_rate": 0.9545,
+        "base_pass_rate": 0.9091
+      },
+      "diff_vs_inproc_baseline": {
+        "no_regressions": false,
+        "complete": true,
+        "missing": [],
+        "extra": [],
+        "duplicate": [],
+        "regressions": [
+          {
+            "id": "code_03_rle_nested_decode",
+            "detail": "AssertionError"
+          }
+        ],
+        "improvements": [
+          "code_05_eval_rpn_strict",
+          "code_07_fix_bug_semver"
+        ],
+        "cand_pass_rate": 0.9545,
+        "base_pass_rate": 0.9091
+      }
+    },
+    "C": {
+      "capability": {
+        "score": "22/22",
+        "pass_rate": 1.0,
+        "by_category": {
+          "coding": {
+            "passed": 8,
+            "total": 8,
+            "pass_rate": 1.0
+          },
+          "math": {
+            "passed": 6,
+            "total": 6,
+            "pass_rate": 1.0
+          },
+          "structured": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          },
+          "long_context": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          }
+        },
+        "tasks": [
+          {
+            "category": "coding",
+            "id": "code_01_merge_intervals",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 3.485,
+              "decode_tps": 137.08,
+              "accept_len": 5.73,
+              "tokens": 447
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_02_toposort_lex",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 4.094,
+              "decode_tps": 112.25,
+              "accept_len": 4.61,
+              "tokens": 433
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_03_rle_nested_decode",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 6.841,
+              "decode_tps": 133.89,
+              "accept_len": 5.48,
+              "tokens": 887
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_04_sliding_window_max",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 3.527,
+              "decode_tps": 149.72,
+              "accept_len": 6.12,
+              "tokens": 496
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_05_eval_rpn_strict",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.875,
+              "decode_tps": 108.5,
+              "accept_len": 4.43,
+              "tokens": 939
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_06_lru_cache",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 2.624,
+              "decode_tps": 141.67,
+              "accept_len": 5.78,
+              "tokens": 341
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_07_fix_bug_semver",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 6.924,
+              "decode_tps": 118.23,
+              "accept_len": 4.87,
+              "tokens": 784
+            }
+          },
+          {
+            "category": "coding",
+            "id": "code_08_speculative_accept",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 4.272,
+              "decode_tps": 123.65,
+              "accept_len": 5.02,
+              "tokens": 492
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_01_diophantine",
+            "passed": true,
+            "detail": "got='15' expected='15'",
+            "meta": {
+              "wall_s": 4.703,
+              "decode_tps": 135.76,
+              "accept_len": 5.23,
+              "tokens": 617
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_02_modular",
+            "passed": true,
+            "detail": "got='49' expected='49'",
+            "meta": {
+              "wall_s": 2.097,
+              "decode_tps": 147.86,
+              "accept_len": 5.73,
+              "tokens": 292
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_03_combinatorics",
+            "passed": true,
+            "detail": "got='12' expected='12'",
+            "meta": {
+              "wall_s": 3.411,
+              "decode_tps": 118.85,
+              "accept_len": 4.67,
+              "tokens": 388
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_04_roofline_calc",
+            "passed": true,
+            "detail": "got='120' expected='120'",
+            "meta": {
+              "wall_s": 6.662,
+              "decode_tps": 112.65,
+              "accept_len": 4.53,
+              "tokens": 724
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_05_probability",
+            "passed": true,
+            "detail": "got='3/2' expected='3/2'",
+            "meta": {
+              "wall_s": 7.198,
+              "decode_tps": 123.48,
+              "accept_len": 4.81,
+              "tokens": 865
+            }
+          },
+          {
+            "category": "math",
+            "id": "math_06_recurrence",
+            "passed": true,
+            "detail": "got='1024' expected='1024'",
+            "meta": {
+              "wall_s": 1.982,
+              "decode_tps": 155.32,
+              "accept_len": 5.94,
+              "tokens": 279
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_01_tool_call_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.673,
+              "decode_tps": 148.8,
+              "accept_len": 6.06,
+              "tokens": 206
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_02_schema_constraints",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.321,
+              "decode_tps": 134.43,
+              "accept_len": 5.59,
+              "tokens": 151
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_03_patch_plan_json",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.438,
+              "decode_tps": 137.25,
+              "accept_len": 6.04,
+              "tokens": 163
+            }
+          },
+          {
+            "category": "structured",
+            "id": "struct_04_constraint_list",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 1.583,
+              "decode_tps": 126.4,
+              "accept_len": 5.48,
+              "tokens": 170
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_01_early_needle_past_swa",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 9.681,
+              "decode_tps": 85.28,
+              "accept_len": 3.58,
+              "tokens": 276
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_02_multi_needle_synthesis",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.463,
+              "decode_tps": 147.05,
+              "accept_len": 6.68,
+              "tokens": 167
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_03_cross_code_lookup",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 7.609,
+              "decode_tps": 135.97,
+              "accept_len": 6.17,
+              "tokens": 179
+            }
+          },
+          {
+            "category": "long_context",
+            "id": "long_04_early_late_arithmetic",
+            "passed": true,
+            "detail": "ok",
+            "meta": {
+              "wall_s": 8.795,
+              "decode_tps": 118.98,
+              "accept_len": 5.24,
+              "tokens": 194
+            }
+          }
+        ]
+      },
+      "diff_vs_live_baseline": {
+        "no_regressions": true,
+        "complete": true,
+        "missing": [],
+        "extra": [],
+        "duplicate": [],
+        "regressions": [],
+        "improvements": [
+          "code_03_rle_nested_decode",
+          "math_06_recurrence"
+        ],
+        "cand_pass_rate": 1.0,
+        "base_pass_rate": 0.9091
+      },
+      "diff_vs_inproc_baseline": {
+        "no_regressions": true,
+        "complete": true,
+        "missing": [],
+        "extra": [],
+        "duplicate": [],
+        "regressions": [],
+        "improvements": [
+          "code_05_eval_rpn_strict",
+          "code_07_fix_bug_semver"
+        ],
+        "cand_pass_rate": 1.0,
+        "base_pass_rate": 0.9091
+      }
+    }
+  },
+  "elapsed_seconds": 483.4
+}

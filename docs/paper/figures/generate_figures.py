@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate paired native vector Tufte figures (PDF + CSS-themed SVG) in the Saffron palette.
+"""Generate paired native vector Tufte figures (PDF + CSS-themed SVG) in the Two-Ink Riso palette.
 
 Outputs for each figure into `TPSExperiments/docs/paper/figures/`:
-  - `<name>.svg`      — CSS-variable themed SVG (supports Saffron Day & Night automatically on web)
-  - `<name>-pdf.svg`  — Resolved static Saffron Day hex SVG (intermediate for rsvg-convert)
+  - `<name>.svg`      — CSS-variable themed SVG (matching shriramsunder-site writing.css)
+  - `<name>-pdf.svg`  — Resolved static Two-Ink Riso hex SVG (intermediate for rsvg-convert)
   - `<name>.pdf`      — Crisp native vector PDF embedded directly by spice-pdf LaTeX
 
 Data sources (100% measured, zero synthetic numbers):
@@ -28,37 +28,37 @@ OUT_DIR = Path(__file__).resolve().parent
 UNIFIED_JSON = TPS_ROOT / "experiments/10-unified-single-stream-baseline/runs/unified_m3max.json"
 SPICE_FONT_DIR = Path("/Users/shriramsunder/Projects/spice-pdf/pandoc/fonts")
 
-# Exact Saffron Day tokens matching shriramsunder-site/src/styles/tokens.css & spice-pdf saffron
-SAFFRON_HEX = {
-    "paper": "#F7F2E8",
-    "ink": "#121014",
-    "muted": "#3B373E",
-    "crimson": "#9B0F1B",
-    "crimsonSoft": "#C85A63",
-    "gold": "#E89C19",
-    "goldDeep": "#B57308",
-    "rule": "#D8D2BF",
-    "tint": "#EFE8D8",
-    "tintDeep": "#E5DCC7",
-    "slate": "#4E5D6C",
-    "teal": "#1E5C5E",
-    "dune": "#6A5A4E",
+# Exact Two-Ink Riso tokens matching shriramsunder-site/src/styles/writing.css & spice-pdf riso
+RISO_HEX = {
+    "paper": "#F8F4E9",
+    "ink": "#352541",
+    "muted": "#544562",
+    "crimson": "#9C4723",
+    "crimsonSoft": "#B8613A",
+    "gold": "#D98758",
+    "goldDeep": "#8C4A27",
+    "rule": "#D6CEBE",
+    "tint": "#EFE9D8",
+    "tintDeep": "#E5DEC9",
+    "slate": "#44358A",
+    "teal": "#245A48",
+    "dune": "#6E5C6B",
 }
 
 CSS_VARS = {
-    "paper": "var(--fig-paper, #F7F2E8)",
-    "ink": "var(--fig-ink, #121014)",
-    "muted": "var(--fig-muted, #3B373E)",
-    "crimson": "var(--fig-crimson, #9B0F1B)",
-    "crimsonSoft": "var(--fig-crimson-soft, #C85A63)",
-    "gold": "var(--fig-gold, #E89C19)",
-    "goldDeep": "var(--fig-gold-deep, #B57308)",
-    "rule": "var(--fig-rule, #D8D2BF)",
-    "tint": "var(--fig-tint, #EFE8D8)",
-    "tintDeep": "var(--fig-tint-deep, #E5DCC7)",
-    "slate": "var(--fig-slate, #4E5D6C)",
-    "teal": "var(--fig-teal, #1E5C5E)",
-    "dune": "var(--fig-dune, #6A5A4E)",
+    "paper": "var(--fig-paper, #F8F4E9)",
+    "ink": "var(--fig-ink, #352541)",
+    "muted": "var(--fig-muted, #544562)",
+    "crimson": "var(--fig-crimson, #9C4723)",
+    "crimsonSoft": "var(--fig-crimson-soft, #B8613A)",
+    "gold": "var(--fig-gold, #D98758)",
+    "goldDeep": "var(--fig-gold-deep, #8C4A27)",
+    "rule": "var(--fig-rule, #D6CEBE)",
+    "tint": "var(--fig-tint, #EFE9D8)",
+    "tintDeep": "var(--fig-tint-deep, #E5DEC9)",
+    "slate": "var(--fig-slate, #44358A)",
+    "teal": "var(--fig-teal, #245A48)",
+    "dune": "var(--fig-dune, #6E5C6B)",
 }
 
 FONT_SERIF_WEB = "'Newsreader', Palatino, 'Palatino Linotype', serif"
@@ -91,7 +91,7 @@ def esc(s: Any) -> str:
 
 
 def c(token: str, themed: bool) -> str:
-    return CSS_VARS[token] if themed else SAFFRON_HEX[token]
+    return CSS_VARS[token] if themed else RISO_HEX[token]
 
 
 def svg_wrap(width: float, height: float, body: str, *, title: str, desc: str) -> str:

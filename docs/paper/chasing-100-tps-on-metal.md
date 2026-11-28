@@ -4,10 +4,9 @@ subtitle: "Pushing single-stream Inkling-2-Mini decode past 100 tokens/sec on an
 eyebrow: "Apple Silicon Inference · M3 Max 128 GB"
 author: "Shriram Sunder"
 date: "November 2026"
-organization: "Dubai & Vancouver"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
 footer: "Chasing 100 TPS on Metal"
-palette: saffron
+palette: riso
 paper: letter
 contents: false
 tables: flow

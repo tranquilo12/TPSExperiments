@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 232" width="704" height="232" role="img" aria-label="Context-length scaling and Global-layer KV8 memory savings from 256 to 16,384 tokens">
+  <title>Context-length scaling and Global-layer KV8 memory savings from 256 to 16,384 tokens</title>
+  <desc>Two-panel plot showing M=8 verification latency growing only +2.7 ms across 64x context length while global KV8 reduces KV memory from 800 MB to 552 MB (-31%) at 16,384 tokens.</desc>
+  <text x="0" y="16" font-family="'Newsreader', Georgia, serif" font-size="13.5" font-weight="600" fill="var(--fig-ink, #352541)">Context-Length Scaling (256 → 16,384 Tokens) &amp; Global-Layer KV8 (M=8, 48 Visits)</text>
+  <line x1="0" y1="26" x2="704" y2="26" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.9"/>
+  <text x="0" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" font-weight="600" fill="var(--fig-ink, #352541)">A · M=8 VERIFY LATENCY (64× CONTEXT = +2.7 ms)</text>
+  <line x1="44.0" y1="164.3" x2="326.0" y2="164.3" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
+  <text x="38.0" y="167.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">34</text>
+  <line x1="44.0" y1="121.0" x2="326.0" y2="121.0" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
+  <text x="38.0" y="124.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">38</text>
+  <line x1="44.0" y1="77.7" x2="326.0" y2="77.7" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
+  <text x="38.0" y="80.7" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">42</text>
+  <line x1="44.0" y1="186.0" x2="326.0" y2="186.0" stroke="var(--fig-ink, #352541)" stroke-width="0.8"/>
+  <text x="44.0" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">256</text>
+  <text x="114.5" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">1k</text>
+  <text x="185.0" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">4k</text>
+  <text x="255.5" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">8k</text>
+  <text x="326.0" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">16k</text>
+  <polyline fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.6" points="44.0,128.9 114.5,127.4 185.0,124.8 255.5,113.1 326.0,99.6"/>
+  <polyline fill="none" stroke="var(--fig-teal, #245A48)" stroke-width="1.6" stroke-dasharray="4,2" points="44.0,137.7 114.5,123.9 185.0,124.7 255.5,111.7 326.0,92.5"/>
+  <circle cx="44.0" cy="128.9" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="44.0" cy="137.7" r="2.7" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="114.5" cy="127.4" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="114.5" cy="123.9" r="2.7" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="185.0" cy="124.8" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="185.0" cy="124.7" r="2.7" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="255.5" cy="113.1" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="255.5" cy="111.7" r="2.7" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="326.0" cy="99.6" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="326.0" cy="92.5" r="2.7" fill="var(--fig-teal, #245A48)"/>
+  <text x="44.0" y="121.9" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-ink, #352541)">BF16 37.3 ms</text>
+  <text x="326.0" y="127.6" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-ink, #352541)">BF16 39.98 ms</text>
+  <text x="326.0" y="83.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-teal, #245A48)">KV8 40.63 (+0.65 ms)</text>
+  <text x="0" y="222" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.4" fill="var(--fig-muted, #544562)">Only 8 global layers grow past 1k; 40 sliding target layers cap at 1,024 tokens.</text>
+  <line x1="354" y1="36" x2="354" y2="224" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.7"/>
+  <text x="370" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" font-weight="600" fill="var(--fig-ink, #352541)">B · KV CACHE FOOTPRINT (MB) &amp; KV8 SAVINGS</text>
+  <line x1="402.0" y1="186.0" x2="688.0" y2="186.0" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
+  <text x="396.0" y="189.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">0</text>
+  <line x1="402.0" y1="149.9" x2="688.0" y2="149.9" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
+  <text x="396.0" y="152.9" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">250</text>
+  <line x1="402.0" y1="113.8" x2="688.0" y2="113.8" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
+  <text x="396.0" y="116.8" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">500</text>
+  <line x1="402.0" y1="77.7" x2="688.0" y2="77.7" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
+  <text x="396.0" y="80.7" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">750</text>
+  <line x1="402.0" y1="186.0" x2="688.0" y2="186.0" stroke="var(--fig-ink, #352541)" stroke-width="0.8"/>
+  <text x="402.0" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">256</text>
+  <text x="473.5" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">1k</text>
+  <text x="545.0" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">4k</text>
+  <text x="616.5" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">8k</text>
+  <text x="688.0" y="198.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">16k</text>
+  <polyline fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.6" points="402.0,172.1 473.5,151.3 545.0,125.9 616.5,107.4 688.0,70.4"/>
+  <polyline fill="none" stroke="var(--fig-teal, #245A48)" stroke-width="1.8" points="402.0,173.9 473.5,154.7 545.0,135.7 616.5,125.9 688.0,106.3"/>
+  <circle cx="402.0" cy="172.1" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="402.0" cy="173.9" r="2.9" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="473.5" cy="151.3" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="473.5" cy="154.7" r="2.9" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="545.0" cy="125.9" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="545.0" cy="135.7" r="2.9" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="616.5" cy="107.4" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="616.5" cy="125.9" r="2.9" fill="var(--fig-teal, #245A48)"/>
+  <circle cx="688.0" cy="70.4" r="2.7" fill="var(--fig-ink, #352541)"/>
+  <circle cx="688.0" cy="106.3" r="2.9" fill="var(--fig-teal, #245A48)"/>
+  <text x="688.0" y="64.4" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-ink, #352541)">BF16 800 MB</text>
+  <text x="688.0" y="152.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.1" font-weight="600" fill="var(--fig-teal, #245A48)">KV8 552 MB (−248 MB / −31%)</text>
+  <text x="370" y="222" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.4" fill="var(--fig-muted, #544562)">KV8 @ 16k: KL=0.0227 · 0.0 kernel parity · 100% top-1 preservation.</text>
+</svg>

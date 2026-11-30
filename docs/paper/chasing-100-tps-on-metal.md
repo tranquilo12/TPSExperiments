@@ -1,35 +1,31 @@
 ---
 title: "Chasing 100 TPS on Metal"
-subtitle: "Pushing single-stream Inkling-2-Mini decode past 100 tokens/sec on an Apple M3 Max without breaking the model"
-eyebrow: "Apple Silicon Inference · M3 Max 128 GB"
+subtitle: "Single-Stream Speculative Decode Optimization for Inkling-2-Mini on Apple M3 Max"
+eyebrow: "Part I · Apple Silicon Inference"
 author: "Shriram Sunder"
 date: "November 2026"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
-footer: "Chasing 100 TPS on Metal"
+footer: "Chasing 100 TPS on Metal — Part I"
 palette: riso
 paper: letter
 contents: false
 tables: flow
 ---
 
-[Every throughput figure in this essay shares one quiet-host anchor: the same 4 prompts, 256-token budget, `reasoning_effort="none"`, AC power, and 90% free unified memory on a 128 GB Apple M3 Max.]{.aside}My MacBook's moment has arrived. I bought this overly expensive machine foolishly hoping that good small models would be the future and that I would save a ton of money on API subscriptions. Egg on my face: I have been ruinously paying for those subscriptions so far, simply because the Qwen models were not quite good enough (a lesson for another day), Kimi was too large to live locally, and I never bothered finding the fine-tuning balance where Gemma shines. None of them managed to scratch the itch.
+[Every measurement in Part I uses a fixed single-stream anchor on a 128 GB Apple M3 Max: 4 prompts, 256-token budget, `reasoning_effort="none"`, AC power, and 90% free unified memory.]{.aside}Running a capable local language model at interactive speed depends on memory bandwidth, kernel dispatch efficiency, and probability-preserving verification rather than peak FLOPs alone. On a 128 GB Apple M3 Max, Inkling-2-Mini (`31.1B` total parameters, `1.9B` active per token) cleared practical daily utility bars for code refactoring, structured JSON generation, and mathematical reasoning, yet baseline single-stream serving in Unsloth Desktop (`llama.cpp` `b12629`, `AD-Q4_K`, `ngram-mod`) stalled at `29.8 tok/s` greedy and `26.5 tok/s` sampled.
 
-With Inkling-2-Mini, I finally cancelled my monthly $20 DeepSeek API reload. DeepSeek had been handling all of my personal housekeeping — classifying messy directories for cleanup, scaffolding small macOS and iPadOS utilities, tidying up local scripts — nothing mission-critical, just real daily work that a local model ought to own. Inkling-2-Mini cleared that bar easily.
+Profiling the M3 Max against its measured **`329.1 GB/s`** sustained Metal DRAM read ceiling revealed that `~30 tok/s` left nearly the entire memory bus underutilized. This monograph (Part I) documents how kernel fusion, [speculative decoding](#gloss-speculative-decoding), GPU tree rejection sampling, and selective quantization lifted single-stream throughput **3.55×** to **`106.0 / 92.5 tok/s`** while passing a strict four-tier quality contract against unmodified stock [`mlx-vlm`](#gloss-bf16) `bf16`. [Part II](https://shriramsunder.com/writing/m3max-turbo-v2-v3/) extends the stack through Turbo v3 (`113.05 / 105.60 tok/s`) and `16,384`-token scaling. Technical terms throughout the text link directly to plain-language definitions in the [Appendix](#glossary).
 
-The catch was speed. All of that work happened at the measly 22–27 tokens per second I was getting out of the Unsloth Desktop app (`llama.cpp` `b12629` running `AD-Q4_K` with n-gram lookup). Naturally, I had to put all my remaining AI subscriptions to work fixing it.
+## Standardized Measurement Protocol {#unified-baseline desc="Single-stream throughput across all 12 configurations on one identical 4-prompt benchmark"}
 
-All of this runs on a 128 GB Apple M3 Max with roughly 329 GB/s of real, measurable Metal memory bandwidth. Sitting at 26–30 tok/s meant leaving almost the entire memory bus on the table. So the engineering question was concrete: how do we push single-stream decode past 100 tokens per second *without* degrading the quality of the model's output?
-
-## One Ruler Across Every Milestone {#unified-baseline desc="Single-stream throughput across all 12 configurations on one identical 4-prompt benchmark"}
-
-[Why insist on one script? Early notes mixed 192-token and 256-token runs, `T=0` and `T=1`, and warm vs. busy hosts. Re-running every milestone on one quiet-host harness keeps every delta honest.]{.aside}Before touching kernels, drafters, or quantization, you need a ruler that does not stretch between measurements. Every milestone in this essay — from the starting Unsloth `llama.cpp` server through stock MLX, fused Metal kernels, both speculative drafters, naive 8-bit quantization, and the final shipped Turbo stack — was measured on one quiet-host sweep across the exact same four workloads: `short_code` (108 prompt tokens), `long_code` (4,528 tokens across eleven Python telemetry modules), `math_reasoning` (57 tokens), and `chat_prose` (71 tokens). Each prompt generated 256 tokens with `reasoning_effort="none"`, evaluated at both **greedy (`T = 0.0`, 2-pass mean)** and **sampled (`T = 1.0`, 3 fixed seeds: 42, 137, 999)**.
+[Holding prompt chunk size, decode length, sampling seed, and host load constant eliminates benchmark drift between sessions.]{.aside}Early notes mixed `192`-token and `256`-token runs, greedy and sampled regimes, and warm versus contended hosts. To isolate causal effects, every configuration — from `llama.cpp` `b12629` and stock `mlx-vlm` through fused Metal kernels, both drafters, naive 8-bit quantization, and the final shipped Candidate C (`qvgo8`) — was re-evaluated on one quiet-host sweep across four standardized workloads: `short_code` (`108` prompt tokens), `long_code` (`4,528` tokens across eleven Python telemetry modules), `math_reasoning` (`57` tokens), and `chat_prose` (`71` tokens). Each prompt generated `256` tokens with `reasoning_effort="none"`, reported at greedy [`T = 0.0`](#gloss-tok-per-sec) (2-pass mean) and sampled `T = 1.0` (3 fixed seeds: `42, 137, 999`).
 
 | Milestone & Setup | `T=0` | Short | Long | Math | Chat | `T=1` | Quality Gate |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | Unsloth `b12629` (`AD-Q4_K`, `ngram-mod`) | 29.8 | 33.0 | 27.4 | 29.2 | 29.7 | 26.5 | Baseline |
 | Unsloth `b12649` (`AD-Q4_K`, DSpark off) | 28.3 | 28.6 | 27.7 | 28.1 | 28.9 | 27.8 | Ref (Exp 07) |
 | Unsloth `b12649` + DSpark (`n_max=2`) | 38.4 | 38.5 | 40.9 | 41.0 | 33.3 | 34.4 | Ref (Exp 07) |
-| Stock `mlx-vlm` (`bf16`, no drafter) | 30.2 | 30.6 | 29.0 | 30.7 | 30.5 | 30.2 | Ground truth |
+| Stock `mlx-vlm` (`bf16`, no drafter) | 30.2 | 30.6 | 29.0 | 30.7 | 30.5 | 30.2 | Oracle |
 | Stock `mlx-vlm` + DSpark (unfused) | 35.8 | 32.9 | 35.3 | 45.7 | 29.3 | 33.7 | Reference |
 | Fused Metal (`bf16`, no drafter) | 46.9 | 47.6 | 44.8 | 47.7 | 47.7 | 46.8 | Lossless |
 | Fused Metal + DSpark (`bf16`, `cap=5`) | 74.4 | 73.1 | 68.5 | 98.0 | 58.0 | 67.7 | Lossless |
@@ -39,149 +35,103 @@ All of this runs on a 128 GB Apple M3 Max with roughly 329 GB/s of real, measura
 | Cand B: Turbo + `head8` (8b head, -521 MB) | 100.1 | 96.6 | 98.4 | 130.6 | 74.9 | 88.2 | ✓ PASS (21/22) |
 | **Cand C: Turbo + `qvgo8` (`k_proj` bf16)** | **106.0** | **100.1** | **105.2** | **134.0** | **84.6** | **92.5** | **✓ PASS (22/22)** |
 
-: Table 1. Unified single-stream decode throughput (tok/s) across every milestone on Apple M3 Max (128 GB, quiet host, AC power, 256 tokens, `reasoning_effort="none"`). {#tbl-unified layout="full"}
+: Table 1. Unified single-stream decode throughput (`tok/s`) on Apple M3 Max (128 GB, quiet host, AC power, 256 tokens, `reasoning_effort="none"`). {#tbl-unified layout="full"}
 
-![Figure 1. Single-stream decode trajectory from Unsloth Desktop b12629 (29.8 / 26.5 tok/s) to shipped Candidate C qvgo8 (106.0 / 92.5 tok/s) across identical 4-prompt 256-token workloads at both T=0.0 and T=1.0.](figures/fig1-trajectory.pdf){#fig-trajectory alt="Horizontal dumbbell chart showing greedy T=0.0 and sampled T=1.0 decode throughput rising from 29.8/26.5 tok/s on Unsloth b12629 to 106.0/92.5 tok/s on Candidate C qvgo8 across all eleven milestones." layout="portrait" width="full"}
+![Figure 1. Directed optimization spine and shared throughput scale from Unsloth b12629 (29.8 / 26.5 tok/s) to shipped Candidate C qvgo8 (106.0 / 92.5 tok/s), alongside seven silicon-rejected branches.](figures/part1-fig1-spine.pdf){#fig-spine alt="Directed optimization spine from Unsloth b12629 through Stock mlx-vlm, Fused Metal, DFlash 2, and Candidate C qvgo8, with seven rejected branches and a shared 0-120 tok/s horizontal scale." layout="portrait" width="full" maxh="0.72"}
 
-Two things jump off that chart immediately. First, moving from Unsloth's 4-bit GGUF desktop build (`29.8` greedy / `26.5` sampled) to stock unfused MLX on full released `bf16` weights (`30.2 / 30.2`) barely changes speed at all — both sit right around 30 tok/s. Second, crossing 100 tok/s was never one magic trick. It took separating where the GPU actually burned time from where intuition guessed it did.
+Two patterns govern the trajectory in Table 1 and Figure 1. First, moving from 4-bit GGUF in Unsloth `b12629` (`29.8 / 26.5 tok/s`) to unfused `bf16` in stock `mlx-vlm` (`30.2 / 30.2 tok/s`) yields no meaningful throughput gain because both hit Python/Metal launch and [KV-cache](#gloss-kv-cache) overhead well before saturating DRAM bandwidth. Second, crossing `100 tok/s` required attacking launch overhead, multi-token verification cost, and DRAM byte volume simultaneously.
 
-## Kernels vs. Speculation {#mechanism desc="Isolating the 2x2 factorial impact of fused Metal kernels versus speculative drafting"}
+## Kernel Fusion Versus Speculative Drafting {#mechanism desc="Isolating the 2x2 factorial impact of fused Metal kernels versus speculative drafting"}
 
-[Inkling-2-Mini is a *looped* MoE transformer: layers 6–17 run three times per token (48 effective visits from 24 physical layers), activating 8 of 128 experts per visit plus short convolutions and loop controllers.]{.aside}When switching from stock `mlx-vlm` (`30.2 tok/s`) to `mlx-dspark` with the bundled DSpark drafter (`74.4 tok/s`), my intuition was that there had to be an error somewhere. More than doubling throughput never comes that early in the process.
+[Inkling-2-Mini is a looped MoE transformer: layers 6–17 execute three times per token (48 effective layer visits from 24 physical layers), routing 8 of 128 experts per visit with short convolutions and loop controllers.]{.aside}Standard autoregressive decoding generates one token per full 48-visit target pass (`256` target passes per `256`-token completion). Under speculative decoding, a compact drafter network (`~400 MB`, `~4 ms` per round) proposes `5` to `7` candidate tokens; the target model then scores the entire candidate window in a single multi-row verification pass, committing any matching prefix plus one bonus token. With [`DSpark`](#gloss-dspark-dflash) (`cap = 5`, `3.05` accepted tokens/round), full target passes on `short_code` dropped from `256` to `~86`, and later to `~60` passes with [`DFlash 2`](#gloss-dspark-dflash) (`4.43` accepted tokens/round).
 
-To understand what happened, it helps to be precise about what speculative decoding actually does. Normally, generating 256 tokens requires **256 full passes** through all 48 looped layer visits of Inkling-2-Mini — one token per pass. Speculative decoding introduces a tiny *drafter* network (~400 MB) that guesses the next 5 to 7 tokens cheaply (~4 ms total). The full Inkling target model then scores that entire batch of guesses in a **single parallel verification pass**. Any matching prefix gets committed immediately (plus one free bonus token from the target), cutting full target passes on `short_code` from **256 down to ~86 passes** with DSpark — and down to **~60 passes** later with DFlash 2.
+Yet pass compression alone does not translate into speedup if multi-row verification scales super-linearly. To decompose the `30.2 → 74.4 tok/s` (`T = 0.0`) and `30.2 → 67.7 tok/s` (`T = 1.0`) jump, we ran a balanced 2×2 factorial experiment on identical untouched `bf16` weights:
 
-That sounds great on paper, except pass compression alone cannot explain the jump. When I ran a clean 2×2 ablation on identical released `bf16` weights — turning fused Metal kernels and the DSpark drafter on and off independently — the real culprit showed up immediately:
+- **Drafter without kernel fusion (`Stock mlx-vlm + DSpark`):** Mean throughput rose only `+5.6 tok/s` greedy (`30.2 → 35.8`) and `+3.5 tok/s` sampled (`30.2 → 33.7`). Although DSpark averaged `3.01` accepted tokens/round, unfused `mlx-vlm` spent `84.0 ms` verifying a 6-token batch — `2.54×` slower than a single-token step (`33.1 ms`).
+- **Fused Metal kernels without drafter (`Fused Metal, M=1`):** Cut single-token step latency from `33.1 ms` to `21.3 ms`, lifting throughput straight to `46.9 / 46.8 tok/s` (`+16.7 / +16.6 tok/s`) with zero speculation.
+- **Both combined (`Fused Metal + DSpark`):** [Kernel fusion](#gloss-kernel-fusion) halved multi-token verification time (`84.0 → 41.1 ms`), letting the `3.05×` pass reduction convert cleanly into **`74.4 / 67.7 tok/s`**.
 
-- **Drafter only (`Stock mlx-vlm + DSpark`, unfused):** Throughput barely budged from `30.2 → 35.8 tok/s` (`+5.6 tok/s`, and only `+3.5 tok/s` at `T = 1.0`). Even though DSpark averaged **3.01 accepted tokens per round**, unfused `mlx-vlm` took **`84.0 ms`** to verify a 6-token batch — more than 2.5× the single-token pass time (`33.1 ms`). Verification overhead ate almost the entire win.
-- **Fused Metal kernels only (`no drafter`):** Throughput jumped straight from `30.2 → 46.9 tok/s` (`+16.7 tok/s`), slicing single-token pass latency from **`33.1 ms → 21.3 ms`** without guessing a single token.
-- **Both combined (`Fused Metal + DSpark`):** Throughput leaped to **`74.4 tok/s` (`67.7` at `T = 1.0`)**. Fused Metal kernels cut the 6-token verification round *in half* (`84.0 ms → 41.1 ms`), finally allowing the `3.05×` acceptance length to convert into real tokens per second.
+![Figure 2. Factorial 2x2 Shapley attribution on identical bf16 weights separating fused Metal kernels (63% at T=0, 67% at T=1) from speculative drafting (37% at T=0, 33% at T=1).](figures/part1-fig2-ablation.pdf){#fig-ablation alt="2x2 factorial attribution chart showing Stock bf16 at 30.2, Stock plus DSpark at 35.8, Fused Metal at 46.9, and Combined at 74.4 tok/s, with 63% T=0 and 67% T=1 Shapley share from fused Metal kernels." layout="portrait" width="full"}
 
-![Figure 2. 2x2 ablation separating fused Metal kernels from speculative drafting on identical bf16 weights, paired with how pass compression and cheap verification multiply.](figures/fig2-ablation-75pct.pdf){#fig-ablation alt="Two-panel graphic: left panel shows 2x2 ablation bars from 30.2 to 74.4 tok/s attributing 63% to fused Metal kernels and 37% to drafting; right panel diagrams how fused kernels shrink pass latency while drafting shrinks pass count." layout="portrait" width="full"}
+Across the 2×2 Shapley decomposition, **fused Metal kernels drove `63%` of the speedup at `T = 0.0` (`67%` at `T = 1.0`)**. By reading the KV cache in place, fusing short-convolution taps, and amortizing active [MoE](#gloss-moe) expert reads across candidate rows, fusion made verification cheap. Upgrading the drafter to Inco AI's 5-layer block-diffusion **DFlash 2** (`4.43` accepted/round) then pushed greedy mean throughput to **`96.5 tok/s`** (`80.7` at `T = 1.0`, `45.9 ms/round`).
 
-On our original single-stream profile — and across the unified 2×2 Shapley decomposition (`63%` at `T=0`, `67%` at `T=1`, and up to `75%` on the early short-code check) — **the majority of the speedup came from the fused Metal kernels, not the drafter**. Those kernels collapsed dozens of tiny Python-dispatched ops into single GPU launches, read the KV cache in place without copying, fused the short-convolution taps, and most importantly *reused active MoE expert weights across candidate rows* during multi-token verification.
+## Probability-Preserving Verification Contract {#quality-contract desc="The 4-tier verification harness, prefill chunk non-associativity, and KL divergence anatomy"}
 
-Once verification became cheap, upgrading the drafter from bundled DSpark (`cap = 5`, `3.05` accepted/round) to Inco AI's block-diffusion **DFlash 2** (`cap = 7`, `4.43` accepted/round) pushed greedy mean throughput straight to **`96.5 tok/s`** (`80.7` at `T = 1.0`) — knocking on the door of 100 tok/s, while exposing why we needed a strict quality contract before pushing any further.
+[An automated evaluation harness runs candidate builds alongside stock `mlx-vlm`, enforcing parity, vocabulary KL gates, and 22 auto-graded tasks.]{.aside}Informal output inspection cannot catch tail-distribution distortion or occasional logit flips under low-bit precision or GPU shader refactors. Every candidate was gated by an automated four-tier [`inkling-bench`](#gloss-evaluation-harness) contract against unmodified stock `mlx-vlm` (`bf16`).
 
-## Quality as a Contract {#quality-contract desc="The 4-tier verification harness, why prompt chunking diverged at token 9, and visual KL divergence"}
-
-Modifying Metal kernels and weight precision without a test bench is a wild way to live, and sadly I am not that wild. Eyeballing a few chat replies tells you almost nothing: a broken kernel or sloppy quantization can produce fluent, confident English while quietly corrupting probabilities on edge cases, tool calls, or code.
-
-So before optimizing any further, I built an automated **4-tier verification harness** (`inkling-bench`)[An *evaluation harness* runs candidate kernels beside stock `mlx-vlm` on fixed prompts, checking layer parity, probability drift, and auto-graded coding and math tasks.]{.aside} that judges every candidate strictly against unmodified stock `mlx-vlm` running released `bf16` weights. Nothing ships unless it clears all four tiers.
-
-| Tier | Name | What It Actually Checks | Pass Gate |
+| Tier | Verification Scope | Protocol & Probes | Release Gate |
 | :---: | :--- | :--- | :--- |
-| **1** | Kernel causality & parity | Built-in `selftest`, `tree_selftest`, and 48-visit layer parity at widths `M = 1, 4, 8` and `TREE` | Bit-exact (`max_abs = 0.0`) on untouched `bf16` |
-| **2** | Full-vocab probability drift | Teacher-forced KL divergence (stock vs. cand), perplexity delta, and top-1 flips across 4 corpora (`M = 1, 4, 8`) | Mean `KL ≤ 0.005`, `abs(PPL delta) ≤ 0.5%`, **0** large flips (`> 0.50` nats) |
-| **3** | Speculative rollouts (`T=0` & `T=1`) | SpecPilot `token_force` on greedy rollouts plus 12-rollout stock-NLL non-inferiority at `T = 1.0` | `0` large-margin events; `T = 1.0` NLL `z < 2.0` |
-| **4** | Downstream capability suite | 22 auto-graded tasks: 8 executable Python unit tests, 6 multi-step math, 4 strict JSON/tool schemas, 4 >4k long-context needles | Zero regressions vs. baseline (`20/22` live; shipped **`22/22`**) |
+| **1** | Kernel causality & parity | `selftest`, `tree_selftest`, 48-visit parity (`M = 1, 4, 8`, `TREE`) | Bit-exact (`max_abs = 0.0`) on `bf16` |
+| **2** | Full-vocab probability drift | Teacher-forced KL divergence & perplexity across 4 corpora (`M = 1, 4, 8`) | Mean `KL <= 0.005`, `abs(PPL delta) <= 0.5%`, `0` flips `> 0.50` nats |
+| **3** | Speculative rollouts (`T=0, T=1`) | SpecPilot `token_force` greedy parity + 12-rollout stock NLL non-inferiority | `0` large margins; `T = 1.0` NLL `z < 2.0` |
+| **4** | Downstream capabilities | 22 tasks: 8 Python unit tests, 6 math, 4 strict JSON/tools, 4 `>4k` needles | Zero regressions (`20/22` base; **`22/22`** shipped) |
 
-: Table 2. The 4-tier quality contract enforced against unmodified stock `mlx-vlm` on released `bf16` weights. {#tbl-tiers layout="full"}
+: Table 2. Four-tier quality contract enforced against stock `mlx-vlm` on released `bf16` weights. {#tbl-tiers layout="full"}
 
-### Why Stock MLX Diverged at Token 9 (and Why Chunk Size Matters)
+### Floating-Point Non-Associativity in Prefill Chunking
 
-Building the harness immediately taught a humbling lesson about floating-point arithmetic on GPUs. When we compared stock `mlx-vlm` against itself on the 4,528-token `long_code` prompt, **stock MLX chose a different ninth token** simply because we changed the prefill chunk size from `256` tokens to `512` tokens.
+Initial Tier 1 runs revealed an instructive divergence: stock `mlx-vlm` evaluated against itself on the `4,528`-token `long_code` prompt produced a different **ninth greedy token** when prefill chunking changed from `256` tokens to `512` tokens. Because IEEE-754 `bfloat16` matrix multiplications are not associative, altered tile-reduction orders shift final logits by a few thousandths. At token 9, two candidates were near-tied, flipping the argmax and branching the subsequent rollout. Locking prefill chunking to `512` tokens restored exact `128/128` greedy identity between stock `mlx-vlm` and DFlash 2 across all four workloads.
 
-Nothing was buggy. Matrix multiplications in `bfloat16` are not strictly associative: splitting a 4.5k prompt into 256-token tiles versus 512-token tiles accumulates dot products in a slightly different reduction order, shifting final logits by a few thousandths. At token 9 of `long_code`, two candidate tokens sat nearly tied, so that tiny prefill rounding difference nudged the winner from one token to the other — and once greedy decoding picks a different token 9, every subsequent token branches down a different trajectory. When we locked prefill chunking to the server's 512-token chunks, stock MLX and DFlash 2 matched **all 128 greedy tokens identically** across all four workloads. The lesson stuck: hold prefill chunking constant in your oracle, or you will chase floating-point ghosts all afternoon.
+### Anatomy of Tier 2 Rejection: Naive 8-Bit Versus Selective `qvgo8`
 
-### Visualizing KL Divergence: How Tier 2 Caught Naive 8-Bit
+Blindly quantizing all dense linear layers to 8-bit (`target_bits = 8`) yielded `95.6 / 87.9 tok/s` — slower than `bf16` at `T = 0.0` because calibration forced `max_draft` down from `7` to `3` — while producing superficially plausible prose. Tier 2 rejected it immediately: mean [KL divergence](#gloss-kl-divergence) breached the gate, peak KL rose `10×` (`0.019 → 0.193 nats`), and the oracle flagged a `0.629`-nat top-1 reversal.
 
-Good thing I spent time on Tier 2. On the very first quantization test — blindly converting all dense layers of the model to 8-bit (`target_bits = 8`) — the greedily generated prose looked completely fine at a glance, and throughput landed at `95.6 / 87.9 tok/s` (actually *slower* than `bf16` at `T = 0` because calibration had to drop `max_draft` from 7 down to 3).
+Figure 3 isolates the mechanism using measured logits from `systems_prose` (`M = 1`). After `"Looped transformers de"` (Position 4), stock `bf16` assigns `22.1%` to `"compose"` vs. `11.8%` to `"coding"`. Naive 8-bit drops `"compose"` to `12.7%` and raises `"coding"` to `15.1%` (`KL = 0.1929`, mean `0.00725`). Quantizing *only* `k_proj` on top of Candidate C raises Position-4 KL `15×` (`0.0045 → 0.0675`, passage mean `0.00317 → 0.00589`, failing the `0.005` gate). Leaving [`k_proj`](#gloss-lm-head) in `bf16` preserves the ground-truth distribution (`21.3%` vs. `13.2%`).
 
-Tier 2 failed it immediately. Mean KL divergence jumped across the board, **peak KL spiked 10× (`0.019 → 0.193 nats`)**, and the harness flagged a **0.629-nat top-token flip**. That was suspicious.
+![Figure 3. Measured per-token KL divergence across systems prose (top) and Position-4 next-token probabilities (bottom), contrasting Naive 8-bit, quantized k_proj, and shipped Candidate C qvgo8.](figures/part1-fig3-kl.pdf){#fig-kl alt="Two-panel plot showing Position-4 KL divergence spiking to 0.1929 nats under Naive 8-bit and 0.0675 under quantized k_proj while Candidate C qvgo8 tracks Stock bf16 closely at 0.0045 nats." layout="portrait" width="full"}
 
-What does a `0.193-nat` KL spike actually *look* like inside the model? Think of **Kullback–Leibler (KL) divergence**, `D_KL(P_stock || P_cand)`, as the extra surprise — measured in natural-log units called *nats* — you suffer when the quantized model predicts a different probability distribution over the 200,000-token vocabulary than the true `bf16` model. If the probability bars match, `KL = 0`. When quantization scrambles the probabilities, KL spikes.
+## Silicon-Rejected Branches and Fixed-Grid Compaction {#dead-ends desc="Seven rejected branches and the 32-slot Rust/C++/Metal schedule reused in MegaMoE"}
 
-Figure 3 shows this directly using real measured logits from our `systems_prose` test passage. At **Position 4** — right after the prefix `"Looped transformers de"` — the ground-truth `bf16` model puts **`22.1%`** probability on `"compose"` and **`11.8%`** on `"coding"` (a comfortable `0.629-nat` log-odds lead). Naive 8-bit quantization collapses `"compose"` down to `12.7%` and boosts `"coding"` to `15.1%`, **flipping the #1 token** (`KL = 0.1929`). Even quantizing *only* `k_proj` to 8-bit on top of our final Candidate C causes KL at Position 4 to jump **15×** (`0.0045 → 0.0675`, pushing passage mean KL to `0.00589`, above the `0.005` gate). Keeping `k_proj` in `bf16` (Shipped Candidate C) leaves the bars almost superimposed on Stock `bf16` (`21.3%` vs `13.2%`, `KL = 0.0045`).
+[Every optimization faced a strict gate: at least `+3%` repeatable verification speedup on rotated AC blocks AND full pass across Tiers 1–4.]{.aside}Between `96.5 tok/s` (DFlash 2 chain) and clearing `100 tok/s`, seven plausible optimizations failed either M3 Max silicon timing or probability fidelity gates (Table 3).
 
-![Figure 3. Measured per-token KL divergence across 127 tokens of systems prose (top) and zoomed next-token probabilities at Position 4 showing Naive 8-bit flipping 'compose' to 'coding' while Candidate C preserves Stock bf16.](figures/fig3-kl-divergence-visual.pdf){#fig-kl alt="Two-panel plot: top shows per-token KL divergence spiking to 0.193 nats at position 4 under Naive 8-bit and 0.067 under quantized k_proj while Candidate C stays flat; bottom compares probability bars for compose, coding, myst, couple across Stock bf16, Candidate C, and Naive 8-bit." layout="portrait" width="full"}
-
-## What Didn't Work {#dead-ends desc="Table of rejected hypotheses plus the 32-slot fixed-grid Rust/C++ Metal schedule"}
-
-[Every candidate in Table 3 faced a hard release bar: ≥3% repeatable verification speedup across rotated AC-powered blocks AND full pass on all four quality tiers. Almost every clever idea failed.]{.aside}I thought I had some intuition about GPU kernels. Proven wrong again — repeatedly. Between hitting `96.5 tok/s` with DFlash 2 and actually breaking 100 tok/s cleanly on both short code and sustained chat, we tested seven plausible optimizations and rejected every single one of them on the hardware.
-
-| Attempted Optimization | Hypothesis | Measured Outcome (M3 Max) | Why It Failed | Verdict |
+| Attempted Optimization | Hypothesis | Measured Outcome | Rejection Mechanism | Verdict |
 | :--- | :--- | :--- | :--- | :---: |
-| **Naive 8-bit (`target_bits=8`)** | Halving dense bytes should speed up decode | `95.6` T=0 (slower than `bf16`), `0.629`-nat flip | Forced `cap=3`; corrupted `k_proj` & Tier 2 KL (`0.193` peak) | ✗ Reject |
-| **Wider MoE expert tile (5–8 routes)** | Share packed weight reads across more routes | **16.7%–19.5% slower** across every prompt | Extra tile registers wrecked GPU occupancy on M3 Max | ✗ Reject |
-| **Adaptive draft cap (5 or 7)** | Drop cap to 5 when recent acceptance dips | `+1.6%` (`95% CI [-1.7%, +6.4%]`) | Missed `+3%` gate; CI included a real slowdown | ✗ Reject |
-| **Intuit DSpark & 8-bit drafter** | Stronger or higher-precision draft backbone | DFlash 2 beat Intuit on 7/8 cells; 8b `-3.0%` math | Higher draft latency outweighed tiny acceptance bumps | ✗ Reject |
-| **`K=32` candidate lattice** | Wider top-K set should lift chat acceptance | `47–72 tok/s` chat; **FAIL** stock NLL (`+0.058`) | Overlap barely moved (`71.0% → 71.2%`); breached quality gate | ✗ Reject |
-| **Fused gate + up MoE projections** | Read hidden input once for both projections | Shared-input `8–15%` slower; joined `-0.3%..+2%` | Split-SIMD & register pressure erased the `0.29 ms` gain | ✗ Reject |
-| **32-slot fixed-grid verifier (standalone)** | Cut 64 route slots/tile to 32 via Rust/C++ | **1.64%–2.47%** verify time saved (`bit-exact`) | Clean, real saving, but missed the standalone `≥3%` gate | ✗ Standalone (→ Reused!) |
+| Naive 8-bit (`target_bits=8`) | Halving dense bytes lifts decode | `95.6` `T=0`, `0.629`-nat flip | Forced `cap=3`; `k_proj` corruption (`0.193` peak KL) | ✗ Reject |
+| Wider MoE tile (5–8 routes) | Share packed reads across routes | **`16.7–19.5%` slower** | Extra tile registers collapsed GPU occupancy | ✗ Reject |
+| Adaptive draft cap (`5` / `7`) | Cut tail cost on low acceptance | `+1.6%` (`95% CI [-1.7, +6.4]`) | CI crossed zero; missed `+3%` gate | ✗ Reject |
+| Intuit DSpark / 8b drafter | Stronger or higher-precision draft | DFlash 2 won `7/8`; `-3.0%` math | Higher draft latency outweighed tiny acc gains | ✗ Reject |
+| `K=32` candidate lattice | Wider top-`K` lifts chat acc | `47–72` chat; **FAIL** NLL (`+0.058`) | Overlap `+0.2%` (`71.2%`); breached `T=1` gate | ✗ Reject |
+| Fused `gate + up` MoE | Read hidden state once | `8–15%` slower / `-0.3..+2%` | Split-SIMD & register pressure erased `0.29 ms` gain | ✗ Reject |
+| 32-slot fixed-grid (solo) | Compact 64 route slots to 32 | `1.64–2.47%` saved (`bit-exact`) | Real saving below `+3%` solo gate (reused) | ✗ Solo (Reused) |
 
-: Table 3. Every rejected experiment during the sub-100 TPS trough, measured against the installed `bf16` + DFlash 2 baseline. {#tbl-dead-ends layout="full"}
+: Table 3. Rejected branches measured against the installed `bf16` + DFlash 2 baseline on Apple M3 Max. {#tbl-dead-ends layout="full"}
 
-The **wider MoE expert tile** hurt my ego the most. Widening the Metal MoE tile to process 5–8 expert routes together cut packed weight reads by roughly 8% and matched the baseline bit for bit across more than 2,000 kernel launches. Promising, right? Wrong — it was **17–19% slower on every single test** against the baseline. Reaching into Apple's Metal optimization docs and developer forums explained why: on M3 Max's 40-core GPU, the extra registers required by our wider tile spilled occupancy off a cliff, completely swamping the 8% memory savings.
+Wider MoE tiles demonstrated why analytical byte counts mislead without hardware profiling: sharing packed weight reads across `5–8` expert routes cut memory traffic by `~8%` and preserved bit-exactness across `>2,000` launches, yet slowed execution by `16.7–19.5%` because register spills collapsed [occupancy](#gloss-l2-slc) on the 40-core M3 Max GPU.
 
-### Inside the Rust–C++–Metal 32-Slot Fixed-Grid Schedule
+Conversely, the standalone **32-slot fixed-grid verifier (`inkling_metal`)** established the execution template for our later win. When verifying `M = 8` tokens (`top_k = 8` out of `128` experts = `64` routes/visit), consecutive draft tokens overlap heavily (`~26–30` active experts). We built a three-layer bridge — a zero-allocation Rust planner producing a 32-byte `#[repr(C)]` ABI descriptor (`planner.rs`), an on-GPU Metal compaction pass collapsing `64` routes into `32` grouped slots without CPU sync, and an Objective-C++ `mx::Primitive` encoder (`bridge.cpp`). Solo compaction saved `1.64–2.47%` (`41.84 → 41.15 ms` chat; `41.38 → 40.61 ms` short code, bit-exact), below the `3%` standalone threshold, so we merged it directly into `MegaMoESConvOp`.
 
-One rejected standalone experiment deserves a closer look because its architecture became the backbone of our final win.
+## Roofline Profiling, L2 Fusion, and Selective Precision {#scrape-through desc="329.1 GB/s roofline anatomy, MegaMoESConvOp, ONE-SYNC sampled tree, k_proj protection, and 1-ULP parity"}
 
-When Inkling-2-Mini verifies 8 candidate tokens (`M = 8`), each token picks `top_k = 8` out of `128` experts — up to **64 route invocations** per layer visit. In the default `mlx-dspark` schedule, Metal dispatches a padded 64-slot grid across the output tiles, leaving many slots empty or fragmented because consecutive draft tokens share experts (on average only ~26–30 distinct experts fire out of 128).
+[While M3 Max advertises 400 GB/s peak DRAM bandwidth, sustained Metal DRAM reads on this unit plateau at **329.1 GB/s** (Figure 4).]{.aside}Profiling a `41.25 ms` width-8 verification pass against the machine's measured **`329.1 GB/s`** sustained Metal ceiling (`Figure 4`) pinpointed four optimization targets: [`lm_head`](#gloss-lm-head) (`200k` vocabulary) already saturated DRAM bandwidth at **`316 GB/s` (`96%` of ceiling)**; isolated `bf16` attention projections stalled at `156–177 GB/s` (`47–54%`), vs. `272 GB/s` (`83%`) when concatenated (`qkvg`); `MoE` (`21.47 ms`), `Attention` (`7.54 ms`), and `lm_head` (`2.75 ms`) summed to `31.76 ms`; and non-weight glue consumed `9.49 ms` alongside `4.41 ms` in DFlash 2.
 
-To compact that work without Python overhead, we built a **three-layer Python → Rust → Objective-C++/Metal fixed-grid bridge** (`inkling_metal` / `fixed_grid`):
+![Figure 4. Measured M3 Max DRAM bandwidth utilization relative to the 329.1 GB/s sustained Metal ceiling (left) and the 41.25 ms width-8 verification plus DFlash 2 latency waterfall (right).](figures/part1-fig4-roofline.pdf){#fig-roofline alt="Two-panel roofline graphic showing lm_head at 316 GB/s (96%) and isolated bf16 projections at 47-54% against 329.1 GB/s, plus the 41.25 ms verify and 4.41 ms drafter breakdown." layout="portrait" width="full"}
 
-1. **Deterministic Rust planner (`planner.rs`):** Packs the layer's dimensions, quantization bit-width (4-bit NVFP4 or 8-bit MXFP8), and active slot budget into a flat, validated **32-byte C-ABI dispatch record** (`#[repr(C)]`, zero heap allocation, verified by standalone Rust ABI unit tests).
-2. **GPU-resident route compaction:** Instead of syncing expert IDs back to the CPU to build a ragged schedule, a tiny Metal pass compacts the 64 `(token, expert)` pairs on-GPU into a tight **32-slot active run-list** grouping rows that hit the same expert.
-3. **Direct Objective-C++ `mx::Primitive` dispatch (`bridge.cpp`):** Reads that 32-byte record directly inside MLX's Metal command encoder, launching fixed 32-slot `up`, `gate`, and `down` kernels with zero per-call Python graph construction.
+### L2-Resident `MegaMoESConvOp` and Lossless Fusions
 
-Standalone, it passed **bit-exact parity** across all widths `1..8` and 24/24 generation pairs, trimming width-8 verification from `41.84 → 41.15 ms` on chat and `41.38 → 40.61 ms` on short code (**1.64%–2.47% saved**). That fell just shy of our 3% standalone merge bar — so we did not ship it by itself. Instead, we took that exact 32-slot GPU compaction and `mx::Primitive` command-encoder pattern straight into the next phase, fusing the *entire* MoE + SwiGLU + short-convolution pipeline around a single L2-resident scratch buffer.
+Extending the 32-slot compaction primitive, we consolidated routing, `up_proj`, `gate_proj`, `softcapped_swiglu`, `down_proj`, and `combine + mlp_sconv + residual` into one native `mx::Primitive` (`MegaMoESConvOp`) backed by a shared **`726 KB` L2-resident `MTL::Buffer`** reused across all 48 visits (`-1.01 ms`, `max_abs = 0.0`). Six surrounding lossless fusions — `fused_kv_sconv_head_prep`, `fuse_qrsg`, `batched_ctrl_norm_3`, `lazy_sink_kv`, lowering `PACKED_MIN_KEYS` (`1024 → 64`), and fused DFlash 2 convolution + single-pass K/V (`4.41 → 3.98 ms`) — trimmed the `9.49 ms` glue overhead while reverting fusions (`mlp_ctrl_norm_1`, `fused_attn_res_norm`, `concurrent_ug=True`) that starved cores or thrashed SLC.
 
-## Scraping Past 100 TPS {#scrape-through desc="M3 Max roofline autopsy, MegaMoESConvOp, ONE-SYNC GPU sampled tree, k_proj precision, and the 1-ULP parenthesis bug"}
+### Bit-Exact Parity and the 4-in-590,000 Parenthesis Bug
 
-[The M3 Max theoretically advertises 400 GB/s (410 GB/s binned); clean sustained Metal DRAM reads on this machine top out at **329.1 GB/s**. Every latency claim below is anchored to that real ceiling.]{.aside}Getting past 100 tok/s cleanly was not a breakthrough — it was a relentless scrape-through. First, we stopped guessing and profiled every single millisecond of a width-8 verification forward (`41.25 ms` total) against the M3 Max's real **329.1 GB/s** Metal DRAM ceiling.
-
-![Figure 4. M3 Max measured DRAM bandwidth utilization against the 329.1 GB/s hardware ceiling (left) and the 41.25 ms width-8 verification plus DFlash 2 drafter waterfall (right).](figures/fig4-roofline-anatomy.pdf){#fig-roofline alt="Two-panel hardware diagnostic: left shows lm_head hitting 316 GB/s (96%) while isolated bf16 attention projections stall at 156-177 GB/s (47-54%); right breaks down 41.25 ms verification latency across MoE (21.47 ms), attention (7.54 ms), lm_head (2.75 ms), glue (9.49 ms), and DFlash 2 drafter (4.41 to 3.98 ms)." layout="portrait" width="full" maxh="0.29"}
-
-The roofline autopsy exposed the entire roadmap in five minutes:
-
-- **`lm_head` (`200k` vocabulary)** was completely DRAM-bound at **`316 GB/s` (96% of hardware peak)** — no kernel trick could speed it up without moving fewer bytes.
-- **Isolated `bf16` attention projections** (`q_proj`, `k_proj`, `o_proj`) were stalling at **`156–177 GB/s` (47–54% of peak)**, whereas concatenating them (`qkvg`) jumped straight to **`272 GB/s` (83%)**.
-- **Big matrix ops** accounted for `31.76 ms` (`MoE 21.47 ms` + `Attn 7.54 ms` + `lm_head 2.75 ms`), leaving **`9.49 ms`** scattered across non-weight glue (loop controllers, short convolutions, norms, residuals, SDPA, and KV bookkeeping), plus **`4.41 ms`** in the DFlash 2 drafter.
-
-So we attacked all four buckets systematically, keeping every piece gated behind the 4-tier quality suite:
-
-### L2-Resident `MegaMoESConvOp` & Lossless Fusions
-
-Taking the 32-slot compaction bridge from Experiment 03, we wrote a single native `mx::Primitive` (`MegaMoESConvOp`) in C++/Metal that encodes compact routing, `up_proj`, `gate_proj`, `softcapped_swiglu`, `down_proj`, and fused `combine + mlp_sconv + residual` inside one command buffer, reusing a single **726 KB L2-resident `MTL::Buffer`** across all 48 looped layer visits. On its own, that shaved `-1.01 ms` per verify pass while staying bit-exact (`max_abs = 0.0`).
-
-Around it, we stacked six lossless Metal fusions targeting the `9.49 ms` glue and the `4.41 ms` drafter: `fused_kv_sconv_head_prep` (pre-transposed K/V), `fuse_qrsg` (merging `[q; r; sink; gate]` so attention projections stop stalling at 50% bandwidth), `batched_ctrl_norm_3` (fusing all three loop controllers + RMSNorms), `lazy_sink_kv`, lowering `PACKED_MIN_KEYS` from `1024 → 64` (so packed attention fires even on short prompts), and fusing DFlash 2's grouped convolution + single-pass K/V (`4.41 → 3.98 ms`). Fusions that starved M3 Max's 40 GPU cores (`mlp_ctrl_norm_1`, `fused_attn_res_norm`) or thrashed SLC (`concurrent_ug=True`) were measured and cut.
+Tier 1's 48-visit parity test flagged a single-layer numerical divergence in the initial `MegaMoESConvOp` shader. Root-cause tracing isolated line 135 of `turbo_softcapped_swiglu`: Python's `mlx_vlm` evaluates `(((tg * sig) * tanh(u / 25)) * 25)` strictly left-to-right, whereas the Metal shader had grouped `(tg * sig) * (tanh(u / 25) * 25)`. That algebraic reassociation shifted `4` of `590,000` `float32` outputs by [`1 ULP`](#gloss-ulp), flipping a near-zero router tie across `128` experts on a subsequent loop visit. Restoring strict left-to-right multiplication dropped 48-visit parity (`M = 1, 4, 8`, `TREE`) to `max_abs = 0.0`.
 
 ### ONE-SYNC GPU Sampled Tree for `T = 1.0`
 
-At greedy `T = 0.0`, our kernels and DFlash 2 were already flying. At real-world **`T = 1.0`** sampling, however, linear speculative chains lagged behind (`80.7 tok/s` vs. `96.5` greedy). Why? Because at `T = 1.0`, multiple next tokens carry real probability. Putting all 7 draft slots on one straight chain bets the entire round on a single dice roll: one early rejection at position 2 throws away all 5 remaining guesses.
+Linear draft chains lose efficiency under `T = 1.0` sampling because high-entropy next-token distributions cause early chain rejections that discard downstream tokens. We replaced the 7-token linear chain with a lossless **ONE-SYNC GPU [sampled tree](#gloss-sampled-tree)** (`N = 7` draft nodes, `max_branch = 3`) inside the same 8-row verification pass:
 
-The fix is a **mathematically lossless ONE-SYNC GPU sampled tree**[At `T = 0.0`, greedy decoding has one winner per step. At `T = 1.0`, entropy opens up and a straight chain guesses wrong early and wastes its tail.]{.aside} (`N = 7` draft nodes, `max_branch = 3`) using Sequoia-style *without-replacement* tree rejection sampling:
+1. Sample the draft tree on GPU inside `@mx.compile` via `mx.async_eval`, overlapping Python graph construction for the 48-visit target pass with GPU drafting.
+2. Transfer only target probabilities on the drafter's top-16 candidate lattice (`8 × 16` floats = **`512 bytes`** vs. `6.4 MB` for full `[8 × 200k]` logits) to verify sibling branches via exact without-replacement residual rejection sampling (`p_res = norm(max(0, p_target - p_draft))`).
 
-- **Same 8-row verification pass, smarter geometry:** Instead of verifying one 7-token chain, we spend the exact same 8 rows on a small branched tree (say, trying both `"fast"` and `"M3"` as siblings after `"the"`).
-- **Zero mid-round CPU sync:** The tree is sampled *on the GPU* inside `@mx.compile` and launched asynchronously with `mx.async_eval`, so Python builds the 48-visit target verification graph while the GPU is still drafting the tree.
-- **512 bytes, not 6.4 MB:** Rather than copying `[8 × 200,000]` full-vocabulary probabilities back to the CPU (`6.4 MB` every round), we gather only `p_target` on the drafter's top-16 candidate lattice (`8 × 16` floats = **512 bytes**!). If the first child is rejected, we test its sibling against the exact without-replacement residual distribution `p_res = norm(max(0, p_target - p_draft))`.
-- **Proven zero bias:** Verified by 20,000-draw Monte Carlo testing (`chi-squared = 32.36` on `df = 31`) and 12-rollout stock-NLL non-inferiority (`0.4343` tree vs. `0.4298` chain, `z = 0.054`). On untouched `bf16` (Candidate A), adding Turbo + GPU sampled tree lifted `T = 1.0` mean throughput from **`80.7 → 87.3 tok/s`** (`+6.6 tok/s`, and chat prose from `58.2 → 67.2 tok/s`).
+Twenty-thousand-draw Monte Carlo validation confirmed zero sampling bias (`chi-squared = 32.36`, `df = 31`) alongside 12-rollout stock-[NLL](#gloss-perplexity) non-inferiority (`0.4343` tree vs. `0.4298` chain, `z = 0.054`). On untouched `bf16` (**Candidate A**), Turbo + GPU sampled tree lifted `T = 1.0` mean throughput from `80.7` to `87.3 tok/s` (`chat_prose`: `58.2 → 67.2 tok/s`).
 
-![Figure 5. Fragile linear speculative chain at T=1.0 versus the ONE-SYNC GPU adaptive without-replacement tree testing siblings via exact residual rejection sampling in the same 8-row pass.](figures/fig5-sampled-tree.pdf){#fig-tree alt="Side-by-side diagram showing a linear chain discarding 5 guesses after one early rejection versus a 7-node branched GPU tree committing 4 tokens via sibling fallback with exact residual rejection sampling." layout="portrait" width="full"}
+### Selective 8-Bit Precision: Quantize `lm_head` and `qvgo`, Protect `k_proj`
 
-### Selective Precision: Quantize `lm_head` & `qvgo`, Protect `k_proj`
+Because `lm_head` sat at `96%` of memory bandwidth, affine 8-bit [quantization](#gloss-quantization) (`gs64`, `fp32` scales/biases) shared with DFlash 2 recovered `521 MB` of unified memory, lifted greedy throughput over `100 tok/s` (`100.1 / 88.2 tok/s`, **Candidate B**), and matched stock `bf16`'s `token_force` mismatch count (`4/576`, `0.090` max margin). Extending affine 8-bit (`gs32`) to `q_proj`, `v_proj`, `gate_proj`, and `o_proj` while keeping **`k_proj` in `bf16`** produced **Candidate C (`qvgo8`)** at **`106.0 / 92.5 tok/s`** (`40.4 ms/round`).
 
-Via the roofline check, `lm_head` saturated 96% of DRAM bandwidth while isolated `bf16` attention projections stalled near 50%. Quantizing `lm_head` to affine 8-bit (`gs64`, keeping scales and biases in `fp32`) and sharing that single quantized head with DFlash 2 saved **521 MB** of unified memory, pushed greedy throughput over the psychological line (`100.1 tok/s`, Candidate B), and produced the *exact* same `token_force` mismatch rate (`4/576`, `0.090` max margin) as stock `bf16`. So, that works!
+Protecting `k_proj` is essential for Inkling-2-Mini's architecture: `k_proj` outputs pass through a 4-tap depthwise convolution (`k_sconv`) and L2 clipping prior to `Q·K^T`, and layers `6–17` execute three looped visits per token, compounding key quantization error across 48 visits. Because `k_proj` uses narrow grouped-query heads (`n_kv < n_heads`), keeping it in `bf16` adds negligible DRAM traffic while achieving `0.00239` four-corpus `M=8` mean KL, `0` Tier 3 large-margin flips (`z = 0.04`), and `22/22` (`100%`) Tier 4 accuracy.
 
-Doing the same affine 8-bit quantization (`gs32`) for `q_proj`, `v_proj`, `gate_proj`, and `o_proj` cut attention memory traffic further — pushing **Candidate C (`qvgo8`) to `106.0 tok/s` greedy and `92.5 tok/s` sampled** — provided **`k_proj` stayed in `bf16`**.
+## Pareto Frontier, Unsloth `b12649` Control, and Synthesis {#pareto-unsloth desc="Final Pareto frontier across Candidates A-C and quiet-host Unsloth llama.cpp b12649 check"}
 
-Why is `k_proj` uniquely fragile in Inkling-2-Mini? Two architectural quirks amplify key quantization error: first, `k_proj` outputs feed a 4-tap depthwise short convolution (`k_sconv`) and L2 clipping *before* computing every `Q·K^T` attention score; second, Inkling loops layers 6–17 three times per token, compounding any dot-product distortion across 48 visits. As Figure 3 proved directly, quantizing `k_proj` on top of Candidate C spikes Position-4 KL **15×** (`0.0045 → 0.0675`), doubles passage mean KL (`0.00317 → 0.00589`, failing Tier 2), and pushes the model right back toward the `0.63`-nat flip we rejected in Naive 8-bit. Leaving `k_proj` in `bf16` costs almost nothing in memory bandwidth (it is a narrow grouped-query projection with `n_kv < n_heads`) while keeping Candidate C at **0 large mismatches** across Tiers 2 and 3 and **`22/22` (100%)** on Tier 4.
-
-### The 4-in-590,000 Parenthesis Bug
-
-On the way to 48-visit bit-exactness, we ran into a fun (!!) bug. Our first build of `MegaMoESConvOp` looked clean, fast, and sane — except Tier 1's 48-visit parity test flagged a tiny output mismatch on a single layer.
-
-Hunting it down led straight to line 135 of `turbo_softcapped_swiglu`. In Python, `mlx_vlm` evaluates the softcapped activation left-to-right: `(((tg * sig) * tanh(u / 25)) * 25)`. Our Metal shader had written `(tg * sig) * (tanh(u / 25) * 25)` — mathematically identical in real arithmetic, completely different in IEEE-754 floating point.
-
-That single pair of parentheses shifted **4 out of 590,000 floats by 1 ULP** (one unit in the last place). Normally 1 ULP is harmless dust. In a 128-expert Mixture-of-Experts model, 1 ULP was enough to tip a near-zero router tie downstream, swapping which expert fired on a subsequent visit and causing the entire output to drift. Moving the parentheses to match left-to-right order dropped all 48 visits (`M = 1, 4, 8`, and `TREE`) to **`max_abs = 0.0` (`bit_eq = True`)**. So much fun.
-
-![Figure 6. Side-by-side float32 evaluation order in turbo_softcapped_swiglu showing how right-grouped multiplication shifted 4 of 590,000 floats by 1 ULP and flipped an MoE router tie, whereas left-to-right parity restored bit-exact 48-visit execution.](figures/fig6-ulp-ghost.pdf){#fig-ulp alt="Two-row flowchart comparing right-grouped vs left-to-right float32 multiplication in turbo_softcapped_swiglu, showing 4/590,000 1-ULP shifts flipping an MoE router tie before the fix and 0 diffs (max_abs=0.0) after." layout="portrait" width="full"}
-
-## Pareto Frontier & Unsloth `b12649` {#pareto-unsloth desc="Final Pareto frontier across Candidates A, B, C and quiet-host check of Unsloth llama.cpp b12649 on Metal"}
-
-[Unsloth `b12649` also fixed the `f_rnn` AtomicChat drafter tensor-shape crash that failed on `b12629`, and trimmed 4,347-token prefill by 16% (`14.55 s → 12.21 s`).]{.aside}Combining all four pieces — `MegaMoESConvOp`, the lossless Metal fusions, the ONE-SYNC GPU sampled tree, and precision-gated `qvgo8` with `k_proj` kept in `bf16` — produced a clean three-point Pareto frontier, every arm passing all four quality tiers on a quiet host (also important: an earlier benchmark caught a stray `clang` build spiking load average to `200`, which dropped Candidate A by 15 tok/s until we added a host-load guard and re-measured cleanly).
+Table 4 summarizes the quiet-host Pareto frontier against unmodified stock `mlx-vlm` (`bf16`).
 
 | Candidate | Precision & Weights | `T=0` | `T=1` | `ms/r` | Tier 2 (`M=8` KL / PPL) | Tier 3 (flips / `z`) | Tier 4 |
 | :--- | :--- | ---: | ---: | ---: | :---: | :---: | :---: |
@@ -190,17 +140,91 @@ That single pair of parentheses shifted **4 out of 590,000 floats by 1 ULP** (on
 | **Cand B: Turbo `head8`** | `lm_head` 8b `gs64` (-521 MB) | 100.1 | 88.2 | 43.1 | `0.00187` / `+0.06%` | `0` (`0.69%`) | 21/22 |
 | **Cand C: Turbo `qvgo8`** | **+ `q/v/gate/o` 8b, `k_proj` bf16** | **106.0** | **92.5** | **40.4** | **`0.00239` / `-0.08%`** | **`0` / `z=0.04`** | **22/22** |
 
-: Table 4. Final Pareto frontier on Apple M3 Max (256 tokens, quiet host) with 4-tier quality verification against unmodified stock `mlx-vlm`. {#tbl-pareto layout="full"}
+: Table 4. Final Part I Pareto frontier on Apple M3 Max (256 tokens, quiet host) under 4-tier verification. {#tbl-pareto layout="full"}
 
-Just as Candidate C went live on my local server (`local.inkling-mlx` on `:18129`), Unsloth shipped `llama.cpp` **`b12649-mix-c7059d6`** with a wave of Inkling-2 fusion PRs (`#400–#418`). Fair is fair — I downloaded the macOS arm64 binary, stopped my MLX servers so the M3 Max sat completely quiet, and benchmarked `b12649` on the exact same four prompts (Experiment 07).
+[A stray background compilation (`clang`) during early Candidate A runs spiked load average to `200`, cutting throughput by `15 tok/s` and prompting a quiet-host guard across all final runs.]{.aside}As a contemporaneous control (Experiment 07), we benchmarked Unsloth `llama.cpp` **`b12649-mix-c7059d6`** (which resolved the `b12629` `f_rnn` AtomicChat drafter tensor mismatch and merged Inkling-2 fusion PRs `#400–#418`) on the identical four-prompt quiet-host harness. Metal prefill on `4,347` tokens improved by `16%` (`14.55 → 12.21 s`), and DSpark (`n_max=2`) lifted mean decode to `38.4 / 34.4 tok/s` (`41.0` peak on `short_code`, vs. `28.3 / 27.8` drafter off). Decode still plateaued near `38 tok/s` — and regressed (`35.7 → 28.8 tok/s`) when raising `n_max` from `2` to `7` — because PRs `#400–#418` accelerated `ggml-cuda` rather than Metal's multi-row verification bottleneck.
 
-The result was instructive. Unsloth `b12649` genuinely improved Metal prefill by **16%** on the 4.3k prompt (`14.55 s → 12.21 s`), loaded both DSpark drafter formats cleanly, and bumped short-code greedy decode up to **`41.0 tok/s`** (`38.4` mean greedy / `34.4` mean sampled with DSpark `n_max = 2`, vs. `28.3 / 27.8` with DSpark off). Why did it stall below 41 tok/s while MLX Turbo hit 106 tok/s? Because PRs `#400–#418` targeted **`ggml-cuda`**, not Metal — and on Metal, `llama.cpp` still hits the exact multi-row verification wall we saw in Experiment 01 (raising `n_max` from 2 to 7 actually slowed `b12649` *down* from `35.7 → 28.8 tok/s`).
+Four principles carry directly into [Part II](https://shriramsunder.com/writing/m3max-turbo-v2-v3/), where Experiment 11 pushes decode past `113 tok/s` and resolves `16,384`-token memory scaling:
 
-## What Actually Mattered {#takeaway desc="Closing engineering takeaways from 26.5 to 106.0 tok/s on Apple Silicon"}
+1. **Measure on one invariant ruler:** Hold prompt suite, prefill chunking, sampling seeds, and host load constant.
+2. **Speculation requires cheap verification:** Kernel fusion drove `63–67%` of the gain by halving multi-row verification latency before drafting could scale.
+3. **Treat probability preservation as an invariant:** Automated Tier 1 parity (`max_abs = 0.0`) and Tier 2 KL gates caught both the `1-ULP` parenthesis bug and `k_proj` quantization drift.
+4. **Target actual roofline bottlenecks:** Attacking `lm_head` (`96%` DRAM peak) and unfused projections while protecting narrow recurrent key projections unlocked `106.0 / 92.5 tok/s`.
 
-Looking back across ten isolated experiments, four lessons carried all the weight:
+## Appendix: Technical Glossary {#glossary desc="Plain-language technical glossary for Part I"}
 
-1. **Measure on one quiet-host ruler.** Switching between 192-token and 256-token runs, `T=0` and `T=1`, or ignoring background builds turns optimization into astrology. One fixed script and a host-load guard made every real gain obvious and exposed every fake one.
-2. **Speculative decoding only pays off once verification is cheap.** On identical `bf16` weights, adding a drafter without fused Metal kernels barely moved the needle (`30.2 → 35.8 tok/s`) because verification ballooned to `84 ms`. Fusing the Metal kernels cut that in half (`41 ms`), letting DFlash 2 and the GPU sampled tree do their job.
-3. **Never ship a speed win without a probability contract.** Without Tier 2 KL divergence and Tier 1 48-visit bit-exact checks, we would have shipped both a `0.63`-nat top-token flip in `k_proj` and a 4-in-590,000 ULP parenthesis bug in `turbo_softcapped_swiglu`. Both looked completely fine to the naked eye.
-4. **Hardware beats intuition.** Wider MoE tiles, fused gate+up projections, adaptive draft caps, and wider `K=32` lattices all sounded smart on paper and lost on the M3 Max. Reading the real `329.1 GB/s` roofline — and surgically cutting bytes only where bandwidth was saturated while protecting `k_proj` — is what turned a 26 tok/s curiosity into a 106 tok/s daily driver that finally earned its spot on my MacBook.
+### Model Architecture and Precision
+
+#### bf16 (BFloat16) {#gloss-bf16}
+
+A 16-bit floating-point format keeping the same dynamic exponent range as 32-bit `fp32` (`8` exponent bits) while trimming precision to `7` mantissa bits. It serves as the untouched reference precision (`bf16` weights in stock `mlx-vlm`) against which all Part I optimizations are verified.
+
+#### Mixed-Precision Quantization (`gs32`, `gs64`) {#gloss-quantization}
+
+Compressing weight matrices from 16-bit `bf16` down to 8-bit or 4-bit values per group (`gs32` = `32` weights per `fp32` scale/zero; `gs64` = `64` weights). Cutting bytes per weight speeds DRAM reads on Apple Silicon GPUs, though over-quantizing key projections distorts logits.
+
+#### Mixture-of-Experts (`MoE` and `top_k`) {#gloss-moe}
+
+Each feed-forward block houses `128` specialized experts, with a router activating only the top `top_k = 8` per token (`1.9B` active of `31.1B` parameters). Compute stays low, shifting the bottleneck to routing dispatch and gathering scattered expert weights across candidate rows.
+
+#### Looped Transformer Architecture (`48` Effective Visits) {#gloss-looped-transformer}
+
+Rather than stacking 48 distinct layers, Inkling-2-Mini repeats layers `6–17` three times per token (`48` effective visits from `24` physical layers) under loop controllers, compounding numerical error across three loop passes.
+
+#### KV Cache and Short Convolution (`sconv`) {#gloss-kv-cache}
+
+Previous tokens' Key and Value attention vectors are stored in GPU memory so each step does not recompute the full prompt. Inkling-2-Mini pairs attention and MoE blocks with 4-tap causal short convolutions (`k_sconv`, `mlp_sconv`), making attention keys (`k_proj`) sensitive to rounding distortion before dot products are computed.
+
+#### `lm_head` and `qvgo8` vs. `k_proj` {#gloss-lm-head}
+
+`lm_head` is the final output matrix mapping hidden states to probabilities across the `200,000`-token vocabulary (`316 GB/s` DRAM-bound). `qvgo8` quantizes `q_proj`, `v_proj`, `gate_proj`, and `o_proj` to 8-bit (`gs32`) while holding `k_proj` in `bf16` so convolutional key representations stay distortion-free.
+
+#### `ULP` and IEEE-754 Non-Associativity {#gloss-ulp}
+
+One Unit in the Last Place (`ULP`) is the smallest representable gap between two adjacent floating-point numbers. Because finite-precision rounding makes `(a * b) * (c * d)` subtly differ from `(((a * b) * c) * d)` in IEEE-754 arithmetic, a `1-ULP` shift can flip ties inside a sparse 128-expert router.
+
+### Speculative Decoding and Draft Trees
+
+#### Speculative Decoding and Pass Compression {#gloss-speculative-decoding}
+
+A small, fast drafter model proposes multiple candidate future tokens ahead of the full model, which verifies all candidates simultaneously in one batched forward pass. Correct prefixes commit in one round plus a bonus token, trading unused compute capacity for fewer sequential full-model memory passes.
+
+#### `tok/s`, Greedy (`T = 0.0`), and Sampled (`T = 1.0`) {#gloss-tok-per-sec}
+
+Tokens per second (`tok/s`) measures single-stream generation throughput. Greedy decoding (`T = 0.0`) deterministically picks the highest-probability next token; sampled decoding (`T = 1.0`) draws randomly from the full probability distribution, lowering acceptance rates for rigid linear chains and requiring tree branching.
+
+#### `DSpark` vs. `DFlash 2` Block-Diffusion Drafters {#gloss-dspark-dflash}
+
+`DSpark` (cap `5`, `3.05` accepted/round) is the bundled autoregressive/RNN speculative drafter shipped with `mlx-dspark`. `DFlash 2` (`4.43` accepted/round) is a 5-layer parallel block-diffusion drafter predicting multi-token windows in one compact forward pass.
+
+#### Lossless GPU Sampled Tree and Residual Rejection Sampling {#gloss-sampled-tree}
+
+Verifying a small branching tree (`N = 7` candidate nodes across `max_branch = 3`) in the same `8`-row target pass recovers tokens when a primary branch misses under `T = 1.0`. Without-replacement residual rejection sampling (`norm(max(0, p_target - p_draft))`) guarantees mathematically identical token distributions to sampling directly from the target model.
+
+### Apple Silicon and Metal Systems Engineering
+
+#### Unified Memory and `329.1 GB/s` Bandwidth Ceiling {#gloss-unified-memory}
+
+Apple Silicon shares one physical DRAM pool between CPU and GPU, eliminating PCIe copies. While M3 Max carries a `400 GB/s` theoretical specification, sustained Metal DRAM reads on this machine cap cleanly near `329.1 GB/s`, bounding single-stream decoding by weight and KV bytes transferred per round.
+
+#### Kernel Fusion and `mx::Primitive` Command Encoding {#gloss-kernel-fusion}
+
+Combining multiple consecutive GPU operations (such as routing, projection, activation, short convolution, and residual addition) into one compiled Metal kernel (`mx::Primitive`) eliminates intermediate global-memory round trips and Python graph-dispatch overhead (`MegaMoESConvOp`).
+
+#### L2 Cache, `SLC`, and GPU Register Occupancy {#gloss-l2-slc}
+
+On-chip `L2` cache (`726 KB` reusable scratchpad) and System-Level Cache (`SLC`) keep intermediate tensors off DRAM. Register occupancy measures how many active GPU threads execute concurrently on M3 Max's `40` cores; widening tiles to `5–8` expert routes spilled registers and collapsed parallelism.
+
+### Evaluation and Probability Verification
+
+#### Kullback–Leibler (`KL`) Divergence and `nats` {#gloss-kl-divergence}
+
+`D_KL(P_stock || P_cand)` measures information loss in natural-log units (`nats`) when an approximate candidate's probability vector replaces the stock `bf16` distribution over all `200,000` vocabulary tokens (`0` = identical distribution; `>0.05` flags meaningful distortion).
+
+#### Perplexity (`PPL`) and Stock `NLL` Non-Inferiority (`z`) {#gloss-perplexity}
+
+Perplexity (`exp(mean NLL)`) measures language-model prediction uncertainty on held-out text. At `T = 1.0`, comparing 12 candidate rollouts against stock negative log-likelihood (`z`-test) verifies that stochastic sampling quality matches the unmodified model within statistical noise.
+
+#### Four-Tier Evaluation Harness and Prefill Chunking {#gloss-evaluation-harness}
+
+Automated regression harness (`inkling-bench`) holding prompt suite, seeds, host load, and `512`-token prefill tiles fixed so `bfloat16` rounding order does not shift tie-breaks (`token 9` on `long_code`) across parity, KL, rollout, and `22` task gates.

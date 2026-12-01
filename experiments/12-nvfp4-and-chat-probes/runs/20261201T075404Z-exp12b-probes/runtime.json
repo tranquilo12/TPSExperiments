@@ -1,0 +1,364 @@
+{
+  "start_lock": {
+    "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "status": ""
+  },
+  "previous_run_files": 160,
+  "previous_runs_sha256_before": "f9431b7982108b0330fa43e6d4599cd1d8e8630b64b0d59ab919e811b28aff9c",
+  "project_head": "0f1480a2887120df228ba6f6ff16a2264d9397ef",
+  "command": "env HF_HUB_OFFLINE=1 /Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python -B /Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/12-nvfp4-and-chat-probes/scripts/probe_t1_and_verify_floor.py",
+  "python": "3.13.15 (main, Aug 14 2026, 15:24:40) [Clang 22.1.3 ]",
+  "executable": "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+  "mlx": "0.32.5",
+  "numpy": "2.5.5",
+  "device": {
+    "resource_limit": 499000,
+    "max_buffer_length": 86586540032,
+    "architecture": "applegpu_g15s",
+    "memory_size": 137438953472,
+    "max_recommended_working_set_size": 115448725504,
+    "device_name": "Apple M3 Max"
+  },
+  "host_start": {
+    "utc": "2026-12-01T07:54:04.741445+00:00",
+    "load": [
+      7.2529296875,
+      9.466796875,
+      13.03662109375
+    ],
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t83%; charging; (no estimate) present: true"
+  },
+  "ast_parse": true,
+  "script_sha256": "8c5c47f90b421d7bfee490086a0b187a0242539060e81dd47bad1d09d8da3226",
+  "stage": "complete",
+  "turbo": {
+    "enabled": true,
+    "precision": "qvgo8",
+    "mega_moe": true,
+    "mega_moe_v2": true,
+    "mega_moe_v3": true,
+    "qrsg": true,
+    "strided_p2": true,
+    "frspec": true,
+    "frspec_v": 65536,
+    "metal_tree": true,
+    "dcut": true,
+    "dcut_tau_t0": 0.2,
+    "dcut_tau_t1": 0.08,
+    "dcut_gamma_t0": 1.0,
+    "dcut_gamma_t1": 1.35,
+    "smart_lookup": false,
+    "mxfp8_to_nvfp4": false,
+    "packed_min_keys": 64
+  },
+  "previous_runs_sha256_after": "f9431b7982108b0330fa43e6d4599cd1d8e8630b64b0d59ab919e811b28aff9c",
+  "end_lock": {
+    "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "status": ""
+  },
+  "host_end": {
+    "utc": "2026-12-01T08:11:17.579174+00:00",
+    "load": [
+      9.7177734375,
+      7.69921875,
+      8.93310546875
+    ],
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t73%; charging; (no estimate) present: true"
+  },
+  "warmups": [
+    {
+      "id": 0,
+      "key": [
+        1.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "chat_prose",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 4,
+      "utc": "2026-12-01T07:54:11.861029+00:00"
+    },
+    {
+      "id": 1,
+      "key": [
+        0.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "chat_prose",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 4,
+      "utc": "2026-12-01T07:56:17.837409+00:00"
+    },
+    {
+      "id": 2,
+      "key": [
+        0.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "short_code",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 2,
+      "utc": "2026-12-01T07:57:01.163430+00:00"
+    },
+    {
+      "id": 3,
+      "key": [
+        1.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "short_code",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 3,
+      "utc": "2026-12-01T07:57:04.109148+00:00"
+    },
+    {
+      "id": 4,
+      "key": [
+        0.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "long_code",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 4,
+      "utc": "2026-12-01T07:57:22.860795+00:00"
+    },
+    {
+      "id": 5,
+      "key": [
+        1.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "long_code",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 4,
+      "utc": "2026-12-01T07:57:44.230196+00:00"
+    },
+    {
+      "id": 6,
+      "key": [
+        0.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "math_reasoning",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 3,
+      "utc": "2026-12-01T07:58:20.180095+00:00"
+    },
+    {
+      "id": 7,
+      "key": [
+        1.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "math_reasoning",
+        false
+      ],
+      "max_new_tokens": 16,
+      "rounds": 3,
+      "utc": "2026-12-01T07:58:22.558135+00:00"
+    },
+    {
+      "id": 8,
+      "key": [
+        0.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "chat_prose",
+        true
+      ],
+      "max_new_tokens": 16,
+      "rounds": 5,
+      "utc": "2026-12-01T07:58:29.342561+00:00"
+    },
+    {
+      "id": 9,
+      "key": [
+        1.0,
+        7,
+        0,
+        7,
+        true,
+        true,
+        true,
+        3,
+        0.85,
+        "chat_prose",
+        true
+      ],
+      "max_new_tokens": 16,
+      "rounds": 6,
+      "utc": "2026-12-01T07:58:33.263733+00:00"
+    }
+  ],
+  "host_checks": [
+    {
+      "utc": "2026-12-01T07:54:11.467099+00:00",
+      "load": [
+        7.072265625,
+        9.392578125,
+        12.9892578125
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t83%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:56:17.467694+00:00",
+      "load": [
+        6.52197265625,
+        8.259765625,
+        12.013671875
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t82%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:57:00.815691+00:00",
+      "load": [
+        7.025390625,
+        8.17578125,
+        11.81005859375
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t82%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:57:03.735897+00:00",
+      "load": [
+        7.42333984375,
+        8.2392578125,
+        11.81103515625
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t82%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:57:13.952352+00:00",
+      "load": [
+        7.3095703125,
+        8.1826171875,
+        11.74853515625
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t81%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:57:34.658574+00:00",
+      "load": [
+        7.38818359375,
+        8.13818359375,
+        11.6494140625
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t81%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:58:19.864442+00:00",
+      "load": [
+        6.806640625,
+        7.919921875,
+        11.38916015625
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t80%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:58:22.245770+00:00",
+      "load": [
+        6.74169921875,
+        7.8876953125,
+        11.357421875
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t80%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:58:28.922263+00:00",
+      "load": [
+        6.44189453125,
+        7.80615234375,
+        11.30810546875
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t80%; charging; (no estimate) present: true"
+    },
+    {
+      "utc": "2026-12-01T07:58:32.779797+00:00",
+      "load": [
+        6.56640625,
+        7.80908203125,
+        11.28857421875
+      ],
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t80%; charging; (no estimate) present: true"
+    }
+  ]
+}

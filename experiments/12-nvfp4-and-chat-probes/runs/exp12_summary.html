@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --ink: var(--foreground, #1a1a1a);
+    --ink-2: var(--muted-foreground, #6b7280);
+    --rule: var(--border, #d4d4d8);
+    --accent: var(--chart-1, #c2410c);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif);
+    --mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    font-size: 12.5px;
+    line-height: 1.42;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  .plate {
+    width: 100%;
+    padding: 2px 0 4px;
+  }
+  .title {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .subtitle {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .section-head {
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-note {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+  svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .t-data { font-family: var(--sans); font-size: 12.5px; fill: var(--ink); }
+  .t-marg { font-family: var(--sans); font-size: 11px; fill: var(--ink-2); }
+  .t-mono { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
+  .t-mono-muted { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
+  .t-accent { font-family: var(--mono); font-size: 11px; font-weight: 600; fill: var(--accent); }
+
+  table.tufte {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.tufte th {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-2);
+    text-align: right;
+    padding: 2px 0 5px;
+    border-bottom: 1px solid var(--rule);
+  }
+  table.tufte th:first-child { text-align: left; }
+  table.tufte td {
+    padding: 4px 0;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+  }
+  table.tufte td:first-child {
+    text-align: left;
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+  table.tufte tr:last-child td {
+    border-bottom: 1px solid var(--rule);
+  }
+  .callout-row {
+    margin-top: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .callout-row .num { font-family: var(--mono); color: var(--ink); }
+  .callout-row .fail { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+
+  .metrics {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .metrics span.num { font-family: var(--mono); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="plate">
+  <div class="title">Experiment 12: NVFP4 Opt-In Only · Turbo v3 MXFP8 Locked as Final</div>
+  <div class="subtitle">
+    <span>Apple M3 Max · mlx-dspark fcc1d88 · Worker gpt-6.2-astra · Critic gemini-4-carbon</span>
+    <span style="font-family:var(--mono)">Campaign 4 / 4 complete</span>
+  </div>
+
+  <!-- 4-step campaign spine -->
+  <svg viewBox="0 0 704 44" width="704" height="44" xmlns="http://www.w3.org/2000/svg" style="margin-top:6px;">
+    <line x1="8" y1="13" x2="564" y2="13" stroke="var(--rule)" stroke-width="1.2" />
+    <circle cx="8" cy="13" r="3.4" fill="var(--ink)" />
+    <text x="8" y="31" class="t-marg">1 Baseline Locked · 180/180</text>
+    <circle cx="192" cy="13" r="3.4" fill="var(--ink)" />
+    <text x="192" y="31" class="t-marg">2+4 Exp 12A · REJECT (Opt-In)</text>
+    <circle cx="384" cy="13" r="3.4" fill="var(--ink)" />
+    <text x="384" y="31" class="t-marg">3 Exp 12B · NO-GO (100% Floor)</text>
+    <circle cx="564" cy="13" r="3.4" fill="var(--ink)" />
+    <text x="564" y="31" class="t-marg">Final · Ledger &amp; Visual</text>
+    <line x1="0" y1="42" x2="704" y2="42" stroke="var(--rule)" stroke-width="1" />
+  </svg>
+
+  <!-- Plate A: Exp 12A Paired NVFP4 Benchmark + Gates -->
+  <div class="section-head">
+    <span>A. Experiment 12A — L20–23 MXFP8 → NVFP4 Paired Benchmark</span>
+    <span class="section-note">A1 → B1 → B2 → A2 · 84 timed trials · 0/182 thermal warnings</span>
+  </div>
+  <table class="tufte">
+    <thead>
+      <tr>
+        <th>Suite</th>
+        <th>MXFP8 tok/s</th>
+        <th>NVFP4 tok/s</th>
+        <th>Δ tok/s</th>
+        <th>Δ acc/rd</th>
+        <th>Δ ms/rd</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Legacy T=0 (4 prompts, n=8)</td>
+        <td>108.94</td>
+        <td>102.26</td>
+        <td>−6.13%</td>
+        <td>−0.363</td>
+        <td>−1.21</td>
+      </tr>
+      <tr>
+        <td>Legacy T=1 (4 prompts × 5 seeds)</td>
+        <td>98.67</td>
+        <td>95.42</td>
+        <td>−3.29%</td>
+        <td>−0.241</td>
+        <td>−1.32</td>
+      </tr>
+      <tr>
+        <td>Direct visible T=0 (4 prompts, n=8)</td>
+        <td>79.12</td>
+        <td>76.59</td>
+        <td>−3.20%</td>
+        <td>−0.149</td>
+        <td>−0.81</td>
+      </tr>
+      <tr>
+        <td>Direct visible T=1 (chat_prose, 5 seeds)</td>
+        <td>73.00</td>
+        <td>77.95</td>
+        <td>+6.78%</td>
+        <td>+0.104</td>
+        <td>−0.81</td>
+      </tr>
+      <tr>
+        <td>768-tok chat_prose visible phase (n=1)</td>
+        <td>83.01</td>
+        <td>78.38</td>
+        <td>−5.57%</td>
+        <td>−0.310</td>
+        <td>−1.78</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout-row">
+    <span>RAM: <span class="num">−1.91 GB</span> active (<span class="num">21.56 → 19.65 GB</span>) · <span class="num">−1,398 MB</span> RSS</span>
+    <span>Gates: T1 <span class="num">0 B</span> · T2 M=1 <span class="fail">+0.532% FAIL</span> · T3b <span class="num">+0.074</span> · T4 <span class="fail">21/22 FAIL</span></span>
+  </div>
+
+  <!-- Plate B: Exp 12B Verify Floor Decomposition -->
+  <div class="section-head">
+    <span>B. Experiment 12B — 100%-Accounted verify_tree Floor</span>
+    <span class="section-note">198-tok chat_prose · 48 visits · ladder residuals −0.11% to +1.17%</span>
+  </div>
+  <svg viewBox="0 0 704 164" width="704" height="164" xmlns="http://www.w3.org/2000/svg">
+    <!-- Scale: x0 = 96, 13.8 px per ms -> 35 ms = 483 px -> x_end = 579; labels right-aligned at 704 -->
+    <!-- Segment boundaries for 8/8 (bar y=36, h=18):
+         MoE 21.24 ms -> x=96..389.1 (mid 242.6)
+         Dense 4.41 ms -> x=389.1..450.0 (mid 419.5)
+         Ctrl+Resid 2.79 ms -> x=450.0..488.5 (mid 469.2)
+         Attn+Conv 3.67 ms -> x=488.5..539.1 (mid 513.8)
+         Head+Sync 2.18 ms -> x=539.1..569.2 (mid 554.2) -->
+
+    <!-- Direct inline labels above top bar (elbowed for clean clearance) -->
+    <text x="242" y="13" class="t-accent" text-anchor="middle">MegaMoE 21.24 ms</text>
+    <line x1="242" y1="18" x2="242" y2="34" stroke="var(--accent)" stroke-width="0.9" />
+
+    <text x="415" y="25" class="t-marg" text-anchor="middle">Dense 4.41</text>
+    <line x1="419" y1="28" x2="419" y2="34" stroke="var(--ink-2)" stroke-width="0.8" />
+
+    <text x="454" y="13" class="t-marg" text-anchor="middle">Ctrl 2.79</text>
+    <line x1="464" y1="19" x2="464" y2="34" stroke="var(--ink-2)" stroke-width="0.8" />
+    <line x1="464" y1="19" x2="454" y2="15" stroke="var(--ink-2)" stroke-width="0.8" />
+
+    <text x="508" y="25" class="t-marg" text-anchor="middle">Attn+Conv 3.67</text>
+    <line x1="514" y1="28" x2="514" y2="34" stroke="var(--ink-2)" stroke-width="0.8" />
+
+    <text x="568" y="13" class="t-marg" text-anchor="start">Head+Sync 2.18</text>
+    <line x1="558" y1="19" x2="558" y2="34" stroke="var(--ink-2)" stroke-width="0.8" />
+    <line x1="558" y1="19" x2="566" y2="14" stroke="var(--ink-2)" stroke-width="0.8" />
+
+    <!-- Row 1: W=8, act=8 (sum 34.29, ladder 34.25, res -0.11%) -->
+    <text x="86" y="49" class="t-data" text-anchor="end">W=8 · act=8</text>
+    <rect x="96" y="36" width="293.1" height="18" fill="var(--accent)" fill-opacity="0.82" />
+    <rect x="389.1" y="36" width="60.9" height="18" fill="var(--ink)" fill-opacity="0.72" />
+    <rect x="450.0" y="36" width="38.5" height="18" fill="var(--ink)" fill-opacity="0.46" />
+    <rect x="488.5" y="36" width="50.6" height="18" fill="var(--ink)" fill-opacity="0.24" />
+    <rect x="539.1" y="36" width="30.1" height="18" fill="none" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="704" y="49" class="t-mono" text-anchor="end">34.25 ms (−0.11%)</text>
+
+    <!-- Row 2: W=8, act=4 (MoE 16.04 -> 221.4, Dense 4.52 -> 62.4, Ctrl 2.92 -> 40.3, Attn+Conv 3.55 -> 49.0, Head 2.30 -> 31.7) -->
+    <text x="86" y="83" class="t-data" text-anchor="end">W=8 · act=4</text>
+    <rect x="96" y="70" width="221.4" height="18" fill="var(--accent)" fill-opacity="0.82" />
+    <rect x="317.4" y="70" width="62.4" height="18" fill="var(--ink)" fill-opacity="0.72" />
+    <rect x="379.8" y="70" width="40.3" height="18" fill="var(--ink)" fill-opacity="0.46" />
+    <rect x="420.1" y="70" width="49.0" height="18" fill="var(--ink)" fill-opacity="0.24" />
+    <rect x="469.1" y="70" width="31.7" height="18" fill="none" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="206" y="83" class="t-mono" text-anchor="middle" style="fill:#ffffff">16.04 ms</text>
+    <text x="704" y="83" class="t-mono" text-anchor="end">29.68 ms (+1.17%)</text>
+
+    <!-- Row 3: W=4, act=4 (MoE 16.84 -> 232.4, Dense 4.43 -> 61.1, Ctrl 3.19 -> 44.0, Attn+Conv 2.80 -> 38.6, Head 2.06 -> 28.4) -->
+    <text x="86" y="117" class="t-data" text-anchor="end">W=4 · act=4</text>
+    <rect x="96" y="104" width="232.4" height="18" fill="var(--accent)" fill-opacity="0.82" />
+    <rect x="328.4" y="104" width="61.1" height="18" fill="var(--ink)" fill-opacity="0.72" />
+    <rect x="389.5" y="104" width="44.0" height="18" fill="var(--ink)" fill-opacity="0.46" />
+    <rect x="433.5" y="104" width="38.6" height="18" fill="var(--ink)" fill-opacity="0.24" />
+    <rect x="472.1" y="104" width="28.4" height="18" fill="none" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="212" y="117" class="t-mono" text-anchor="middle" style="fill:#ffffff">16.84 ms</text>
+    <text x="704" y="117" class="t-mono" text-anchor="end">29.14 ms (−0.57%)</text>
+
+    <!-- Bottom axis 0..35 ms -->
+    <line x1="96" y1="138" x2="579" y2="138" stroke="var(--rule)" stroke-width="1" />
+    <line x1="96" y1="138" x2="96" y2="142" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="96" y="155" class="t-mono-muted" text-anchor="middle">0</text>
+    <line x1="234" y1="138" x2="234" y2="142" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="234" y="155" class="t-mono-muted" text-anchor="middle">10</text>
+    <line x1="372" y1="138" x2="372" y2="142" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="372" y="155" class="t-mono-muted" text-anchor="middle">20</text>
+    <line x1="510" y1="138" x2="510" y2="142" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="510" y="155" class="t-mono-muted" text-anchor="middle">30</text>
+    <line x1="579" y1="138" x2="579" y2="142" stroke="var(--ink-2)" stroke-width="1" />
+    <text x="579" y="155" class="t-mono-muted" text-anchor="middle">35 ms</text>
+  </svg>
+
+  <div class="metrics">
+    <span>12B-1 T=1 replay: <span class="num">+0.0007 tok/rd</span> (+0.05 vs +3.0 tok/s GO) → <span class="num">NO-GO</span></span>
+    <span>12B-2B side commit: <span class="num">≤0.86 ms/rd</span> (vs 1.50 GO) → <span class="num">NO-GO</span></span>
+  </div>
+</div>
+</body>
+</html>

@@ -21,6 +21,7 @@ Every attempt is isolated under `experiments/NN-<slug>/` with its hypothesis, ex
 | **09** | 60% Pre-Armed Fan Policy Sustained Thermal A/B (4-block + idle start) | Nov 27 | **56.77 tok/s** policy vs **55.43 tok/s** automatic (`+2.4%`); macOS reclaimed fans at **22.5 s** past `85 °C` (`53.24 tok/s` idle-start) | 256/256 requests OK, 0 cached tokens, server counters matched | **REJECT** 60% fan policy as sustained throughput fix | [09-fan-policy-thermal-ab](experiments/09-fan-policy-thermal-ab/README.md) |
 | **10** | Unified Single-Stream Baseline Sweep (`b12629` → Cand C) & KL Spotlight | Nov 27 | Quiet-host 4-prompt 256-tok sweep (`T=0 / T=1`): `29.8 / 26.5` (`b12629`) → `30.2 / 30.2` (Stock MLX) → `74.4 / 67.7` (Fused+DSpark) → **`105.98 / 92.48`** (Cand C `qvgo8`) | Captured real pos-4 KL distribution (`0.193` Naive 8b flip vs `0.0045` Cand C) | **PRIMARY PAPER & BLOG ANCHOR** | [10-unified-single-stream-baseline](experiments/10-unified-single-stream-baseline/README.md) |
 | **11** | Inkling Turbo v2 and v3 on M3 Max | Nov 28–29 | Turbo v3: **113.05 tok/s** T=0 (+4.83%), **105.60 tok/s** T=1 (+4.16%) vs Turbo v2; chat diagnosis: 94.98 / 86.84 tok/s (visible prose 84.0–85.5 T=0, 74.0 T=1) | Tiers 1–4 **PASS** (0-byte kernel diff, KL≤0.00242, PPL≤0.262%, 5/576 greedy near-ties, T3b ΔNLL +0.009, 22/22 visible T4) | **KEEP** Turbo v3 (locked at `fcc1d88`) | [11-m3max-turbo-v2-v3](experiments/11-m3max-turbo-v2-v3/README.md) |
+| **12** | NVFP4 (`L20–23`) Quality & Visible-Chat Bench + Decoupled `T=1` Replay & 100%-Accounted Verify Floor | Dec 1 | NVFP4 saved **1.91 GB** active RAM but slowed decode (**−6.13%** T=0, **−3.29%** T=1, **−3.20%** direct T=0); decoupled `T=1` max **+0.0007 tok/rd**; `verify_tree` reconciled within **0.11%–1.17%** (MoE 55–62%); side-branch commit ≤**0.86 ms/rd** | NVFP4 **FAIL** Tier 2 (`M=1` +0.532% > 0.50%) & Tier 4 (`21/22` vs `22/22`); 12B bit-exact Metal parity (`0.0` diff) | **REJECT** NVFP4 default (opt-in low-RAM only); **NO-GO** 12B-1 & 12B-2B; **KEEP** Turbo v3 (`fcc1d88`) | [12-nvfp4-and-chat-probes](experiments/12-nvfp4-and-chat-probes/README.md) |
 
 ---
 
@@ -52,7 +53,8 @@ TPSExperiments/                          # Git repo (research harness, docs, bif
     ├── 08-serving-concurrency-bench/
     ├── 09-fan-policy-thermal-ab/
     ├── 10-unified-single-stream-baseline/
-    └── 11-m3max-turbo-v2-v3/
+    ├── 11-m3max-turbo-v2-v3/
+    └── 12-nvfp4-and-chat-probes/
 ```
 
 ---

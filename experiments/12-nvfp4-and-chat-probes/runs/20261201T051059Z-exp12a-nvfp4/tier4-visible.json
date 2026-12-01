@@ -1,0 +1,141 @@
+{
+  "arm": "v3_nvfp4",
+  "score": "21/22",
+  "passed": false,
+  "tasks": [
+    {
+      "id": "code_01_merge_intervals",
+      "category": "coding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "code_02_toposort_lex",
+      "category": "coding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "code_03_rle_nested_decode",
+      "category": "coding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "code_04_sliding_window_max",
+      "category": "coding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "code_05_eval_rpn_strict",
+      "category": "coding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "code_06_lru_cache",
+      "category": "coding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "code_07_fix_bug_semver",
+      "category": "coding",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax"
+    },
+    {
+      "id": "code_08_speculative_accept",
+      "category": "coding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "math_01_diophantine",
+      "category": "math",
+      "passed": true,
+      "detail": "got='15' expected='15'"
+    },
+    {
+      "id": "math_02_modular",
+      "category": "math",
+      "passed": true,
+      "detail": "got='49' expected='49'"
+    },
+    {
+      "id": "math_03_combinatorics",
+      "category": "math",
+      "passed": true,
+      "detail": "got='12' expected='12'"
+    },
+    {
+      "id": "math_04_roofline_calc",
+      "category": "math",
+      "passed": true,
+      "detail": "got='120' expected='120'"
+    },
+    {
+      "id": "math_05_probability",
+      "category": "math",
+      "passed": true,
+      "detail": "got='3/2' expected='3/2'"
+    },
+    {
+      "id": "math_06_recurrence",
+      "category": "math",
+      "passed": true,
+      "detail": "got='1024' expected='1024'"
+    },
+    {
+      "id": "struct_01_tool_call_json",
+      "category": "structured",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "struct_02_schema_constraints",
+      "category": "structured",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "struct_03_patch_plan_json",
+      "category": "structured",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "struct_04_constraint_list",
+      "category": "structured",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "long_01_early_needle_past_swa",
+      "category": "long_context",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "long_02_multi_needle_synthesis",
+      "category": "long_context",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "long_03_cross_code_lookup",
+      "category": "long_context",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "long_04_early_late_arithmetic",
+      "category": "long_context",
+      "passed": true,
+      "detail": "ok"
+    }
+  ],
+  "source": "tier4-generations.jsonl.gz",
+  "field": "answer"
+}

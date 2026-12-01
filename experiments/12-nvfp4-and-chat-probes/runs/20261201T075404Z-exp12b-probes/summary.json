@@ -1,0 +1,315 @@
+{
+  "proposal_bar": {
+    "delta_tokens_per_round": 0.1,
+    "delta_predicted_tps": 3.0,
+    "active_rows": "at or below same-geometry default"
+  },
+  "proposal_by_slots": {
+    "7": {
+      "legacy": "NO-GO",
+      "direct": "NO-GO",
+      "best_legacy": {
+        "config": {
+          "slots": 7,
+          "dcut_scale": 0.85,
+          "prop_scale": 0.85,
+          "max_branch": 2,
+          "sib_bonus": 1.35,
+          "prop_scale_sib2": 1.0
+        },
+        "trees": 2176,
+        "E_committed": 2.8381745180311135,
+        "active_rows": 5.1677389705882355,
+        "active_max_depth": 3.5652573529411766,
+        "active_histogram": {
+          "6": 371,
+          "5": 727,
+          "4": 485,
+          "8": 201,
+          "7": 166,
+          "3": 222,
+          "2": 4
+        },
+        "sib2_reach_rate": 0.2858107942136605,
+        "sib2_tests_per_tree": 0.2858107942136605,
+        "sib2_zero_residual_rate": 0.7033208379401709,
+        "sib2_cond_accept_rate": 0.2506009051845888,
+        "delta_E_committed": 0.000720637967634552,
+        "verify_ms": 31.45277027541691,
+        "predicted_round_ms": 33.469194546234895,
+        "estimated_nonverify_ms": 2.0164242708179856,
+        "baseline_measured_round_ms": 33.48069155917448,
+        "predicted_tps": 84.7996062202935,
+        "delta_predicted_tps": 0.05064352194231958,
+        "passes_bar": false
+      },
+      "selected_direct": [
+        {
+          "config": {
+            "slots": 7,
+            "dcut_scale": 0.85,
+            "prop_scale": 0.85,
+            "max_branch": 2,
+            "sib_bonus": 1.35,
+            "prop_scale_sib2": null
+          },
+          "trees": 2568,
+          "E_committed": 2.4877335257255564,
+          "active_rows": 5.126168224299065,
+          "active_max_depth": 3.4976635514018692,
+          "active_histogram": {
+            "8": 156,
+            "6": 483,
+            "5": 915,
+            "3": 216,
+            "4": 597,
+            "7": 201
+          },
+          "sib2_reach_rate": 0.2827753552755239,
+          "sib2_tests_per_tree": 0.28277535527552433,
+          "sib2_zero_residual_rate": 0.6880349847918418,
+          "sib2_cond_accept_rate": 0.26225042708939766,
+          "delta_E_committed": 0.0,
+          "verify_ms": 31.48125380927166,
+          "predicted_round_ms": 36.465624039789596,
+          "estimated_nonverify_ms": 4.984370230517936,
+          "baseline_measured_round_ms": 36.465624039789596,
+          "predicted_tps": 68.22133423552705,
+          "delta_predicted_tps": 0.0,
+          "passes_bar": false
+        },
+        {
+          "config": {
+            "slots": 7,
+            "dcut_scale": 0.85,
+            "prop_scale": 0.85,
+            "max_branch": 2,
+            "sib_bonus": 1.35,
+            "prop_scale_sib2": 1.0
+          },
+          "trees": 2568,
+          "E_committed": 2.483544609557298,
+          "active_rows": 5.120716510903427,
+          "active_max_depth": 3.4922118380062304,
+          "active_histogram": {
+            "8": 156,
+            "6": 483,
+            "5": 915,
+            "3": 230,
+            "4": 583,
+            "7": 201
+          },
+          "sib2_reach_rate": 0.2827753552755239,
+          "sib2_tests_per_tree": 0.28277535527552433,
+          "sib2_zero_residual_rate": 0.7030313698339014,
+          "sib2_cond_accept_rate": 0.2476434777938611,
+          "delta_E_committed": -0.004188916168258228,
+          "verify_ms": 31.467614985198782,
+          "predicted_round_ms": 36.45198521571672,
+          "estimated_nonverify_ms": 4.984370230517936,
+          "baseline_measured_round_ms": 36.465624039789596,
+          "predicted_tps": 68.13194383954945,
+          "delta_predicted_tps": -0.08939039597760257,
+          "passes_bar": false
+        },
+        {
+          "config": {
+            "slots": 7,
+            "dcut_scale": 0.85,
+            "prop_scale": 0.85,
+            "max_branch": 2,
+            "sib_bonus": 1.35,
+            "prop_scale_sib2": 1.15
+          },
+          "trees": 2568,
+          "E_committed": 2.481677675291559,
+          "active_rows": 5.116822429906542,
+          "active_max_depth": 3.4883177570093458,
+          "active_histogram": {
+            "8": 156,
+            "6": 483,
+            "5": 915,
+            "3": 240,
+            "4": 573,
+            "7": 201
+          },
+          "sib2_reach_rate": 0.2827753552755239,
+          "sib2_tests_per_tree": 0.28277535527552433,
+          "sib2_zero_residual_rate": 0.7153016690440641,
+          "sib2_cond_accept_rate": 0.24243247864508335,
+          "delta_E_committed": -0.006055850433997367,
+          "verify_ms": 31.45787296800387,
+          "predicted_round_ms": 36.44224319852181,
+          "estimated_nonverify_ms": 4.984370230517936,
+          "baseline_measured_round_ms": 36.465624039789596,
+          "predicted_tps": 68.09892743902829,
+          "delta_predicted_tps": -0.1224067964987654,
+          "passes_bar": false
+        }
+      ]
+    },
+    "5": {
+      "legacy": "NO-GO",
+      "direct": "NO-GO",
+      "best_legacy": {
+        "config": {
+          "slots": 5,
+          "dcut_scale": 0.85,
+          "prop_scale": 0.85,
+          "max_branch": 2,
+          "sib_bonus": 1.35,
+          "prop_scale_sib2": 1.0
+        },
+        "trees": 2176,
+        "E_committed": 2.780742006078904,
+        "active_rows": 5.640165441176471,
+        "active_max_depth": 3.425091911764706,
+        "active_histogram": {
+          "6": 708,
+          "7": 338,
+          "4": 333,
+          "5": 448,
+          "8": 208,
+          "3": 141
+        },
+        "sib2_reach_rate": 0.40708418842795924,
+        "sib2_tests_per_tree": 0.4070841884279594,
+        "sib2_zero_residual_rate": 0.6672633332239023,
+        "sib2_cond_accept_rate": 0.2775257773235399,
+        "delta_E_committed": 0.002045642765678757,
+        "verify_ms": 32.156262760829975,
+        "predicted_round_ms": 34.17268703164796,
+        "estimated_nonverify_ms": 2.0164242708179856,
+        "baseline_measured_round_ms": 33.48069155917448,
+        "predicted_tps": 81.37323247374745,
+        "delta_predicted_tps": 0.10134498453614071,
+        "passes_bar": false
+      },
+      "selected_direct": [
+        {
+          "config": {
+            "slots": 5,
+            "dcut_scale": 0.85,
+            "prop_scale": 0.85,
+            "max_branch": 2,
+            "sib_bonus": 1.35,
+            "prop_scale_sib2": null
+          },
+          "trees": 2568,
+          "E_committed": 2.5062156496041985,
+          "active_rows": 5.704439252336448,
+          "active_max_depth": 3.43107476635514,
+          "active_histogram": {
+            "6": 795,
+            "7": 449,
+            "5": 581,
+            "3": 125,
+            "4": 372,
+            "8": 246
+          },
+          "sib2_reach_rate": 0.43218790350121267,
+          "sib2_tests_per_tree": 0.43218790350121294,
+          "sib2_zero_residual_rate": 0.6820436623995597,
+          "sib2_cond_accept_rate": 0.2584519331063628,
+          "delta_E_committed": 0.0,
+          "verify_ms": 32.259250856271215,
+          "predicted_round_ms": 37.24362108678915,
+          "estimated_nonverify_ms": 4.984370230517936,
+          "baseline_measured_round_ms": 36.465624039789596,
+          "predicted_tps": 67.29248060396549,
+          "delta_predicted_tps": 0.0,
+          "passes_bar": false
+        },
+        {
+          "config": {
+            "slots": 5,
+            "dcut_scale": 0.85,
+            "prop_scale": 0.85,
+            "max_branch": 2,
+            "sib_bonus": 1.35,
+            "prop_scale_sib2": 1.0
+          },
+          "trees": 2568,
+          "E_committed": 2.5036312999504275,
+          "active_rows": 5.682632398753894,
+          "active_max_depth": 3.4190031152647977,
+          "active_histogram": {
+            "6": 778,
+            "7": 468,
+            "5": 575,
+            "3": 138,
+            "4": 378,
+            "8": 231
+          },
+          "sib2_reach_rate": 0.4306762516716748,
+          "sib2_tests_per_tree": 0.43067625167167506,
+          "sib2_zero_residual_rate": 0.6940798117039665,
+          "sib2_cond_accept_rate": 0.25467100032498136,
+          "delta_E_committed": -0.0025843496537709676,
+          "verify_ms": 32.21947663967575,
+          "predicted_round_ms": 37.203846870193686,
+          "estimated_nonverify_ms": 4.984370230517936,
+          "baseline_measured_round_ms": 36.465624039789596,
+          "predicted_tps": 67.2949576608499,
+          "delta_predicted_tps": 0.002477056884416129,
+          "passes_bar": false
+        },
+        {
+          "config": {
+            "slots": 5,
+            "dcut_scale": 0.85,
+            "prop_scale": 0.85,
+            "max_branch": 3,
+            "sib_bonus": 1.35,
+            "prop_scale_sib2": null
+          },
+          "trees": 2568,
+          "E_committed": 2.506417464904939,
+          "active_rows": 5.705607476635514,
+          "active_max_depth": 3.43107476635514,
+          "active_histogram": {
+            "6": 795,
+            "7": 446,
+            "5": 581,
+            "3": 125,
+            "4": 372,
+            "8": 249
+          },
+          "sib2_reach_rate": 0.43218790350121267,
+          "sib2_tests_per_tree": 0.43218790350121294,
+          "sib2_zero_residual_rate": 0.6820436623995597,
+          "sib2_cond_accept_rate": 0.2584519331063628,
+          "delta_E_committed": 0.00020181530074037113,
+          "verify_ms": 32.260113588869395,
+          "predicted_round_ms": 37.24448381938733,
+          "estimated_nonverify_ms": 4.984370230517936,
+          "baseline_measured_round_ms": 36.465624039789596,
+          "predicted_tps": 67.29634050130781,
+          "delta_predicted_tps": 0.003859897342323393,
+          "passes_bar": false
+        }
+      ]
+    }
+  },
+  "commit_bar_ms_per_round": 1.5,
+  "max_observed_commit_upper_bound_ms_per_round": 0.8551934787717004,
+  "commit_decision": "NO-GO",
+  "verify_residuals": {
+    "8/8": {
+      "verify_tree_ms": 34.252166049554944,
+      "residual_ms": -0.03647714765975252,
+      "residual_pct": -0.10649588585719963
+    },
+    "8/4": {
+      "verify_tree_ms": 29.675957979634404,
+      "residual_ms": 0.3462159220362082,
+      "residual_pct": 1.1666545769939571
+    },
+    "4/4": {
+      "verify_tree_ms": 29.14062503259629,
+      "residual_ms": -0.1662317881709896,
+      "residual_pct": -0.5704468863829966
+    }
+  },
+  "baseline_proposal_decision": "NO-GO"
+}

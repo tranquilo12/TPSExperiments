@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --ink: var(--foreground, #1a1a1a);
+    --ink-2: var(--muted-foreground, #6b7280);
+    --rule: var(--border, #d4d4d8);
+    --accent: var(--chart-1, #c2410c);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif);
+    --mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    font-size: 12.5px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  .plate {
+    width: 100%;
+    padding: 2px 0 4px;
+  }
+
+  /* Strict 3-size typographic scale: 15px heading · 12.5px body/data · 11px marginalia */
+  .title {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .subtitle {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section {
+    padding-top: 12px;
+  }
+  .section-rule {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .section-note {
+    font-size: 11px;
+    color: var(--ink-2);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  svg.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .t-label { font-family: var(--sans); font-size: 12.5px; fill: var(--ink); }
+  .t-label-accent { font-family: var(--sans); font-size: 12.5px; font-weight: 600; fill: var(--accent); }
+  .t-muted { font-family: var(--sans); font-size: 11px; fill: var(--ink-2); }
+  .t-num { font-family: var(--mono); font-size: 12.5px; fill: var(--ink); }
+  .t-num-accent { font-family: var(--mono); font-size: 12.5px; font-weight: 600; fill: var(--accent); }
+  .t-num-muted { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
+  .t-marg-accent { font-family: var(--mono); font-size: 11px; font-weight: 600; fill: var(--accent); }
+
+  table.tufte {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+  table.tufte th {
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--ink-2);
+    text-align: left;
+    padding: 0 0 4px;
+    border-bottom: 1px solid var(--ink);
+  }
+  table.tufte th.num, table.tufte td.num {
+    text-align: right;
+    font-family: var(--mono);
+    padding-left: 10px;
+    white-space: nowrap;
+  }
+  table.tufte td {
+    padding: 3.5px 0;
+    vertical-align: baseline;
+  }
+  table.tufte td.cfg {
+    white-space: nowrap;
+    padding-right: 8px;
+  }
+  table.tufte td.note {
+    font-size: 11px;
+    color: var(--ink-2);
+    padding-left: 12px;
+  }
+  table.tufte tr.sep td {
+    border-top: 1px solid var(--rule);
+  }
+  table.tufte tr.accent td {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  table.tufte tr.accent td.note {
+    color: var(--accent);
+    font-weight: 400;
+  }
+  table.tufte tr.end td {
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 5px;
+  }
+
+  .footnote {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<div class="plate">
+  <div class="title">Inkling-2-Mini + DFlash 2 (Turbo v3): Why Chat Prose Falls Below 100 tok/s</div>
+  <div class="subtitle">Apple M3 Max · mlx 0.32.5 · Pooled decode rates (256-tok baseline + 768-tok / direct channels + 19,584-tree T=1 replay)</div>
+
+  <!-- 1. SHARED HORIZONTAL SCALE: WORKLOADS + CHAT CHANNELS -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-title">1. Workload &amp; Channel Decomposition (tokens/s)</span>
+      <span class="section-note">● T=0 (2 passes) · ○ T=1 (5 seeds) · accent = chat_prose</span>
+    </div>
+    <svg class="chart" viewBox="0 0 704 260" width="704" height="260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Columns: Label [0..146] | tok/rd right@228 | ms/rd right@308 | Axis 0..160 [326..622], scale=1.85 -->
+      <text x="0" y="13" class="t-muted">Workload / Regime</text>
+      <text x="228" y="13" class="t-muted" text-anchor="end">tok/rd (T0/T1)</text>
+      <text x="308" y="13" class="t-muted" text-anchor="end">ms/rd</text>
+      <text x="326" y="13" class="t-muted">0</text>
+      <text x="418.5" y="13" class="t-muted" text-anchor="middle">50</text>
+      <text x="511" y="13" class="t-marg-accent" text-anchor="middle">100 target</text>
+      <text x="603.5" y="13" class="t-muted" text-anchor="middle">150</text>
+      <line x1="0" y1="20" x2="704" y2="20" stroke="var(--rule)" stroke-width="1" />
+
+      <!-- Shared 100 tok/s vertical reference rule (x = 326 + 100*1.85 = 511) -->
+      <line x1="511" y1="20" x2="511" y2="244" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+      <line x1="326" y1="244" x2="622" y2="244" stroke="var(--rule)" stroke-width="1" />
+      <g class="t-num-muted">
+        <line x1="326" y1="244" x2="326" y2="249" stroke="var(--rule)" /><text x="326" y="258" text-anchor="start">0</text>
+        <line x1="418.5" y1="244" x2="418.5" y2="249" stroke="var(--rule)" /><text x="418.5" y="258" text-anchor="middle">50</text>
+        <line x1="511" y1="244" x2="511" y2="249" stroke="var(--accent)" /><text x="511" y="258" text-anchor="middle" fill="var(--accent)">100</text>
+        <line x1="603.5" y1="244" x2="603.5" y2="249" stroke="var(--rule)" /><text x="603.5" y="258" text-anchor="middle">150</text>
+      </g>
+
+      <!-- PART A: 4 WORKLOADS (x = 326 + 1.85 * tps) -->
+      <!-- math_reasoning: T1=140.93 (586.7), T0=145.32 (594.8) -->
+      <text x="0" y="40" class="t-label">math_reasoning</text>
+      <text x="228" y="40" class="t-num-muted" text-anchor="end">5.12 / 4.83</text>
+      <text x="308" y="40" class="t-num-muted" text-anchor="end">35.2 / 34.3</text>
+      <line x1="326" y1="36" x2="586.7" y2="36" stroke="var(--rule)" stroke-width="0.9" />
+      <line x1="586.7" y1="36" x2="594.8" y2="36" stroke="var(--ink)" stroke-width="1.8" />
+      <circle cx="586.7" cy="36" r="3.4" fill="var(--background, #ffffff)" stroke="var(--ink)" stroke-width="1.4" />
+      <circle cx="594.8" cy="36" r="3.6" fill="var(--ink)" />
+      <text x="603" y="40" class="t-num-muted">140.9 / 145.3</text>
+
+      <!-- short_code: T1=89.43 (491.4), T0=109.91 (529.3) -->
+      <text x="0" y="63" class="t-label">short_code</text>
+      <text x="228" y="63" class="t-num-muted" text-anchor="end">3.88 / 3.05</text>
+      <text x="308" y="63" class="t-num-muted" text-anchor="end">35.3 / 34.1</text>
+      <line x1="326" y1="59" x2="491.4" y2="59" stroke="var(--rule)" stroke-width="0.9" />
+      <line x1="491.4" y1="59" x2="529.3" y2="59" stroke="var(--ink)" stroke-width="1.8" />
+      <circle cx="491.4" cy="59" r="3.4" fill="var(--background, #ffffff)" stroke="var(--ink)" stroke-width="1.4" />
+      <circle cx="529.3" cy="59" r="3.6" fill="var(--ink)" />
+      <text x="537" y="63" class="t-num-muted">89.4 / 109.9</text>
+
+      <!-- long_code: T1=101.02 (512.9), T0=102.80 (516.2) -->
+      <text x="0" y="86" class="t-label">long_code</text>
+      <text x="228" y="86" class="t-num-muted" text-anchor="end">3.94 / 3.80</text>
+      <text x="308" y="86" class="t-num-muted" text-anchor="end">38.3 / 37.6</text>
+      <line x1="326" y1="82" x2="512.9" y2="82" stroke="var(--rule)" stroke-width="0.9" />
+      <line x1="512.9" y1="82" x2="516.2" y2="82" stroke="var(--ink)" stroke-width="1.8" />
+      <circle cx="512.9" cy="82" r="3.4" fill="var(--background, #ffffff)" stroke="var(--ink)" stroke-width="1.4" />
+      <circle cx="516.2" cy="82" r="3.6" fill="var(--ink)" />
+      <text x="524" y="86" class="t-num-muted">101.0 / 102.8</text>
+
+      <!-- chat_prose: T1=86.84 (486.7), T0=94.98 (501.7); label left cleanly clear of rule -->
+      <text x="0" y="109" class="t-label-accent">chat_prose (fastest rd)</text>
+      <text x="228" y="109" class="t-marg-accent" text-anchor="end">3.12 / 2.87</text>
+      <text x="308" y="109" class="t-marg-accent" text-anchor="end">32.9 / 33.1</text>
+      <line x1="326" y1="105" x2="395" y2="105" stroke="var(--accent)" stroke-width="0.8" opacity="0.35" />
+      <line x1="486.7" y1="105" x2="501.7" y2="105" stroke="var(--accent)" stroke-width="2" />
+      <circle cx="486.7" cy="105" r="3.5" fill="var(--background, #ffffff)" stroke="var(--accent)" stroke-width="1.6" />
+      <circle cx="501.7" cy="105" r="3.9" fill="var(--accent)" />
+      <text x="479" y="109" class="t-marg-accent" text-anchor="end">86.8 / 95.0</text>
+
+      <!-- Divider between 256-tok baseline and channel regimes -->
+      <line x1="0" y1="124" x2="704" y2="124" stroke="var(--rule)" stroke-width="0.8" />
+      <text x="0" y="139" class="t-muted">CHAT REGIMES (all 28 baseline runs above stayed inside thinking; 768-tok &amp; direct prefill separate phases)</text>
+
+      <!-- Q1 echo [1, 64) 4 prompts T0: 131.70 (x=569.6) -->
+      <text x="0" y="160" class="t-label">Q1 echo [1, 64)</text>
+      <text x="228" y="160" class="t-num-muted" text-anchor="end">4.76 / —</text>
+      <text x="308" y="160" class="t-num-muted" text-anchor="end">36.1 / —</text>
+      <line x1="326" y1="156" x2="569.6" y2="156" stroke="var(--ink-2)" stroke-width="0.9" />
+      <circle cx="569.6" cy="156" r="3.4" fill="var(--ink)" />
+      <text x="577" y="160" class="t-num-muted">131.7</text>
+
+      <!-- Visible prose (after think, 768-tok, 4 prompts T0): 84.02 (x=481.4) -->
+      <text x="0" y="183" class="t-label">Visible (after think)</text>
+      <text x="228" y="183" class="t-num-muted" text-anchor="end">2.99 / —</text>
+      <text x="308" y="183" class="t-num-muted" text-anchor="end">35.5 / —</text>
+      <line x1="326" y1="179" x2="438" y2="179" stroke="var(--ink-2)" stroke-width="0.8" />
+      <circle cx="481.4" cy="179" r="3.4" fill="var(--ink)" />
+      <text x="473" y="183" class="t-num-muted" text-anchor="end">84.0</text>
+
+      <!-- Direct visible prefill (chat_prose, 256 tok): T1=73.96 (462.8), T0=85.46 (484.1) -->
+      <text x="0" y="206" class="t-label-accent">Direct text prefill</text>
+      <text x="228" y="206" class="t-marg-accent" text-anchor="end">2.81 / 2.46</text>
+      <text x="308" y="206" class="t-marg-accent" text-anchor="end">32.9 / 33.3</text>
+      <line x1="326" y1="202" x2="371" y2="202" stroke="var(--accent)" stroke-width="0.8" opacity="0.35" />
+      <line x1="462.8" y1="202" x2="484.1" y2="202" stroke="var(--accent)" stroke-width="1.8" />
+      <circle cx="462.8" cy="202" r="3.4" fill="var(--background, #ffffff)" stroke="var(--accent)" stroke-width="1.5" />
+      <circle cx="484.1" cy="202" r="3.6" fill="var(--accent)" />
+      <text x="455" y="206" class="t-marg-accent" text-anchor="end">74.0 / 85.5</text>
+
+      <!-- Steady thinking [64, end): T1=69.57 (454.7), T0=72.83 (460.7) -->
+      <text x="0" y="229" class="t-label">Steady think [64, end)</text>
+      <text x="228" y="229" class="t-num-muted" text-anchor="end">2.37 / 2.28</text>
+      <text x="308" y="229" class="t-num-muted" text-anchor="end">32.5 / 32.8</text>
+      <line x1="326" y1="225" x2="363" y2="225" stroke="var(--rule)" stroke-width="0.9" />
+      <line x1="454.7" y1="225" x2="460.7" y2="225" stroke="var(--ink)" stroke-width="1.6" />
+      <circle cx="454.7" cy="225" r="3.3" fill="var(--background, #ffffff)" stroke="var(--ink)" stroke-width="1.4" />
+      <circle cx="460.7" cy="225" r="3.4" fill="var(--ink)" />
+      <text x="447" y="229" class="t-num-muted" text-anchor="end">69.6 / 72.8</text>
+    </svg>
+  </div>
+
+  <!-- 2. CAUSAL ACCEPTANCE FUNNEL -->
+  <div class="section-rule">
+    <div class="section-head">
+      <span class="section-title">2. Where Chat Drafts Terminate (chat_prose Funnel)</span>
+      <span class="section-note">FR-Spec misses: 0/256 greedy (0.56% mass T=1)</span>
+    </div>
+    <svg class="chart" viewBox="0 0 704 140" width="704" height="140" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bar A: T=0 75 terminal stops (x=156..686, width=530) -->
+      <text x="0" y="33" class="t-label">T=0 stops (n=75)</text>
+      <text x="0" y="47" class="t-muted">greedy, H=0.699 nats</text>
+
+      <text x="230" y="16" class="t-muted" text-anchor="middle">Sibling miss 21 (28%)</text>
+      <text x="371" y="16" class="t-marg-accent" text-anchor="middle">D-Cut 19 (25%)</text>
+      <text x="495" y="16" class="t-muted" text-anchor="middle">&gt;top-16: 16 (21%)</text>
+      <text x="587" y="16" class="t-muted" text-anchor="middle">Leaf 10</text>
+      <text x="654" y="16" class="t-muted" text-anchor="middle">Cut-par 9</text>
+
+      <rect x="156" y="23" width="148.4" height="15" fill="var(--ink)" opacity="0.85" />
+      <rect x="304.4" y="23" width="134.3" height="15" fill="var(--accent)" opacity="0.88" />
+      <rect x="438.7" y="23" width="113.1" height="15" fill="var(--ink)" opacity="0.48" />
+      <rect x="551.8" y="23" width="70.7" height="15" fill="var(--ink)" opacity="0.28" />
+      <rect x="622.5" y="23" width="63.5" height="15" fill="var(--ink)" opacity="0.14" stroke="var(--rule)" stroke-width="0.6" />
+      <text x="495" y="51" class="t-num-muted" text-anchor="middle">9/16 recovered by top-32</text>
+
+      <!-- Bar B: T=1 257 candidate-eligible terminal slots (3 seeds 137,999,2025; pre-rejection mass) -->
+      <text x="0" y="96" class="t-label">T=1 mass (n=257)</text>
+      <text x="0" y="110" class="t-muted">pre-rejection, 3 seeds</text>
+
+      <text x="303" y="79" class="t-muted" text-anchor="middle">Unplaced in top-16: 55.6%</text>
+      <text x="518" y="79" class="t-muted" text-anchor="middle">&gt;top-16: 25.5%</text>
+      <text x="616" y="79" class="t-muted" text-anchor="middle">p&lt;q: 11.6%</text>
+      <text x="667" y="79" class="t-marg-accent" text-anchor="middle">7.3%</text>
+
+      <rect x="156" y="86" width="294.6" height="15" fill="var(--ink)" opacity="0.85" />
+      <rect x="450.6" y="86" width="135.1" height="15" fill="var(--ink)" opacity="0.48" />
+      <rect x="585.7" y="86" width="61.4" height="15" fill="var(--ink)" opacity="0.24" />
+      <rect x="647.1" y="86" width="38.9" height="15" fill="var(--accent)" opacity="0.88" />
+
+      <text x="518" y="114" class="t-num-muted" text-anchor="middle">17.3% &gt; top-32</text>
+      <text x="156" y="133" class="t-muted">Production T=1: 72.7% (56/77) of sibling #2 tests had 0 residual (p−q≤0); sibling #3 reach = 0%</text>
+    </svg>
+  </div>
+
+  <!-- 3. VERIFY LATENCY FLOOR + WARMED TUNING SUMMARY -->
+  <div class="section-rule">
+    <div class="section-head">
+      <span class="section-title">3. Target Verify Latency Floor &amp; Warmed Tuning Sweeps</span>
+      <span class="section-note">verify_tree = 30.05 ms/rd · isolated drafter = 3.37 ms/rd</span>
+    </div>
+    <svg class="chart" viewBox="0 0 704 126" width="704" height="126" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left chart: Verify ms vs width W=2..8 (x=44..320, y=18..102 for 20..36 ms) -->
+      <text x="44" y="12" class="t-muted">verify_tree latency on 198-tok chat prefix (ms)</text>
+      <line x1="44" y1="102" x2="324" y2="102" stroke="var(--rule)" stroke-width="1" />
+      <line x1="44" y1="18" x2="44" y2="102" stroke="var(--rule)" stroke-width="1" />
+      <line x1="44" y1="75.75" x2="324" y2="75.75" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 2" />
+      <line x1="44" y1="49.5" x2="324" y2="49.5" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 2" />
+      <text x="38" y="105" class="t-num-muted" text-anchor="end">20</text>
+      <text x="38" y="79" class="t-num-muted" text-anchor="end">25</text>
+      <text x="38" y="53" class="t-num-muted" text-anchor="end">30</text>
+      <text x="38" y="23" class="t-num-muted" text-anchor="end">35</text>
+      <g class="t-num-muted">
+        <text x="44" y="117" text-anchor="middle">W=2</text>
+        <text x="90" y="117" text-anchor="middle">3</text>
+        <text x="136" y="117" text-anchor="middle">4</text>
+        <text x="182" y="117" text-anchor="middle">5</text>
+        <text x="228" y="117" text-anchor="middle">6</text>
+        <text x="274" y="117" text-anchor="middle">7</text>
+        <text x="320" y="117" text-anchor="middle">8</text>
+      </g>
+
+      <!-- Hard W=2..8 -->
+      <polyline fill="none" stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="3 2"
+        points="44,91.1 90,73.8 136,59.2 182,48.0 228,42.9 274,38.8 320,31.9" />
+      <!-- Masked W=8, active=2..8 -->
+      <polyline fill="none" stroke="var(--accent)" stroke-width="1.8"
+        points="44,83.7 90,71.3 136,57.4 182,46.3 228,40.9 274,36.0 320,31.6" />
+      <circle cx="44" cy="83.7" r="2.6" fill="var(--accent)" />
+      <circle cx="136" cy="57.4" r="3" fill="var(--accent)" />
+      <circle cx="320" cy="31.6" r="3" fill="var(--accent)" />
+      <circle cx="136" cy="59.2" r="2.5" fill="var(--background, #ffffff)" stroke="var(--ink-2)" stroke-width="1.2" />
+
+      <text x="54" y="34" class="t-marg-accent">D-Cut masked (W=8)</text>
+      <text x="148" y="92" class="t-muted">Hard W (dashed): −0.33 ms @ 4</text>
+      <text x="320" y="23" class="t-num-muted" text-anchor="end">33.4 ms</text>
+      <text x="136" y="46" class="t-marg-accent" text-anchor="middle">28.5</text>
+
+      <!-- Right annotations: zero overlap -->
+      <line x1="352" y1="16" x2="352" y2="116" stroke="var(--rule)" stroke-width="1" />
+      <text x="366" y="12" class="t-muted">100 tok/s threshold &amp; component floor</text>
+      <text x="366" y="34" class="t-label">MegaMoE (48 visits):</text>
+      <text x="702" y="34" class="t-num" text-anchor="end">19.89 → 15.19 ms</text>
+      <text x="366" y="54" class="t-label">Dense attn + head (W=8):</text>
+      <text x="702" y="54" class="t-num" text-anchor="end">4.54 + 1.67 ms</text>
+      <text x="366" y="74" class="t-label">Commit (69 contig / 13 side):</text>
+      <text x="702" y="74" class="t-num" text-anchor="end">0.34 / 1.37 ms</text>
+      <text x="366" y="94" class="t-label-accent">T=0 for 100 tok/s:</text>
+      <text x="702" y="94" class="t-num-accent" text-anchor="end">≥ 3.29 tok/rd | ≤ 31.2 ms</text>
+      <text x="366" y="114" class="t-label-accent">T=1 for 100 tok/s:</text>
+      <text x="702" y="114" class="t-num-accent" text-anchor="end">≥ 3.31 tok/rd | ≤ 28.7 ms</text>
+    </svg>
+
+    <table class="tufte">
+      <thead>
+        <tr>
+          <th>Warmed follow-up setting (chat_prose)</th>
+          <th class="num">tok/rd</th>
+          <th class="num">ms/rd</th>
+          <th class="num">tok/s</th>
+          <th style="padding-left:12px">Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="accent">
+          <td class="cfg">T=0 default (W=8, τ=0.20)</td>
+          <td class="num">3.122</td>
+          <td class="num">32.87</td>
+          <td class="num">94.98</td>
+          <td class="note">Baseline; bit-identical greedy output</td>
+        </tr>
+        <tr>
+          <td class="cfg">T=0 W=8, τ=0.14 (peak / confirm)</td>
+          <td class="num">3.413</td>
+          <td class="num">35.29 / 36.60</td>
+          <td class="num">96.73 / 93.25</td>
+          <td class="note">Reverted on confirm; long_code 93.52</td>
+        </tr>
+        <tr>
+          <td class="cfg">T=0 cap=4, D-Cut ON (W=5)</td>
+          <td class="num">2.844</td>
+          <td class="num">31.12</td>
+          <td class="num">91.41</td>
+          <td class="note">Monotonic cap=3..7 (29.88→33.20 ms)</td>
+        </tr>
+        <tr>
+          <td class="cfg">T=0 W=11, τ=0.14 (best wide)</td>
+          <td class="num">3.459</td>
+          <td class="num">37.43</td>
+          <td class="num">92.42</td>
+          <td class="note">Acceptance gains offset by +4.56 ms/rd</td>
+        </tr>
+        <tr>
+          <td class="cfg">T=0 W=12 → W=13 (τ=0.10)</td>
+          <td class="num">3.657</td>
+          <td class="num">41.56 → 44.66</td>
+          <td class="num">87.99 → 81.88</td>
+          <td class="note">Exits PACKED_MAX_ROWS=12 (+3.10 ms/rd)</td>
+        </tr>
+        <tr class="sep accent">
+          <td class="cfg">T=1 default (scale=0.85, br=3)</td>
+          <td class="num">2.870</td>
+          <td class="num">32.81</td>
+          <td class="num">87.48</td>
+          <td class="note">5 seeds (84.23 ex-42); replay E=2.8375</td>
+        </tr>
+        <tr>
+          <td class="cfg">T=1 scale=1.00 / 1.15 (br=3)</td>
+          <td class="num">2.481 / 2.591</td>
+          <td class="num">31.87 / 31.92</td>
+          <td class="num">77.84 / 81.18</td>
+          <td class="note">Replay E=2.7941 / 2.7607 (depth 3.57→2.94)</td>
+        </tr>
+        <tr class="end">
+          <td class="cfg">T=1 sampled tree OFF (chain)</td>
+          <td class="num">2.771</td>
+          <td class="num">37.95</td>
+          <td class="num">73.00</td>
+          <td class="note">5 seeds; tree verify saves 5.14 ms/rd</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="footnote">
+      Notes: Baseline T=0 (2 passes) &amp; T=1 (5 seeds: 42, 137, 999, 2025, 7777); 768-tok channels pooled across 4 chat prompts (T=0) and 3 seeds (T=1); T=1 fixed-prefix replay = 272 rounds × 72 trees/round (19,584 samples).
+    </div>
+  </div>
+</div>
+</body>
+</html>

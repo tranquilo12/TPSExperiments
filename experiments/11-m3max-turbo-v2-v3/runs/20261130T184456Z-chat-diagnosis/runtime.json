@@ -1,0 +1,105 @@
+{
+  "utc": "2026-11-30T18:44:56.472544+00:00",
+  "main_head": "527f675d3a840941cc6f48806d1567a461500ab2",
+  "engine_head": "2ba48a073d162460a3936f16c09b4d2a9726ab87",
+  "diff_sha256_before": "5746deaa6699aeeec8bb38ffd28157aab7e093caf2a45d6d14f48744024ab083",
+  "versions": {
+    "mlx": "0.32.5",
+    "mlx-vlm": "0.8.1",
+    "mlx-dspark": "0.21.4"
+  },
+  "device": {
+    "resource_limit": 499000,
+    "max_buffer_length": 86586540032,
+    "architecture": "applegpu_g15s",
+    "memory_size": 137438953472,
+    "max_recommended_working_set_size": 115448725504,
+    "device_name": "Apple M3 Max"
+  },
+  "host_start": {
+    "utc": "2026-11-30T18:44:56.489820+00:00",
+    "load": [
+      6.27294921875,
+      6.30712890625,
+      6.79150390625
+    ],
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t79%; AC attached; not charging present: true"
+  },
+  "source_manifest": {
+    "experiments/11-m3max-turbo-v2-v3/README.md": "57edf18a9d9542ee879ae07eee09d8ee87fe1d0cbbb0909af4887a9724ef2e38",
+    "experiments/11-m3max-turbo-v2-v3/scripts/quality_capability.py": "0d78426a899eb5662ca72fc87e5d4fa2e68021e70c3841e49a952a7bf40d0846",
+    "experiments/11-m3max-turbo-v2-v3/scripts/bench_m3max_turbo2.py": "a0e0fedd7b9a88d7dbdf9eb0fc091d9766cbd331ac86b7c3ce37739ab3f1de93",
+    "experiments/11-m3max-turbo-v2-v3/scripts/bench_m3max_turbo3.py": "642f3e0556f494d2c34e3a2c8708f7926d097c13634fc23ae1a4f4ee2d8e2e56",
+    "experiments/11-m3max-turbo-v2-v3/scripts/bench_m3max_paired_turbo2.py": "1d765d2f4304de354c70d6df0ec1bd8921a59f99e0e8e5fc965dd911224711ff",
+    "experiments/11-m3max-turbo-v2-v3/scripts/bench_m3max_final.py": "23c87998cbd29b83dd3548b0c9c54be3892584310d96440ba638c19687c2e517",
+    "experiments/11-m3max-turbo-v2-v3/scripts/replay_code.py": "72b74e07034d95053fac54e6fda756b0e2ccac0b2a44c41d2a79a256a8736886",
+    "experiments/11-m3max-turbo-v2-v3/scripts/quality_generation.py": "471387d7d6e42a673b4718ed1cc38fc84578b3f227d46c7cb7ab50f5c59624a0",
+    "experiments/11-m3max-turbo-v2-v3/scripts/quality_stack.py": "aef0349e30379f2a3b3b208b03bf2fd8ce7bc9f602281fcd8ebdd5e0de05cc2f",
+    "experiments/11-m3max-turbo-v2-v3/scripts/quality_kernels.py": "7ef5e0b698d9086645a438a580ec336e33daed7defc6323812eb283bc2c5cbef",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1740Z-code-replay.json.gz": "3acc774c9f668376532cb74ea55bcb2d5bda172778239a866f046d13eb2035dd",
+    "experiments/11-m3max-turbo-v2-v3/runs/m3max_turbo2_final.json": "8f5972496fade8b12233a285b2fe616290b2142e504cd6e22e54d2c5d9aba864",
+    "experiments/11-m3max-turbo-v2-v3/runs/m3max_turbo2_paired.json": "7ed78578ed29ddfe4d7b503a56a965a60c3ad1d0a96c57afa60e01044441884a",
+    "experiments/11-m3max-turbo-v2-v3/runs/m3max_optimization_roadmap_graph.html": "aacf0f1c3e25c1217f341c5e4d285b1bdb43943a5e999deea9877cd2ff102d27",
+    "experiments/11-m3max-turbo-v2-v3/runs/m3max_turbo3_final.json": "0087aa0bfb0c8fe8a0ccb1dcafd51f6d2212964a5e4dfa001428e12e48c94dd6",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1740Z-code-stock-scores.json": "f35611172464c978869d0bef9e54b8afd46491c05c563a04cd136557bf64e5c0",
+    "experiments/11-m3max-turbo-v2-v3/runs/dcut_telemetry_0325.json": "092c79c1ba2a8396b4c677d737febb8093e7d53f212327bddd9492aaad1710ec",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier3.json": "2a641d4bddfeff84bf83ec2b8dd9e198cfc445874cff9e0e39550d6e199dd139",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/runtime.json": "782404116384c20a60dda5741ddd74cde44ea7b8a318278c400c2a3dc0c75043",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier2.json": "fd2559af1c9e6deebefdfe1f3c0710717e00d9d013f353cd022c08529e05ef02",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier4.json": "626ddef5ec7e7c0170946668860e93c9be550fbff09ca37879c12b58ef0a7cbb",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier3-stock-tokens-scores.json.gz": "0fe083d9dabc06403ed320f36f62be3ab158dc096c828534bf9659ee09145bbb",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier4-visible.json": "df9bb5164986395e7502909ad7eecf6eb0e7e3699152b18af7a152e07a8c1015",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier4-generations.jsonl.gz": "3f6062e223861ae4f446bf2373f24c771413a0bcfb8ce82268708cc72550414c",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier1.json": "1df0d12740778ee9774acf978ad2e8b546801d6f11750e6d8e721920deb17038",
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier3-v3-tokens.json.gz": "133c26d38a1d87f23ea1d8d8dc094e2896aec011f3c509ae746023139b367562"
+  },
+  "main_diff_sha256": "0059e5956623b917796b8555876047b0662880eff6799815c65e48c869e2e9c9",
+  "main_status": "M README.md\n M docs/threads.md\n?? bench/qa-harness/\n?? docs/voice-calibration.html\n?? experiments/11-m3max-turbo-v2-v3/",
+  "engine_status": "M native/turbo_moe/bridge.cpp\n M native/turbo_moe/build.py\n M native/turbo_moe/shaders_turbo.py\nM  src/mlx_dspark/calibrate.py\n M src/mlx_dspark/generate.py\n M src/mlx_dspark/inkling.py\n M src/mlx_dspark/inkling_cache.py\n M src/mlx_dspark/inkling_fused.py\n M src/mlx_dspark/inkling_turbo.py\nM  src/mlx_dspark/multirow_attn.py\nM  src/mlx_dspark/sdpa_split.py\n M src/mlx_dspark/target.py\n M src/mlx_dspark/tree_sampling.py\nM  tests/test_multirow_attn.py\nM  tests/test_sdpa_split.py",
+  "diff_sha256_after": "5746deaa6699aeeec8bb38ffd28157aab7e093caf2a45d6d14f48744024ab083",
+  "turbo": {
+    "enabled": true,
+    "precision": "qvgo8",
+    "mega_moe": true,
+    "mega_moe_v2": true,
+    "mega_moe_v3": true,
+    "qrsg": true,
+    "strided_p2": true,
+    "frspec": true,
+    "frspec_v": 65536,
+    "metal_tree": true,
+    "dcut": true,
+    "dcut_tau_t0": 0.2,
+    "dcut_tau_t1": 0.08,
+    "dcut_gamma_t0": 1.0,
+    "dcut_gamma_t1": 1.35,
+    "smart_lookup": false,
+    "mxfp8_to_nvfp4": false,
+    "packed_min_keys": 64
+  },
+  "host_end": {
+    "utc": "2026-11-30T18:56:27.836226+00:00",
+    "load": [
+      5.2578125,
+      5.0966796875,
+      5.68017578125
+    ],
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24117347)\t79%; AC attached; not charging present: true"
+  },
+  "utc_end": "2026-11-30T18:56:27.855147+00:00",
+  "final_main_status": "M README.md\n M docs/threads.md\n?? bench/qa-harness/\n?? docs/voice-calibration.html\n?? experiments/11-m3max-turbo-v2-v3/",
+  "final_engine_status": "M native/turbo_moe/bridge.cpp\n M native/turbo_moe/build.py\n M native/turbo_moe/shaders_turbo.py\nM  src/mlx_dspark/calibrate.py\n M src/mlx_dspark/generate.py\n M src/mlx_dspark/inkling.py\n M src/mlx_dspark/inkling_cache.py\n M src/mlx_dspark/inkling_fused.py\n M src/mlx_dspark/inkling_turbo.py\nM  src/mlx_dspark/multirow_attn.py\nM  src/mlx_dspark/sdpa_split.py\n M src/mlx_dspark/target.py\n M src/mlx_dspark/tree_sampling.py\nM  tests/test_multirow_attn.py\nM  tests/test_sdpa_split.py",
+  "final_main_diff_sha256": "0059e5956623b917796b8555876047b0662880eff6799815c65e48c869e2e9c9",
+  "verified_prior_files": 26,
+  "script_sha256": "55988ee74ed39cbf1e3782038da1455765df41b4ce19449f671e489434f5f17f",
+  "executable": "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+  "phase_sequence": [
+    "baseline",
+    "sweeps",
+    "instrumented and local counterfactuals",
+    "checks"
+  ],
+  "archive_reproduction": "The direct Nov 29 archive contains aggregate values and v2-v3 token divergence positions. It does not contain raw token IDs."
+}

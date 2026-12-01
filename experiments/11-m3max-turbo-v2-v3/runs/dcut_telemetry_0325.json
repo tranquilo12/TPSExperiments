@@ -1,0 +1,307 @@
+{
+  "tag": "baseline_0325",
+  "mlx_version": "0.32.5",
+  "arch": "applegpu_g15s",
+  "turbo": {
+    "enabled": true,
+    "precision": "qvgo8",
+    "mega_moe": true,
+    "qrsg": true,
+    "packed_min_keys": 64,
+    "drafter_turbo": true
+  },
+  "sdpa_split": true,
+  "multirow_attn": true,
+  "timestamp": "2026-11-28T22:43:06",
+  "ladder_ctx128": {
+    "ctx_len": 128,
+    "chain_ms": {
+      "2": 19.985,
+      "3": 21.855,
+      "4": 23.33,
+      "5": 25.376,
+      "6": 26.469,
+      "7": 26.953,
+      "8": 28.754,
+      "1": 17.78
+    },
+    "tree_ms": {
+      "2": 20.285,
+      "3": 22.944,
+      "4": 24.376,
+      "5": 26.178,
+      "6": 26.507,
+      "7": 28.156,
+      "8": 29.625
+    },
+    "drafter_ms": {
+      "3": 5.116,
+      "5": 5.128,
+      "7": 5.213
+    },
+    "components_m8_ms": {
+      "moe48_extrouter_M1": 7.506,
+      "moe48_extrouter_M2": 8.417,
+      "moe48_extrouter_M3": 9.204,
+      "moe48_extrouter_M4": 11.99,
+      "moe48_extrouter_M5": 14.807,
+      "moe48_extrouter_M6": 16.554,
+      "moe48_extrouter_M7": 19.287,
+      "moe48_extrouter_M8": 21.334,
+      "moe48_introuter_M8": 16.437,
+      "router48_ext_f32_M8": 0.803,
+      "lm_head_M1": 1.605,
+      "lm_head_M4": 1.641,
+      "lm_head_M6": 1.635,
+      "lm_head_M8": 1.631
+    }
+  },
+  "dcut_telemetry": {
+    "t0": {
+      "rounds": 141,
+      "node_accept_auc": 0.9055,
+      "sweep": [
+        {
+          "tau": 0.0,
+          "mean_active_rows": 8.0,
+          "mean_committed": 4.56,
+          "sim_tps_gpu_mask": 130.9,
+          "sim_tps_host_trunc": 130.9,
+          "gain_gpu_mask_pct": 0.0,
+          "gain_host_trunc_pct": 0.0
+        },
+        {
+          "tau": 0.005,
+          "mean_active_rows": 8.0,
+          "mean_committed": 4.56,
+          "sim_tps_gpu_mask": 130.9,
+          "sim_tps_host_trunc": 129.05,
+          "gain_gpu_mask_pct": 0.0,
+          "gain_host_trunc_pct": -1.41
+        },
+        {
+          "tau": 0.01,
+          "mean_active_rows": 8.0,
+          "mean_committed": 4.56,
+          "sim_tps_gpu_mask": 130.9,
+          "sim_tps_host_trunc": 129.05,
+          "gain_gpu_mask_pct": 0.0,
+          "gain_host_trunc_pct": -1.41
+        },
+        {
+          "tau": 0.02,
+          "mean_active_rows": 8.0,
+          "mean_committed": 4.56,
+          "sim_tps_gpu_mask": 130.9,
+          "sim_tps_host_trunc": 129.05,
+          "gain_gpu_mask_pct": 0.0,
+          "gain_host_trunc_pct": -1.41
+        },
+        {
+          "tau": 0.03,
+          "mean_active_rows": 8.0,
+          "mean_committed": 4.56,
+          "sim_tps_gpu_mask": 130.9,
+          "sim_tps_host_trunc": 129.05,
+          "gain_gpu_mask_pct": 0.0,
+          "gain_host_trunc_pct": -1.41
+        },
+        {
+          "tau": 0.05,
+          "mean_active_rows": 8.0,
+          "mean_committed": 4.56,
+          "sim_tps_gpu_mask": 130.9,
+          "sim_tps_host_trunc": 129.05,
+          "gain_gpu_mask_pct": 0.0,
+          "gain_host_trunc_pct": -1.41
+        },
+        {
+          "tau": 0.08,
+          "mean_active_rows": 7.96,
+          "mean_committed": 4.56,
+          "sim_tps_gpu_mask": 131.19,
+          "sim_tps_host_trunc": 129.24,
+          "gain_gpu_mask_pct": 0.22,
+          "gain_host_trunc_pct": -1.27
+        },
+        {
+          "tau": 0.1,
+          "mean_active_rows": 7.82,
+          "mean_committed": 4.546,
+          "sim_tps_gpu_mask": 132.02,
+          "sim_tps_host_trunc": 129.53,
+          "gain_gpu_mask_pct": 0.86,
+          "gain_host_trunc_pct": -1.05
+        },
+        {
+          "tau": 0.15,
+          "mean_active_rows": 7.23,
+          "mean_committed": 4.489,
+          "sim_tps_gpu_mask": 135.75,
+          "sim_tps_host_trunc": 131.01,
+          "gain_gpu_mask_pct": 3.71,
+          "gain_host_trunc_pct": 0.08
+        },
+        {
+          "tau": 0.2,
+          "mean_active_rows": 6.52,
+          "mean_committed": 4.44,
+          "sim_tps_gpu_mask": 141.06,
+          "sim_tps_host_trunc": 133.1,
+          "gain_gpu_mask_pct": 7.76,
+          "gain_host_trunc_pct": 1.68
+        },
+        {
+          "tau": 0.25,
+          "mean_active_rows": 5.97,
+          "mean_committed": 4.34,
+          "sim_tps_gpu_mask": 143.7,
+          "sim_tps_host_trunc": 133.26,
+          "gain_gpu_mask_pct": 9.78,
+          "gain_host_trunc_pct": 1.8
+        },
+        {
+          "tau": 0.3,
+          "mean_active_rows": 5.57,
+          "mean_committed": 4.248,
+          "sim_tps_gpu_mask": 144.66,
+          "sim_tps_host_trunc": 133.02,
+          "gain_gpu_mask_pct": 10.51,
+          "gain_host_trunc_pct": 1.62
+        },
+        {
+          "tau": 0.4,
+          "mean_active_rows": 4.98,
+          "mean_committed": 4.135,
+          "sim_tps_gpu_mask": 147.6,
+          "sim_tps_host_trunc": 133.38,
+          "gain_gpu_mask_pct": 12.76,
+          "gain_host_trunc_pct": 1.89
+        }
+      ]
+    },
+    "t1": {
+      "rounds": 184,
+      "node_accept_auc": 0.8863,
+      "sweep": [
+        {
+          "tau": 0.0,
+          "mean_active_rows": 8.0,
+          "mean_committed": 3.511,
+          "sim_tps_gpu_mask": 100.78,
+          "sim_tps_host_trunc": 100.78,
+          "gain_gpu_mask_pct": 0.0,
+          "gain_host_trunc_pct": 0.0
+        },
+        {
+          "tau": 0.005,
+          "mean_active_rows": 7.26,
+          "mean_committed": 3.495,
+          "sim_tps_gpu_mask": 105.44,
+          "sim_tps_host_trunc": 101.8,
+          "gain_gpu_mask_pct": 4.62,
+          "gain_host_trunc_pct": 1.01
+        },
+        {
+          "tau": 0.01,
+          "mean_active_rows": 6.97,
+          "mean_committed": 3.495,
+          "sim_tps_gpu_mask": 107.57,
+          "sim_tps_host_trunc": 102.96,
+          "gain_gpu_mask_pct": 6.74,
+          "gain_host_trunc_pct": 2.16
+        },
+        {
+          "tau": 0.02,
+          "mean_active_rows": 6.64,
+          "mean_committed": 3.489,
+          "sim_tps_gpu_mask": 109.96,
+          "sim_tps_host_trunc": 104.19,
+          "gain_gpu_mask_pct": 9.11,
+          "gain_host_trunc_pct": 3.38
+        },
+        {
+          "tau": 0.03,
+          "mean_active_rows": 6.39,
+          "mean_committed": 3.478,
+          "sim_tps_gpu_mask": 111.56,
+          "sim_tps_host_trunc": 104.81,
+          "gain_gpu_mask_pct": 10.7,
+          "gain_host_trunc_pct": 4.0
+        },
+        {
+          "tau": 0.05,
+          "mean_active_rows": 6.05,
+          "mean_committed": 3.451,
+          "sim_tps_gpu_mask": 113.66,
+          "sim_tps_host_trunc": 105.41,
+          "gain_gpu_mask_pct": 12.78,
+          "gain_host_trunc_pct": 4.59
+        },
+        {
+          "tau": 0.08,
+          "mean_active_rows": 5.61,
+          "mean_committed": 3.408,
+          "sim_tps_gpu_mask": 116.25,
+          "sim_tps_host_trunc": 106.13,
+          "gain_gpu_mask_pct": 15.35,
+          "gain_host_trunc_pct": 5.31
+        },
+        {
+          "tau": 0.1,
+          "mean_active_rows": 5.42,
+          "mean_committed": 3.397,
+          "sim_tps_gpu_mask": 117.69,
+          "sim_tps_host_trunc": 106.56,
+          "gain_gpu_mask_pct": 16.78,
+          "gain_host_trunc_pct": 5.74
+        },
+        {
+          "tau": 0.15,
+          "mean_active_rows": 5.13,
+          "mean_committed": 3.364,
+          "sim_tps_gpu_mask": 119.52,
+          "sim_tps_host_trunc": 106.88,
+          "gain_gpu_mask_pct": 18.59,
+          "gain_host_trunc_pct": 6.05
+        },
+        {
+          "tau": 0.2,
+          "mean_active_rows": 4.88,
+          "mean_committed": 3.299,
+          "sim_tps_gpu_mask": 119.57,
+          "sim_tps_host_trunc": 105.9,
+          "gain_gpu_mask_pct": 18.64,
+          "gain_host_trunc_pct": 5.08
+        },
+        {
+          "tau": 0.25,
+          "mean_active_rows": 4.66,
+          "mean_committed": 3.239,
+          "sim_tps_gpu_mask": 119.67,
+          "sim_tps_host_trunc": 105.04,
+          "gain_gpu_mask_pct": 18.74,
+          "gain_host_trunc_pct": 4.23
+        },
+        {
+          "tau": 0.3,
+          "mean_active_rows": 4.51,
+          "mean_committed": 3.196,
+          "sim_tps_gpu_mask": 119.68,
+          "sim_tps_host_trunc": 104.54,
+          "gain_gpu_mask_pct": 18.75,
+          "gain_host_trunc_pct": 3.73
+        },
+        {
+          "tau": 0.4,
+          "mean_active_rows": 4.2,
+          "mean_committed": 3.12,
+          "sim_tps_gpu_mask": 119.79,
+          "sim_tps_host_trunc": 103.87,
+          "gain_gpu_mask_pct": 18.86,
+          "gain_host_trunc_pct": 3.07
+        }
+      ]
+    }
+  }
+}

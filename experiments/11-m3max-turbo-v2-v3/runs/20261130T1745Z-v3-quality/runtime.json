@@ -1,0 +1,45 @@
+{
+  "target_snapshot": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "drafter_snapshot": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "turbo": {
+    "enabled": true,
+    "precision": "qvgo8",
+    "mega_moe": true,
+    "mega_moe_v2": true,
+    "mega_moe_v3": true,
+    "qrsg": true,
+    "strided_p2": true,
+    "frspec": true,
+    "frspec_v": 65536,
+    "metal_tree": true,
+    "dcut": true,
+    "dcut_tau_t0": 0.2,
+    "dcut_tau_t1": 0.08,
+    "dcut_gamma_t0": 1.0,
+    "dcut_gamma_t1": 1.35,
+    "smart_lookup": false,
+    "mxfp8_to_nvfp4": false,
+    "packed_min_keys": 64
+  },
+  "drafter_fc_bits": 8,
+  "kv_bits": 0,
+  "target_bits": 0,
+  "tree_ready": true,
+  "versions": {
+    "mlx": "0.32.5",
+    "mlx-vlm": "0.8.1",
+    "mlx-dspark": "0.21.4"
+  },
+  "python": "3.13.15 (main, Aug 14 2026, 15:24:40) [Clang 22.1.3 ]",
+  "architecture": "applegpu_g15s",
+  "runtime_head": "2ba48a073d162460a3936f16c09b4d2a9726ab87",
+  "runtime_diff_sha256": "5746deaa6699aeeec8bb38ffd28157aab7e093caf2a45d6d14f48744024ab083",
+  "runtime_status": " M native/turbo_moe/bridge.cpp\n M native/turbo_moe/build.py\n M native/turbo_moe/shaders_turbo.py\nM  src/mlx_dspark/calibrate.py\n M src/mlx_dspark/generate.py\n M src/mlx_dspark/inkling.py\n M src/mlx_dspark/inkling_cache.py\n M src/mlx_dspark/inkling_fused.py\n M src/mlx_dspark/inkling_turbo.py\nM  src/mlx_dspark/multirow_attn.py\nM  src/mlx_dspark/sdpa_split.py\n M src/mlx_dspark/target.py\n M src/mlx_dspark/tree_sampling.py\nM  tests/test_multirow_attn.py\nM  tests/test_sdpa_split.py\n",
+  "time_utc": "2026-11-30T17:45:33.079647+00:00",
+  "load_averages": [
+    108.28759765625,
+    100.0009765625,
+    51.75927734375
+  ],
+  "quality_only": true
+}

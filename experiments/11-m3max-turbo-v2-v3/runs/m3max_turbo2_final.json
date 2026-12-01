@@ -1,0 +1,136 @@
+{
+  "mlx_version": "0.32.5",
+  "arch": "applegpu_g15s",
+  "turbo": {
+    "enabled": true,
+    "precision": "qvgo8",
+    "mega_moe": true,
+    "mega_moe_v2": true,
+    "qrsg": true,
+    "strided_p2": true,
+    "dcut": true,
+    "dcut_tau_t0": 0.25,
+    "dcut_tau_t1": 0.12,
+    "packed_min_keys": 64
+  },
+  "parity": {
+    "row_mask4_logits_max_abs": 0.0,
+    "row_mask4_fused_max_abs": 0.0,
+    "t0_match_stats": {
+      "short_code": {
+        "first_diff_pos": null,
+        "exact_prefix": 256
+      },
+      "long_code": {
+        "first_diff_pos": 193,
+        "exact_prefix": 193
+      },
+      "math_reasoning": {
+        "first_diff_pos": null,
+        "exact_prefix": 256
+      },
+      "chat_prose": {
+        "first_diff_pos": 165,
+        "exact_prefix": 165
+      }
+    }
+  },
+  "t0": {
+    "base_mean_tps": 105.21,
+    "turbo2_mean_tps": 112.17,
+    "gain_pct": 6.62,
+    "base_mean_ms_rd": 40.23,
+    "turbo2_mean_ms_rd": 35.84,
+    "per_prompt": {
+      "short_code": {
+        "base_tps": 102.5,
+        "turbo2_tps": 110.94,
+        "base_ms_rd": 40.28,
+        "turbo2_ms_rd": 36.05,
+        "base_accept": 4.129,
+        "turbo2_accept": 4.0,
+        "gain_pct": 8.24
+      },
+      "long_code": {
+        "base_tps": 96.99,
+        "turbo2_tps": 107.17,
+        "base_ms_rd": 43.27,
+        "turbo2_ms_rd": 39.16,
+        "base_accept": 4.197,
+        "turbo2_accept": 4.197,
+        "gain_pct": 10.5
+      },
+      "math_reasoning": {
+        "base_tps": 132.5,
+        "turbo2_tps": 140.95,
+        "base_ms_rd": 37.88,
+        "turbo2_ms_rd": 34.93,
+        "base_accept": 5.02,
+        "turbo2_accept": 4.923,
+        "gain_pct": 6.38
+      },
+      "chat_prose": {
+        "base_tps": 88.85,
+        "turbo2_tps": 89.62,
+        "base_ms_rd": 39.47,
+        "turbo2_ms_rd": 33.21,
+        "base_accept": 3.507,
+        "turbo2_accept": 2.977,
+        "gain_pct": 0.87
+      }
+    }
+  },
+  "t1": {
+    "seeds": [
+      42,
+      137,
+      999,
+      2025,
+      7777
+    ],
+    "base_mean_tps": 90.81,
+    "turbo2_mean_tps": 101.77,
+    "gain_pct": 12.07,
+    "base_mean_ms_rd": 40.95,
+    "turbo2_mean_ms_rd": 37.09,
+    "per_prompt": {
+      "short_code": {
+        "base_tps": 83.35,
+        "turbo2_tps": 94.21,
+        "base_ms_rd": 41.14,
+        "turbo2_ms_rd": 37.24,
+        "base_accept": 3.428,
+        "turbo2_accept": 3.525,
+        "gain_pct": 13.03
+      },
+      "long_code": {
+        "base_tps": 83.45,
+        "turbo2_tps": 99.24,
+        "base_ms_rd": 43.8,
+        "turbo2_ms_rd": 39.93,
+        "base_accept": 3.656,
+        "turbo2_accept": 3.966,
+        "gain_pct": 18.92
+      },
+      "math_reasoning": {
+        "base_tps": 131.82,
+        "turbo2_tps": 137.86,
+        "base_ms_rd": 38.77,
+        "turbo2_ms_rd": 36.36,
+        "base_accept": 5.111,
+        "turbo2_accept": 5.012,
+        "gain_pct": 4.59
+      },
+      "chat_prose": {
+        "base_tps": 64.64,
+        "turbo2_tps": 75.78,
+        "base_ms_rd": 40.07,
+        "turbo2_ms_rd": 34.83,
+        "base_accept": 2.59,
+        "turbo2_accept": 2.641,
+        "gain_pct": 17.24
+      }
+    }
+  },
+  "timestamp": "2026-11-28T23:27:21"
+}

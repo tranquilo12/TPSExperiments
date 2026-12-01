@@ -1,0 +1,90 @@
+{
+  "code_01_merge_intervals": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "code_02_toposort_lex": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "code_03_rle_nested_decode": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "code_04_sliding_window_max": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "code_05_eval_rpn_strict": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "code_06_lru_cache": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "code_07_fix_bug_semver": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "code_08_speculative_accept": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "math_01_diophantine": {
+    "passed": true,
+    "detail": "got='15' expected='15'"
+  },
+  "math_02_modular": {
+    "passed": true,
+    "detail": "got='49' expected='49'"
+  },
+  "math_03_combinatorics": {
+    "passed": true,
+    "detail": "got='12' expected='12'"
+  },
+  "math_04_roofline_calc": {
+    "passed": true,
+    "detail": "got='120' expected='120'"
+  },
+  "math_05_probability": {
+    "passed": true,
+    "detail": "got='3/2' expected='3/2'"
+  },
+  "math_06_recurrence": {
+    "passed": true,
+    "detail": "got='1024' expected='1024'"
+  },
+  "struct_01_tool_call_json": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "struct_02_schema_constraints": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "struct_03_patch_plan_json": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "struct_04_constraint_list": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "long_01_early_needle_past_swa": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "long_02_multi_needle_synthesis": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "long_03_cross_code_lookup": {
+    "passed": true,
+    "detail": "ok"
+  },
+  "long_04_early_late_arithmetic": {
+    "passed": true,
+    "detail": "ok"
+  }
+}

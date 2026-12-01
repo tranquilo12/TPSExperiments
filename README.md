@@ -20,6 +20,7 @@ Every attempt is isolated under `experiments/NN-<slug>/` with its hypothesis, ex
 | **08** | 2-Replica Parallel Serving Concurrency & Power Benchmark (`S1–S6` + Steady-State A/B) | Nov 26 | Warm >2k prefix sticky pool: **69.48 tok/s**, **535 ms** TTFT p50, **4.36 tok/J**; steady-state cold A/B: `48.61` (2-rep) vs `46.36` (1-rep) + caught silent thermal downclocking | 100% requests OK; 10-point benchmark hygiene checklist passed | **INFORMATIVE** — prefix caching & thermal ceiling dominate | [08-serving-concurrency-bench](experiments/08-serving-concurrency-bench/README.md) |
 | **09** | 60% Pre-Armed Fan Policy Sustained Thermal A/B (4-block + idle start) | Nov 27 | **56.77 tok/s** policy vs **55.43 tok/s** automatic (`+2.4%`); macOS reclaimed fans at **22.5 s** past `85 °C` (`53.24 tok/s` idle-start) | 256/256 requests OK, 0 cached tokens, server counters matched | **REJECT** 60% fan policy as sustained throughput fix | [09-fan-policy-thermal-ab](experiments/09-fan-policy-thermal-ab/README.md) |
 | **10** | Unified Single-Stream Baseline Sweep (`b12629` → Cand C) & KL Spotlight | Nov 27 | Quiet-host 4-prompt 256-tok sweep (`T=0 / T=1`): `29.8 / 26.5` (`b12629`) → `30.2 / 30.2` (Stock MLX) → `74.4 / 67.7` (Fused+DSpark) → **`105.98 / 92.48`** (Cand C `qvgo8`) | Captured real pos-4 KL distribution (`0.193` Naive 8b flip vs `0.0045` Cand C) | **PRIMARY PAPER & BLOG ANCHOR** | [10-unified-single-stream-baseline](experiments/10-unified-single-stream-baseline/README.md) |
+| **11** | Inkling Turbo v2 and v3 on M3 Max | Nov 28–29 | Turbo v3: **113.05 tok/s** T=0 (+4.83%), **105.60 tok/s** T=1 (+4.16%) vs Turbo v2; chat diagnosis: 94.98 / 86.84 tok/s (visible prose 84.0–85.5 T=0, 74.0 T=1) | Tiers 1–4 **PASS** (0-byte kernel diff, KL≤0.00242, PPL≤0.262%, 5/576 greedy near-ties, T3b ΔNLL +0.009, 22/22 visible T4) | **KEEP** Turbo v3 (locked at `fcc1d88`) | [11-m3max-turbo-v2-v3](experiments/11-m3max-turbo-v2-v3/README.md) |
 
 ---
 
@@ -49,7 +50,9 @@ TPSExperiments/                          # Git repo (research harness, docs, bif
     ├── 06-turbo-megamoe-qvgo8/
     ├── 07-unsloth-b12649-comparison/
     ├── 08-serving-concurrency-bench/
-    └── 09-fan-policy-thermal-ab/
+    ├── 09-fan-policy-thermal-ab/
+    ├── 10-unified-single-stream-baseline/
+    └── 11-m3max-turbo-v2-v3/
 ```
 
 ---
@@ -92,6 +95,6 @@ rustc --edition=2021 --test bench/inkling-bench/native/fixed_grid/planner.rs -o 
 
 ## Adding a New Experiment
 
-1. Create `experiments/10-<short-slug>/{README.md,runs/}` (plus `scripts/` if custom drivers are needed).
+1. Create `experiments/NN-<short-slug>/{README.md,runs/}` (plus `scripts/` if custom drivers are needed).
 2. Always write new runs to a **fresh timestamped folder or filename** under `runs/` — never overwrite archived baseline files.
 3. Record exact `mlx-dspark` git SHA, power/thermal/load state, command executed, quality gate outcome, and a clear **KEEP / REJECT** verdict in `README.md`, then add a row to the ledger above.

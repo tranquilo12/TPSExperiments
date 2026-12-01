@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Experiment 13 — Batched Speculation Probe Summary</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: var(--foreground);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+    font-size: 12.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet {
+    width: 100%;
+    padding: 4px 0 8px 0;
+  }
+  h2 {
+    margin: 0 0 2px 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+  .sub {
+    margin: 0 0 12px 0;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .section {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .section:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  .kicker {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin: 0 0 6px 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 224px;
+    overflow: visible;
+  }
+  .svg-label {
+    font-size: 12.5px;
+    fill: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .svg-muted {
+    font-size: 11px;
+    fill: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .svg-data-muted {
+    font-size: 12.5px;
+    fill: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--background);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .svg-accent {
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--chart-1);
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--background);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-align: left;
+    padding: 5px 12px 5px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: bottom;
+  }
+  td {
+    padding: 5px 12px 5px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: baseline;
+  }
+  th:nth-child(5), td:nth-child(5) {
+    padding-right: 16px;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  th.num, td.num {
+    text-align: right;
+  }
+  th:last-child, td:last-child {
+    padding-right: 0;
+  }
+  .row-sep td {
+    border-top: 1px solid var(--foreground);
+  }
+  .fail {
+    color: var(--chart-1);
+    font-weight: 600;
+  }
+  .verdict {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+  .muted {
+    color: var(--muted-foreground);
+  }
+  .foot {
+    margin: 8px 0 0 0;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="section">
+    <h2>MoE Expert-Union Growth Across Batch Geometry</h2>
+    <p class="sub">Distinct active experts per layer (mean <span class="mono">u</span> / 128; 8 active/token) as verification rows <span class="mono">R = B × W</span> span independent prompts. Hollow marks show <span class="mono">chat_prose</span>; solid accent marks show <span class="mono">mixed</span> four-workload batches.</p>
+
+    <svg viewBox="0 0 712 224" width="712" height="224" role="img" aria-label="MoE active expert union per layer across batch size B and width W">
+      <!-- Axis baseline at x=210 (u=0) to x=626 (u=64), scale = 6.5 px per expert -->
+      <!-- slots_cap = 32 reference at 210 + 32*6.5 = 418 -->
+      <line x1="418" y1="18" x2="418" y2="206" stroke="var(--border)" stroke-width="1"/>
+      <text x="418" y="12" text-anchor="middle" class="svg-muted">slots_cap = 32 (bit-exact 0.0 diff; multi-pass &gt; 32)</text>
+
+      <!-- Bottom axis ticks -->
+      <line x1="210" y1="206" x2="626" y2="206" stroke="var(--border)" stroke-width="1"/>
+      <text x="210" y="220" text-anchor="middle" class="svg-muted">0</text>
+      <text x="314" y="220" text-anchor="middle" class="svg-muted">16</text>
+      <text x="418" y="220" text-anchor="middle" class="svg-muted">32</text>
+      <text x="522" y="220" text-anchor="middle" class="svg-muted">48</text>
+      <text x="626" y="220" text-anchor="middle" class="svg-muted">64 experts</text>
+
+      <!-- Row 1: B=1, W=4 (R=4), u=15.60 -> x=311.4 -->
+      <line x1="210" y1="36" x2="311.4" y2="36" stroke="var(--border)" stroke-width="1"/>
+      <text x="0" y="40" class="svg-label">B=1, W=4 (4 rows, solo)</text>
+      <circle cx="311.4" cy="36" r="3.5" fill="var(--muted-foreground)"/>
+      <text x="321" y="40" class="svg-data-muted">15.60 (0% &gt;32)</text>
+
+      <!-- Row 2: B=1, W=8 (R=8), u=25.31 -> x=374.5 -->
+      <line x1="210" y1="62" x2="374.5" y2="62" stroke="var(--border)" stroke-width="1"/>
+      <text x="0" y="66" class="svg-label">B=1, W=8 (8 rows, solo)</text>
+      <circle cx="374.5" cy="62" r="3.5" fill="var(--muted-foreground)"/>
+      <text x="384" y="66" class="svg-data-muted">25.31 (12.5% &gt;32)</text>
+
+      <!-- Row 3: B=2, W=4 (R=8), chat=28.10 (392.7), mixed=31.85 (417.0) -->
+      <line x1="210" y1="88" x2="392.7" y2="88" stroke="var(--border)" stroke-width="1"/>
+      <line x1="392.7" y1="88" x2="417.0" y2="88" stroke="var(--chart-1)" stroke-width="1.5"/>
+      <text x="0" y="92" class="svg-label">B=2, W=4 (8 rows)</text>
+      <circle cx="392.7" cy="88" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="384" y="92" text-anchor="end" class="svg-data-muted">28.10</text>
+      <circle cx="417.0" cy="88" r="4" fill="var(--chart-1)"/>
+      <text x="427" y="92" class="svg-accent">31.85 mixed (50% &gt;32)</text>
+
+      <!-- Row 4: B=2, W=6 (R=12), chat=35.54 (441.0), mixed=39.77 (468.5) -->
+      <line x1="210" y1="114" x2="441.0" y2="114" stroke="var(--border)" stroke-width="1"/>
+      <line x1="441.0" y1="114" x2="468.5" y2="114" stroke="var(--chart-1)" stroke-width="1.5"/>
+      <text x="0" y="118" class="svg-label">B=2, W=6 (12 rows)</text>
+      <circle cx="441.0" cy="114" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="432" y="118" text-anchor="end" class="svg-data-muted">35.54</text>
+      <circle cx="468.5" cy="114" r="4" fill="var(--chart-1)"/>
+      <text x="479" y="118" class="svg-accent">39.77</text>
+
+      <!-- Row 5: B=3, W=4 (R=12), chat=35.60 (441.4), mixed=42.23 (484.5) -->
+      <line x1="210" y1="140" x2="441.4" y2="140" stroke="var(--border)" stroke-width="1"/>
+      <line x1="441.4" y1="140" x2="484.5" y2="140" stroke="var(--chart-1)" stroke-width="1.5"/>
+      <text x="0" y="144" class="svg-label">B=3, W=4 (12 rows)</text>
+      <circle cx="441.4" cy="140" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="432" y="144" text-anchor="end" class="svg-data-muted">35.60</text>
+      <circle cx="484.5" cy="140" r="4" fill="var(--chart-1)"/>
+      <text x="495" y="144" class="svg-accent">42.23</text>
+
+      <!-- Row 6: B=4, W=3 (R=12), chat=36.88 (449.7), mixed=46.12 (509.8) -->
+      <line x1="210" y1="166" x2="449.7" y2="166" stroke="var(--border)" stroke-width="1"/>
+      <line x1="449.7" y1="166" x2="509.8" y2="166" stroke="var(--chart-1)" stroke-width="1.5"/>
+      <text x="0" y="170" class="svg-label">B=4, W=3 (12 rows)</text>
+      <circle cx="449.7" cy="166" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="440" y="170" text-anchor="end" class="svg-data-muted">36.88</text>
+      <circle cx="509.8" cy="166" r="4" fill="var(--chart-1)"/>
+      <text x="520" y="170" class="svg-accent">46.12 (95.8% &gt;32)</text>
+
+      <!-- Row 7: B=4, W=4 (R=16), chat=42.85 (488.5), mixed=50.06 (535.4) -->
+      <line x1="210" y1="192" x2="488.5" y2="192" stroke="var(--border)" stroke-width="1"/>
+      <line x1="488.5" y1="192" x2="535.4" y2="192" stroke="var(--chart-1)" stroke-width="1.5"/>
+      <text x="0" y="196" class="svg-label">B=4, W=4 (16 rows)</text>
+      <circle cx="488.5" cy="192" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="479" y="196" text-anchor="end" class="svg-data-muted">42.85</text>
+      <circle cx="535.4" cy="192" r="4" fill="var(--chart-1)"/>
+      <text x="546" y="196" class="svg-accent">50.06 (max 63)</text>
+    </svg>
+    <p class="foot">Same total verification budget (12 rows) climbs from 39.77 to 46.12 mixed experts as B rises from 2 to 4, streaming ~2× DRAM weights at 296.0 GB/s.</p>
+  </div>
+
+  <div class="section">
+    <h2>Option 7A Gate Pincer &amp; Carbon Clean Audit (<span class="mono">locked_tree_batched</span>)</h2>
+    <p class="sub">Required to build Experiment 13B: ≥ 145 agg tok/s AND ≥ +30% vs matched single-stream Turbo v3 AND ≥ 50 tok/s/user across B = 2..4.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Workload &amp; Condition</th>
+          <th class="num">(B, W)</th>
+          <th class="num">Agg tok/s</th>
+          <th class="num">User tok/s</th>
+          <th class="num">Round ms</th>
+          <th>Binding Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>T=0 mixed <span class="muted">(measured best, throttled)</span></td>
+          <td class="num">(4, 4)</td>
+          <td class="num">144.29</td>
+          <td class="num">36.07</td>
+          <td class="num">88.37</td>
+          <td class="verdict">FAIL (&lt; 145 &amp; &lt; 50/u)</td>
+        </tr>
+        <tr>
+          <td>T=1 mixed <span class="muted">(measured best, throttled)</span></td>
+          <td class="num">(4, 3)</td>
+          <td class="num">146.13</td>
+          <td class="num">36.53</td>
+          <td class="num">68.82</td>
+          <td class="verdict">FAIL (+22.7% &amp; &lt; 50/u)</td>
+        </tr>
+        <tr>
+          <td>T=0 mixed <span class="muted">(clean 296 GB/s fit, 128-tok solo 130.46)</span></td>
+          <td class="num">(2, 6)</td>
+          <td class="num">162.5</td>
+          <td class="num">81.2</td>
+          <td class="num">51.02</td>
+          <td class="verdict">FAIL (+24.5% &lt; +30%)</td>
+        </tr>
+        <tr>
+          <td>T=0 mixed <span class="muted">(clean 296 GB/s fit, 128-tok solo 130.46)</span></td>
+          <td class="num">(3, 4)</td>
+          <td class="num">162.8</td>
+          <td class="num">54.3</td>
+          <td class="num">58.76</td>
+          <td class="verdict">FAIL (+24.7% &lt; +30%)</td>
+        </tr>
+        <tr>
+          <td>T=0 mixed <span class="muted">(clean 296 GB/s fit, 128-tok solo 130.46)</span></td>
+          <td class="num">(4, 4)</td>
+          <td class="num">184.3</td>
+          <td class="num">46.1</td>
+          <td class="num">69.18</td>
+          <td class="verdict">FAIL (&lt; 50 tok/s/user)</td>
+        </tr>
+        <tr>
+          <td>T=0 mixed <span class="muted">(clean 296 GB/s fit, Exp 12 256-tok E)</span></td>
+          <td class="num">(4, 4)</td>
+          <td class="num">156.9</td>
+          <td class="num fail">39.2</td>
+          <td class="num">69.18</td>
+          <td class="fail">FAIL (0/144 clean pass)</td>
+        </tr>
+        <tr class="row-sep">
+          <td>T=0 chat_prose <span class="muted">(raw probe, throttled solo 68.76)</span></td>
+          <td class="num">(4, 4)</td>
+          <td class="num">203.03</td>
+          <td class="num">50.76</td>
+          <td class="num">61.03</td>
+          <td class="muted">Raw pass (+0.92 ms margin)</td>
+        </tr>
+        <tr>
+          <td>T=0 chat_prose <span class="muted">(audited at Exp 11 E = 2.6667)</span></td>
+          <td class="num">(4, 4)</td>
+          <td class="num">174.79</td>
+          <td class="num fail">43.70</td>
+          <td class="num">61.03</td>
+          <td class="fail">FAIL (collapsed under audit)</td>
+        </tr>
+        <tr>
+          <td>T=0 direct_chat <span class="muted">(measured best locked)</span></td>
+          <td class="num">(3, 4)</td>
+          <td class="num">140.07</td>
+          <td class="num">46.69</td>
+          <td class="num">51.73</td>
+          <td class="verdict">FAIL (E=2.415 → 39.50 @ 4×4)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="foot">Every serial-drafter config, <span class="mono">T=1</span> chat/direct config, and counterfactual clean <span class="mono">mixed</span> cell (0/144) also failed; batched drafter diverged on <span class="mono">chat_tcp</span> (<span class="mono">chain_match = 0.0</span>).</p>
+  </div>
+
+  <div class="section">
+    <h2>Plain W=1 Continuous Batching &amp; Bypass Ablation (<span class="mono">inkling_batch.py</span>)</h2>
+    <p class="sub">Engine baseline on locked <span class="mono">fcc1d88</span> without speculation (<span class="mono">MAX_SLOTS = 8</span>; bit-exact <span class="mono">[0.0, 0.0]</span> diff across ablation).</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Configuration</th>
+          <th class="num">B=1</th>
+          <th class="num">B=2</th>
+          <th class="num">B=4</th>
+          <th class="num">B=8</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Balanced <span class="mono">Session</span> T=0 <span class="muted">(agg tok/s)</span></td>
+          <td class="num">34.67</td>
+          <td class="num">86.47</td>
+          <td class="num">125.49</td>
+          <td class="num">184.67</td>
+          <td class="muted">43.23 / 31.37 / 23.08 per user</td>
+        </tr>
+        <tr>
+          <td>Balanced <span class="mono">Session</span> T=1 <span class="muted">(agg tok/s)</span></td>
+          <td class="num">58.91</td>
+          <td class="num">83.22</td>
+          <td class="num">119.96</td>
+          <td class="num">168.25</td>
+          <td class="muted">29.99 (B=4), 21.03 (B=8) per user</td>
+        </tr>
+        <tr>
+          <td><span class="mono">IB.step</span> <span class="mono">MegaMoE+QRSG</span> step saving</td>
+          <td class="num muted">—</td>
+          <td class="num">+0.471 ms</td>
+          <td class="num">+1.301 ms</td>
+          <td class="num">+1.700 ms</td>
+          <td class="muted">+1.5 to +4.8 agg tok/s (+2.0%–3.6%)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="foot">Verdict: Airtight NO-GO on batched speculation. Next lossless open-chat lever is Track 3A (Drafter Acceptance Alignment on Inkling-2-Mini-DFlash2).</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 49152, 'frspec_table': 'exp15f-empirical-v1', 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+{
+ "full": {
+  "median_ms": 6.820792012149468,
+  "trimmed_mean_ms": 8.1003307372157,
+  "p10_ms": 4.806292010471225,
+  "p90_ms": 12.877958011813462,
+  "median_delta_vs_stock65k_ms": 1.073333522072062,
+  "paired_median_delta_ms": 1.0772710083983839,
+  "paired_delta_iqr_ms": [
+   0.7675410597585142,
+   2.1281250519677997
+  ]
+ },
+ "stock_frspec_65536": {
+  "median_ms": 5.747458490077406,
+  "trimmed_mean_ms": 6.758739718497964,
+  "p10_ms": 3.880708012729883,
+  "p90_ms": 10.598249966278672,
+  "median_delta_vs_stock65k_ms": 0.0
+ },
+ "empirical_49152": {
+  "median_ms": 5.641811992973089,
+  "trimmed_mean_ms": 6.5838535028888145,
+  "p10_ms": 3.731750010047108,
+  "p90_ms": 10.252667008899152,
+  "median_delta_vs_stock65k_ms": -0.10564649710431695,
+  "paired_median_delta_ms": -0.19264555885456502,
+  "paired_delta_iqr_ms": [
+   -0.4624580033123493,
+   0.06241601658985019
+  ]
+ },
+ "empirical_32768": {
+  "median_ms": 5.579791497439146,
+  "trimmed_mean_ms": 6.408671863027848,
+  "p10_ms": 3.6420419928617775,
+  "p90_ms": 9.996999986469746,
+  "median_delta_vs_stock65k_ms": -0.16766699263826013,
+  "paired_median_delta_ms": -0.3486254718154669,
+  "paired_delta_iqr_ms": [
+   -0.6424999446608126,
+   -0.03408303018659353
+  ]
+ }
+} {'stock_frspec_65536': 'f473cac2f5cbeaac5a9b68f46be0811c10762fc5ebc171d4df3642a01d7dc0a1', 'empirical_49152': 'd5478bb315726a20ac21f258f8cf451d1dd2f11ad178e260c941a48603057010', 'empirical_32768': 'bec325493f7f6ee75ee74bbbcdf5cae81508ef5195205f00a9deaaee039d3771'}

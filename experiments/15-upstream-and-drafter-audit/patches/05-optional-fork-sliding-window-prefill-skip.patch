@@ -1,0 +1,246 @@
+Subject: [PATCH 05/05] generate: skip the hidden-state tap on cold-prefill chunks before the drafter window (aibilitystudio-bot f98207c + e3b7928)
+
+Target: tranquilo12/mlx-dspark fcc1d889d124d5c1f5036bfa963dd7adf3308eae (apply with `git apply`).
+Status: OPTIONAL. Safe and bit-exact, but it does NOT fire on the live server and saves
+negligible time where it fires. Not recommended for the locked stack; keep for reference.
+Provenance: src/mlx_dspark/generate.py hunks of aibilitystudio-bot/mlx-dspark f98207c (applies with
+a 107-line offset; FORK.md and scripts/convert_nemotron_dflash.py are excluded) + e3b7928's two
+tests, + one new equivalence test (test_fast_prefill_hands_the_drafter_the_same_state_as_the_full_capture).
+
+When it fires: dflash_generate with reuse_len == 0, ctx_caches None, on_prefill None, no
+prefill_marks, and an all-sliding drafter (keep_ctx = sliding_window - 1). The live LaunchAgent
+serves with the prefix cache on (`--prefix-cache-rungs 2048`): PrefixCache.acquire() always
+returns a ctx window and wants_checkpoint() sets on_prefill + marks, so T3 / T3-Voice requests
+always take the old path. It fires for library / CLI / warmup / race calls and for
+`serve --no-prefix-cache`.
+
+Why it is bit-exact
+  * Target.prefill(tap=None) on Inkling runs lm.model(..., capture_layer_ids=None): the same ops
+    (captures are references plus one concatenate) -> identical KV / conv caches.
+  * dropped rows: preset S = floor((n - keep)/chunk)*chunk, then _Acc trims n - S - keep more:
+    total n - keep, the old path's count -> identical skip_ctx offsets / rope positions.
+  * pending_ctx: the same last keep rows (the chunks that hold them are always tapped).
+What it saves: the concat of the tapped states for each skipped 512-row chunk
+(4 taps x 512 x 2304 bf16 = 9.4 MB per chunk) and one small eval: estimated < 5 ms on a
+32k cold prefill (~94 s at ~350 tok/s), i.e. < 0.01 %. Not measured on GPU (out of scope).
+
+Verification (scratch worktree, CPU device): tests/test_dflash_prefix.py,
+test_dflash_ctx_window.py, test_dflash2.py, test_sampled_round.py: 81 passed. The new equivalence
+test checks n = 100, 2047, 2048, 2559, 2560, 4096, 8191, 16384, 32768 (chunk 512, window 2048):
+identical first-draft ctx rows and cache offsets, and the tapped-row count drops as expected.
+
+ src/mlx_dspark/generate.py  |  17 +++--
+ tests/test_dflash_prefix.py | 151 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 163 insertions(+), 5 deletions(-)
+
+diff --git a/src/mlx_dspark/generate.py b/src/mlx_dspark/generate.py
+index d8ff9f0..4c342b5 100644
+--- a/src/mlx_dspark/generate.py
++++ b/src/mlx_dspark/generate.py
+@@ -904,8 +904,12 @@ def dflash_generate(
+         if on_prefill is not None:
+             on_prefill(cache, ctx_caches, pos)
+ 
++    fast_keep = keep_ctx if reuse_len == 0 and ctx_caches is None and on_prefill is None and not prefill_marks else None
++    if fast_keep is not None:
++        chunk = _target_chunk(target_model)
++        trimmed["dropped"] = max(0, (len(suffix)-fast_keep)//chunk)*chunk
+     logits, _ = _prefill_tapped(
+-        target_model, suffix, cache, tap, drafter=_Acc, ctx_offset=reuse_len,
++        target_model, suffix, cache, tap, drafter=_Acc, ctx_offset=reuse_len, keep_ctx=fast_keep,
+         marks=prefill_marks, on_mark=_mark if on_prefill is not None else None,
+         on_chunk=on_prefill_chunk)
+     if on_prefill is not None:
+@@ -1375,7 +1379,7 @@ def _prefill_plain(target, ids: list[int], cache, chunk: int | None = None,
+ 
+ def _prefill_tapped(target, ids: list[int], cache, tap, drafter=None, ctx_caches=None,
+                     ctx_offset: int = 0, chunk: int | None = None,
+-                    marks=None, on_mark=None, on_chunk=None):
++                    marks=None, on_mark=None, on_chunk=None, keep_ctx=None):
+     """Chunked prefill with the hidden-state tap. When ``drafter`` is given, each chunk's
+     fused states feed the drafter context immediately (so a long prompt's fused activations
+     never all materialize at once); returns (last logits, last chunk's fused). Without a
+@@ -1395,10 +1399,13 @@ def _prefill_tapped(target, ids: list[int], cache, tap, drafter=None, ctx_caches
+             end = min([end] + [s for s in stops if i < s < end])
+             piece = ids[i:end]
+             last = end == len(ids)
+-            logits, fused = target.prefill(mx.array([piece]), cache, tap,
++            capture = keep_ctx is None or end > len(ids) - keep_ctx
++            logits, fused = target.prefill(mx.array([piece]), cache, tap if capture else None,
+                                            want_logits=last,
+                                            head_last_row=PREFILL_LAST_ROW_HEAD)
+-            if drafter is not None:
++            if not capture:
++                pass
++            elif drafter is not None:
+                 drafter.update_context(fused, ctx_offset=pos, ctx_caches=ctx_caches)
+             else:
+                 parts.append(fused)
+@@ -1407,7 +1414,7 @@ def _prefill_tapped(target, ids: list[int], cache, tap, drafter=None, ctx_caches
+                 # the tap only reaches the tapped layers, so the caches (not `fused`) are
+                 # what force the rest of the forward and keep the graph from growing
+                 mx.eval(_cache_arrays(cache),
+-                        [c.k for c in ctx_caches] if ctx_caches else fused)
++                        [c.k for c in ctx_caches] if ctx_caches else ([fused] if fused is not None else []))
+                 if len(ids) > chunk or end - i >= PREFILL_CLEAR_ROWS:
+                     mx.clear_cache()
+                 if on_chunk is not None:
+diff --git a/tests/test_dflash_prefix.py b/tests/test_dflash_prefix.py
+index d46d2f4..7a7de35 100644
+--- a/tests/test_dflash_prefix.py
++++ b/tests/test_dflash_prefix.py
+@@ -303,3 +303,154 @@ def test_restore_of_a_trimmed_window_then_one_row_round_matches_skipped_fresh_pa
+     # and the round after that (another single row) still lands in order
+     nxt = model.forward_hidden(block, mx.random.normal((1, 1, 2 * 32)), dcache, logits_start=1)
+     assert nxt.shape == (1, 3, 32) and all(c.offset == n + 1 for c in dcache)
++
++
++def test_fresh_prefill_capture_guard(monkeypatch):
++    from types import SimpleNamespace
++
++    import pytest
++
++    from mlx_dspark import generate as g
++
++    class ReachedPrefill(Exception):
++        pass
++
++    target = SimpleNamespace(reset_spec=lambda: None)
++    monkeypatch.setattr(g, "_make_target_cache", lambda target: [])
++    monkeypatch.setattr(g, "_target_chunk", lambda target: 8)
++    monkeypatch.setattr(g, "eos_token_ids", lambda tokenizer: [])
++    monkeypatch.setattr(g, "_Streamer", lambda *args: None)
++    seen = []
++
++    def probe(*args, **kwargs):
++        seen.append(kwargs["keep_ctx"])
++        raise ReachedPrefill
++
++    monkeypatch.setattr(g, "_prefill_tapped", probe)
++    for layers, kwargs, expected in [
++        (["sliding_attention"], {}, 7),
++        (["full_attention"], {}, None),
++        (["sliding_attention", "full_attention"], {}, None),
++        ([], {}, None),
++        (["sliding_attention"], {"cache": [], "reuse_len": 8}, None),
++        (["sliding_attention"], {"cache": [], "ctx_caches": []}, None),
++        (["sliding_attention"], {"on_prefill": lambda *args: None}, None),
++        (["sliding_attention"], {"prefill_marks": [8]}, None),
++    ]:
++        cfg = SimpleNamespace(target_layer_ids=[0], block_size=4, mask_token_id=3,
++                              layer_types=layers, sliding_window=8)
++        drafter = SimpleNamespace(config=cfg, embed_tokens=True, make_cache=list)
++        with pytest.raises(ReachedPrefill):
++            g.dflash_generate(target, None, drafter, prompt_ids=list(range(32)), **kwargs)
++        assert seen[-1] == expected
++
++
++def test_prefill_skips_only_complete_old_chunks(monkeypatch):
++    from mlx_dspark import generate as g
++
++    class Target:
++        def __init__(self):
++            self.calls = []
++
++        def prefill(self, ids, cache, tap, **kwargs):
++            self.calls.append((ids.tolist()[0], tap, kwargs["want_logits"]))
++            return mx.zeros((1, 1, 4)), ids[..., None] if tap is not None else None
++
++    monkeypatch.setattr(g.mx, "clear_cache", lambda: None)
++    for n in (7, 8, 15, 16, 17, 23, 24, 25):
++        target = Target()
++        captured = []
++
++        class Acc:
++            def update_context(self, fused, ctx_offset, ctx_caches, captured=captured):
++                captured.append((ctx_offset, fused.reshape(-1).tolist()))
++
++        g._prefill_tapped(target, list(range(n)), [], [0], drafter=Acc(),
++                          chunk=8, keep_ctx=7)
++        dropped = max(0, (n - 7) // 8) * 8
++        assert [v for _, rows in captured for v in rows] == list(range(dropped, n))
++        assert captured[0][0] == dropped
++        assert [v for rows, _, _ in target.calls for v in rows] == list(range(n))
++        assert [flag for _, _, flag in target.calls] == (
++            [False] * (len(target.calls) - 1) + [True])
++        assert all((tap is None) == (rows[-1] < dropped)
++                   for rows, tap, _ in target.calls)
++
++
++def test_fast_prefill_hands_the_drafter_the_same_state_as_the_full_capture(monkeypatch):
++    """Inkling 2 geometry (chunk 512, all-sliding head with window 2048 -> keep 2047): skipping
++    the tap on whole chunks before the drafter's window must hand the first draft call the SAME
++    ctx rows and the same cache positions as capturing every chunk (the old path, forced here
++    by an on_prefill hook), for cold prompts from below one chunk to 32k tokens."""
++    from types import SimpleNamespace
++
++    import pytest
++
++    from mlx_dspark import generate as g
++    from mlx_dspark.dflash_model import CtxWindowCache
++
++    chunk, window, taps_h = 512, 2048, 4
++
++    class Reached(Exception):
++        pass
++
++    class Target:
++        _inkling = False
++
++        def reset_spec(self):
++            pass
++
++        def tree_ready(self):
++            return False
++
++        def prefill(self, ids, cache, tap, want_logits=False, head_last_row=True):
++            n = ids.shape[1]
++            start = self.pos
++            self.pos += n
++            self.tapped += n if tap is not None else 0
++            fused = None
++            if tap is not None:      # a row's features encode its absolute position
++                fused = (mx.arange(start, start + n, dtype=mx.float32)[None, :, None]
++                         * mx.ones((1, 1, taps_h)))
++            return (mx.zeros((1, 1, 16)) if want_logits else None), fused
++
++    class Drafter:
++        embed_tokens = True
++
++        def __init__(self):
++            self.config = SimpleNamespace(target_layer_ids=[0], block_size=8, mask_token_id=3,
++                                          layer_types=["sliding_attention"],
++                                          sliding_window=window)
++            self.seen = None
++
++        def make_cache(self):
++            return [CtxWindowCache(window - 1)]
++
++        def draft_width(self, cap):
++            return 8
++
++        def __call__(self, block, ctx, cache, logits_start=1):
++            self.seen = (ctx, [int(c.offset) for c in cache])
++            raise Reached
++
++    monkeypatch.setattr(g, "_make_target_cache", lambda target: [])
++    monkeypatch.setattr(g, "_target_chunk", lambda target: chunk)
++    monkeypatch.setattr(g, "eos_token_ids", lambda tokenizer: [])
++    monkeypatch.setattr(g, "_Streamer", lambda *a: SimpleNamespace(update=lambda ids: None,
++                                                                    stopped=False))
++    for n in (100, 2047, 2048, 2559, 2560, 4096, 8191, 16384, 32768):
++        runs = []
++        for hook in (None, lambda *a: None):            # fast path, then the full capture
++            target, drafter = Target(), Drafter()
++            target.pos = target.tapped = 0
++            with pytest.raises(Reached):
++                g.dflash_generate(target, None, drafter, prompt_ids=list(range(n)),
++                                  on_prefill=hook)
++            ctx, offsets = drafter.seen
++            runs.append((ctx, offsets, target.tapped))
++        (fast, off_fast, tapped_fast), (full, off_full, tapped_full) = runs
++        assert tapped_full == n
++        assert tapped_fast == n - max(0, (n - (window - 1)) // chunk) * chunk
++        assert off_fast == off_full
++        assert fast.shape == full.shape == (1, min(n, window - 1), taps_h)
++        assert bool(mx.array_equal(fast, full))

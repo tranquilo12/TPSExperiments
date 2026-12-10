@@ -1,0 +1,210 @@
+{
+  "label": "shortlist",
+  "tree": {
+    "path": "/tmp/mlx-dspark-exp15f-staging",
+    "head": "2ede57d0a1c7e668b366d8c8f90ad7b97eb2ebb9",
+    "branch": "exp15f-shortlist",
+    "status": ""
+  },
+  "compile": {
+    "rc": 0,
+    "stdout": "{'files': 45, 'errors': []}",
+    "stderr": ""
+  },
+  "ruff": {
+    "version": "ruff 0.14.6",
+    "count": 38,
+    "findings": [
+      [
+        "apps/MLXMonitor/router/fan_control.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/fan_control.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/fan_control.py",
+        "SIM105",
+        "Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "F401",
+        "`dataclasses.field` imported but unused"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "I001",
+        "Import block is un-sorted or un-formatted"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "SIM105",
+        "Use `contextlib.suppress(OSError)` instead of `try`-`except`-`pass`"
+      ],
+      [
+        "apps/MLXMonitor/router/mlx_router.py",
+        "SIM105",
+        "Use `contextlib.suppress(asyncio.CancelledError)` instead of `try`-`except`-`pass`"
+      ],
+      [
+        "apps/MLXMonitor/router/test_fan_control.py",
+        "C408",
+        "Unnecessary `dict()` call (rewrite as a literal)"
+      ],
+      [
+        "benchmark.py",
+        "E401",
+        "Multiple imports on one line"
+      ],
+      [
+        "benchmark.py",
+        "E702",
+        "Multiple statements on one line (semicolon)"
+      ],
+      [
+        "benchmark.py",
+        "E702",
+        "Multiple statements on one line (semicolon)"
+      ],
+      [
+        "benchmark.py",
+        "E702",
+        "Multiple statements on one line (semicolon)"
+      ],
+      [
+        "benchmark.py",
+        "E702",
+        "Multiple statements on one line (semicolon)"
+      ],
+      [
+        "benchmark.py",
+        "E702",
+        "Multiple statements on one line (semicolon)"
+      ],
+      [
+        "benchmark.py",
+        "E702",
+        "Multiple statements on one line (semicolon)"
+      ],
+      [
+        "benchmark.py",
+        "I001",
+        "Import block is un-sorted or un-formatted"
+      ],
+      [
+        "scripts/selective_upstream_sync.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "src/mlx_dspark/inkling_turbo.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "src/mlx_dspark/inkling_turbo.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "src/mlx_dspark/inkling_turbo.py",
+        "F841",
+        "Local variable `in_k` is assigned to but never used"
+      ],
+      [
+        "src/mlx_dspark/inkling_turbo.py",
+        "F841",
+        "Local variable `out_n` is assigned to but never used"
+      ],
+      [
+        "src/mlx_dspark/inkling_turbo.py",
+        "I001",
+        "Import block is un-sorted or un-formatted"
+      ],
+      [
+        "src/mlx_dspark/inkling_turbo.py",
+        "RUF046",
+        "Value being cast to `int` is already an integer"
+      ],
+      [
+        "src/mlx_dspark/inkling_turbo.py",
+        "RUF046",
+        "Value being cast to `int` is already an integer"
+      ],
+      [
+        "src/mlx_dspark/load.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "src/mlx_dspark/load.py",
+        "I001",
+        "Import block is un-sorted or un-formatted"
+      ],
+      [
+        "src/mlx_dspark/load.py",
+        "SIM105",
+        "Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`"
+      ],
+      [
+        "src/mlx_dspark/roofline.py",
+        "RUF012",
+        "Mutable class attributes should be annotated with `typing.ClassVar`"
+      ],
+      [
+        "src/mlx_dspark/server.py",
+        "SIM102",
+        "Use a single `if` statement instead of nested `if` statements"
+      ],
+      [
+        "src/mlx_dspark/target.py",
+        "BLE001",
+        "Do not catch blind exception: `Exception`"
+      ],
+      [
+        "src/mlx_dspark/target.py",
+        "SIM105",
+        "Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`"
+      ]
+    ]
+  }
+}

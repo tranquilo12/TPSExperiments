@@ -1,0 +1,220 @@
+Subject: [PATCH 03/05] mlx-lm layout compat: resolve moved mlx-lm helpers lazily, pre-#2082 location first
+
+Target: tranquilo12/mlx-dspark fcc1d889d124d5c1f5036bfa963dd7adf3308eae (apply with `git apply`).
+Files: new src/mlx_dspark/_mlx_lm_compat.py; import lines only in dflash_model.py (protected
+hot-path file, imports only), nanbeige_lm.py, target.py (shared hook file, lazy imports only).
+
+Problem: mlx-lm main (ml-explore/mlx-lm#2082 "New models layout", 2d4df8d, after v0.32.2) moved
+models.rope_utils -> layers.rope, models.activations -> layers.common, models.gated_delta ->
+layers.recurrent, models.base.{create_causal_mask,create_attention_mask,
+scaled_dot_product_attention} -> layers.attention, models.base.create_ssm_mask ->
+layers.recurrent, and models.qwen3.MLP -> models.qwen3.layers.MLP, with no aliases.
+pyproject.toml allows any mlx-lm>=0.31.3. Measured on fcc1d88 against mlx-lm main (3c5fda5):
+  import mlx_dspark.dflash_model
+  -> ImportError: cannot import name 'create_causal_mask' from 'mlx_lm.models.base'
+so every DFlash head (incoai/Inkling-2-Mini-DFlash2 included) stops loading on the next mlx-lm
+release that contains #2082.
+
+Change: _mlx_lm_compat resolves each name on first use (PEP 562 module __getattr__), trying the
+pre-#2082 location first. No numeric or behavioral change on the pinned stack.
+
+Verification (scratch worktree, venv python, CPU device, no installs):
+  mlx-lm 0.32.2 (installed): all 9 compat names are the SAME objects (`is`) as the old imports;
+                             dflash_model.MLP is mlx_lm.models.qwen3.MLP.
+  mlx-lm main 3c5fda5 (source copy first on sys.path):
+     unpatched fcc1d88 -> ImportError (above); patched -> import OK
+     (MLP from mlx_lm.models.qwen3.layers, initialize_rope from mlx_lm.layers.rope).
+  ruff: only the pre-existing SIM105/BLE001 findings at target.py:97-99 remain.
+Out of scope: `import mlx_lm.models.nemotron_h as nmod` (Nemotron targets) is now a package on
+main; its attributes are not checked here. Full mlx-lm main compatibility needs the test suite.
+
+ src/mlx_dspark/_mlx_lm_compat.py | 60 ++++++++++++++++++++++++++++++++++++++++
+ src/mlx_dspark/dflash_model.py   |  6 ++--
+ src/mlx_dspark/nanbeige_lm.py    | 11 ++++++--
+ src/mlx_dspark/target.py         | 18 ++++++------
+ 4 files changed, 79 insertions(+), 16 deletions(-)
+
+diff --git a/src/mlx_dspark/_mlx_lm_compat.py b/src/mlx_dspark/_mlx_lm_compat.py
+new file mode 100644
+index 0000000..ac69625
+--- /dev/null
++++ b/src/mlx_dspark/_mlx_lm_compat.py
+@@ -0,0 +1,60 @@
++"""mlx-lm helpers that moved in mlx-lm's "New models layout" (ml-explore/mlx-lm#2082).
++
++mlx-lm main after v0.32.2 moved the shared building blocks out of ``mlx_lm.models``:
++``models.rope_utils`` -> ``layers.rope``, ``models.activations`` -> ``layers.common``,
++``models.gated_delta`` -> ``layers.recurrent``, the mask / SDPA helpers of ``models.base`` ->
++``layers.attention`` (``create_ssm_mask`` -> ``layers.recurrent``), and ``models.qwen3.MLP`` ->
++``models.qwen3.layers.MLP``. No aliases were left behind, so a plain ``from
++mlx_lm.models.rope_utils import initialize_rope`` stops ``mlx_dspark.dflash_model`` (every
++DFlash head, Inkling's included) from importing at all.
++
++Import those names from here. Each one resolves on first use, the PRE-#2082 location first, so
++an mlx-lm that still has it (0.32.2, the pinned stack) gets the very object it returns today;
++only an mlx-lm without it falls through to the new location. Resolution is lazy (PEP 562), so
++importing a name never imports a module the caller did not ask for (``gated_delta`` stays
++behind the hybrid-target code paths that need it).
++"""
++
++from __future__ import annotations
++
++from importlib import import_module
++
++# name -> candidate (module, attribute) pairs, pre-#2082 location first
++_WHERE: dict[str, tuple[tuple[str, str], ...]] = {
++    "initialize_rope": (("mlx_lm.models.rope_utils", "initialize_rope"),
++                        ("mlx_lm.layers.rope", "initialize_rope")),
++    "swiglu": (("mlx_lm.models.activations", "swiglu"),
++               ("mlx_lm.layers.common", "swiglu")),
++    "create_causal_mask": (("mlx_lm.models.base", "create_causal_mask"),
++                           ("mlx_lm.layers.attention", "create_causal_mask")),
++    "create_attention_mask": (("mlx_lm.models.base", "create_attention_mask"),
++                              ("mlx_lm.layers.attention", "create_attention_mask")),
++    "scaled_dot_product_attention": (("mlx_lm.models.base", "scaled_dot_product_attention"),
++                                     ("mlx_lm.layers.attention", "scaled_dot_product_attention")),
++    "create_ssm_mask": (("mlx_lm.models.base", "create_ssm_mask"),
++                        ("mlx_lm.layers.recurrent", "create_ssm_mask")),
++    "compute_g": (("mlx_lm.models.gated_delta", "compute_g"),
++                  ("mlx_lm.layers.recurrent", "compute_g")),
++    "gated_delta_update": (("mlx_lm.models.gated_delta", "gated_delta_update"),
++                           ("mlx_lm.layers.recurrent", "gated_delta_update")),
++    "Qwen3MLP": (("mlx_lm.models.qwen3", "MLP"),
++                 ("mlx_lm.models.qwen3.layers", "MLP")),
++}
++
++__all__ = sorted(_WHERE)
++
++
++def __getattr__(name: str):
++    where = _WHERE.get(name)
++    if where is None:
++        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
++    errors = []
++    for module, attr in where:
++        try:
++            value = getattr(import_module(module), attr)
++        except (ImportError, AttributeError) as e:
++            errors.append(f"{module}.{attr}: {e}")
++            continue
++        globals()[name] = value          # resolve once
++        return value
++    raise ImportError(f"this mlx-lm provides no {name!r} ({'; '.join(errors)})")
+diff --git a/src/mlx_dspark/dflash_model.py b/src/mlx_dspark/dflash_model.py
+index b7cfb34..a754dcf 100644
+--- a/src/mlx_dspark/dflash_model.py
++++ b/src/mlx_dspark/dflash_model.py
+@@ -88,9 +88,9 @@ from typing import Any
+ 
+ import mlx.core as mx
+ import mlx.nn as nn
+-from mlx_lm.models.base import create_causal_mask
+-from mlx_lm.models.qwen3 import MLP
+-from mlx_lm.models.rope_utils import initialize_rope
++
++from ._mlx_lm_compat import Qwen3MLP as MLP
++from ._mlx_lm_compat import create_causal_mask, initialize_rope
+ 
+ 
+ class CtxWindowCache:
+diff --git a/src/mlx_dspark/nanbeige_lm.py b/src/mlx_dspark/nanbeige_lm.py
+index 9a884d4..85ec7be 100644
+--- a/src/mlx_dspark/nanbeige_lm.py
++++ b/src/mlx_dspark/nanbeige_lm.py
+@@ -19,10 +19,15 @@ from typing import Any
+ 
+ import mlx.core as mx
+ import mlx.nn as nn
+-from mlx_lm.models.activations import swiglu
+-from mlx_lm.models.base import BaseModelArgs, create_attention_mask, scaled_dot_product_attention
++from mlx_lm.models.base import BaseModelArgs
+ from mlx_lm.models.cache import KVCache
+-from mlx_lm.models.rope_utils import initialize_rope
++
++from ._mlx_lm_compat import (
++    create_attention_mask,
++    initialize_rope,
++    scaled_dot_product_attention,
++    swiglu,
++)
+ 
+ 
+ def register() -> bool:
+diff --git a/src/mlx_dspark/target.py b/src/mlx_dspark/target.py
+index 61ccc51..3933559 100644
+--- a/src/mlx_dspark/target.py
++++ b/src/mlx_dspark/target.py
+@@ -383,7 +383,7 @@ class Target:
+     # byte-identical to the single-function version it replaced.
+     def _body_mlxlm(self, ids, cache, tap):
+         """Replicated mlx-lm forward through the final norm -> (hidden, fused|None)."""
+-        from mlx_lm.models.base import create_attention_mask
++        from ._mlx_lm_compat import create_attention_mask
+ 
+         mm = self._inner.model
+         tapset = set(tap) if tap is not None else ()
+@@ -400,7 +400,7 @@ class Target:
+         """Replicates mlx-lm's hybrid text forward (qwen3_5-style: per-layer fa/ssm mask
+         selection) with the residual-stream capture. Faithfulness is proven by
+         :meth:`verify_tap` at load, exactly like the dense path."""
+-        from mlx_lm.models.base import create_attention_mask, create_ssm_mask
++        from ._mlx_lm_compat import create_attention_mask, create_ssm_mask
+ 
+         mm = self._inner.model
+         tapset = set(tap) if tap is not None else ()
+@@ -421,7 +421,7 @@ class Target:
+         with ``.embeddings`` / ``.norm_f``; the cache list is COMPACTED (only ``M``/``*`` blocks
+         hold a cache, indexed by a running counter — MoE/MLP blocks have none); and the per-layer
+         mask is chosen by block type. Faithfulness is proven by :meth:`verify_tap` at load."""
+-        from mlx_lm.models.base import create_attention_mask, create_ssm_mask
++        from ._mlx_lm_compat import create_attention_mask, create_ssm_mask
+ 
+         bb = self._inner.backbone
+         tapset = set(tap) if tap is not None else ()
+@@ -455,7 +455,7 @@ class Target:
+         is NOT compacted (one entry per layer — KVCache for attention, ArraysCache for conv), so
+         it indexes by layer position exactly like the dense path. Faithfulness is proven by
+         :meth:`verify_tap` at load."""
+-        from mlx_lm.models.base import create_attention_mask, create_ssm_mask
++        from ._mlx_lm_compat import create_attention_mask, create_ssm_mask
+ 
+         mm = self._inner.model   # Lfm2Model
+         tapset = set(tap) if tap is not None else ()
+@@ -491,7 +491,7 @@ class Target:
+         RMSNorm bug class: no error anywhere, only lost acceptance). A tap at the very
+         last unrolled layer is never reachable in the reference loop and is refused.
+         Faithfulness of the forward itself is proven by :meth:`verify_tap` at load."""
+-        from mlx_lm.models.base import create_attention_mask
++        from ._mlx_lm_compat import create_attention_mask
+ 
+         mm = self._inner.model
+         want = {t + 1 for t in tap} if tap is not None else ()
+@@ -741,8 +741,7 @@ class Target:
+         the eager cost, the same result). With nothing pending the hooks are a pure pass-through
+         for the logits and leave the STORED state untouched (the new rows pend at rollback) —
+         verify_tap()'s bit-exactness probe runs with them active."""
+-        from mlx_lm.models.gated_delta import compute_g
+-
++        from ._mlx_lm_compat import compute_g
+         from .tree_gdn import chain_parent, eligible, tree_gated_delta
+ 
+         gdn = self._gdn_modules[0]
+@@ -970,7 +969,7 @@ class Target:
+         p = self._pending
+         if p is None:
+             return
+-        from mlx_lm.models.gated_delta import gated_delta_update
++        from ._mlx_lm_compat import gated_delta_update
+ 
+         li = 0
+         for c in p.cache:
+@@ -1285,8 +1284,7 @@ class Target:
+         if self._recurrence != "gated_delta":
+             yield None
+             return
+-        from mlx_lm.models.gated_delta import compute_g
+-
++        from ._mlx_lm_compat import compute_g
+         from .tree_gdn import eligible as _tree_kernel_ok
+         from .tree_gdn import tree_gated_delta
+ 

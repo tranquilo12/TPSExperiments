@@ -1,0 +1,153 @@
+{
+  "key": "base",
+  "units": 12,
+  "differing_units": 4,
+  "verified_one_ulp_ties": 4,
+  "stock_equals_g1_hardening": 12,
+  "differences": [
+    {
+      "unit": [
+        "anchor",
+        "short_code"
+      ],
+      "position": 182,
+      "stock_text": " key",
+      "full_text": " mapping",
+      "S": {
+        "reproduced": true,
+        "token": 150452,
+        "other": 157791,
+        "target_argmax": 150452,
+        "logit": 26.413095474243164,
+        "other_logit": 26.323583602905273,
+        "gap": 0.08951187133789062,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "full": {
+        "reproduced": true,
+        "token": 157791,
+        "other": 150452,
+        "target_argmax": 157791,
+        "logit": 26.470306396484375,
+        "other_logit": 26.457054138183594,
+        "gap": 0.01325225830078125,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "gap_ulps": {
+        "S": 0.716094970703125,
+        "full": 0.10601806640625
+      },
+      "verified_tie": true
+    },
+    {
+      "unit": [
+        "direct",
+        "chat_memo"
+      ],
+      "position": 117,
+      "stock_text": "ation",
+      "full_text": "y",
+      "S": {
+        "reproduced": true,
+        "token": 358,
+        "other": 88,
+        "target_argmax": 358,
+        "logit": 26.330230712890625,
+        "other_logit": 26.243091583251953,
+        "gap": 0.08713912963867188,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "full": {
+        "reproduced": true,
+        "token": 88,
+        "other": 358,
+        "target_argmax": 88,
+        "logit": 26.274906158447266,
+        "other_logit": 26.2174072265625,
+        "gap": 0.057498931884765625,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "gap_ulps": {
+        "S": 0.697113037109375,
+        "full": 0.459991455078125
+      },
+      "verified_tie": true
+    },
+    {
+      "unit": [
+        "external",
+        "neighbour"
+      ],
+      "position": 121,
+      "stock_text": " bother",
+      "full_text": " ",
+      "S": {
+        "reproduced": true,
+        "token": 191795,
+        "other": 220,
+        "target_argmax": 191795,
+        "logit": 23.982173919677734,
+        "other_logit": 23.886539459228516,
+        "gap": 0.09563446044921875,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "full": {
+        "reproduced": true,
+        "token": 220,
+        "other": 191795,
+        "target_argmax": 220,
+        "logit": 23.992740631103516,
+        "other_logit": 23.966461181640625,
+        "gap": 0.026279449462890625,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "gap_ulps": {
+        "S": 0.76507568359375,
+        "full": 0.210235595703125
+      },
+      "verified_tie": true
+    },
+    {
+      "unit": [
+        "external",
+        "cold_glass"
+      ],
+      "position": 64,
+      "stock_text": " gent",
+      "full_text": " ",
+      "S": {
+        "reproduced": true,
+        "token": 164076,
+        "other": 220,
+        "target_argmax": 164076,
+        "logit": 25.97393035888672,
+        "other_logit": 25.878732681274414,
+        "gap": 0.09519767761230469,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "full": {
+        "reproduced": true,
+        "token": 220,
+        "other": 164076,
+        "target_argmax": 220,
+        "logit": 25.94867515563965,
+        "other_logit": 25.93216323852539,
+        "gap": 0.016511917114257812,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "gap_ulps": {
+        "S": 0.7615814208984375,
+        "full": 0.1320953369140625
+      },
+      "verified_tie": true
+    }
+  ]
+}

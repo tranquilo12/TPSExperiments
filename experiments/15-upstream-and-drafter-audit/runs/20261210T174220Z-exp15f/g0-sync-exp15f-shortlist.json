@@ -1,0 +1,74 @@
+{
+  "tree": {
+    "path": "/tmp/mlx-dspark-exp15f-staging",
+    "head": "2ede57d0a1c7e668b366d8c8f90ad7b97eb2ebb9",
+    "branch": "exp15f-shortlist",
+    "status": ""
+  },
+  "literal_check": {
+    "argv": [
+      "selective_upstream_sync.py",
+      "--check",
+      "--repo",
+      "/tmp/mlx-dspark-exp15f-staging"
+    ],
+    "rc": 0,
+    "stdout": "Fetching upstream...\nEvaluating 13 upstream commit(s) in v0.21.3..upstream/main inside an isolated worktree...\n\nSHA       DECISION           SUBJECT                                            REASON\n-------------------------------------------------------------------------------------------------------------------\n6793828   SKIP_HOTPATH       Fix CI: a head kernel launch too large for the ru  touches protected hot-path file(s): src/mlx_dspark/inkling_kernels.py, src/mlx_dspark/skinny_qmm.py\n30fb522   SKIP_NON_RUNTIME   Mac app: say what Inkling's faster option does     non-runtime only (apps/MacApp/Sources/AppHost/ModelsScreen.swift, apps/MacApp/Sources/AppHost/SettingsScreen.swift)\nfdfe82e   SKIP_NON_RUNTIME   Release helper: wait for the pushed commit's CI r  non-runtime only (scripts/wait_ci.sh)\n1052292   SKIP_NON_RUNTIME   app-v0.8.6 \u2014 a Faster switch for Inkling-2-Mini    non-runtime only (apps/MacApp/packaging/make_app.sh, apps/MacApp/packaging/make_dmg.sh, docs/content/start/mac-app.md)\n5f46943   SKIP_NON_RUNTIME   Cask: sha256 for the app-v0.8.6 DMG                non-runtime only (Casks/mlx-dspark.rb)\n61feb25   SKIP_OWNED         README: Inkling's speedups per prompt, like the o  touches locally owned path(s): README.md\nb0f0210   SKIP_HOTPATH       Load PrismML's Hadamard-rotated 2-bit packs (Tern  touches protected hot-path file(s): src/mlx_dspark/dflash_model.py\n19dd7d9   SKIP_NON_RUNTIME   Docs: Ternary-Bonsai 2.5 loads, no drafter yet     non-runtime only (docs/content/models/bring-your-own.md)\nc802186   SKIP_NON_RUNTIME   Merge PR #46 \u2014 server: break on_prefill_chunk ref  non-runtime only ()\n5cfa77d   SKIP_NON_RUNTIME   Merge PR #48 \u2014 tree_gdn: enable tree recurrence k  non-runtime only ()\n2ebe3ed   SUBSUMED           Per-width multi-row attention thresholds, tree ve  runtime blobs already byte-identical in the local branch; non-runtime files not compared: tests/test_multirow_attn.py, tests/test_sdpa_split.py\n54ec050   SKIP_OWNED         Require mlx 0.32.5                                 touches locally owned path(s): README.md\na11c4bb   SKIP_OWNED         README and docs: Qwen3.8-27B and Inkling-2-Mini i  touches locally owned path(s): README.md\n\nNo safe runtime upstream commits to apply. All local upgrades remain untouched.\n",
+    "stderr": "",
+    "note": "Policy local_branch is 'main': imported trailers and the temp worktree come from main, so 6793828 is classified here, not recognized. The literal run fetches 'upstream' into the shared git dir and reads the live upgrade-state.json."
+  },
+  "refs_before": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae refs/heads/main\n70dd0763b7e69fe18f7232578f5e1a0a0f940a62 refs/remotes/upstream/main",
+  "refs_after_literal": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae refs/heads/main\n70dd0763b7e69fe18f7232578f5e1a0a0f940a62 refs/remotes/upstream/main",
+  "upgrade_state_unchanged_after_literal": true,
+  "wrapper": {
+    "rc": 0,
+    "stdout": "Fetching upstream...\nEvaluating 12 upstream commit(s) in v0.21.3..upstream/main inside an isolated worktree...\n\nSHA       DECISION           SUBJECT                                            REASON\n-------------------------------------------------------------------------------------------------------------------\n30fb522   SKIP_NON_RUNTIME   Mac app: say what Inkling's faster option does     non-runtime only (apps/MacApp/Sources/AppHost/ModelsScreen.swift, apps/MacApp/Sources/AppHost/SettingsScreen.swift)\nfdfe82e   SKIP_NON_RUNTIME   Release helper: wait for the pushed commit's CI r  non-runtime only (scripts/wait_ci.sh)\n1052292   SKIP_NON_RUNTIME   app-v0.8.6 \u2014 a Faster switch for Inkling-2-Mini    non-runtime only (apps/MacApp/packaging/make_app.sh, apps/MacApp/packaging/make_dmg.sh, docs/content/start/mac-app.md)\n5f46943   SKIP_NON_RUNTIME   Cask: sha256 for the app-v0.8.6 DMG                non-runtime only (Casks/mlx-dspark.rb)\n61feb25   SKIP_OWNED         README: Inkling's speedups per prompt, like the o  touches locally owned path(s): README.md\nb0f0210   SKIP_HOTPATH       Load PrismML's Hadamard-rotated 2-bit packs (Tern  touches protected hot-path file(s): src/mlx_dspark/dflash_model.py\n19dd7d9   SKIP_NON_RUNTIME   Docs: Ternary-Bonsai 2.5 loads, no drafter yet     non-runtime only (docs/content/models/bring-your-own.md)\nc802186   SKIP_NON_RUNTIME   Merge PR #46 \u2014 server: break on_prefill_chunk ref  non-runtime only ()\n5cfa77d   SKIP_NON_RUNTIME   Merge PR #48 \u2014 tree_gdn: enable tree recurrence k  non-runtime only ()\n2ebe3ed   SUBSUMED           Per-width multi-row attention thresholds, tree ve  runtime blobs already byte-identical in the local branch; non-runtime files not compared: tests/test_multirow_attn.py, tests/test_sdpa_split.py\n54ec050   SKIP_OWNED         Require mlx 0.32.5                                 touches locally owned path(s): README.md\na11c4bb   SKIP_OWNED         README and docs: Qwen3.8-27B and Inkling-2-Mini i  touches locally owned path(s): README.md\n\nNo safe runtime upstream commits to apply. All local upgrades remain untouched.\n{\"rc\": 0, \"imported_trailers\": [\"086388c6778aed5f3ab19a6e968296d260232348\", \"27ff40fe349bd5b571b4982eca57bf7e3d2a149e\", \"67938288434078d0b97ab96abaebede41dba7a8a\", \"70dd0763b7e69fe18f7232578f5e1a0a0f940a62\", \"a329924b5fe87d5cb4ff24afddc4e2e153e8eb5f\"], \"invariant_errors\": [], \"verify_worktree_ok\": true, \"verify_errors\": []}\n",
+    "stderr": ""
+  },
+  "wrapper_summary": {
+    "rc": 0,
+    "imported_trailers": [
+      "086388c6778aed5f3ab19a6e968296d260232348",
+      "27ff40fe349bd5b571b4982eca57bf7e3d2a149e",
+      "67938288434078d0b97ab96abaebede41dba7a8a",
+      "70dd0763b7e69fe18f7232578f5e1a0a0f940a62",
+      "a329924b5fe87d5cb4ff24afddc4e2e153e8eb5f"
+    ],
+    "invariant_errors": [],
+    "verify_worktree_ok": true,
+    "verify_errors": []
+  },
+  "smoke": {
+    "rc": 0,
+    "stdout": "SMOKE_OK /tmp/mlx-dspark-exp15f-staging/src/mlx_dspark/__init__.py",
+    "stderr": "[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.\n"
+  },
+  "unittest": {
+    "rc": 0,
+    "tail": "test_classify_explicit_allow_overrides_hotpath (tests.test_selective_sync.TestSelectiveSyncPolicy.test_classify_explicit_allow_overrides_hotpath) ... ok\ntest_classify_isolated_runtime_safe (tests.test_selective_sync.TestSelectiveSyncPolicy.test_classify_isolated_runtime_safe) ... ok\ntest_classify_non_runtime_skipped (tests.test_selective_sync.TestSelectiveSyncPolicy.test_classify_non_runtime_skipped) ... ok\ntest_classify_owned_paths_skipped (tests.test_selective_sync.TestSelectiveSyncPolicy.test_classify_owned_paths_skipped) ... ok\ntest_classify_protected_hotpath_skipped (tests.test_selective_sync.TestSelectiveSyncPolicy.test_classify_protected_hotpath_skipped) ... ok\ntest_classify_shared_hook_tested (tests.test_selective_sync.TestSelectiveSyncPolicy.test_classify_shared_hook_tested) ... ok\ntest_end_to_end_isolated_cherry_pick_in_temp_repo (tests.test_selective_sync.TestSelectiveSyncPolicy.test_end_to_end_isolated_cherry_pick_in_temp_repo) ... ok\ntest_hotpath_commit_already_folded_in_locally_is_subsumed (tests.test_selective_sync.TestSelectiveSyncPolicy.test_hotpath_commit_already_folded_in_locally_is_subsumed)\n2ebe3ed's case: a local lock commit carried an upstream hot-path change without an ... ok\ntest_required_invariants_hold_on_repo (tests.test_selective_sync.TestSelectiveSyncPolicy.test_required_invariants_hold_on_repo) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.422s\n\nOK\n"
+  },
+  "statuses": {
+    "30fb522": "SKIP_NON_RUNTIME",
+    "fdfe82e": "SKIP_NON_RUNTIME",
+    "1052292": "SKIP_NON_RUNTIME",
+    "5f46943": "SKIP_NON_RUNTIME",
+    "61feb25": "SKIP_OWNED",
+    "b0f0210": "SKIP_HOTPATH",
+    "19dd7d9": "SKIP_NON_RUNTIME",
+    "c802186": "SKIP_NON_RUNTIME",
+    "5cfa77d": "SKIP_NON_RUNTIME",
+    "2ebe3ed": "SUBSUMED",
+    "54ec050": "SKIP_OWNED",
+    "a11c4bb": "SKIP_OWNED"
+  },
+  "checks": {
+    "smoke_ok": true,
+    "required_invariants_ok": true,
+    "subsumed_2ebe3ed": true,
+    "imported_6793828": true,
+    "unittest_ok": true,
+    "live_main_unchanged": true,
+    "upgrade_state_unchanged": true
+  },
+  "refs_after": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae refs/heads/main\n70dd0763b7e69fe18f7232578f5e1a0a0f940a62 refs/remotes/upstream/main"
+}

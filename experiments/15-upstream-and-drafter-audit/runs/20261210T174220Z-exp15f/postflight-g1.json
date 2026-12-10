@@ -1,0 +1,25 @@
+{
+  "phase": "g1",
+  "host": {
+    "utc": "2026-12-10T18:02:36.893790+00:00",
+    "load": [
+      3.40576171875,
+      3.9521484375,
+      4.59423828125
+    ],
+    "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "live_tree": {
+    "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/mlx-dspark",
+    "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "branch": "main",
+    "status": ""
+  },
+  "server_log_bytes": 68216,
+  "live_calibration_sha256": "2a05be34a3b1a19dd68f7b188dd7e106bb46d66037fab9ba6c096c6096b75114",
+  "upgrade_state_sha256": "983d7c79e6318e791da340ff4dfb07241c9d1fe77741182e589a4b03a4da2eef",
+  "server_log_grew": false,
+  "live_calibration_unchanged": true,
+  "upgrade_state_unchanged": true
+}

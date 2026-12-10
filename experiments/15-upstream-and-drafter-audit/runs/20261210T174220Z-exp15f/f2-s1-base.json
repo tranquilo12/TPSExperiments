@@ -1,0 +1,271 @@
+{
+  "mode": "s1",
+  "key": "base",
+  "tree": {
+    "path": "/tmp/mlx-dspark-exp15f-staging",
+    "head": "8daf9ced871826211873dd6e09697795e2fa801b",
+    "branch": "exp15f-hardening",
+    "status": ""
+  },
+  "engine_file": "/tmp/mlx-dspark-exp15f-staging/src/mlx_dspark/__init__.py",
+  "chosen_config": "mix15",
+  "lists": {
+    "stock_frspec_32768": 32768,
+    "stock_frspec_49152": 49152,
+    "stock_frspec_65536": 65536,
+    "empirical_24576": 24576,
+    "empirical_32768": 32768,
+    "empirical_49152": 49152
+  },
+  "meta": {
+    "anchors": 55488,
+    "rows": 384779,
+    "accepted": 100514,
+    "spans": 514,
+    "sequences": 404
+  },
+  "seconds": 411.29406476020813,
+  "keep_ctx": 2047,
+  "cap": 7,
+  "top_k": 16,
+  "groups": {
+    "S1|chat": {
+      "stock_frspec_32768": {
+        "rows": 314052,
+        "exact": 128258,
+        "contained": 128258,
+        "miss": 185794,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.40839733547310636,
+        "contained_rate": 0.40839733547310636
+      },
+      "stock_frspec_49152": {
+        "rows": 314052,
+        "exact": 187781,
+        "contained": 187781,
+        "miss": 126271,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.5979296422248545,
+        "contained_rate": 0.5979296422248545
+      },
+      "stock_frspec_65536": {
+        "rows": 314052,
+        "exact": 236126,
+        "contained": 236126,
+        "miss": 77926,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.7518691172162572,
+        "contained_rate": 0.7518691172162572
+      },
+      "empirical_24576": {
+        "rows": 314052,
+        "exact": 256256,
+        "contained": 256256,
+        "miss": 57796,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.8159667825710392,
+        "contained_rate": 0.8159667825710392
+      },
+      "empirical_32768": {
+        "rows": 314052,
+        "exact": 277006,
+        "contained": 277006,
+        "miss": 37046,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.8820386432820042,
+        "contained_rate": 0.8820386432820042
+      },
+      "empirical_49152": {
+        "rows": 314052,
+        "exact": 293445,
+        "contained": 293445,
+        "miss": 20607,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.9343834778953803,
+        "contained_rate": 0.9343834778953803
+      }
+    },
+    "S1|ALL": {
+      "stock_frspec_32768": {
+        "rows": 384779,
+        "exact": 170494,
+        "contained": 170494,
+        "miss": 214285,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.4430959070011617,
+        "contained_rate": 0.4430959070011617
+      },
+      "stock_frspec_49152": {
+        "rows": 384779,
+        "exact": 237934,
+        "contained": 237934,
+        "miss": 146845,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.6183653473812241,
+        "contained_rate": 0.6183653473812241
+      },
+      "stock_frspec_65536": {
+        "rows": 384779,
+        "exact": 292150,
+        "contained": 292150,
+        "miss": 92629,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.7592670078148755,
+        "contained_rate": 0.7592670078148755
+      },
+      "empirical_24576": {
+        "rows": 384779,
+        "exact": 312470,
+        "contained": 312470,
+        "miss": 72309,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.8120765426387615,
+        "contained_rate": 0.8120765426387615
+      },
+      "empirical_32768": {
+        "rows": 384779,
+        "exact": 337082,
+        "contained": 337082,
+        "miss": 47697,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.8760405323575351,
+        "contained_rate": 0.8760405323575351
+      },
+      "empirical_49152": {
+        "rows": 384779,
+        "exact": 356938,
+        "contained": 356938,
+        "miss": 27841,
+        "other": 0,
+        "fallback_rows": 1967,
+        "exact_rate": 0.9276441801657574,
+        "contained_rate": 0.9276441801657574
+      }
+    },
+    "S1|anchor": {
+      "stock_frspec_32768": {
+        "rows": 70727,
+        "exact": 42236,
+        "contained": 42236,
+        "miss": 28491,
+        "other": 0,
+        "fallback_rows": 0,
+        "exact_rate": 0.5971693978254415,
+        "contained_rate": 0.5971693978254415
+      },
+      "stock_frspec_49152": {
+        "rows": 70727,
+        "exact": 50153,
+        "contained": 50153,
+        "miss": 20574,
+        "other": 0,
+        "fallback_rows": 0,
+        "exact_rate": 0.70910684745571,
+        "contained_rate": 0.70910684745571
+      },
+      "stock_frspec_65536": {
+        "rows": 70727,
+        "exact": 56024,
+        "contained": 56024,
+        "miss": 14703,
+        "other": 0,
+        "fallback_rows": 0,
+        "exact_rate": 0.7921161649723585,
+        "contained_rate": 0.7921161649723585
+      },
+      "empirical_24576": {
+        "rows": 70727,
+        "exact": 56214,
+        "contained": 56214,
+        "miss": 14513,
+        "other": 0,
+        "fallback_rows": 0,
+        "exact_rate": 0.7948025506525089,
+        "contained_rate": 0.7948025506525089
+      },
+      "empirical_32768": {
+        "rows": 70727,
+        "exact": 60076,
+        "contained": 60076,
+        "miss": 10651,
+        "other": 0,
+        "fallback_rows": 0,
+        "exact_rate": 0.8494068743195667,
+        "contained_rate": 0.8494068743195667
+      },
+      "empirical_49152": {
+        "rows": 70727,
+        "exact": 63493,
+        "contained": 63493,
+        "miss": 7234,
+        "other": 0,
+        "fallback_rows": 0,
+        "exact_rate": 0.8977193999462723,
+        "contained_rate": 0.8977193999462723
+      }
+    }
+  },
+  "bit_exact": {
+    "stock_frspec_32768": {
+      "checks": 3450,
+      "sub_equal": 3450,
+      "sub_maxabs": 0.0,
+      "extra_checks": 3421,
+      "extra_equal": 0,
+      "extra_maxabs": 7.62939453125e-06
+    },
+    "stock_frspec_49152": {
+      "checks": 3450,
+      "sub_equal": 3450,
+      "sub_maxabs": 0.0,
+      "extra_checks": 2415,
+      "extra_equal": 0,
+      "extra_maxabs": 7.62939453125e-06
+    },
+    "stock_frspec_65536": {
+      "checks": 3450,
+      "sub_equal": 3450,
+      "sub_maxabs": 0.0,
+      "extra_checks": 814,
+      "extra_equal": 3,
+      "extra_maxabs": 7.62939453125e-06
+    },
+    "empirical_24576": {
+      "checks": 3450,
+      "sub_equal": 3450,
+      "sub_maxabs": 0.0,
+      "extra_checks": 1657,
+      "extra_equal": 3,
+      "extra_maxabs": 7.62939453125e-06
+    },
+    "empirical_32768": {
+      "checks": 3450,
+      "sub_equal": 3450,
+      "sub_maxabs": 0.0,
+      "extra_checks": 1036,
+      "extra_equal": 3,
+      "extra_maxabs": 7.62939453125e-06
+    },
+    "empirical_49152": {
+      "checks": 3450,
+      "sub_equal": 3450,
+      "sub_maxabs": 0.0,
+      "extra_checks": 588,
+      "extra_equal": 0,
+      "extra_maxabs": 5.7220458984375e-06
+    }
+  },
+  "validation": {},
+  "mean_accepted_per_anchor": 1.8114547289504037
+}

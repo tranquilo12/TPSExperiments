@@ -1,0 +1,26 @@
+{
+  "built_from": "/tmp/mlx-dspark-exp15f-staging @ exp15f-shortlist 2ede57d (uv build --sdist --wheel, isolated build env, hatchling)",
+  "wheel": {
+    "file": "mlx_dspark-0.21.4-py3-none-any.whl",
+    "sha256": "77bbe72b3c0aadfc90123d22d8b9cb0f78aa5af9f52013ae674d4ea598097595",
+    "entries": 52,
+    "data_entries": [
+      "mlx_dspark/data/README.md",
+      "mlx_dspark/data/frspec_empirical_v1.npz"
+    ],
+    "native_so_included": false,
+    "npz_sha256": "be23b4f0ae95ccc5171f27adf21546beedbb660511ba3278be8ca1183b5f3fe1",
+    "npz_entry_count": 1
+  },
+  "sdist": {
+    "file": "mlx_dspark-0.21.4.tar.gz",
+    "sha256": "0120262e5693f5a23b341791aebd80e624d8e6111f4c52ea7cd597ecb9371441",
+    "entries": 119,
+    "data_entries": [
+      "mlx_dspark-0.21.4/src/mlx_dspark/data/README.md",
+      "mlx_dspark-0.21.4/src/mlx_dspark/data/frspec_empirical_v1.npz"
+    ],
+    "native_so_included": false,
+    "test_frspec_table_included": true
+  }
+}

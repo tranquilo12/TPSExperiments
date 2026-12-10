@@ -1,0 +1,147 @@
+{
+  "rule": "choose the config with the highest dev-split merged coverage at 32,768; a config within dev_tie_tolerance of the best counts as tied; ties go to the lower on-policy weight (public < mix15 < mix30)",
+  "dev_merged_32k": {
+    "public": 0.9893710385177962,
+    "mix15": 0.9911262798634812,
+    "mix30": 0.9911262798634812
+  },
+  "chosen": "mix15",
+  "coverage": {
+    "spans": 40,
+    "sequences": 40,
+    "lists": {
+      "stock_frspec_32768": {
+        "gen": 10255,
+        "static": 9522,
+        "merged": 9842,
+        "audit": 9772,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9285226718673818,
+        "merged_cov": 0.9597269624573379,
+        "audit_cov": 0.952901023890785
+      },
+      "stock_frspec_49152": {
+        "gen": 10255,
+        "static": 9779,
+        "merged": 9996,
+        "audit": 9955,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9535836177474403,
+        "merged_cov": 0.9747440273037543,
+        "audit_cov": 0.9707459775719162
+      },
+      "stock_frspec_65536": {
+        "gen": 10255,
+        "static": 9953,
+        "merged": 10112,
+        "audit": 10086,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.970550950755729,
+        "merged_cov": 0.9860555826426134,
+        "audit_cov": 0.9835202340321795
+      },
+      "empirical_public_24576": {
+        "gen": 10255,
+        "static": 9886,
+        "merged": 10049,
+        "audit": 9981,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9640175524134569,
+        "merged_cov": 0.9799122379327158,
+        "audit_cov": 0.9732813261823501
+      },
+      "empirical_public_32768": {
+        "gen": 10255,
+        "static": 10045,
+        "merged": 10146,
+        "audit": 10103,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9795221843003413,
+        "merged_cov": 0.9893710385177962,
+        "audit_cov": 0.9851779619697708
+      },
+      "empirical_public_49152": {
+        "gen": 10255,
+        "static": 10159,
+        "merged": 10199,
+        "audit": 10181,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9906387128230132,
+        "merged_cov": 0.9945392491467577,
+        "audit_cov": 0.9927840078010727
+      },
+      "empirical_mix15_24576": {
+        "gen": 10255,
+        "static": 9945,
+        "merged": 10100,
+        "audit": 10037,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.96977084349098,
+        "merged_cov": 0.98488542174549,
+        "audit_cov": 0.9787420770355924
+      },
+      "empirical_mix15_32768": {
+        "gen": 10255,
+        "static": 10060,
+        "merged": 10164,
+        "audit": 10120,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9809848854217454,
+        "merged_cov": 0.9911262798634812,
+        "audit_cov": 0.9868356899073623
+      },
+      "empirical_mix15_49152": {
+        "gen": 10255,
+        "static": 10165,
+        "merged": 10206,
+        "audit": 10188,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9912237932715748,
+        "merged_cov": 0.995221843003413,
+        "audit_cov": 0.9934666016577279
+      },
+      "empirical_mix30_24576": {
+        "gen": 10255,
+        "static": 9945,
+        "merged": 10100,
+        "audit": 10037,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.96977084349098,
+        "merged_cov": 0.98488542174549,
+        "audit_cov": 0.9787420770355924
+      },
+      "empirical_mix30_32768": {
+        "gen": 10255,
+        "static": 10060,
+        "merged": 10164,
+        "audit": 10120,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9809848854217454,
+        "merged_cov": 0.9911262798634812,
+        "audit_cov": 0.9868356899073623
+      },
+      "empirical_mix30_49152": {
+        "gen": 10255,
+        "static": 10165,
+        "merged": 10206,
+        "audit": 10188,
+        "fallback_spans": 4,
+        "extras_capped_spans": 0,
+        "static_cov": 0.9912237932715748,
+        "merged_cov": 0.995221843003413,
+        "audit_cov": 0.9934666016577279
+      }
+    }
+  }
+}

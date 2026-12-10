@@ -1,0 +1,52 @@
+{
+  "phase": "g1",
+  "host": {
+    "utc": "2026-12-10T17:51:58.990767+00:00",
+    "load": [
+      4.6923828125,
+      4.90869140625,
+      5.37548828125
+    ],
+    "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "live_idle": {
+    "status": "ok",
+    "model": "Inkling-2-Mini-Uncensored",
+    "target": "OpenUncensored/Inkling-2-Mini-Uncensored",
+    "pid": 80350,
+    "active_requests": 0,
+    "queued_requests": 0,
+    "mode": "dflash",
+    "turbo": {
+      "enabled": true,
+      "precision": "qvgo8",
+      "mega_moe": true,
+      "mega_moe_v2": true,
+      "mega_moe_v3": true,
+      "qrsg": true,
+      "strided_p2": true,
+      "frspec": true,
+      "frspec_v": 65536,
+      "metal_tree": true,
+      "dcut": true,
+      "dcut_tau_t0": 0.2,
+      "dcut_tau_t1": 0.08,
+      "dcut_gamma_t0": 1.0,
+      "dcut_gamma_t1": 1.35,
+      "smart_lookup": false,
+      "mxfp8_to_nvfp4": false,
+      "packed_min_keys": 64,
+      "drafter_turbo": true
+    }
+  },
+  "live_tree": {
+    "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/mlx-dspark",
+    "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "branch": "main",
+    "status": ""
+  },
+  "server_log_bytes": 68216,
+  "live_calibration_sha256": "2a05be34a3b1a19dd68f7b188dd7e106bb46d66037fab9ba6c096c6096b75114",
+  "upgrade_state_sha256": "983d7c79e6318e791da340ff4dfb07241c9d1fe77741182e589a4b03a4da2eef"
+}

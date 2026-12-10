@@ -1,0 +1,1071 @@
+{
+  "tokenizer": {
+    "json": "/Users/shriramsunder/.cache/huggingface/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/c9d028302cd0f035fdf8e7e91f089a4ce94d2195/tokenizer.json",
+    "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "model_sha256": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+  },
+  "domains": [
+    "chat_en",
+    "tech_en",
+    "code_py",
+    "code_js",
+    "code_cpp",
+    "code_rust",
+    "code_sh",
+    "math",
+    "json",
+    "multi"
+  ],
+  "docs": {
+    "chat_en": 13155,
+    "tech_en": 12102,
+    "code_py": 531,
+    "code_js": 1576,
+    "code_cpp": 248,
+    "code_rust": 718,
+    "code_sh": 55,
+    "math": 14973,
+    "json": 249,
+    "multi": 48000
+  },
+  "tokens": {
+    "chat_en": 5137790,
+    "tech_en": 2427487,
+    "code_py": 4224125,
+    "code_js": 2679028,
+    "code_cpp": 730818,
+    "code_rust": 3375702,
+    "code_sh": 97993,
+    "math": 3765207,
+    "json": 467752,
+    "multi": 5833527
+  },
+  "total_tokens": 28739429,
+  "unique_ids": {
+    "chat_en": 31015,
+    "tech_en": 29349,
+    "code_py": 18514,
+    "code_js": 15392,
+    "code_cpp": 6563,
+    "code_rust": 15644,
+    "code_sh": 3049,
+    "math": 17757,
+    "json": 6162,
+    "multi": 67814
+  },
+  "unique_ids_all": 95434,
+  "per_source": {
+    "openai/mrcr": {
+      "docs": 12614,
+      "tokens": 5111222
+    },
+    "google/IFEval": {
+      "docs": 541,
+      "tokens": 26568
+    },
+    "TIGER-Lab/MMLU-Pro": {
+      "docs": 12102,
+      "tokens": 2427487
+    },
+    "openai/gsm8k": {
+      "docs": 7473,
+      "tokens": 1256614
+    },
+    "EleutherAI/hendrycks_math": {
+      "docs": 7500,
+      "tokens": 2508593
+    },
+    "evalplus/mbppplus": {
+      "docs": 378,
+      "tokens": 2813185
+    },
+    "cpython": {
+      "docs": 153,
+      "tokens": 1410940
+    },
+    "mlx": {
+      "docs": 248,
+      "tokens": 730818
+    },
+    "npm": {
+      "docs": 1804,
+      "tokens": 3120040
+    },
+    "homebrew": {
+      "docs": 52,
+      "tokens": 95136
+    },
+    "crate": {
+      "docs": 742,
+      "tokens": 3405299
+    },
+    "MMMLU": {
+      "docs": 48000,
+      "tokens": 5833527
+    }
+  },
+  "sources": {
+    "openai/mrcr": {
+      "docs": 12614,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/.cache/huggingface/hub/datasets--openai--mrcr/snapshots/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/2needle/2needle_0.parquet",
+          "sha256": "1c297b254bf64a31856b74918cd7db889a214503e0b67daa834e84f20df6aa93"
+        },
+        {
+          "path": "/Users/shriramsunder/.cache/huggingface/hub/datasets--openai--mrcr/snapshots/f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d/4needle/4needle_0.parquet",
+          "sha256": "4d4fa3d11ce064749de3cd039eef1a621e30a81c2c9b3e64f1df37f8afeaf312"
+        }
+      ],
+      "revision": "f4c69fae7cf81f7ca26b9fee34b392a50f6b8a1d",
+      "license": "mit",
+      "domain": "chat_en",
+      "use": "all 800 rows; unique user+assistant messages, sha256 order, char cap",
+      "unique_messages_available": 58901
+    },
+    "google/IFEval": {
+      "docs": 541,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/.cache/huggingface/datasets/google___if_eval/default/0.0.0/966cd89545d6b6acfd7638bc708b98261ca58e84/if_eval-train.arrow",
+          "sha256": "e97942d61addb329bc02aabf0e8b55c89d2ce9835ff148b3f96ece6f9fc2de82"
+        }
+      ],
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "license": "apache-2.0",
+      "domain": "chat_en",
+      "use": "train prompts"
+    },
+    "TIGER-Lab/MMLU-Pro:test": {
+      "docs": 12032,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/.cache/huggingface/datasets/TIGER-Lab___mmlu-pro/default/0.0.0/b189ec765aa7ed75c8acfea42df31fdae71f97be/mmlu-pro-test.arrow",
+          "sha256": "4c741944e3b53719b433be6e7916e4ab9e8ff33f70e9c365614b4e317c0476bb"
+        }
+      ],
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "license": "mit",
+      "domain": "tech_en",
+      "use": "question + lettered options (+ cot_content)"
+    },
+    "TIGER-Lab/MMLU-Pro:validation": {
+      "docs": 70,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/.cache/huggingface/datasets/TIGER-Lab___mmlu-pro/default/0.0.0/b189ec765aa7ed75c8acfea42df31fdae71f97be/mmlu-pro-validation.arrow",
+          "sha256": "5730c2a9cd07a1ee5f70f4cd1940e43da1df7602c21977b7dc7ef51d496bdf00"
+        }
+      ],
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "license": "mit",
+      "domain": "tech_en",
+      "use": "question + lettered options (+ cot_content)"
+    },
+    "openai/gsm8k:train": {
+      "docs": 7473,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866/gsm8k-train.arrow",
+          "sha256": "6146bca074f4c6c5e07de7e96cc968adab3833dbdafeda21830f27558eea3d9b"
+        }
+      ],
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "license": "mit",
+      "domain": "math",
+      "use": "train question + answer (test split held out)",
+      "license_evidence": "card YAML 'license:' has a list value (- mit) on the next line; card text: 'The GSM8K dataset is licensed under the MIT License'"
+    },
+    "EleutherAI/hendrycks_math:train": {
+      "docs": 7500,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/hendrycks_math/algebra-train.parquet",
+          "sha256": "73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/hendrycks_math/counting_and_probability-train.parquet",
+          "sha256": "d37ae017930df41678edee50dcde18c17fb06afaff9eb505c1b95f1002bfcb31"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/hendrycks_math/geometry-train.parquet",
+          "sha256": "9dbf5e5b55499e696e0ba72da9d85d4f0be3acbf7eaa6cb014b0fc78bb63784f"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/hendrycks_math/intermediate_algebra-train.parquet",
+          "sha256": "0c87f3798ebdfb915b1f9b6fc13c1a8d064c3cb91631ccbe85b83ed5d71150f6"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/hendrycks_math/number_theory-train.parquet",
+          "sha256": "81c08649149b39811f2d1d7ddf5dfccf6c4c8044a2e169cfb24db09160c941f4"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/hendrycks_math/prealgebra-train.parquet",
+          "sha256": "765b526fb5c0b8385cb7be2c16bf4f6f28cf71f2bc15c826abfbb5fa7f8616cc"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/hendrycks_math/precalculus-train.parquet",
+          "sha256": "28bb1ff95525c8d32521509bef91de76339659f5467a381e6e8deea204538f0e"
+        }
+      ],
+      "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+      "license": "mit",
+      "domain": "math",
+      "use": "7 subject train splits; problem + solution (LaTeX)"
+    },
+    "evalplus/mbppplus": {
+      "docs": 378,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/.cache/huggingface/datasets/evalplus___mbppplus/default/0.0.0/b2d74c91837c3f2a20c1299ae98133cbe7cfa077/mbppplus-test.arrow",
+          "sha256": "bc35e4a1e9ae6f5ee7652c23e574527df3447e7cb1a296b69c46bb8f0c51ebd4"
+        }
+      ],
+      "revision": "b2d74c91837c3f2a20c1299ae98133cbe7cfa077",
+      "license": "apache-2.0",
+      "domain": "code_py",
+      "use": "prompt + code + test"
+    },
+    "cpython-3.13.15:Lib": {
+      "docs": 153,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/LICENSE.txt",
+          "sha256": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb"
+        }
+      ],
+      "revision": "uv cpython-3.13.15-macos-aarch64-none",
+      "license": "PSF-2.0",
+      "domain": "code_py",
+      "use": "top-level Lib/*.py, files <= 300 kB"
+    },
+    "mlx-0.32.5:include": {
+      "docs": 248,
+      "files": [],
+      "revision": "venv site-packages mlx 0.32.5",
+      "license": "MIT",
+      "domain": "code_cpp",
+      "use": "include/mlx/**/*.h"
+    },
+    "npm:pi-node_modules": {
+      "docs": 1576,
+      "files": [],
+      "revision": "local install",
+      "license": "per-package (permissive only)",
+      "domain": "code_js",
+      "use": "*.js/*.mjs/*.cjs/*.ts, not minified",
+      "packages": [
+        {
+          "name": "@anthropic-ai/sdk",
+          "version": "0.129.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@aws/lambda-invoke-store",
+          "version": "0.3.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/client-bedrock-runtime",
+          "version": "3.1127.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/core",
+          "version": "3.981.3",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-env",
+          "version": "3.972.87",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/node-http-handler",
+          "version": "4.14.2",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-http",
+          "version": "3.972.90",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-ini",
+          "version": "3.973.34",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-login",
+          "version": "3.972.95",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-node",
+          "version": "3.972.82",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-process",
+          "version": "3.972.87",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/token-providers",
+          "version": "3.1185.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-sso",
+          "version": "3.973.31",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/credential-provider-web-identity",
+          "version": "3.972.93",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/eventstream-handler-node",
+          "version": "3.972.44",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/middleware-eventstream",
+          "version": "3.972.40",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/middleware-websocket",
+          "version": "3.972.69",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/node-http-handler",
+          "version": "4.14.2",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/nested-clients",
+          "version": "3.998.6",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/signature-v4-multi-region",
+          "version": "3.996.53",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/token-providers",
+          "version": "3.1127.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/types",
+          "version": "3.975.2",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@aws-sdk/xml-builder",
+          "version": "3.972.44",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@babel/runtime",
+          "version": "7.29.17",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-agent-core",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-ai",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-codemode",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-mcp",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-schema",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-telemetry",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@earendil-works/pi-tui",
+          "version": "1.8.0",
+          "license": "MIT"
+        },
+        {
+          "name": "@google/genai",
+          "version": "3.6.1",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@isaacs/nonrecursive-glob-match",
+          "version": "1.1.0",
+          "license": "BlueOak-1.0.0"
+        },
+        {
+          "name": "@protobufjs/aspromise",
+          "version": "1.1.2",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/base64",
+          "version": "1.1.2",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/codegen",
+          "version": "2.0.5",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/eventemitter",
+          "version": "1.1.1",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/fetch",
+          "version": "1.1.1",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/float",
+          "version": "1.0.2",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/path",
+          "version": "1.1.2",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/pool",
+          "version": "1.1.0",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@protobufjs/utf8",
+          "version": "1.1.2",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "@silvia-odwyer/photon-node",
+          "version": "0.3.4",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/core",
+          "version": "3.42.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/credential-provider-imds",
+          "version": "4.6.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/fetch-http-handler",
+          "version": "5.8.1",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/node-http-handler",
+          "version": "4.12.1",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/signature-v4",
+          "version": "5.7.6",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@smithy/types",
+          "version": "4.21.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "@types/node",
+          "version": "26.6.11",
+          "license": "MIT"
+        },
+        {
+          "name": "@types/retry",
+          "version": "0.12.0",
+          "license": "MIT"
+        },
+        {
+          "name": "agent-base",
+          "version": "9.0.0",
+          "license": "MIT"
+        },
+        {
+          "name": "balanced-match",
+          "version": "4.0.4",
+          "license": "MIT"
+        },
+        {
+          "name": "base64-js",
+          "version": "1.5.1",
+          "license": "MIT"
+        },
+        {
+          "name": "bignumber.js",
+          "version": "9.3.1",
+          "license": "MIT"
+        },
+        {
+          "name": "bowser",
+          "version": "2.15.1",
+          "license": "MIT"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "5.0.12",
+          "license": "MIT"
+        },
+        {
+          "name": "buffer-equal-constant-time",
+          "version": "1.0.1",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "chalk",
+          "version": "6.0.0",
+          "license": "MIT"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "7.1.2",
+          "license": "MIT"
+        },
+        {
+          "name": "data-uri-to-buffer",
+          "version": "4.0.1",
+          "license": "MIT"
+        },
+        {
+          "name": "debug",
+          "version": "4.4.3",
+          "license": "MIT"
+        },
+        {
+          "name": "diff",
+          "version": "8.0.4",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "ecdsa-sig-formatter",
+          "version": "1.0.11",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "extend",
+          "version": "3.0.2",
+          "license": "MIT"
+        },
+        {
+          "name": "fetch-blob",
+          "version": "3.2.0",
+          "license": "MIT"
+        },
+        {
+          "name": "formdata-polyfill",
+          "version": "4.0.10",
+          "license": "MIT"
+        },
+        {
+          "name": "agent-base",
+          "version": "7.1.4",
+          "license": "MIT"
+        },
+        {
+          "name": "https-proxy-agent",
+          "version": "7.0.6",
+          "license": "MIT"
+        },
+        {
+          "name": "gaxios",
+          "version": "7.3.1",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "gcp-metadata",
+          "version": "8.1.2",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "get-east-asian-width",
+          "version": "1.6.0",
+          "license": "MIT"
+        },
+        {
+          "name": "google-auth-library",
+          "version": "10.9.1",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "google-logging-utils",
+          "version": "1.1.3",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "graceful-fs",
+          "version": "4.2.12",
+          "license": "BlueOak-1.0.0"
+        },
+        {
+          "name": "highlight.js",
+          "version": "10.7.3",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "hosted-git-info",
+          "version": "9.0.3",
+          "license": "ISC"
+        },
+        {
+          "name": "http-proxy-agent",
+          "version": "9.1.0",
+          "license": "MIT"
+        },
+        {
+          "name": "https-proxy-agent",
+          "version": "9.1.0",
+          "license": "MIT"
+        },
+        {
+          "name": "ignore",
+          "version": "7.0.8",
+          "license": "MIT"
+        },
+        {
+          "name": "isexe",
+          "version": "2.0.0",
+          "license": "ISC"
+        },
+        {
+          "name": "jiti",
+          "version": "2.7.0",
+          "license": "MIT"
+        },
+        {
+          "name": "json-bigint",
+          "version": "1.0.0",
+          "license": "MIT"
+        },
+        {
+          "name": "json-schema-to-ts",
+          "version": "3.1.1",
+          "license": "MIT"
+        },
+        {
+          "name": "jwa",
+          "version": "2.0.1",
+          "license": "MIT"
+        },
+        {
+          "name": "jws",
+          "version": "4.0.1",
+          "license": "MIT"
+        },
+        {
+          "name": "long",
+          "version": "5.3.2",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "lovely-mermaid",
+          "version": "0.3.3",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "lru-cache",
+          "version": "11.5.3",
+          "license": "BlueOak-1.0.0"
+        },
+        {
+          "name": "marked",
+          "version": "18.0.11",
+          "license": "MIT"
+        },
+        {
+          "name": "marked-cjk-friendly",
+          "version": "0.1.2",
+          "license": "MIT"
+        },
+        {
+          "name": "minimatch",
+          "version": "11.0.9",
+          "license": "BlueOak-1.0.0"
+        },
+        {
+          "name": "ms",
+          "version": "2.1.3",
+          "license": "MIT"
+        },
+        {
+          "name": "node-domexception",
+          "version": "1.0.0",
+          "license": "MIT"
+        },
+        {
+          "name": "node-fetch",
+          "version": "3.3.2",
+          "license": "MIT"
+        },
+        {
+          "name": "openai",
+          "version": "7.59.0",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "p-retry",
+          "version": "4.6.2",
+          "license": "MIT"
+        },
+        {
+          "name": "partial-json",
+          "version": "0.1.7",
+          "license": "MIT"
+        },
+        {
+          "name": "path-key",
+          "version": "3.1.1",
+          "license": "MIT"
+        },
+        {
+          "name": "retry",
+          "version": "0.12.0",
+          "license": "MIT"
+        },
+        {
+          "name": "proper-lockfile",
+          "version": "4.1.2",
+          "license": "MIT"
+        },
+        {
+          "name": "protobufjs",
+          "version": "7.6.6",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "proxy-agent-negotiate",
+          "version": "1.1.0",
+          "license": "MIT"
+        },
+        {
+          "name": "quickjs-wasi",
+          "version": "3.6.2",
+          "license": "MIT"
+        },
+        {
+          "name": "retry",
+          "version": "0.13.1",
+          "license": "MIT"
+        },
+        {
+          "name": "safe-buffer",
+          "version": "5.2.1",
+          "license": "MIT"
+        },
+        {
+          "name": "semver",
+          "version": "7.8.5",
+          "license": "ISC"
+        },
+        {
+          "name": "shebang-command",
+          "version": "2.0.0",
+          "license": "MIT"
+        },
+        {
+          "name": "shebang-regex",
+          "version": "3.0.0",
+          "license": "MIT"
+        },
+        {
+          "name": "signal-exit",
+          "version": "3.0.7",
+          "license": "ISC"
+        },
+        {
+          "name": "standardwebhooks",
+          "version": "1.4.2",
+          "license": "MIT"
+        },
+        {
+          "name": "ts-algebra",
+          "version": "2.0.0",
+          "license": "MIT"
+        },
+        {
+          "name": "tslib",
+          "version": "2.9.1",
+          "license": "0BSD"
+        },
+        {
+          "name": "typebox",
+          "version": "1.3.27",
+          "license": "MIT"
+        },
+        {
+          "name": "undici",
+          "version": "8.12.4",
+          "license": "MIT"
+        },
+        {
+          "name": "undici-types",
+          "version": "8.9.0",
+          "license": "MIT"
+        },
+        {
+          "name": "web-streams-polyfill",
+          "version": "3.3.3",
+          "license": "MIT"
+        },
+        {
+          "name": "which",
+          "version": "2.0.2",
+          "license": "ISC"
+        },
+        {
+          "name": "ws",
+          "version": "8.23.1",
+          "license": "MIT"
+        },
+        {
+          "name": "yaml",
+          "version": "2.9.0",
+          "license": "ISC"
+        }
+      ]
+    },
+    "npm:pi-node_modules:json": {
+      "docs": 249,
+      "files": [],
+      "revision": "local install",
+      "license": "per-package (permissive only)",
+      "domain": "json",
+      "use": "*.json <= 100 kB (package.json, tsconfig, data)"
+    },
+    "npm+homebrew:shell": {
+      "docs": 55,
+      "files": [
+        {
+          "path": "/opt/homebrew/LICENSE.txt",
+          "sha256": "f80329e58613ad669c0e73cb132d8060b9b2c55e339c73848068e4d1567f4627"
+        }
+      ],
+      "revision": "local install",
+      "license": "per-package permissive; Homebrew BSD-2-Clause",
+      "domain": "code_sh",
+      "use": "*.sh"
+    },
+    "crates.io:local-registry": {
+      "docs": 718,
+      "files": [],
+      "revision": "~/.cargo/registry/src",
+      "license": "per-crate (MIT/Apache)",
+      "domain": "code_rust",
+      "use": "src/**/*.rs",
+      "crates": [
+        {
+          "name": "bitflags-2.13.0",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "cc-1.11.3",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "dispatch2-0.3.1",
+          "license": "Zlib OR Apache-2.0 OR MIT"
+        },
+        {
+          "name": "find-msvc-tools-0.1.15",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "itoa-1.0.18",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "libc-0.2.186",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "memchr-2.8.2",
+          "license": "Unlicense OR MIT"
+        },
+        {
+          "name": "objc2-0.6.4",
+          "license": "MIT"
+        },
+        {
+          "name": "objc2-core-foundation-0.3.2",
+          "license": "Zlib OR Apache-2.0 OR MIT"
+        },
+        {
+          "name": "objc2-encode-4.1.0",
+          "license": "MIT"
+        },
+        {
+          "name": "objc2-foundation-0.3.2",
+          "license": "MIT"
+        },
+        {
+          "name": "objc2-io-kit-0.3.2",
+          "license": "Zlib OR Apache-2.0 OR MIT"
+        },
+        {
+          "name": "objc2-open-directory-0.3.2",
+          "license": "Zlib OR Apache-2.0 OR MIT"
+        },
+        {
+          "name": "proc-macro2-1.0.106",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "quote-1.0.45",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "serde-1.0.228",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "serde_core-1.0.228",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "serde_derive-1.0.228",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "serde_json-1.0.150",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "shlex-2.0.1",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "syn-2.0.118",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sysinfo-0.39.3",
+          "license": "MIT"
+        },
+        {
+          "name": "unicode-ident-1.0.24",
+          "license": "(MIT OR Apache-2.0) AND Unicode-3.0"
+        },
+        {
+          "name": "zmij-1.0.21",
+          "license": "MIT"
+        }
+      ]
+    },
+    "openai/MMMLU:test": {
+      "docs": 48000,
+      "files": [
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_AR-XY.csv",
+          "sha256": "3c60bb57926cc33dc58d57f70884c8199142944b971659753edfab54b90e51d4"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_DE-DE.csv",
+          "sha256": "819cb422a3bcae4fabc302d3a938f1fd17be368770c8cb1d6cd299784a0f80c1"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_ES-LA.csv",
+          "sha256": "7026c2120f3a4b68641f725818e47f35529f61c094f280c52fa019fadb060071"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_FR-FR.csv",
+          "sha256": "9e306e122e61513f2f0cdfae7eaceaaebac86e5bfa1ddbe63ec4e8562729ca50"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_HI-IN.csv",
+          "sha256": "2901b1633e80d66c47ea3fc5d38fcb5c545d00d741b7c7d7705a559227143109"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_ID-ID.csv",
+          "sha256": "4270643b50bfde7812db5d5c26c273e773d4cbc32868d001195caab0217120e1"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_IT-IT.csv",
+          "sha256": "42c59e0902f0915b0e172aaa7d2e8f3bbf91f469983e900bba7441082d859996"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_JA-JP.csv",
+          "sha256": "b2daf62034489b88411af91ad955e8ec513bd7d3129c9eb0319036160bd18032"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_KO-KR.csv",
+          "sha256": "432e06531c26ca68374ba3fc460e5889e5add58341d179bc19ea6cb46b14aaa5"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_PT-BR.csv",
+          "sha256": "926107573af1491c0e77df2bd6815c521f2203dd4a4a5b54fad5ea1733ce9c9c"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_SW-KE.csv",
+          "sha256": "41bd52c6cc68e07afab298a3611e08d4745f18d884fd635b72faab55f769fb53"
+        },
+        {
+          "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/sources/mmmlu/mmlu_ZH-CN.csv",
+          "sha256": "cb4354776463e0414597a4685588d72eb5cb6a1d79caf3efa0c9e0c2764786f1"
+        }
+      ],
+      "revision": "325a01dc3e173cac1578df94120499aaca2e2504",
+      "license": "mit",
+      "domain": "multi",
+      "use": "even row index only (odd rows = held-out eval set 3); question + options"
+    }
+  },
+  "counts_file": "corpus_counts.npz",
+  "counts_sha256": "cafd9f3adb3db78e775e485ec36fb85213f82aef04de04893bf4704782d8865e",
+  "gram13": {
+    "file": "/private/tmp/claude-501/-Users-shriramsunder-Projects-MLResearch-TPSExperiments/df5ae0ed-6650-4481-b8dc-0286463cfc91/scratchpad/exp15f/corpus_13gram_hashes.npy",
+    "unique": 20883617,
+    "sha256": "298e99e2126d0a882ed46dd56023c0455f865a6cbcf06d3de508fef3ab7a7122",
+    "note": "uint64 polynomial hash (base 1000003, mod 2^64) of every 13-token window; kept outside the run folder for size; rebuilt by re-running this script"
+  },
+  "script": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/scripts/shortlist_corpus.py",
+  "script_sha256": "9930f24eaf045d4447b11e25504dfba1f7cce654631cf272497b2348d1d433ce",
+  "excluded": [
+    "Exp 14 teacher_cache and corpus_manifest prompts",
+    "Exp 14 12 held-out prompts",
+    "Exp 11 4 benchmark prompts and all Exp 11 outputs",
+    "openai/gsm8k test",
+    "evalplus/humanevalplus",
+    "HuggingFaceH4/MATH-500 (no license line on card)",
+    "MMMLU odd rows",
+    "Salesforce/wikitext (CC BY-SA 4.0)",
+    "LookAtMyQuant shortlist_freq_32k.npy"
+  ]
+}

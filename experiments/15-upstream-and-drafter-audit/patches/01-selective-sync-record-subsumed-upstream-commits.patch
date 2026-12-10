@@ -1,0 +1,217 @@
+Subject: [PATCH 01/05] selective-sync: record upstream commits whose runtime blobs are already local as SUBSUMED
+
+Target: tranquilo12/mlx-dspark fcc1d889d124d5c1f5036bfa963dd7adf3308eae (apply with `git apply`).
+Files: scripts/selective_upstream_sync.py, tests/test_selective_sync.py (both are owned paths).
+
+Problem: fcc1d88 carries 2ebe3ed's runtime blobs (calibrate.py, multirow_attn.py, sdpa_split.py)
+without an `Upstream-Commit:` trailer, so `already_imported_shas()` never sees it and
+`classify_commit()` reports SKIP_HOTPATH on every run.
+
+Change: before classification, compare each runtime file of a pending commit against the
+worktree HEAD. When every runtime blob is byte-identical, report SUBSUMED, record it under
+`applied` (with "subsumed": true) and drop it from `skipped` in upgrade-state.json.
+Non-runtime files are not compared and are never imported for a SUBSUMED commit; the
+`reason` names them (2ebe3ed: tests/test_multirow_attn.py). Nothing is cherry-picked; the live
+tree does not change.
+
+Verification (scratch worktree at fcc1d88): 9/9 tests in tests/test_selective_sync.py pass
+(8 existing + 1 new). On the real history, runtime_subsumed() is True only for 2ebe3ed;
+6793828, b0f0210 and the docs-only commits stay as before. The ruff BLE001 finding at
+fetch_json() exists on fcc1d88 and is not touched.
+
+Alternative with no code change (one-time): an empty commit with the trailer
+  git commit --allow-empty -m "upstream(2ebe3ed): Per-width multi-row attention thresholds (content already in fcc1d88)" \
+    -m "Upstream-Commit: 2ebe3eda642c55e284dfe43c1110c09de2854b51"
+plus removal of the 2ebe3ed entry from ~/.local/share/inkling-mlx/upgrade-state.json "skipped".
+
+ scripts/selective_upstream_sync.py | 45 +++++++++++++++++++-
+ tests/test_selective_sync.py       | 85 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 128 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/selective_upstream_sync.py b/scripts/selective_upstream_sync.py
+index 388c0ad..9f07008 100755
+--- a/scripts/selective_upstream_sync.py
++++ b/scripts/selective_upstream_sync.py
+@@ -90,6 +90,28 @@ def already_imported_shas(repo: Path, branch: str) -> set[str]:
+     return found
+ 
+ 
++def runtime_subsumed(repo: Path, sha: str, files: list[str], runtime_prefix: str,
++                     ref: str = "HEAD") -> bool:
++    """True when every runtime file ``sha`` touches is already, at ``ref``, byte-identical to
++    the blob ``sha`` produced (a file ``sha`` deleted must be absent at ``ref`` too).
++
++    A local commit can fold in an upstream change without an ``Upstream-Commit:`` trailer
++    (fcc1d88 carried 2ebe3ed's multirow_attn / calibrate / sdpa_split blobs). Such a commit is
++    not "pending": applying it changes no runtime byte. Non-runtime files (tests, docs) are not
++    compared; they never reach the live server."""
++    runtime = [f for f in files if f.startswith(runtime_prefix)]
++    if not runtime:
++        return False
++    for f in runtime:
++        theirs = git(repo, "rev-parse", "-q", "--verify", f"{sha}:{f}", check=False)
++        ours = git(repo, "rev-parse", "-q", "--verify", f"{ref}:{f}", check=False)
++        if theirs.returncode != ours.returncode:
++            return False
++        if theirs.returncode == 0 and theirs.stdout.strip() != ours.stdout.strip():
++            return False
++    return True
++
++
+ def classify_commit(
+     sha: str,
+     files: list[str],
+@@ -299,6 +321,12 @@ def restart_and_verify_server(policy: dict, timeout_s: float = 90.0) -> tuple[bo
+     return False, f"timed out after {timeout_s:.0f}s waiting for healthy server ({last_status})"
+ 
+ 
++def _record_subsumed(state: dict, r: dict, now: str) -> None:
++    """A subsumed commit is applied in content: move it out of ``skipped`` for good."""
++    state["applied"][r["sha"]] = {"subject": r["subject"], "at": now, "subsumed": True}
++    state["skipped"].pop(r["sha"], None)
++
++
+ def write_markdown_summary(
+     summary_path: Path | None,
+     *,
+@@ -316,7 +344,8 @@ def write_markdown_summary(
+         f"- **Upstream range:** `{base_tag}..{ref}`",
+         f"- **Mode:** `{'apply' if applied else 'check'}`",
+         f"- **Accepted safe commits:** `{len(accepted)}`",
+-        f"- **Skipped commits:** `{len(results) - len(accepted)}`",
++        f"- **Subsumed commits:** `{sum(r['status'] == 'SUBSUMED' for r in results)}`",
++        f"- **Skipped commits:** `{sum(r['status'].startswith('SKIP_') for r in results)}`",
+         "",
+     ]
+     if results:
+@@ -460,6 +489,14 @@ def cmd_upgrade(
+         for sha in pending:
+             files = commit_files(repo, sha)
+             subj = commit_subject(repo, sha)
++            if runtime_subsumed(wt_dir, sha, files, policy["runtime_prefix"]):
++                others = [f for f in files if not f.startswith(policy["runtime_prefix"])]
++                reason = "runtime blobs already byte-identical in the local branch"
++                if others:     # not compared, never imported: name them so a reviewer can look
++                    reason += (f"; non-runtime files not compared: {', '.join(others[:3])}"
++                               + ("..." if len(others) > 3 else ""))
++                results.append({"sha": sha, "status": "SUBSUMED", "subject": subj, "reason": reason})
++                continue
+             decision, reason = classify_commit(
+                 sha, files, policy,
+                 allow_commits=allow_commits,
+@@ -531,7 +568,9 @@ def cmd_upgrade(
+                 now = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+                 state["last_checked"] = now
+                 for r in results:
+-                    if r["status"].startswith("SKIP_"):
++                    if r["status"] == "SUBSUMED":
++                        _record_subsumed(state, r, now)
++                    elif r["status"].startswith("SKIP_"):
+                         state["skipped"][r["sha"]] = {
+                             "status": r["status"], "subject": r["subject"], "reason": r["reason"],
+                         }
+@@ -601,6 +640,8 @@ def cmd_upgrade(
+                 if r["status"] == "ACCEPT":
+                     state["applied"][r["sha"]] = {"subject": r["subject"], "at": now, "backup_tag": backup_tag}
+                     state["skipped"].pop(r["sha"], None)
++                elif r["status"] == "SUBSUMED":
++                    _record_subsumed(state, r, now)
+                 elif r["status"].startswith("SKIP_"):
+                     state["skipped"][r["sha"]] = {
+                         "status": r["status"], "subject": r["subject"], "reason": r["reason"],
+diff --git a/tests/test_selective_sync.py b/tests/test_selective_sync.py
+index fe8f78d..451abc8 100644
+--- a/tests/test_selective_sync.py
++++ b/tests/test_selective_sync.py
+@@ -207,6 +207,91 @@ class TestSelectiveSyncPolicy(unittest.TestCase):
+             self.assertIn("LOCAL_TURBO", (local / "src" / "mlx_dspark" / "server.py").read_text())
+             self.assertEqual((local / "src" / "mlx_dspark" / "inkling_fused.py").read_text(), "FUSED = 1\n")
+ 
++    def test_hotpath_commit_already_folded_in_locally_is_subsumed(self):
++        """2ebe3ed's case: a local lock commit carried an upstream hot-path change without an
++        Upstream-Commit trailer, so the commit kept showing up as SKIP_HOTPATH."""
++        with tempfile.TemporaryDirectory(prefix="test-selective-sync-sub-") as td:
++            root = Path(td)
++            upstream, local = root / "upstream", root / "local"
++            upstream.mkdir()
++
++            def g(repo, *args):
++                return subprocess.run(
++                    ["git", *args], cwd=repo, check=True, text=True, capture_output=True
++                )
++
++            g(upstream, "init", "-b", "main")
++            g(upstream, "config", "user.name", "Test")
++            g(upstream, "config", "user.email", "test@example.com")
++            pkg = upstream / "src" / "mlx_dspark"
++            pkg.mkdir(parents=True)
++            (pkg / "multirow_attn.py").write_text("MAX_SG = 32\n")
++            (pkg / "inkling_fused.py").write_text("FUSED = 1\n")
++            (upstream / "tests").mkdir()
++            (upstream / "tests" / "test_multirow_attn.py").write_text("T = 1\n")
++            g(upstream, "add", ".")
++            g(upstream, "commit", "-m", "base")
++            g(upstream, "tag", "v0.21.3")
++
++            g(root, "clone", str(upstream), str(local))
++            g(local, "remote", "rename", "origin", "upstream")
++            g(local, "config", "user.name", "Test")
++            g(local, "config", "user.email", "test@example.com")
++            policy = {
++                "schema_version": 2,
++                "upstream_remote": "upstream",
++                "upstream_url": str(upstream),
++                "upstream_branch": "main",
++                "base_tag": "v0.21.3",
++                "local_branch": "main",
++                "runtime_prefix": "src/mlx_dspark/",
++                "owned_paths": [".local-upgrade-policy.json"],
++                "protected_hotpath_files": [
++                    "src/mlx_dspark/multirow_attn.py", "src/mlx_dspark/inkling_fused.py"],
++                "shared_hook_files": [],
++                "required_invariants": {},
++                "health_url": "http://127.0.0.1:18129/health",
++                "metrics_url": "http://127.0.0.1:18129/metrics",
++                "launchd_label": "local.inkling-mlx",
++            }
++            (local / ".local-upgrade-policy.json").write_text(json.dumps(policy))
++            # the local lock commit folds in upstream's runtime change (no trailer), but its
++            # test file differs by a line — only runtime blobs decide subsumption
++            (local / "src" / "mlx_dspark" / "multirow_attn.py").write_text("MAX_SG = 14\n")
++            (local / "tests" / "test_multirow_attn.py").write_text("T = 2  # local\n")
++            g(local, "add", ".")
++            g(local, "commit", "-m", "local: lock")
++
++            (upstream / "src" / "mlx_dspark" / "multirow_attn.py").write_text("MAX_SG = 14\n")
++            (upstream / "tests" / "test_multirow_attn.py").write_text("T = 2\n")
++            g(upstream, "commit", "-am", "upstream: per-width thresholds")
++            (upstream / "src" / "mlx_dspark" / "inkling_fused.py").write_text("FUSED = 2\n")
++            g(upstream, "commit", "-am", "upstream: real hotpath change")
++
++            state = root / "state.json"
++            state.write_text(json.dumps({"applied": {}, "skipped": {}, "last_checked": None,
++                                         "last_applied": None}))
++            out_json = root / "res.json"
++            rc = SYNC.cmd_upgrade(
++                local, policy, Path(sys.executable), apply=True, ci_mode=True,
++                target_ref="upstream/main", allow_commits=set(), include_hotpath=False,
++                include_non_runtime=False, no_restart=True, state_path=state, log_path=None,
++                summary_path=None, json_out=out_json,
++            )
++            self.assertEqual(rc, 0)
++            results = json.loads(out_json.read_text())["results"]
++            statuses = {r["subject"]: r["status"] for r in results}
++            self.assertEqual(statuses["upstream: per-width thresholds"], "SUBSUMED")
++            reasons = {r["subject"]: r["reason"] for r in results}
++            self.assertIn("tests/test_multirow_attn.py", reasons["upstream: per-width thresholds"])
++            self.assertEqual(statuses["upstream: real hotpath change"], "SKIP_HOTPATH")
++            st = json.loads(state.read_text())
++            sub_sha = g(upstream, "rev-parse", "HEAD~1").stdout.strip()
++            self.assertTrue(st["applied"][sub_sha]["subsumed"])
++            self.assertNotIn(sub_sha, st["skipped"])
++            # nothing in the local tree moved
++            self.assertEqual((local / "src" / "mlx_dspark" / "inkling_fused.py").read_text(), "FUSED = 1\n")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

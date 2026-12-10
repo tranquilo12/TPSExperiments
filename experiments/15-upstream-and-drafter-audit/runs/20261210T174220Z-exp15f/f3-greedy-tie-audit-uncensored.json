@@ -1,0 +1,178 @@
+{
+  "criterion": "Exp 14: both live verifiers select their own argmax; the peer token lies within one bf16 ULP of it in both replays",
+  "units_compared": 12,
+  "differing_units": 5,
+  "verified_ties": 3,
+  "differences": [
+    {
+      "unit": [
+        "anchor",
+        "chat_prose"
+      ],
+      "position": 214,
+      "stock_token": 93,
+      "emp_token": 68,
+      "stock_text": "~",
+      "emp_text": "e",
+      "S": {
+        "reproduced": true,
+        "token": 93,
+        "other": 68,
+        "target_argmax": 93,
+        "logit": 26.259424209594727,
+        "other_logit": 26.243640899658203,
+        "gap": 0.015783309936523438,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "E": {
+        "reproduced": true,
+        "token": 68,
+        "other": 93,
+        "target_argmax": 68,
+        "logit": 26.24844741821289,
+        "other_logit": 26.23282814025879,
+        "gap": 0.015619277954101562,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "verified_tie": true
+    },
+    {
+      "unit": [
+        "anchor",
+        "long_code"
+      ],
+      "position": 172,
+      "stock_token": 149910,
+      "emp_token": 151386,
+      "stock_text": " by",
+      "emp_text": " average",
+      "S": {
+        "reproduced": true,
+        "token": 149910,
+        "other": 151386,
+        "target_argmax": 149910,
+        "logit": 27.44222640991211,
+        "other_logit": 27.330810546875,
+        "gap": 0.11141586303710938,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "E": {
+        "reproduced": true,
+        "token": 151386,
+        "other": 149910,
+        "target_argmax": 151386,
+        "logit": 27.373939514160156,
+        "other_logit": 27.28280258178711,
+        "gap": 0.09113693237304688,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "verified_tie": true
+    },
+    {
+      "unit": [
+        "direct",
+        "chat_compare"
+      ],
+      "position": 54,
+      "stock_token": 157702,
+      "emp_token": 178178,
+      "stock_text": " modified",
+      "emp_text": " accessed",
+      "S": {
+        "reproduced": true,
+        "token": 157702,
+        "other": 178178,
+        "target_argmax": 157702,
+        "logit": 26.561368942260742,
+        "other_logit": 26.556419372558594,
+        "gap": 0.0049495697021484375,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "E": {
+        "reproduced": true,
+        "token": 178178,
+        "other": 157702,
+        "target_argmax": 178178,
+        "logit": 26.554489135742188,
+        "other_logit": 26.551952362060547,
+        "gap": 0.002536773681640625,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "verified_tie": true
+    },
+    {
+      "unit": [
+        "direct",
+        "chat_memo"
+      ],
+      "position": 163,
+      "stock_token": 176007,
+      "emp_token": 151993,
+      "stock_text": " Higher",
+      "emp_text": " Add",
+      "S": {
+        "reproduced": true,
+        "token": 176007,
+        "other": 151993,
+        "target_argmax": 176007,
+        "logit": 26.44141387939453,
+        "other_logit": 26.206438064575195,
+        "gap": 0.23497581481933594,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": false
+      },
+      "E": {
+        "reproduced": true,
+        "token": 151993,
+        "other": 176007,
+        "target_argmax": 151993,
+        "logit": 26.34333038330078,
+        "other_logit": 26.330108642578125,
+        "gap": 0.01322174072265625,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "verified_tie": false
+    },
+    {
+      "unit": [
+        "direct",
+        "chat_tcp"
+      ],
+      "position": 164,
+      "stock_token": 220,
+      "emp_token": 151954,
+      "stock_text": " ",
+      "emp_text": " loss",
+      "S": {
+        "reproduced": true,
+        "token": 220,
+        "other": 151954,
+        "target_argmax": 220,
+        "logit": 25.48501968383789,
+        "other_logit": 25.23929214477539,
+        "gap": 0.2457275390625,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": false
+      },
+      "E": {
+        "reproduced": true,
+        "token": 151954,
+        "other": 220,
+        "target_argmax": 151954,
+        "logit": 25.49439811706543,
+        "other_logit": 25.279165267944336,
+        "gap": 0.21523284912109375,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": false
+      },
+      "verified_tie": false
+    }
+  ]
+}

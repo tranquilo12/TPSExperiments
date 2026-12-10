@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="t3-sheet" content="1" data-template="research" data-sheet-id="exp15-promoted-summary" data-version="1">
+<title>Experiment 15 — Promoted Hardening &amp; 49k Empirical FR-Spec Summary</title>
+<script type="application/json" id="t3-sheet-state">
+{
+  "version": 1,
+  "template": "research",
+  "sheetId": "exp15-promoted-summary",
+  "revision": 1,
+  "title": "Experiment 15 — Promoted Hardening & 49k Empirical FR-Spec Summary",
+  "summary": "Promoted exp15f-hardening (8daf9ce) and the 49,152-row empirical FR-Spec shortlist (2ede57d, + doc clarification 658847c) into local mlx-dspark main after Gemini 4 Carbon Verdict (A): +1.74% paired decode TPS, +16.1 pp F2 chat top-16 match (92.68% vs 76.60%), and 7/7 full-head alignment where live 65k diverged.",
+  "items": [
+    {
+      "id": "item-1",
+      "kind": "finding",
+      "spokenLabel": "Finding 1",
+      "title": "Hardening bundle (8daf9ce) promoted — prevents future mlx-lm #2082 breaks and cleans sync state",
+      "summary": "Patches 03 (_mlx_lm_compat.py for mlx-lm #2082), 01 (SUBSUMED sync status for 2ebe3ed), and 02 (upstream 6793828 threadgroup safety cap) passed Gate G0 (1,271 GPU pytest passes, 0 new ruff findings) and Gate G1 (24/24 greedy identical, 8-pass Exp 11 decode -0.73% T=0 / +0.42% T=1).",
+      "section": "Promoted Stack & Evidence"
+    },
+    {
+      "id": "item-2",
+      "kind": "finding",
+      "spokenLabel": "Finding 2",
+      "title": "Empirical 49k FR-Spec shortlist (2ede57d) promoted on Carbon Verdict (A) at +1.74% paired decode TPS",
+      "summary": "Built from a 28.7 M-token permissive-licensed disjoint corpus (32k failed S2 code; 49,152 passed F1 & F2). Cuts the draft sub-head -25% (65,536 -> 49,152), lifts F2 exact top-16 match to 92.68% chat / 88.72% code / 88.50% math, and delivers +1.74% paired TPS ([+1.37%, +2.11%] in-process; [+1.17%, +2.30%] ABBA; Exp 14 Direct+Ext T=1 +5.37% Base / +3.85% Uncensored).",
+      "section": "Promoted Stack & Evidence"
+    },
+    {
+      "id": "item-3",
+      "kind": "finding",
+      "spokenLabel": "Finding 3",
+      "title": "Carbon mechanistic proof & standing 3-part Drafter Losslessness Gate",
+      "summary": "Live stock 65k already differs from the full 200k head on 7/24 greedy prompts, and full 200k picks empirical 49k's token on 7/7 (6/7 bit-exact 0.0-diff logits). Uncensored chat_tcp token 164 (1.97 / 1.72 ULP in separate replays) is a 0.122 ULP true tie amplified by 47 rounds of bf16 KV-width drift; future drafter changes use Carbon's 3-part Shared-Clean-KV gate.",
+      "section": "Promoted Stack & Evidence"
+    },
+    {
+      "id": "visual-1",
+      "kind": "visual",
+      "spokenLabel": "Visual 1",
+      "title": "GPU F2 exact top-16 candidate match vs full 200k head (stock 65k -> empirical 49k)",
+      "summary": "Empirical 49k raises exact top-16 candidate agreement across S1 chat (+16.1 pp), S2 code (+5.3 pp), S2 math (+7.5 pp), S3 multilingual (+3.4 pp), and S3 ASCII-to-non-ASCII (+19.8 pp).",
+      "section": "Promoted Stack & Evidence"
+    },
+    {
+      "id": "visual-2",
+      "kind": "visual",
+      "spokenLabel": "Visual 2",
+      "title": "F3 paired decode throughput gains and 95% block t-intervals vs zeroed controls",
+      "summary": "In-process Base (+1.74%, [+1.37, +2.11]) and Branch ABBA (+1.74%, [+1.17, +2.30]) cleanly exceed G1 null calibration (+0.09%) and intra-run A/A nulls (-0.06% / +0.07%).",
+      "section": "Promoted Stack & Evidence"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <h1>Experiment 15 — Promoted Hardening &amp; 49k Empirical FR-Spec Summary</h1>
+  <p class="t3-subtitle">Apple M3 Max (128 GB, AC) · Promoted <code>mlx-dspark</code> <code>658847c</code> (rollback <code>backup/pre-exp15f-20261211</code>) · Dec 11, 2026</p>
+</header>
+
+<section data-section="promoted-evidence">
+  <h2>Promoted Stack &amp; Evidence</h2>
+
+  <article data-id="item-1">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Finding 1</span> Hardening bundle (<code>8daf9ce</code>) promoted — prevents future <code>mlx-lm #2082</code> breaks and cleans sync state</h3>
+      <p>Patches <code>03</code> (<code>_mlx_lm_compat.py</code>), <code>01</code> (<code>SUBSUMED</code> sync status for <code>2ebe3ed</code>), and <code>02</code> (upstream <code>6793828</code> threadgroup safety cap) passed Gate G0 (<code>1,271</code> GPU pytest passes, <code>0</code> new ruff findings, <code>9/9</code> sync tests) and Gate G1 (<code>24/24</code> greedy identical; 8-pass Exp 11 decode <code>−0.73%</code> <code>T=0</code>, <code>+0.42%</code> <code>T=1</code>).</p>
+    </div>
+    <aside><span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/hardening_gates.json?line=1">hardening_gates.json</a></span></aside>
+  </article>
+
+  <article data-id="item-2">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Finding 2</span> Empirical <code>49k</code> FR-Spec shortlist (<code>2ede57d</code>) promoted on Carbon Verdict (A) at <code>+1.74%</code> paired decode TPS</h3>
+      <p>Built from a <code>28.7 M</code>-token permissive-licensed disjoint corpus (<code>32k</code> failed <code>S2</code> code; <code>49,152</code> passed F1 &amp; F2). Cuts the draft sub-head <code>−25%</code> (<code>65,536 → 49,152</code>), lifts F2 exact top-16 match to <code>92.68%</code> chat / <code>88.72%</code> code / <code>88.50%</code> math, and delivers <strong><code>+1.74%</code></strong> paired TPS (<code>[+1.37%, +2.11%]</code> in-process; <code>[+1.17%, +2.30%]</code> ABBA; Exp 14 Direct+Ext <code>T=1</code> <code>+5.37%</code> Base / <code>+3.85%</code> Uncensored).</p>
+    </div>
+    <aside><span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/STAGE_REPORT.md?line=1">STAGE_REPORT.md</a></span></aside>
+  </article>
+
+  <article data-id="item-3">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Finding 3</span> Carbon mechanistic proof &amp; standing 3-part Drafter Losslessness Gate</h3>
+      <p>Live stock <code>65k</code> already differs from the full <code>200k</code> head on <code>7/24</code> greedy prompts, and full <code>200k</code> picks empirical <code>49k</code>'s token on <code>7/7</code> (<code>6/7</code> bit-exact <code>0.0</code>-diff logits). Uncensored <code>chat_tcp</code> token <code>164</code> (<code>1.97 / 1.72 ULP</code> in separate replays) is a <code>0.122 ULP</code> true tie amplified by <code>47</code> rounds of <code>bf16</code> KV-width drift; future drafter changes use Carbon's 3-part Shared-Clean-KV gate.</p>
+    </div>
+    <aside><span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/README.md?line=1">exp15/README.md</a></span></aside>
+  </article>
+
+  <figure data-id="visual-1">
+    <figcaption>GPU F2 exact top-16 candidate match vs full 200,058-row head (<code>stock 65k</code> → <code>empirical 49k</code>)</figcaption>
+    <svg viewBox="0 0 680 180" width="680" height="180" role="img" aria-label="Paired dot chart of F2 exact top-16 candidate agreement from Stock 65k to Empirical 49k across chat, code, math, multilingual, and ASCII to non-ASCII">
+      <circle cx="195" cy="10" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="204" y="14" text-anchor="start" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">Stock 65k</text>
+      <circle cx="282" cy="10" r="3.5" fill="var(--chart-1)"/>
+      <text x="291" y="14" text-anchor="start" font-family="var(--font-sans)" font-size="11" fill="var(--chart-1)">Empirical 49k</text>
+      <text x="668" y="14" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">Δ top-16 match</text>
+
+      <line x1="195" y1="22" x2="565" y2="22" stroke="var(--border)" stroke-width="1"/>
+      <line x1="195" y1="154" x2="565" y2="154" stroke="var(--border)" stroke-width="1"/>
+      <text x="195" y="169" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">0%</text>
+      <text x="287.5" y="169" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">25%</text>
+      <text x="380" y="169" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">50%</text>
+      <text x="472.5" y="169" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">75%</text>
+      <text x="565" y="169" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">100%</text>
+
+      <line x1="195" y1="40" x2="478.4" y2="40" stroke="var(--border)" stroke-width="1"/>
+      <line x1="478.4" y1="40" x2="537.9" y2="40" stroke="var(--chart-1)" stroke-width="1.8"/>
+      <text x="0" y="44" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">S1 Chat (both targets)</text>
+      <circle cx="478.4" cy="40" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="470" y="44" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">76.6%</text>
+      <circle cx="537.9" cy="40" r="4" fill="var(--chart-1)"/>
+      <text x="546" y="44" text-anchor="start" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--chart-1)">92.7%</text>
+      <text x="668" y="44" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" font-weight="600" fill="var(--chart-1)">+16.1 pp</text>
+
+      <line x1="195" y1="64" x2="503.8" y2="64" stroke="var(--border)" stroke-width="1"/>
+      <line x1="503.8" y1="64" x2="523.3" y2="64" stroke="var(--chart-1)" stroke-width="1.8"/>
+      <text x="0" y="68" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">S2 Code alone</text>
+      <circle cx="503.8" cy="64" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="495" y="68" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">83.5%</text>
+      <circle cx="523.3" cy="64" r="4" fill="var(--chart-1)"/>
+      <text x="531" y="68" text-anchor="start" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--chart-1)">88.7%</text>
+      <text x="668" y="68" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">+5.3 pp</text>
+
+      <line x1="195" y1="88" x2="494.6" y2="88" stroke="var(--border)" stroke-width="1"/>
+      <line x1="494.6" y1="88" x2="522.5" y2="88" stroke="var(--chart-1)" stroke-width="1.8"/>
+      <text x="0" y="92" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">S2 Math</text>
+      <circle cx="494.6" cy="88" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="486" y="92" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">81.0%</text>
+      <circle cx="522.5" cy="88" r="4" fill="var(--chart-1)"/>
+      <text x="531" y="92" text-anchor="start" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--chart-1)">88.5%</text>
+      <text x="668" y="92" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">+7.5 pp</text>
+
+      <line x1="195" y1="112" x2="452.1" y2="112" stroke="var(--border)" stroke-width="1"/>
+      <line x1="452.1" y1="112" x2="464.7" y2="112" stroke="var(--chart-1)" stroke-width="1.8"/>
+      <text x="0" y="116" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">S3 Multilingual</text>
+      <circle cx="452.1" cy="112" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="443" y="116" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">69.5%</text>
+      <circle cx="464.7" cy="112" r="4" fill="var(--chart-1)"/>
+      <text x="473" y="116" text-anchor="start" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--chart-1)">72.9%</text>
+      <text x="668" y="116" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">+3.4 pp</text>
+
+      <line x1="195" y1="136" x2="268.3" y2="136" stroke="var(--chart-1)" stroke-width="1.8"/>
+      <text x="0" y="140" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">S3 ASCII→Non-ASCII</text>
+      <circle cx="195" cy="136" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="186" y="140" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">0.0%</text>
+      <circle cx="268.3" cy="136" r="4" fill="var(--chart-1)"/>
+      <text x="277" y="140" text-anchor="start" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--chart-1)">19.8%</text>
+      <text x="668" y="140" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">+19.8 pp</text>
+    </svg>
+  </figure>
+
+  <figure data-id="visual-2">
+    <figcaption>F3 paired decode throughput gain &amp; 95% block <em>t</em>-intervals vs zeroed controls</figcaption>
+    <svg viewBox="0 0 680 188" width="680" height="188" role="img" aria-label="Interval chart of F3 paired decode TPS gain showing In-process Base and Branch ABBA both at +1.74 percent above G1 null calibration and A/A controls">
+      <line x1="270" y1="22" x2="270" y2="168" stroke="var(--border)" stroke-width="1.2"/>
+      <line x1="185" y1="22" x2="525" y2="22" stroke="var(--border)" stroke-width="1"/>
+      <line x1="185" y1="168" x2="525" y2="168" stroke="var(--border)" stroke-width="1"/>
+
+      <text x="270" y="14" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">0% (no change)</text>
+      <text x="668" y="14" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">Gain [95% CI]</text>
+
+      <text x="185" y="182" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">−2%</text>
+      <text x="270" y="182" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">0%</text>
+      <text x="355" y="182" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">+2%</text>
+      <text x="440" y="182" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">+4%</text>
+      <text x="525" y="182" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">+6%</text>
+
+      <text x="0" y="42" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">In-proc A/A (stock)</text>
+      <line x1="238.6" y1="38" x2="296.8" y2="38" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <circle cx="267.7" cy="38" r="3" fill="var(--muted-foreground)"/>
+      <text x="668" y="42" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">−0.06% [−0.74, +0.63]</text>
+
+      <text x="0" y="64" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">In-proc A/A (emp)</text>
+      <line x1="254.2" y1="60" x2="291.6" y2="60" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <circle cx="272.9" cy="60" r="3" fill="var(--muted-foreground)"/>
+      <text x="668" y="64" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">+0.07% [−0.37, +0.51]</text>
+
+      <text x="0" y="86" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">G1 Null Calibration</text>
+      <line x1="231.0" y1="82" x2="316.5" y2="82" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <circle cx="273.7" cy="82" r="3" fill="var(--muted-foreground)"/>
+      <text x="668" y="86" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">+0.09% [−0.92, +1.09]</text>
+
+      <line x1="0" y1="96" x2="668" y2="96" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3"/>
+
+      <text x="0" y="114" font-family="var(--font-sans)" font-size="12.5" font-weight="600" fill="var(--chart-1)">In-proc Base (3 blks)</text>
+      <line x1="328.2" y1="110" x2="359.7" y2="110" stroke="var(--chart-1)" stroke-width="2.2"/>
+      <circle cx="344.0" cy="110" r="4" fill="var(--chart-1)"/>
+      <text x="668" y="114" text-anchor="end" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--chart-1)">+1.74% [+1.37, +2.11]</text>
+
+      <text x="0" y="136" font-family="var(--font-sans)" font-size="12.5" font-weight="600" fill="var(--chart-1)">Branch ABBA (Base+Unc)</text>
+      <line x1="319.7" y1="132" x2="367.8" y2="132" stroke="var(--chart-1)" stroke-width="2.2"/>
+      <circle cx="344.0" cy="132" r="4" fill="var(--chart-1)"/>
+      <text x="668" y="136" text-anchor="end" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--chart-1)">+1.74% [+1.17, +2.30]</text>
+
+      <text x="0" y="158" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">Exp 14 Direct+Ext T=1</text>
+      <line x1="433.6" y1="154" x2="498.2" y2="154" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <circle cx="433.6" cy="154" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <circle cx="498.2" cy="154" r="3.5" fill="var(--foreground)"/>
+      <text x="668" y="158" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--foreground)">+3.85% Unc / +5.37% Base</text>
+    </svg>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Promoted Item</th>
+        <th>Commit / Live State</th>
+        <th class="t3-num">Rollback</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hardening Bundle</td>
+        <td><code>c7a6ab8</code> (<code>_mlx_lm_compat</code>) + <code>0b2b0e2</code> (<code>SUBSUMED</code>) + <code>8daf9ce</code> (<code>6793828</code>)</td>
+        <td class="t3-num"><code>backup/pre-exp15f-20261211</code></td>
+      </tr>
+      <tr>
+        <td>Empirical 49k Shortlist</td>
+        <td><code>2ede57d</code> + doc commit <code>658847c</code> · live <code>frspec_v=49152</code>, <code>exp15f-empirical-v1</code></td>
+        <td class="t3-num"><code>MLX_DSPARK_FRSPEC_TABLE=stock</code></td>
+      </tr>
+      <tr>
+        <td>Live Endpoints</td>
+        <td><code>:18129</code> (<code>pid 31854</code>, <code>qvgo8</code>, <code>dflash</code>) + <code>:18128</code> (<code>ready_backends=1</code>) + <code>MLXMonitor</code></td>
+        <td class="t3-num">Verified OK</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "written_utc": "2026-12-10T17:56:09.320148+00:00",
+  "status": "written before any sealed-set (S1/S2/S3) coverage or F2 result was computed",
+  "weight_configs": {
+    "public": "chat_en .36, tech_en .08, code_py .15, code_js .06, code_cpp .03, code_rust .03, code_sh .02, math .15, json .07, multi .05",
+    "mix15": "public x 0.85 + onpolicy 0.15 (base-model outputs on build-side prompts)",
+    "mix30": "public x 0.70 + onpolicy 0.30"
+  },
+  "score": "score(t) = sum_d w_d * count_d(t) / N_d; pinned ids first (tid<256, tid>=199998, empty, ASCII digit/whitespace/punctuation only), then score desc, id asc",
+  "dev_selection_rule": "choose the config with the highest dev-split merged coverage at 32,768; a config within dev_tie_tolerance of the best counts as tied; ties go to the lower on-policy weight (public < mix15 < mix30)",
+  "dev_tie_tolerance": 0.0002,
+  "sizes": {
+    "candidates": [
+      32768,
+      49152
+    ],
+    "reference_only": [
+      24576
+    ]
+  },
+  "reference_list": "stock_frspec_65536 (live FR-Spec, _build_inkling_frspec_ids at V=65536)",
+  "sealed_sets": {
+    "S1": "Exp 14 sealed teacher_cache (run2): 532 rollouts, 680 spans, 206,451 generated tokens",
+    "S2": "code+math: Exp 11 tier-4 code/math/struct outputs + Exp 11 v3 code replay + fresh heldout_codemath generations",
+    "S3": "multilingual: fresh heldout_multi generations (MMMLU odd rows native prompts + ASCII prompts with non-ASCII answers); MMMLU odd-row text static coverage as secondary"
+  },
+  "F1_rule": "size S passes F1 iff merged coverage(empirical_S) >= merged coverage(stock_frspec_65536) on S1, S2 and S3, AND static coverage(empirical_S) >= static coverage(stock 65k) on S1 and S2, AND the >5% non-ASCII fallback fires on every S3 native-language prompt",
+  "F2_rule": "size S passes F2 iff the exact top-16 candidate-set match rate vs the full 200,058-row head (runtime emulation incl. prompt extras and fallback) of empirical_S >= that of stock_frspec_65536 on BOTH chat (S1) and code+math (S2); all heads scored on the same drafter hidden rows from one greedy-chain replay",
+  "size_choice": "32,768 if F1 and F2 pass at 32,768; else 49,152 if F1 and F2 pass at 49,152; else NO-GO (no candidate is wired)",
+  "F3_rule": "only if F1 and F2 pass. ABBA paired GPU benchmark hardening(stock 65k) vs shortlist(empirical): PASS iff (a) 0 greedy (T=0) token mismatches on every unit, (b) pooled paired decode-TPS gain >= +0.5% on the combined primary suite AND the lower bound of its bootstrap 95% CI > 0, (c) no individual suite (exp11 anchor T0/T1, exp14 held-out T0/T1 per target) has a point estimate below -1.0%. If the CI cannot separate the arms, F3 is reported as NOT MET.",
+  "F3_primary_suite": "all units of both targets pooled per arm (exp11 anchor T0+T1 and exp14 held-out T0+T1)"
+}

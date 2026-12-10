@@ -1,0 +1,211 @@
+{
+ "redhat_c7850bd": {
+  "tensors": 51,
+  "params": 385819392,
+  "params_without_gather_codebooks": 282895104,
+  "shapes": {
+   "candidate_selector.hidden_projection.weight": [
+    256,
+    2304
+   ],
+   "candidate_selector.predecessor_codebook": [
+    201024,
+    256
+   ],
+   "candidate_selector.successor_codebook": [
+    201024,
+    256
+   ],
+   "fc.weight": [
+    2304,
+    11520
+   ],
+   "hidden_norm.weight": [
+    2304
+   ],
+   "layers.0.attention_conv.base_kernel": [
+    2,
+    2,
+    2304
+   ],
+   "layers.0.attention_conv.kernel_projection.weight": [
+    576,
+    2304
+   ],
+   "layers.0.input_layernorm.weight": [
+    2304
+   ],
+   "layers.0.mlp.down_proj.weight": [
+    2304,
+    9216
+   ],
+   "layers.0.mlp.gate_proj.weight": [
+    9216,
+    2304
+   ],
+   "layers.0.mlp.up_proj.weight": [
+    9216,
+    2304
+   ],
+   "layers.0.mlp_conv.base_kernel": [
+    2,
+    2,
+    2304
+   ],
+   "layers.0.mlp_conv.kernel_projection.weight": [
+    576,
+    2304
+   ],
+   "layers.0.post_attention_layernorm.weight": [
+    2304
+   ],
+   "layers.0.self_attn.k_norm.weight": [
+    128
+   ],
+   "layers.0.self_attn.k_proj.weight": [
+    1024,
+    2304
+   ],
+   "layers.0.self_attn.o_proj.weight": [
+    2304,
+    3072
+   ],
+   "layers.0.self_attn.q_norm.weight": [
+    128
+   ],
+   "layers.0.self_attn.q_proj.weight": [
+    3072,
+    2304
+   ],
+   "layers.0.self_attn.v_proj.weight": [
+    1024,
+    2304
+   ],
+   "layers.1.attention_conv.base_kernel": [
+    2,
+    2,
+    2304
+   ],
+   "layers.1.attention_conv.kernel_projection.weight": [
+    576,
+    2304
+   ],
+   "layers.1.input_layernorm.weight": [
+    2304
+   ],
+   "layers.1.mlp.down_proj.weight": [
+    2304,
+    9216
+   ],
+   "layers.1.mlp.gate_proj.weight": [
+    9216,
+    2304
+   ],
+   "layers.1.mlp.up_proj.weight": [
+    9216,
+    2304
+   ],
+   "layers.1.mlp_conv.base_kernel": [
+    2,
+    2,
+    2304
+   ],
+   "layers.1.mlp_conv.kernel_projection.weight": [
+    576,
+    2304
+   ],
+   "layers.1.post_attention_layernorm.weight": [
+    2304
+   ],
+   "layers.1.self_attn.k_norm.weight": [
+    128
+   ],
+   "layers.1.self_attn.k_proj.weight": [
+    1024,
+    2304
+   ],
+   "layers.1.self_attn.o_proj.weight": [
+    2304,
+    3072
+   ],
+   "layers.1.self_attn.q_norm.weight": [
+    128
+   ],
+   "layers.1.self_attn.q_proj.weight": [
+    3072,
+    2304
+   ],
+   "layers.1.self_attn.v_proj.weight": [
+    1024,
+    2304
+   ],
+   "layers.2.attention_conv.base_kernel": [
+    2,
+    2,
+    2304
+   ],
+   "layers.2.attention_conv.kernel_projection.weight": [
+    576,
+    2304
+   ],
+   "layers.2.input_layernorm.weight": [
+    2304
+   ],
+   "layers.2.mlp.down_proj.weight": [
+    2304,
+    9216
+   ],
+   "layers.2.mlp.gate_proj.weight": [
+    9216,
+    2304
+   ],
+   "layers.2.mlp.up_proj.weight": [
+    9216,
+    2304
+   ],
+   "layers.2.mlp_conv.base_kernel": [
+    2,
+    2,
+    2304
+   ],
+   "layers.2.mlp_conv.kernel_projection.weight": [
+    576,
+    2304
+   ],
+   "layers.2.post_attention_layernorm.weight": [
+    2304
+   ],
+   "layers.2.self_attn.k_norm.weight": [
+    128
+   ],
+   "layers.2.self_attn.k_proj.weight": [
+    1024,
+    2304
+   ],
+   "layers.2.self_attn.o_proj.weight": [
+    2304,
+    3072
+   ],
+   "layers.2.self_attn.q_norm.weight": [
+    128
+   ],
+   "layers.2.self_attn.q_proj.weight": [
+    3072,
+    2304
+   ],
+   "layers.2.self_attn.v_proj.weight": [
+    1024,
+    2304
+   ],
+   "norm.weight": [
+    2304
+   ]
+  }
+ },
+ "incoai_4f9088ea": {
+  "tensors": 81,
+  "params": 494983424,
+  "params_without_gather_codebooks": 392059136
+ },
+ "redhat_names_subset_of_incoai": true
+}

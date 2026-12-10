@@ -1,0 +1,992 @@
+{
+  "phase": "g1",
+  "passes": [
+    {
+      "label": "A1",
+      "tree": "/tmp/mlx-dspark-exp15f-baseline",
+      "branch": null,
+      "key": "base",
+      "schedule": "g1-base"
+    },
+    {
+      "label": "B1",
+      "tree": "/tmp/mlx-dspark-exp15f-staging",
+      "branch": null,
+      "key": "base",
+      "schedule": "g1-base"
+    },
+    {
+      "label": "B2",
+      "tree": "/tmp/mlx-dspark-exp15f-staging",
+      "branch": null,
+      "key": "base",
+      "schedule": "g1-base"
+    },
+    {
+      "label": "A2",
+      "tree": "/tmp/mlx-dspark-exp15f-baseline",
+      "branch": null,
+      "key": "base",
+      "schedule": "g1-base"
+    },
+    {
+      "label": "Au",
+      "tree": "/tmp/mlx-dspark-exp15f-baseline",
+      "branch": null,
+      "key": "uncensored",
+      "schedule": "g1-uncensored"
+    },
+    {
+      "label": "Bu",
+      "tree": "/tmp/mlx-dspark-exp15f-staging",
+      "branch": null,
+      "key": "uncensored",
+      "schedule": "g1-uncensored"
+    }
+  ],
+  "calibration": {
+    "copy": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/calibration",
+    "sha256": "2a05be34a3b1a19dd68f7b188dd7e106bb46d66037fab9ba6c096c6096b75114",
+    "live_sha256": "2a05be34a3b1a19dd68f7b188dd7e106bb46d66037fab9ba6c096c6096b75114"
+  },
+  "host": [
+    {
+      "utc": "2026-12-10T17:51:59.078963+00:00",
+      "load": [
+        4.6923828125,
+        4.90869140625,
+        5.37548828125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "before": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:52:09.100052+00:00",
+      "load": [
+        4.96044921875,
+        4.96044921875,
+        5.38818359375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:52:19.131374+00:00",
+      "load": [
+        5.05908203125,
+        4.978515625,
+        5.38916015625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:52:29.164738+00:00",
+      "load": [
+        4.50830078125,
+        4.86328125,
+        5.34326171875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:52:39.189193+00:00",
+      "load": [
+        4.4423828125,
+        4.8349609375,
+        5.3271484375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:52:49.212643+00:00",
+      "load": [
+        4.06640625,
+        4.7412109375,
+        5.2880859375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:52:59.248565+00:00",
+      "load": [
+        3.96923828125,
+        4.69921875,
+        5.2666015625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:53:09.278463+00:00",
+      "load": [
+        3.73974609375,
+        4.62646484375,
+        5.2333984375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:53:19.307254+00:00",
+      "load": [
+        3.69921875,
+        4.5888671875,
+        5.212890625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:53:29.340083+00:00",
+      "load": [
+        4.193359375,
+        4.6669921875,
+        5.2333984375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:53:39.371792+00:00",
+      "load": [
+        4.16943359375,
+        4.64501953125,
+        5.21875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:53:49.409194+00:00",
+      "load": [
+        3.91552734375,
+        4.57421875,
+        5.1865234375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A1"
+    },
+    {
+      "utc": "2026-12-10T17:53:54.958978+00:00",
+      "load": [
+        4.001953125,
+        4.5810546875,
+        5.18505859375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "before": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:54:04.980643+00:00",
+      "load": [
+        4.0009765625,
+        4.5615234375,
+        5.17041015625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:54:15.008611+00:00",
+      "load": [
+        3.83984375,
+        4.50927734375,
+        5.14453125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:54:25.033408+00:00",
+      "load": [
+        4.01123046875,
+        4.5244140625,
+        5.142578125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:54:35.068896+00:00",
+      "load": [
+        4.1630859375,
+        4.53955078125,
+        5.140625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:54:45.098739+00:00",
+      "load": [
+        4.0576171875,
+        4.50439453125,
+        5.12109375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:54:55.133869+00:00",
+      "load": [
+        4.06103515625,
+        4.48779296875,
+        5.107421875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:55:05.165812+00:00",
+      "load": [
+        3.66357421875,
+        4.388671875,
+        5.064453125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:55:15.195762+00:00",
+      "load": [
+        3.80126953125,
+        4.39208984375,
+        5.0576171875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:55:25.224031+00:00",
+      "load": [
+        3.97216796875,
+        4.4111328125,
+        5.056640625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:55:35.262577+00:00",
+      "load": [
+        4.1298828125,
+        4.43017578125,
+        5.0556640625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B1"
+    },
+    {
+      "utc": "2026-12-10T17:55:44.097385+00:00",
+      "load": [
+        3.7216796875,
+        4.3330078125,
+        5.013671875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "before": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:55:54.125798+00:00",
+      "load": [
+        4.2314453125,
+        4.42041015625,
+        5.0361328125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:56:04.158884+00:00",
+      "load": [
+        4.88427734375,
+        4.55419921875,
+        5.076171875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:56:14.183260+00:00",
+      "load": [
+        5.22802734375,
+        4.63525390625,
+        5.0986328125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:56:24.209960+00:00",
+      "load": [
+        4.884765625,
+        4.5810546875,
+        5.0732421875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:56:34.244787+00:00",
+      "load": [
+        4.66162109375,
+        4.544921875,
+        5.0546875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:56:44.271836+00:00",
+      "load": [
+        4.7998046875,
+        4.576171875,
+        5.0595703125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:56:54.304749+00:00",
+      "load": [
+        4.51611328125,
+        4.5234375,
+        5.03515625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:57:04.339753+00:00",
+      "load": [
+        4.20263671875,
+        4.45654296875,
+        5.0048828125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:57:14.375039+00:00",
+      "load": [
+        3.78955078125,
+        4.35888671875,
+        4.96337890625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:57:24.407547+00:00",
+      "load": [
+        3.98779296875,
+        4.3798828125,
+        4.96337890625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "B2"
+    },
+    {
+      "utc": "2026-12-10T17:57:31.521068+00:00",
+      "load": [
+        4.06884765625,
+        4.39013671875,
+        4.96337890625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "before": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:57:41.543174+00:00",
+      "load": [
+        4.19873046875,
+        4.4091796875,
+        4.96337890625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:57:51.571249+00:00",
+      "load": [
+        4.228515625,
+        4.4111328125,
+        4.95751953125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:58:01.601642+00:00",
+      "load": [
+        4.0390625,
+        4.3642578125,
+        4.93408203125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:58:11.628360+00:00",
+      "load": [
+        3.958984375,
+        4.33544921875,
+        4.91650390625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:58:21.655700+00:00",
+      "load": [
+        3.6572265625,
+        4.2578125,
+        4.88232421875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:58:31.688326+00:00",
+      "load": [
+        3.77685546875,
+        4.26513671875,
+        4.87744140625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:58:41.713310+00:00",
+      "load": [
+        3.65673828125,
+        4.22265625,
+        4.85498046875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:58:51.740124+00:00",
+      "load": [
+        3.548828125,
+        4.181640625,
+        4.83251953125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:59:01.771172+00:00",
+      "load": [
+        3.75830078125,
+        4.20751953125,
+        4.833984375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:59:11.797002+00:00",
+      "load": [
+        4.09619140625,
+        4.265625,
+        4.8466796875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "A2"
+    },
+    {
+      "utc": "2026-12-10T17:59:18.982622+00:00",
+      "load": [
+        4.4814453125,
+        4.33935546875,
+        4.865234375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "before": "Au"
+    },
+    {
+      "utc": "2026-12-10T17:59:29.008514+00:00",
+      "load": [
+        4.2470703125,
+        4.29443359375,
+        4.8427734375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T17:59:39.040716+00:00",
+      "load": [
+        4.35595703125,
+        4.31689453125,
+        4.84375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T17:59:49.078950+00:00",
+      "load": [
+        4.30078125,
+        4.30615234375,
+        4.8330078125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T17:59:59.105054+00:00",
+      "load": [
+        4.47509765625,
+        4.3447265625,
+        4.84033203125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T18:00:09.134903+00:00",
+      "load": [
+        4.3154296875,
+        4.31591796875,
+        4.82373046875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T18:00:19.167291+00:00",
+      "load": [
+        4.11279296875,
+        4.2724609375,
+        4.80224609375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T18:00:29.203530+00:00",
+      "load": [
+        4.1142578125,
+        4.263671875,
+        4.79248046875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T18:00:39.229485+00:00",
+      "load": [
+        4.24365234375,
+        4.28759765625,
+        4.79443359375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T18:00:49.265835+00:00",
+      "load": [
+        4.0458984375,
+        4.24462890625,
+        4.77294921875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Au"
+    },
+    {
+      "utc": "2026-12-10T18:00:59.009273+00:00",
+      "load": [
+        4.345703125,
+        4.3017578125,
+        4.78662109375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "before": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:01:09.031728+00:00",
+      "load": [
+        4.2919921875,
+        4.291015625,
+        4.77685546875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:01:19.066043+00:00",
+      "load": [
+        3.94580078125,
+        4.21533203125,
+        4.74365234375
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:01:29.083495+00:00",
+      "load": [
+        3.6396484375,
+        4.1416015625,
+        4.71142578125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:01:39.110436+00:00",
+      "load": [
+        3.2333984375,
+        4.03759765625,
+        4.66748046875
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:01:49.138933+00:00",
+      "load": [
+        3.26416015625,
+        4.01904296875,
+        4.65283203125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:01:59.167424+00:00",
+      "load": [
+        3.1494140625,
+        3.96875,
+        4.62744140625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:02:09.200311+00:00",
+      "load": [
+        3.34716796875,
+        3.9853515625,
+        4.62548828125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:02:19.227625+00:00",
+      "load": [
+        3.5146484375,
+        4.00146484375,
+        4.62353515625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    },
+    {
+      "utc": "2026-12-10T18:02:29.252956+00:00",
+      "load": [
+        3.44140625,
+        3.96826171875,
+        4.60400390625
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "during": "Bu"
+    }
+  ],
+  "workers": [
+    {
+      "label": "A1",
+      "argv": [
+        "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+        "-B",
+        "-u",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/scripts/bench_worker.py",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-A1.json",
+        "/tmp/mlx-dspark-exp15f-baseline",
+        "base",
+        "g1-base"
+      ],
+      "tree": {
+        "path": "/tmp/mlx-dspark-exp15f-baseline",
+        "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+        "branch": "HEAD",
+        "status": ""
+      },
+      "start": "2026-12-10T17:51:59.094882+00:00",
+      "pid": 85050,
+      "end": "2026-12-10T17:53:54.918718+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "B1",
+      "argv": [
+        "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+        "-B",
+        "-u",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/scripts/bench_worker.py",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-B1.json",
+        "/tmp/mlx-dspark-exp15f-staging",
+        "base",
+        "g1-base"
+      ],
+      "tree": {
+        "path": "/tmp/mlx-dspark-exp15f-staging",
+        "head": "8daf9ced871826211873dd6e09697795e2fa801b",
+        "branch": "exp15f-hardening",
+        "status": ""
+      },
+      "start": "2026-12-10T17:53:54.977042+00:00",
+      "pid": 85608,
+      "end": "2026-12-10T17:55:44.059883+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "B2",
+      "argv": [
+        "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+        "-B",
+        "-u",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/scripts/bench_worker.py",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-B2.json",
+        "/tmp/mlx-dspark-exp15f-staging",
+        "base",
+        "g1-base"
+      ],
+      "tree": {
+        "path": "/tmp/mlx-dspark-exp15f-staging",
+        "head": "8daf9ced871826211873dd6e09697795e2fa801b",
+        "branch": "exp15f-hardening",
+        "status": ""
+      },
+      "start": "2026-12-10T17:55:44.113567+00:00",
+      "pid": 86087,
+      "end": "2026-12-10T17:57:31.478115+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "A2",
+      "argv": [
+        "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+        "-B",
+        "-u",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/scripts/bench_worker.py",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-A2.json",
+        "/tmp/mlx-dspark-exp15f-baseline",
+        "base",
+        "g1-base"
+      ],
+      "tree": {
+        "path": "/tmp/mlx-dspark-exp15f-baseline",
+        "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+        "branch": "HEAD",
+        "status": ""
+      },
+      "start": "2026-12-10T17:57:31.538742+00:00",
+      "pid": 86638,
+      "end": "2026-12-10T17:59:18.945615+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "Au",
+      "argv": [
+        "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+        "-B",
+        "-u",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/scripts/bench_worker.py",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-Au.json",
+        "/tmp/mlx-dspark-exp15f-baseline",
+        "uncensored",
+        "g1-uncensored"
+      ],
+      "tree": {
+        "path": "/tmp/mlx-dspark-exp15f-baseline",
+        "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+        "branch": "HEAD",
+        "status": ""
+      },
+      "start": "2026-12-10T17:59:18.998021+00:00",
+      "pid": 88061,
+      "end": "2026-12-10T18:00:58.965001+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "Bu",
+      "argv": [
+        "/Users/shriramsunder/.local/share/inkling-mlx/venv/bin/python",
+        "-B",
+        "-u",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/scripts/bench_worker.py",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f",
+        "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-Bu.json",
+        "/tmp/mlx-dspark-exp15f-staging",
+        "uncensored",
+        "g1-uncensored"
+      ],
+      "tree": {
+        "path": "/tmp/mlx-dspark-exp15f-staging",
+        "head": "8daf9ced871826211873dd6e09697795e2fa801b",
+        "branch": "exp15f-hardening",
+        "status": ""
+      },
+      "start": "2026-12-10T18:00:59.027295+00:00",
+      "pid": 88705,
+      "end": "2026-12-10T18:02:36.891297+00:00",
+      "returncode": 0
+    }
+  ],
+  "preflight": {
+    "phase": "g1",
+    "host": {
+      "utc": "2026-12-10T17:51:58.990767+00:00",
+      "load": [
+        4.6923828125,
+        4.90869140625,
+        5.37548828125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "live_idle": {
+      "status": "ok",
+      "model": "Inkling-2-Mini-Uncensored",
+      "target": "OpenUncensored/Inkling-2-Mini-Uncensored",
+      "pid": 80350,
+      "active_requests": 0,
+      "queued_requests": 0,
+      "mode": "dflash",
+      "turbo": {
+        "enabled": true,
+        "precision": "qvgo8",
+        "mega_moe": true,
+        "mega_moe_v2": true,
+        "mega_moe_v3": true,
+        "qrsg": true,
+        "strided_p2": true,
+        "frspec": true,
+        "frspec_v": 65536,
+        "metal_tree": true,
+        "dcut": true,
+        "dcut_tau_t0": 0.2,
+        "dcut_tau_t1": 0.08,
+        "dcut_gamma_t0": 1.0,
+        "dcut_gamma_t1": 1.35,
+        "smart_lookup": false,
+        "mxfp8_to_nvfp4": false,
+        "packed_min_keys": 64,
+        "drafter_turbo": true
+      }
+    },
+    "live_tree": {
+      "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/mlx-dspark",
+      "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+      "branch": "main",
+      "status": ""
+    },
+    "server_log_bytes": 68216,
+    "live_calibration_sha256": "2a05be34a3b1a19dd68f7b188dd7e106bb46d66037fab9ba6c096c6096b75114",
+    "upgrade_state_sha256": "983d7c79e6318e791da340ff4dfb07241c9d1fe77741182e589a4b03a4da2eef"
+  },
+  "postflight": {
+    "phase": "g1",
+    "host": {
+      "utc": "2026-12-10T18:02:36.893790+00:00",
+      "load": [
+        3.40576171875,
+        3.9521484375,
+        4.59423828125
+      ],
+      "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t100%; charged; 0:00 remaining present: true",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "live_tree": {
+      "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/mlx-dspark",
+      "head": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+      "branch": "main",
+      "status": ""
+    },
+    "server_log_bytes": 68216,
+    "live_calibration_sha256": "2a05be34a3b1a19dd68f7b188dd7e106bb46d66037fab9ba6c096c6096b75114",
+    "upgrade_state_sha256": "983d7c79e6318e791da340ff4dfb07241c9d1fe77741182e589a4b03a4da2eef",
+    "server_log_grew": false,
+    "live_calibration_unchanged": true,
+    "upgrade_state_unchanged": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "audit": {
+    "records": 680,
+    "generated_tokens": 206451,
+    "lamq_32k": {
+      "size": 32768,
+      "static": 0.98952,
+      "with_prompt_tokens": 0.99153
+    },
+    "frspec_32k": {
+      "size": 32768,
+      "static": 0.92523,
+      "with_prompt_tokens": 0.9444
+    },
+    "frspec_49k": {
+      "size": 49152,
+      "static": 0.96277,
+      "with_prompt_tokens": 0.97057
+    },
+    "frspec_65k_live": {
+      "size": 65536,
+      "static": 0.98364,
+      "with_prompt_tokens": 0.98578
+    },
+    "lamq32k_union_frspec32k": {
+      "size": 46613,
+      "static": 0.99313,
+      "with_prompt_tokens": 0.99466
+    },
+    "overlap_lamq32k_frspec32k": 18923,
+    "overlap_lamq32k_frspec65k": 28611
+  },
+  "reproduced": {
+    "stock_frspec_32768": {
+      "gen": 206451,
+      "static_cov": 0.9252316530314699,
+      "audit_cov": 0.9443984286828352,
+      "merged_cov": 0.94473264842505,
+      "fallback_spans": 8
+    },
+    "stock_frspec_49152": {
+      "gen": 206451,
+      "static_cov": 0.9627659832115126,
+      "audit_cov": 0.9705692876275727,
+      "merged_cov": 0.9706855379726909,
+      "fallback_spans": 8
+    },
+    "stock_frspec_65536": {
+      "gen": 206451,
+      "static_cov": 0.9836426076889916,
+      "audit_cov": 0.9857787077805388,
+      "merged_cov": 0.9858077703668183,
+      "fallback_spans": 8
+    }
+  },
+  "spans": 680,
+  "sequences": 532
+}

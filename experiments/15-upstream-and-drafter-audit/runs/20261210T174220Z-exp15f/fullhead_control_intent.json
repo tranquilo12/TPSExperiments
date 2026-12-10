@@ -1,0 +1,7 @@
+{
+  "written_utc": "2026-12-10T19:47:39.065944+00:00",
+  "status": "written before the control ran, after the F3 verdict",
+  "purpose": "Measure how often the LIVE configuration (stock FR-Spec 65,536) is already not greedy-identical to the full 200,058-row head (MLX_DSPARK_FRSPEC=0), on the 12 Exp 14 held-out prompts at T=0, per target, with the same replay-hook gap measurement as the F3 tie audit.",
+  "scope": "one process per target on exp15f-shortlist; arms: full vs stock state only; T=0 only; 256 tokens",
+  "effect_on_verdicts": "none. This result informs the reviewer. It does not reopen or change F3 (NOT MET) or any other gate."
+}

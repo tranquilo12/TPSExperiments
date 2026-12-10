@@ -1,0 +1,18 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 49152, 'frspec_table': 'exp15f-empirical-v1', 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+base block 0 done
+base block 1 done
+base block 2 done
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 49152, 'frspec_table': 'exp15f-empirical-v1', 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+['anchor', 'short_code'] 182  key |  mapping tie True {'S': (0.0895, 0.125), 'E': (0.0133, 0.125)}
+['direct', 'chat_memo'] 117 ation | y tie True {'S': (0.0871, 0.125), 'E': (0.0575, 0.125)}
+['external', 'cold_glass'] 64  gent |   tie True {'S': (0.0952, 0.125), 'E': (0.0165, 0.125)}
+['external', 'neighbour'] 121  bother |   tie True {'S': (0.0956, 0.125), 'E': (0.0263, 0.125)}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 49152, 'frspec_table': 'exp15f-empirical-v1', 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+['anchor', 'chat_prose'] 214 ~ | e tie True {'S': (0.0158, 0.125), 'E': (0.0156, 0.125)}
+['anchor', 'long_code'] 172  by |  average tie True {'S': (0.1114, 0.125), 'E': (0.0911, 0.125)}
+['direct', 'chat_compare'] 54  modified |  accessed tie True {'S': (0.0049, 0.125), 'E': (0.0025, 0.125)}
+['direct', 'chat_memo'] 163  Higher |  Add tie False {'S': (0.235, 0.125), 'E': (0.0132, 0.125)}
+['direct', 'chat_tcp'] 164   |  loss tie False {'S': (0.2457, 0.125), 'E': (0.2152, 0.125)}

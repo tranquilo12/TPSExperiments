@@ -1,0 +1,367 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+EXP15F_GUARD /tmp/mlx-dspark-exp15f-staging/src/mlx_dspark/__init__.py Device(gpu, 0)
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................F...........................s................... [ 28%]
+...........FF........................................................... [ 33%]
+........................................................................ [ 39%]
+...s........................................................F..........F [ 44%]
+..............F......................................................... [ 50%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................F............................................... [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+.......F................................................................ [ 89%]
+........................................................................ [ 95%]
+.........................................................                [100%]
+=================================== FAILURES ===================================
+__________________ test_cli_snapshot_matches_the_live_parsers __________________
+
+    def test_cli_snapshot_matches_the_live_parsers():
+        b = _builder()
+        snapshot = json.loads((ROOT / "docs" / "data" / "cli.json").read_text())
+        live = json.loads(json.dumps(b.capture_cli()))  # same JSON round-trip the snapshot took
+>       assert live == snapshot, (
+            "docs/data/cli.json is stale: run `python scripts/build_docs.py --refresh-cli`")
+E       AssertionError: docs/data/cli.json is stale: run `python scripts/build_docs.py --refresh-cli`
+E       assert {'serve': {'p...}, ...]}, ...} == {'serve': {'p...}, ...]}, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'serve': {'prog': 'mlx-dspark serve', 'description': 'OpenAI-compatible API server.', 'epilog': '', 'options': [{'fla...3'], 'default': None, ...}, {'flags': ['--target'], 'metavar': 'TARGET', 'choices': None, 'default': None, ...}, ...]}} != {'serve': {'prog': 'mlx-dspark serve', 'description': 'OpenAI-compatible API server.', 'epilog': '', 'options': [{'fla...3'], 'default': None, ...}, {'flags': ['--target'], 'metavar': 'TARGET', 'choices': None, 'default': None, ...}, ...]}}
+E         Use -v to get more diff
+
+tests/test_docs_data.py:36: AssertionError
+_______ test_dflash_generate_with_a_dspine_head_reproduces_greedy[dense] _______
+
+kind = 'dense'
+
+    @pytest.mark.parametrize("kind", ["dense", "hybrid"])
+    def test_dflash_generate_with_a_dspine_head_reproduces_greedy(kind):
+        from mlx_dspark.generate import dflash_generate, greedy_generate
+        from mlx_dspark.target import Target
+    
+        prompt, tok, makers = _tree_fixtures()
+        t = Target(makers[kind](), tokenizer=None)
+        drafter = _tiny_dspine_for(t)
+        ref = greedy_generate(t, tok(), prompt_ids=prompt, max_new_tokens=40).token_ids
+        chain = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=40)
+        assert chain.token_ids[:40] == ref[:40] and chain.tree_rounds == 0
+        capped = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=40,
+                                 max_draft_tokens=3)                  # truncated 4-row blocks
+        assert capped.token_ids[:40] == ref[:40]
+        assert all(n <= 4 for n in capped.accept_lengths)
+        for tree in (0, 11):
+            res = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=40, tree=tree)
+            assert res.token_ids[:40] == ref[:40]
+        sampled = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=8,
+                                  temperature=0.7, seed=1)
+>       assert len(sampled.token_ids) >= 1 and sampled.tree_rounds == 0
+E       AssertionError: assert (8 >= 1 and 6 == 0)
+E        +  where 8 = len([33, 22, 28, 41, 18, 14, ...])
+E        +    where [33, 22, 28, 41, 18, 14, ...] = GenResult(text='HWCPSOHB', token_ids=[33, 22, 28, 41, 18, 14, 7, 53], num_tokens=8, num_rounds=6, accept_lengths=[1, 1...mpt_tokens=0, reused_tokens=0, ttft_seconds=0.0, decay_ratio=None, swap_delta_bytes=None, cold=False, batched_tokens=0).token_ids
+E        +  and   6 = GenResult(text='HWCPSOHB', token_ids=[33, 22, 28, 41, 18, 14, 7, 53], num_tokens=8, num_rounds=6, accept_lengths=[1, 1...mpt_tokens=0, reused_tokens=0, ttft_seconds=0.0, decay_ratio=None, swap_delta_bytes=None, cold=False, batched_tokens=0).tree_rounds
+
+tests/test_dspine.py:370: AssertionError
+______ test_dflash_generate_with_a_dspine_head_reproduces_greedy[hybrid] _______
+
+kind = 'hybrid'
+
+    @pytest.mark.parametrize("kind", ["dense", "hybrid"])
+    def test_dflash_generate_with_a_dspine_head_reproduces_greedy(kind):
+        from mlx_dspark.generate import dflash_generate, greedy_generate
+        from mlx_dspark.target import Target
+    
+        prompt, tok, makers = _tree_fixtures()
+        t = Target(makers[kind](), tokenizer=None)
+        drafter = _tiny_dspine_for(t)
+        ref = greedy_generate(t, tok(), prompt_ids=prompt, max_new_tokens=40).token_ids
+        chain = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=40)
+        assert chain.token_ids[:40] == ref[:40] and chain.tree_rounds == 0
+        capped = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=40,
+                                 max_draft_tokens=3)                  # truncated 4-row blocks
+        assert capped.token_ids[:40] == ref[:40]
+        assert all(n <= 4 for n in capped.accept_lengths)
+        for tree in (0, 11):
+            res = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=40, tree=tree)
+            assert res.token_ids[:40] == ref[:40]
+        sampled = dflash_generate(t, tok(), drafter, prompt_ids=prompt, max_new_tokens=8,
+                                  temperature=0.7, seed=1)
+>       assert len(sampled.token_ids) >= 1 and sampled.tree_rounds == 0
+E       AssertionError: assert (8 >= 1 and 6 == 0)
+E        +  where 8 = len([33, 54, 28, 41, 53, 14, ...])
+E        +    where [33, 54, 28, 41, 53, 14, ...] = GenResult(text='HCCPBONH', token_ids=[33, 54, 28, 41, 53, 14, 39, 7], num_tokens=8, num_rounds=6, accept_lengths=[1, 1...mpt_tokens=0, reused_tokens=0, ttft_seconds=0.0, decay_ratio=None, swap_delta_bytes=None, cold=False, batched_tokens=0).token_ids
+E        +  and   6 = GenResult(text='HCCPBONH', token_ids=[33, 54, 28, 41, 53, 14, 39, 7], num_tokens=8, num_rounds=6, accept_lengths=[1, 1...mpt_tokens=0, reused_tokens=0, ttft_seconds=0.0, decay_ratio=None, swap_delta_bytes=None, cold=False, batched_tokens=0).tree_rounds
+
+tests/test_dspine.py:370: AssertionError
+_ test_target_inkling_target_bits_quantizes_tags_the_curve_and_still_rolls_back _
+
+    def test_target_inkling_target_bits_quantizes_tags_the_curve_and_still_rolls_back():
+        from mlx_dspark.target import Target
+    
+        t = Target(_tiny_inkling(), tokenizer=None, target_bits=8)
+        assert t.target_bits == 8 and t.calibration_tag.endswith("|tb8")
+        attn = t.model.language_model.model.layers[0].self_attn
+        assert type(attn.q_proj).__name__ == "QuantizedLinear" and attn.q_proj.bits == 8
+>       assert Target(_tiny_inkling(), tokenizer=None).target_bits == 0
+E       AssertionError: assert 8 == 0
+E        +  where 8 = <mlx_dspark.target.Target object at 0x11cf3a140>.target_bits
+E        +    where <mlx_dspark.target.Target object at 0x11cf3a140> = <class 'mlx_dspark.target.Target'>(Model(\n  (language_model): LanguageModel(\n    (model): FusedTextModel(\n      (embed_tokens): Embedding(64, 128)\n      ...ar(input_dims=128, output_dims=32, bias=False)\n    (proj_out): Linear(input_dims=32, output_dims=128, bias=False)\n  )\n), tokenizer=None)
+E        +      where Model(\n  (language_model): LanguageModel(\n    (model): FusedTextModel(\n      (embed_tokens): Embedding(64, 128)\n      ...ar(input_dims=128, output_dims=32, bias=False)\n    (proj_out): Linear(input_dims=32, output_dims=128, bias=False)\n  )\n) = _tiny_inkling()
+
+tests/test_inkling.py:804: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[inkling] fused forward: ctrl failed the self-test against this mlx-vlm and stay on the stock path (slower; output is unchanged). This mlx-dspark was measured on another mlx-vlm release — to get them back: uv pip install 'mlx-vlm==0.8.1'
+[inkling-turbo] active: {'enabled': True, 'precision': 'bf16', 'mega_moe': False, 'mega_moe_v2': False, 'mega_moe_v3': False, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+[inkling] fused forward: ctrl failed the self-test against this mlx-vlm and stay on the stock path (slower; output is unchanged). This mlx-dspark was measured on another mlx-vlm release — to get them back: uv pip install 'mlx-vlm==0.8.1'
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': False, 'mega_moe_v2': False, 'mega_moe_v3': False, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+_____ test_a_dflash_head_binds_the_inkling_embed_head_and_real_vocabulary ______
+
+    def test_a_dflash_head_binds_the_inkling_embed_head_and_real_vocabulary():
+        from mlx_dspark.target import Target
+    
+        model = _tiny_inkling()
+        t = Target(model, tokenizer=None)
+        d = _tiny_inkling_dflash2(t)
+        lm = model.language_model
+        ids = mx.array([[1, 5, 9]])
+        assert d.embed_scale == 1.0
+        assert mx.array_equal(d.embed_tokens(ids), lm.model.embed_norm(lm.model.embed_tokens(ids)))
+        assert d.vocab_out == 60                                  # unpadded_vocab_size, not 64
+        # the pair measured with the block on one ctx window (no array mask at depth)
+        assert all(layer.self_attn.block_window for layer in d.layers)
+        h = mx.random.normal((3, 128))
+>       assert mx.allclose(d.lm_head(h), lm.lm_head(h).astype(mx.float32), atol=1e-4)
+E       assert array(False, dtype=bool)
+E        +  where array(False, dtype=bool) = <nanobind.nb_func object at 0x10b683ab0>(array([[0.647828, 0.261247, 0.467003, ..., -1.36343, 2.45386, 0.18222],\n       [0.84838, -1.03431, -0.22458, ..., -0.864859, 2.07507, 0.465481],\n       [1.20564, -0.473038, -0.918837, ..., 0.051052, -2.74397, -3.01668]], dtype=float32), array([[0.64431, 0.270816, 0.464237, ..., -1.37025, 2.46283, 0.185095],\n       [0.838683, -1.03192, -0.220683, ..., -0.866156, 2.07734, 0.465865],\n       [1.19584, -0.475535, -0.937812, ..., 0.0552512, -2.74266, -3.0168]], dtype=float32), atol=0.0001)
+E        +    where <nanobind.nb_func object at 0x10b683ab0> = mx.allclose
+E        +    and   array([[0.647828, 0.261247, 0.467003, ..., -1.36343, 2.45386, 0.18222],\n       [0.84838, -1.03431, -0.22458, ..., -0.864859, 2.07507, 0.465481],\n       [1.20564, -0.473038, -0.918837, ..., 0.051052, -2.74397, -3.01668]], dtype=float32) = <function draft_logits.<locals>.project at 0x11c265620>(array([[-0.0704382, -1.88399, -1.3781, ..., -1.25079, 0.307198, 0.909393],\n       [-2.06332, -0.562562, 1.44335, ..., -0.763101, 0.154132, -2.23623],\n       [-0.128925, 1.44814, -1.59117, ..., -0.396744, 1.0273, -0.46988]], dtype=float32))
+E        +      where <function draft_logits.<locals>.project at 0x11c265620> = DFlashDraftModel(\n  (fc): Linear(input_dims=512, output_dims=128, bias=False)\n  (hidden_norm): RMSNorm(128, eps=1e-06)...input_dims=128, output_dims=8, bias=False)\n  )\n  (_head_rows_src): Linear(input_dims=128, output_dims=64, bias=False)\n).lm_head
+E        +    and   array([[0.64431, 0.270816, 0.464237, ..., -1.37025, 2.46283, 0.185095],\n       [0.838683, -1.03192, -0.220683, ..., -0.866156, 2.07734, 0.465865],\n       [1.19584, -0.475535, -0.937812, ..., 0.0552512, -2.74266, -3.0168]], dtype=float32) = <nanobind.nb_bound_method object at 0x11c561000>(mlx.core.float32)
+E        +      where <nanobind.nb_bound_method object at 0x11c561000> = array([[0.64431, 0.270816, 0.464237, ..., -1.37025, 2.46283, 0.185095],\n       [0.838683, -1.03192, -0.220683, ..., -0.866156, 2.07734, 0.465865],\n       [1.19584, -0.475535, -0.937812, ..., 0.0552512, -2.74266, -3.0168]], dtype=float32).astype
+E        +        where array([[0.64431, 0.270816, 0.464237, ..., -1.37025, 2.46283, 0.185095],\n       [0.838683, -1.03192, -0.220683, ..., -0.866156, 2.07734, 0.465865],\n       [1.19584, -0.475535, -0.937812, ..., 0.0552512, -2.74266, -3.0168]], dtype=float32) = Linear(input_dims=128, output_dims=64, bias=False)(array([[-0.0704382, -1.88399, -1.3781, ..., -1.25079, 0.307198, 0.909393],\n       [-2.06332, -0.562562, 1.44335, ..., -0.763101, 0.154132, -2.23623],\n       [-0.128925, 1.44814, -1.59117, ..., -0.396744, 1.0273, -0.46988]], dtype=float32))
+E        +          where Linear(input_dims=128, output_dims=64, bias=False) = LanguageModel(\n  (model): FusedTextModel(\n    (embed_tokens): Embedding(64, 128)\n    (embed_norm): RMSNorm(128, eps=1e...ionResidual()\n    (norm): RMSNorm(128, eps=1e-06)\n  )\n  (lm_head): Linear(input_dims=128, output_dims=64, bias=False)\n).lm_head
+E        +      and   mlx.core.float32 = mx.float32
+
+tests/test_inkling.py:1038: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[inkling] fused forward: ctrl failed the self-test against this mlx-vlm and stay on the stock path (slower; output is unchanged). This mlx-dspark was measured on another mlx-vlm release — to get them back: uv pip install 'mlx-vlm==0.8.1'
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': False, 'mega_moe_v2': False, 'mega_moe_v3': False, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+___ test_a_lone_request_runs_the_single_stream_loop_and_hands_over_both_ways ___
+
+    @metal
+    def test_a_lone_request_runs_the_single_stream_loop_and_hands_over_both_ways():
+        """Alone -> the single-stream loop; another request arrives -> it yields at a round and both
+        decode together; the other finishes -> the loop picks the first one up again, with every
+        context row of the batched stretch in the drafter's cache. The tokens are the greedy run's."""
+        t, _ = _target()
+        drafter, log, arrivals = _Drafter(), [], []
+        want_a, want_b = _greedy(t, PROMPTS[2], 24), _greedy(t, PROMPTS[0], 5)
+        session = B.Session(t, t.tokenizer, drafter, solo=_solo_for(t, drafter, log),
+                            waiting=lambda: bool(arrivals))
+        text = []
+        a = B.Request(PROMPTS[2], max_new_tokens=24, meta="a", on_text=text.append)
+        session.admit(a)
+        polls = [0]
+    
+        def waiting():                      # the second request shows up three rounds into the first
+            polls[0] += 1
+            if polls[0] == 4:
+                arrivals.append(B.Request(PROMPTS[0], max_new_tokens=5, meta="b"))
+            return bool(arrivals)
+    
+        session.waiting = waiting
+        done = {}
+        for _ in range(200):
+            while arrivals and session.has_free_slot:
+                session.admit(arrivals.pop())
+            for req, res in session.tick():
+                done[req.meta] = res
+            if not session.n_active and not arrivals:
+                break
+        assert [kind for kind, _ in log] == ["fresh", "resumed"]
+        assert log[1][1] == 1                               # a resumed stretch reads only the pending token
+        assert session.peak == 2 and session.steps >= 4
+>       assert done["a"].token_ids == want_a.token_ids and done["b"].token_ids == want_b.token_ids
+E       assert ([25, 25, 21, 38, 25, 21, ...] == [25, 25, 21, 38, 25, 21, ...]
+E         
+E         At index 16 diff: 29 != 39
+E         Use -v to get more diff)
+
+tests/test_inkling_batch.py:339: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': False, 'mega_moe_v2': False, 'mega_moe_v3': False, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+_________ test_inkling_engine_races_stock_against_its_own_plain_decode _________
+
+    @metal
+    def test_inkling_engine_races_stock_against_its_own_plain_decode():
+        from concurrent.futures import ThreadPoolExecutor
+    
+        from test_inkling_batch import _target
+    
+        ex = ThreadPoolExecutor(max_workers=1)
+        t = ex.submit(lambda: _target()[0]).result()
+        engine = _engine(t, t.tokenizer, executor=ex)
+>       assert engine.stock_runtime().startswith("mlx-vlm")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'startswith'
+
+tests/test_race_stock.py:137: AttributeError
+----------------------------- Captured stderr call -----------------------------
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': False, 'mega_moe_v2': False, 'mega_moe_v3': False, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+___________________ test_swap_makes_thinking_default_sticky ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11c430a60>
+
+    def test_swap_makes_thinking_default_sticky(monkeypatch):
+        """enable_thinking=false on one swap carries into the next (like context_window);
+        true restores the model's own default."""
+        seen = []
+    
+        class _E:
+            model_id = "m"
+    
+            def close(self):
+                pass
+    
+        monkeypatch.setattr(S.Engine, "load", staticmethod(lambda **kw: seen.append(kw) or _E()))
+        monkeypatch.setattr(S, "maybe_batch_engine", lambda e, n: e)
+        holder = S.EngineHolder(None, {"mode": "auto"})
+>       holder.swap(model="a", enable_thinking=False, reasoning_effort="low")
+
+tests/test_server.py:1703: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <mlx_dspark.server.EngineHolder object at 0x11ccfa620>, model = 'a'
+mode = None, max_draft = None, lookup_drafts = None, tree = None
+confidence_threshold = None, context_window = None, small_m = None
+sdpa_split = None, multirow_attn = None, drafter_window = None, cpu_split = None
+kv_bits = None, target_bits = None, warmup = None, memory_guard = None
+enable_thinking = False, reasoning_effort = 'low'
+
+    def swap(self, *, model: str, mode: str | None = None,
+             max_draft: int | str | None = None,
+             lookup_drafts: bool | None = None,
+             tree: str | int | None = None,
+             confidence_threshold: float | None = None,
+             context_window: int | None = None,
+             small_m: bool | None = None,
+             sdpa_split: bool | None = None,
+             multirow_attn: bool | None = None,
+             drafter_window: int | None = None,
+             cpu_split: float | None = None,
+             kv_bits: int | None = None,
+             target_bits: int | None = None,
+             warmup: bool | None = None,
+             memory_guard: bool | None = None,
+             enable_thinking: bool | None = None,
+             reasoning_effort: str | None = None) -> dict:
+        """Release the current model and load ``model`` in its place. Returns the new status.
+    
+        Serialized by ``_swap_lock`` so two concurrent loads can't race. Raises ``ValueError``
+        with the reason if the new model can't be loaded — the caller turns that into a 4xx/5xx.
+        """
+        with self._swap_lock:
+            # A local path can be vetted for model-supplied Python BEFORE the running model
+            # is released (issue #26): a refused swap must not leave the server model-less.
+            # Hub repos are checked after download, inside load_target, like everything else.
+            local = os.path.expanduser(str(model))
+            if os.path.isdir(local):
+                from .load import refuse_remote_code
+    
+                refuse_remote_code(local, str(model))     # ValueError -> 400, engine untouched
+            self._loading = True
+            self._load_phase = "loading"
+            self._load_error = None
+            self._load_target_model = str(model).rstrip("/").split("/")[-1]
+            self._load_mode = mode or self._load_kwargs.get("mode")
+            self._load_started = time.monotonic()
+            self._on_progress("init", 0.02, "Preparing model swap")
+            old = self._engine
+            self._engine = None                   # `ready` is False from here until success
+            try:
+                if old is not None:
+                    old.close()                   # frees GPU memory before the new load
+                    # A BatchEngine's close() only stops its scheduler; the models live on the
+                    # Engine it wraps, so close that too or the old weights never leave memory.
+                    inner = getattr(old, "engine", None)
+                    if inner is not None and inner is not old and hasattr(inner, "close"):
+                        inner.close()
+    
+                if context_window is not None:
+                    # STICKY across swaps: a context window is a machine/RAM policy, not a
+                    # per-pair tuning — scripts that set it once expect it to survive a later
+                    # /admin/load that omits the field (community report: an omitted override
+                    # silently reverted a 32k cap to the model's 262k max). 0 resets to the
+                    # model's own maximum. Per-pair knobs (mode/max_draft/lookup_drafts/
+                    # confidence) stay per-swap: omitted, they re-resolve to the pair's
+                    # measured defaults, which IS their reset semantics.
+                    self._load_kwargs["context_window"] = context_window or None
+                # The thinking default for API clients is a *server* setting (issue #19 part 2:
+                # DSH/WorkBuddy can't send enable_thinking, so the engine default is what they
+                # get) — sticky across swaps like context_window, so setting it once in the app
+                # covers every model change. True = the template's own default (thinking on).
+                if enable_thinking is not None:
+                    self._load_kwargs["enable_thinking"] = None if enable_thinking else False
+                if reasoning_effort is not None:
+                    self._load_kwargs["reasoning_effort"] = reasoning_effort
+                kwargs = dict(self._load_kwargs)
+                kwargs["model"] = model
+                if mode is not None:
+                    kwargs["mode"] = mode
+                if max_draft is not None:
+                    kwargs["max_draft_tokens"] = max_draft
+                if lookup_drafts is not None:
+                    kwargs["lookup_drafts"] = lookup_drafts
+                if tree is not None:
+                    kwargs["tree"] = tree
+                if confidence_threshold is not None:
+                    kwargs["confidence_threshold"] = confidence_threshold
+                if small_m is not None:
+                    kwargs["small_m"] = small_m
+                if sdpa_split is not None:
+                    kwargs["sdpa_split"] = sdpa_split
+                if multirow_attn is not None:
+                    kwargs["multirow_attn"] = multirow_attn
+                if drafter_window is not None:
+                    kwargs["drafter_window"] = drafter_window   # 0 -> whole context
+                if cpu_split is not None:
+                    kwargs["cpu_split"] = cpu_split       # 0 -> off, float -> forced fraction
+                if kv_bits is not None:
+                    kwargs["kv_bits"] = kv_bits or None    # 0 -> full precision
+                if target_bits is not None:
+                    kwargs["target_bits"] = target_bits or None   # 0 -> as released
+                if warmup is not None:
+                    kwargs["warmup"] = warmup
+                if memory_guard is not None:
+                    kwargs["memory_guard"] = memory_guard
+                # Flip the /health phase to "warming_up" once weights are resident and the
+                # warmup generation starts, so a polling client can say "Warming up…" instead
+                # of showing a load bar that looks stuck.
+                kwargs["on_warmup"] = lambda: setattr(self, "_load_phase", "warming_up")
+                kwargs["on_progress"] = self._on_progress
+                engine = Engine.load(**kwargs)
+                engine = maybe_batch_engine(engine, self._max_batch)
+                self._engine = engine
+                self._load_target_model = engine.model_id
+>               self._load_mode = engine.mode
+                                  ^^^^^^^^^^^
+E               AttributeError: '_E' object has no attribute 'mode'
+
+/tmp/mlx-dspark-exp15f-staging/src/mlx_dspark/server.py:2639: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_docs_data.py::test_cli_snapshot_matches_the_live_parsers - ...
+FAILED tests/test_dspine.py::test_dflash_generate_with_a_dspine_head_reproduces_greedy[dense]
+FAILED tests/test_dspine.py::test_dflash_generate_with_a_dspine_head_reproduces_greedy[hybrid]
+FAILED tests/test_inkling.py::test_target_inkling_target_bits_quantizes_tags_the_curve_and_still_rolls_back
+FAILED tests/test_inkling.py::test_a_dflash_head_binds_the_inkling_embed_head_and_real_vocabulary
+FAILED tests/test_inkling_batch.py::test_a_lone_request_runs_the_single_stream_loop_and_hands_over_both_ways
+FAILED tests/test_race_stock.py::test_inkling_engine_races_stock_against_its_own_plain_decode
+FAILED tests/test_server.py::test_swap_makes_thinking_default_sticky - Attrib...
+SKIPPED [1] tests/test_docs_data.py:89: could not import 'markdown': No module named 'markdown'
+SKIPPED [1] tests/test_generate_helpers.py:530: Inkling-2-Mini is not on this machine
+8 failed, 1271 passed, 2 skipped in 138.54s (0:02:18)

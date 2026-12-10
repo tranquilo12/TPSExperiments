@@ -1,0 +1,173 @@
+{
+  "rows": [
+    {
+      "id": "heldout_codemath-000",
+      "prompt_len": 404,
+      "prompt_only": {
+        "rows_equal": 7,
+        "overlap": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "prompt_plus_gen": {
+        "rows_equal": 0,
+        "overlap": [
+          15,
+          15,
+          14,
+          14,
+          15,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "heldout_codemath-001",
+      "prompt_len": 85,
+      "prompt_only": {
+        "rows_equal": 7,
+        "overlap": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "prompt_plus_gen": {
+        "rows_equal": 2,
+        "overlap": [
+          15,
+          15,
+          16,
+          15,
+          14,
+          16,
+          15
+        ]
+      }
+    },
+    {
+      "id": "heldout_codemath-002",
+      "prompt_len": 246,
+      "prompt_only": {
+        "rows_equal": 7,
+        "overlap": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "prompt_plus_gen": {
+        "rows_equal": 1,
+        "overlap": [
+          14,
+          15,
+          15,
+          14,
+          15,
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "id": "heldout_codemath-003",
+      "prompt_len": 232,
+      "prompt_only": {
+        "rows_equal": 7,
+        "overlap": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "prompt_plus_gen": {
+        "rows_equal": 4,
+        "overlap": [
+          15,
+          15,
+          16,
+          16,
+          16,
+          16,
+          15
+        ]
+      }
+    },
+    {
+      "id": "heldout_codemath-004",
+      "prompt_len": 280,
+      "prompt_only": {
+        "rows_equal": 7,
+        "overlap": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "prompt_plus_gen": {
+        "rows_equal": 0,
+        "overlap": [
+          15,
+          14,
+          15,
+          13,
+          15,
+          15,
+          14
+        ]
+      }
+    },
+    {
+      "id": "heldout_codemath-005",
+      "prompt_len": 176,
+      "prompt_only": {
+        "rows_equal": 7,
+        "overlap": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "prompt_plus_gen": {
+        "rows_equal": 0,
+        "overlap": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          13,
+          15
+        ]
+      }
+    }
+  ],
+  "note": "F2 replay validation: is the first-anchor candidate difference a prefill-chunking (numeric) effect?\n\nUsage: venv python -B f2_validate.py <run> <tree>   (MLX_DSPARK_FRSPEC=0)\nFor the first N held-out greedy prompts: (1) real dflash_generate, first _lattice candidates;\n(2) replay with prompt taps from a prompt-ONLY tapped prefill (as the real run does);\n(3) replay with prompt taps cut from a prompt+generation prefill (as f2_worker does).\n(1)==(2) shows the replay semantics are exact; (1) vs (3) measures the numeric effect.\n"
+}

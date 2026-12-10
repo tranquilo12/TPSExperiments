@@ -1,0 +1,26 @@
+{
+  "tokenizer_json": "/Users/shriramsunder/.cache/huggingface/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/c9d028302cd0f035fdf8e7e91f089a4ce94d2195/tokenizer.json",
+  "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+  "tokenizer_model": "/Users/shriramsunder/.cache/huggingface/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/c9d028302cd0f035fdf8e7e91f089a4ce94d2195/tiktoken/tokenizer.model",
+  "tokenizer_model_sha256": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8",
+  "snapshots": {
+    "base_7a67ae2": {
+      "json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "model": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+    },
+    "base_c9d0283": {
+      "json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "model": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+    },
+    "uncensored_4e5f06d": {
+      "json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "model": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+    }
+  },
+  "ids_checked": 200058,
+  "special_ids": 60,
+  "mismatches": 0,
+  "mismatch_examples": [],
+  "roundtrip_ok": true,
+  "pass": true
+}

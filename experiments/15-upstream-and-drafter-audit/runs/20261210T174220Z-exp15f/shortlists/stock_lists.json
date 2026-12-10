@@ -1,0 +1,22 @@
+{
+  "codebook_key": "candidate_selector.successor_codebook",
+  "codebook_shape": [
+    201024,
+    256
+  ],
+  "lists": {
+    "stock_frspec_32768": {
+      "size": 32768,
+      "sha256": "13c84e5f1512b00d5a5b2b31e962e47cb43cb537c5747e43e01591bc85e1f135"
+    },
+    "stock_frspec_49152": {
+      "size": 49152,
+      "sha256": "7a46f6b58489d1681bba324ff152d70bd02689a8797ce167b66a92826da64fa5"
+    },
+    "stock_frspec_65536": {
+      "size": 65536,
+      "sha256": "f473cac2f5cbeaac5a9b68f46be0811c10762fc5ebc171d4df3642a01d7dc0a1"
+    }
+  },
+  "is_ascii_true": 103508
+}

@@ -1,0 +1,93 @@
+{
+  "applied": {
+    "086388c6778aed5f3ab19a6e968296d260232348": {
+      "at": "2026-11-27T04:15:20+0400",
+      "backup_tag": "backup/pre-upgrade-20261127-041509",
+      "subject": "Registry: decode speedups for Qwen3.8-27B and Inkling; Inkling's acceptance prior 0.81"
+    },
+    "27ff40fe349bd5b571b4982eca57bf7e3d2a149e": {
+      "at": "2026-11-27T04:15:20+0400",
+      "backup_tag": "backup/pre-upgrade-20261127-041509",
+      "subject": "server: break on_prefill_chunk reference cycle pinning per-request KV cache"
+    },
+    "70dd0763b7e69fe18f7232578f5e1a0a0f940a62": {
+      "at": "2026-11-27T04:15:20+0400",
+      "backup_tag": "backup/pre-upgrade-20261127-041509",
+      "subject": "v0.21.4 \u2014 Speculative decoding up to 16% faster with mlx 0.32.5"
+    },
+    "a329924b5fe87d5cb4ff24afddc4e2e153e8eb5f": {
+      "at": "2026-11-27T04:15:20+0400",
+      "backup_tag": "backup/pre-upgrade-20261127-041509",
+      "subject": "tree_gdn: enable tree recurrence kernel on M5 (g17)"
+    }
+  },
+  "last_applied": "2026-11-27T04:15:20+0400",
+  "last_checked": "2026-12-10T04:15:06+0400",
+  "skipped": {
+    "1052292276277134c72ab1ed53125d0f475dcc6d": {
+      "reason": "non-runtime only (apps/MacApp/packaging/make_app.sh, apps/MacApp/packaging/make_dmg.sh, docs/content/start/mac-app.md)",
+      "status": "SKIP_NON_RUNTIME",
+      "subject": "app-v0.8.6 \u2014 a Faster switch for Inkling-2-Mini"
+    },
+    "19dd7d9a6a63b74b8e4a56601a1999ed769dccbd": {
+      "reason": "non-runtime only (docs/content/models/bring-your-own.md)",
+      "status": "SKIP_NON_RUNTIME",
+      "subject": "Docs: Ternary-Bonsai 2.5 loads, no drafter yet"
+    },
+    "2ebe3eda642c55e284dfe43c1110c09de2854b51": {
+      "reason": "touches protected hot-path file(s): src/mlx_dspark/multirow_attn.py",
+      "status": "SKIP_HOTPATH",
+      "subject": "Per-width multi-row attention thresholds, tree verifies apart; multi-row on for M5"
+    },
+    "30fb522004e108050a4d77a3cbf8c0ebb6633bab": {
+      "reason": "non-runtime only (apps/MacApp/Sources/AppHost/ModelsScreen.swift, apps/MacApp/Sources/AppHost/SettingsScreen.swift)",
+      "status": "SKIP_NON_RUNTIME",
+      "subject": "Mac app: say what Inkling's faster option does"
+    },
+    "54ec0504a6b882eabec81e6ffb116b61a2962118": {
+      "reason": "touches locally owned path(s): README.md",
+      "status": "SKIP_OWNED",
+      "subject": "Require mlx 0.32.5"
+    },
+    "5cfa77d36b56e3670cb62c5b0e7ed9905b3d28dc": {
+      "reason": "non-runtime only ()",
+      "status": "SKIP_NON_RUNTIME",
+      "subject": "Merge PR #48 \u2014 tree_gdn: enable tree recurrence kernel on M5 (g17) (@quang-Ivan)"
+    },
+    "5f46943d486fdd28cf161a1962fec63349495474": {
+      "reason": "non-runtime only (Casks/mlx-dspark.rb)",
+      "status": "SKIP_NON_RUNTIME",
+      "subject": "Cask: sha256 for the app-v0.8.6 DMG"
+    },
+    "61feb254d951bff6543d16aa41963b88eeb8666d": {
+      "reason": "touches locally owned path(s): README.md",
+      "status": "SKIP_OWNED",
+      "subject": "README: Inkling's speedups per prompt, like the other rows"
+    },
+    "67938288434078d0b97ab96abaebede41dba7a8a": {
+      "reason": "touches protected hot-path file(s): src/mlx_dspark/inkling_kernels.py, src/mlx_dspark/skinny_qmm.py",
+      "status": "SKIP_HOTPATH",
+      "subject": "Fix CI: a head kernel launch too large for the runner's GPU"
+    },
+    "a11c4bb1934b3254ce2ba53b2ca0c13a2f771583": {
+      "reason": "touches locally owned path(s): README.md",
+      "status": "SKIP_OWNED",
+      "subject": "README and docs: Qwen3.8-27B and Inkling-2-Mini in decode tok/s on mlx 0.32.5"
+    },
+    "b0f021018bed1d9f8f31614ee47a8148fdedd8b6": {
+      "reason": "touches protected hot-path file(s): src/mlx_dspark/dflash_model.py",
+      "status": "SKIP_HOTPATH",
+      "subject": "Load PrismML's Hadamard-rotated 2-bit packs (Ternary-Bonsai 2.5)"
+    },
+    "c802186a8c6f7cfac8411dad16cc0531984ffc67": {
+      "reason": "non-runtime only ()",
+      "status": "SKIP_NON_RUNTIME",
+      "subject": "Merge PR #46 \u2014 server: break on_prefill_chunk reference cycle pinning per-request KV cache (@quang-Ivan)"
+    },
+    "fdfe82e16df1e30309027cf6f2ef074e468bfba8": {
+      "reason": "non-runtime only (scripts/wait_ci.sh)",
+      "status": "SKIP_NON_RUNTIME",
+      "subject": "Release helper: wait for the pushed commit's CI run"
+    }
+  }
+}

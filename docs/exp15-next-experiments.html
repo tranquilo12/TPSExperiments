@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="t3-sheet" content="1" data-template="research" data-sheet-id="exp15-next-experiments" data-version="3">
+<title>Experiment 15+ — Locked Decisions &amp; Active Execution (v3)</title>
+<script type="application/json" id="t3-sheet-state">
+{
+  "version": 1,
+  "template": "research",
+  "sheetId": "exp15-next-experiments",
+  "revision": 3,
+  "title": "Experiment 15+ — Locked Decisions & Active Execution (v3)",
+  "summary": "Locked Track 15F (Hardening Bundle + Disjoint Empirical 32k FR-Spec Shortlist), Option 4A (Staging Worktree A/B + Carbon Gate), and Option 5A (8.64 GiB Exp 14 binary prune executed, keeping 6.2 GB teacher_cache). Claude Opus 5.5 is executing Experiment 15F in isolated staging while mlx-dspark main (fcc1d88) and live :18128/:18129 remain untouched.",
+  "items": [
+    {
+      "id": "item-1",
+      "kind": "finding",
+      "spokenLabel": "Finding 1",
+      "title": "RedHatAI 3-layer DFlash2 is compatible via Patch 04, but published short-task acceptance trails incoai by 2.3%–16.3%",
+      "summary": "Capture IDs [0, 41, 42, 47, 48] match our code with zero shift, and Patch 04 handles all 3 real differences: sample_from_anchor (8 drafts), a bidirectional block, and a new finding — raw embed_tokens rather than embed_norm o embed_tokens. With -27.8% compute weights (282.9M vs 392.1M), the M3 Max speedup ceiling is <=0.94 ms/rd (2.7% of 34.25 ms, -218 MB). Short-task model cards trail incoai (3.26 vs 3.90 MT-Bench; different harnesses), leaving long agentic contexts (4.23–4.75 MRCR) as the open question.",
+      "section": "Completed Upstream & Drafter Audit (Claude Opus 5.5)"
+    },
+    {
+      "id": "item-2",
+      "kind": "finding",
+      "spokenLabel": "Finding 2",
+      "title": "Zero decode TPS gain from upstream engines/libraries, but mlx-lm #2082 will break all DFlash loading",
+      "summary": "mlx-lm main (#2082) moves initialize_rope, create_causal_mask, and qwen3.MLP — unpatched fcc1d88 throws ImportError on fresh installs. Patch 03 fixes all 9 imports identically on 0.32.2 and main; Patch 01 marks already-present 2ebe3ed as SUBSUMED (9/9 tests); 6793828 changes 0/480 Inkling plans (n >= 4096). Confirmed 0 gain at W=8 from mlx-vlm 0.8.4 and 8 mlx main PRs (#4977 without #5018 breaks gemv_wide; native ABI rebuild required), and aibilitystudio-bot f98207c never fires on live --prefix-cache-rungs 2048 (<5 ms on 94 s 32k cold prefill). 2DSD requires varloop (Inkling-2-Mini has is_varloop: False, 3 passes / 48 visits), --codec latin is lossy, and no Inkling DSpine checkpoint exists.",
+      "section": "Completed Upstream & Drafter Audit (Claude Opus 5.5)"
+    },
+    {
+      "id": "item-6",
+      "kind": "finding",
+      "spokenLabel": "Finding 6",
+      "title": "Top gated lead: an empirical 32k FR-Spec shortlist beats our live 65k list at half the head rows",
+      "summary": "Measured on Exp 14's sealed 206,451 generated tokens (680 spans), LookAtMyQuant's empirical 32k list covers 98.95% (99.15% w/ prompts) vs our live 65,536-row FR-Spec's 98.36% (98.58%) and 32k FR-Spec's 92.52%. Rebuilding a clean empirical 32k list from our own disjoint corpus (code + chat + multilingual; HF file has no license) removes ~76 MB q8 head reads/rd (~0.2 ms/rd / +0.6% est.) while cutting shortlist misses — 100% lossless.",
+      "section": "Completed Upstream & Drafter Audit (Claude Opus 5.5)"
+    },
+    {
+      "id": "visual-1",
+      "kind": "visual",
+      "spokenLabel": "Visual 1",
+      "title": "Model-card acceptance on 5 shared benchmarks (RedHatAI 8-draft vLLM vs incoai 7-draft SGLang) + RedHatAI MRCR",
+      "summary": "Published greedy/T=1 acceptance lengths across MT-Bench, MATH-500, MBPP, HumanEval, and GSM8K plus RedHatAI long-context MRCR (4k–256k, 4.48 mean).",
+      "section": "Completed Upstream & Drafter Audit (Claude Opus 5.5)"
+    },
+    {
+      "id": "visual-2",
+      "kind": "visual",
+      "spokenLabel": "Visual 2",
+      "title": "Shortlist coverage on Exp 14's 206,451 generated tokens (half the rows, higher coverage)",
+      "summary": "Static generated-token coverage comparing FR-Spec 32k (92.52%), 49k (96.28%), live 65k (98.36%), empirical LookAtMyQuant 32k (98.95%), and 46.6k union (99.31%).",
+      "section": "Completed Upstream & Drafter Audit (Claude Opus 5.5)"
+    },
+    {
+      "id": "item-7",
+      "kind": "finding",
+      "spokenLabel": "Finding 7",
+      "title": "Option 5A executed (-8.64 GiB) and Experiment 15F launched on Claude Opus 5.5 in isolated staging",
+      "summary": "Deleted 6 superseded Exp 14 checkpoints and merged directories (15G -> 6.3G; 8.64 GiB / 9,059,164 KiB reclaimed) while preserving the 6.2G teacher_cache and zero tracked file changes. Launched Experiment 15F (branches exp15f-hardening and exp15f-shortlist in a temporary worktree) on Claude Opus 5.5 (xhigh) while mlx-dspark main (fcc1d88) and live :18128/:18129 stay untouched pending Carbon's critic gate.",
+      "section": "Execution Status (Locked Decisions)"
+    },
+    {
+      "id": "item-3",
+      "kind": "question",
+      "spokenLabel": "Question 3",
+      "title": "Which Experiment 15 track should we run next now that the upstream audit is complete?",
+      "summary": "LOCKED Track 15F from v2 markup: run Hardening Bundle (G0/G1) + Disjoint Empirical 32k FR-Spec Shortlist (F1–F3).",
+      "section": "Locked Experiment 15 Decisions"
+    },
+    {
+      "id": "opt-3f",
+      "kind": "option",
+      "spokenLabel": "Track 15F",
+      "title": "Track 15F — Hardening + 32k Shortlist",
+      "summary": "LOCKED & RUNNING: Stage Patches 03 + 01 + 6793828 behind GPU Gates G0/G1 on exp15f-hardening, then build & ABBA-benchmark a license-clean, strictly disjoint empirical 32k FR-Spec shortlist on exp15f-shortlist (Gates F1–F3).",
+      "section": "Locked Experiment 15 Decisions",
+      "recommended": true
+    },
+    {
+      "id": "item-4",
+      "kind": "question",
+      "spokenLabel": "Question 4",
+      "title": "What promotion gate should we enforce before touching live mlx-dspark main or :18129?",
+      "summary": "LOCKED Option 4A from v2 markup: require staging worktree A/B + Gemini 4 Carbon critic gate before any main merge.",
+      "section": "Locked Experiment 15 Decisions"
+    },
+    {
+      "id": "opt-4a",
+      "kind": "option",
+      "spokenLabel": "Option 4A",
+      "title": "Option 4A — Staging A/B + Carbon Gate",
+      "summary": "LOCKED: Run all edits in temporary worktree branches (exp15f-hardening, exp15f-shortlist), pass GPU Gates G0/G1/F1–F3, and clear Gemini 4 Carbon critic audit before merging to main or restarting :18129.",
+      "section": "Locked Experiment 15 Decisions",
+      "recommended": true
+    },
+    {
+      "id": "item-5",
+      "kind": "question",
+      "spokenLabel": "Question 5",
+      "title": "How should we handle Experiment 14's 14.7 GB gitignored local binaries?",
+      "summary": "LOCKED & EXECUTED Option 5A from v2 markup: kept 6.2 GB teacher_cache and pruned 8.64 GiB of superseded checkpoints & merges.",
+      "section": "Locked Experiment 15 Decisions"
+    },
+    {
+      "id": "opt-5a",
+      "kind": "option",
+      "spokenLabel": "Option 5A",
+      "title": "Option 5A — Keep 6.2 GB Cache Only",
+      "summary": "LOCKED & EXECUTED: Retained reusable 6.2G 532-rollout teacher_cache and removed 6 superseded checkpoint/merge directories (15G -> 6.3G; 8.64 GiB reclaimed, 0 tracked files modified).",
+      "section": "Locked Experiment 15 Decisions",
+      "recommended": true
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <h1>Experiment 15+ — Locked Decisions &amp; Active Execution (v3)</h1>
+  <p class="t3-subtitle">Apple M3 Max (128 GB) · Locked Turbo v3 (<code>mlx-dspark</code> <code>fcc1d88</code>, <code>TPSExperiments</code> <code>94305ec</code>) · Dec 10, 2026</p>
+</header>
+
+<section data-section="upstream-audit">
+  <h2>Completed Upstream &amp; Drafter Audit (Claude Opus 5.5)</h2>
+
+  <article data-id="item-1">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Finding 1</span> RedHatAI 3-layer DFlash2 is compatible via Patch 04, but published short-task acceptance trails <code>incoai</code> by <code>2.3%–16.3%</code></h3>
+      <p>Capture IDs <code>[0, 41, 42, 47, 48]</code> match our code with zero shift, and Patch <code>04</code> handles all <code>3</code> real differences: <code>sample_from_anchor</code> (<code>8</code> drafts), a bidirectional block, and a new finding — <strong>raw <code>embed_tokens</code></strong> rather than <code>embed_norm ∘ embed_tokens</code>. With <code>−27.8%</code> compute weights (<code>282.9M</code> vs <code>392.1M</code>), the M3 Max speedup ceiling is <code>≤ 0.94 ms/rd</code> (<code>2.7%</code> of <code>34.25 ms</code>, <code>−218 MB</code>). Short-task model cards trail <code>incoai</code> (<code>3.26</code> vs <code>3.90</code> MT-Bench; different harnesses), so long agentic contexts (<code>4.23–4.75</code> MRCR) are the only open question.</p>
+    </div>
+    <aside><span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/UPSTREAM_AUDIT.md?line=151">UPSTREAM_AUDIT.md:151</a></span> · <span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/patches/04-speculators-dflash2-loader-shim.patch?line=1">Patch 04</a></span></aside>
+  </article>
+
+  <article data-id="item-2">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Finding 2</span> Zero decode TPS gain from upstream engines/libraries, but <code>mlx-lm</code> <code>#2082</code> will break all DFlash loading</h3>
+      <p><code>mlx-lm</code> <code>main</code> (<code>#2082</code>) moves <code>initialize_rope</code>, <code>create_causal_mask</code>, and <code>qwen3.MLP</code> — unpatched <code>fcc1d88</code> throws <code>ImportError</code> on fresh installs. Patch <code>03</code> fixes all <code>9</code> imports identically on <code>0.32.2</code> and <code>main</code>; Patch <code>01</code> marks already-present <code>2ebe3ed</code> as <code>SUBSUMED</code> (<code>9/9</code> tests); <code>6793828</code> changes <code>0/480</code> Inkling plans (<code>n ≥ 4096</code>). Confirmed <code>0</code> gain at <code>W=8</code> from <code>mlx-vlm 0.8.4</code> and <code>8</code> <code>mlx</code> <code>main</code> PRs (<code>#4977</code> without <code>#5018</code> breaks <code>gemv_wide</code>; native ABI rebuild required), and <code>aibilitystudio-bot</code> <code>f98207c</code> never fires on live <code>--prefix-cache-rungs 2048</code> (<code>&lt; 5 ms</code> on <code>94 s</code> 32k cold prefill). <code>2DSD</code> requires <code>varloop</code> (<code>Inkling-2-Mini</code> has <code>is_varloop: False</code>, <code>3</code> passes / <code>48</code> visits), <code>--codec latin</code> is lossy, and no Inkling DSpine checkpoint exists.</p>
+    </div>
+    <aside><span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/UPSTREAM_AUDIT.md?line=11">UPSTREAM_AUDIT.md:11</a></span> · <span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/evidence/verification_log.md?line=1">verification_log.md</a></span></aside>
+  </article>
+
+  <article data-id="item-6">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Finding 6</span> Top gated lead: an empirical <code>32k</code> FR-Spec shortlist beats our live <code>65k</code> list at half the head rows</h3>
+      <p>Measured on Exp 14's sealed <code>206,451</code> generated tokens (<code>680</code> spans), LookAtMyQuant's empirical <code>32k</code> list covers <strong><code>98.95%</code></strong> (<code>99.15%</code> w/ prompts) vs our live <code>65,536</code>-row FR-Spec's <strong><code>98.36%</code></strong> (<code>98.58%</code>) and <code>32k</code> FR-Spec's <code>92.52%</code>. Rebuilding a clean empirical <code>32k</code> list from our own disjoint corpus (code + chat + multilingual; HF file has no license) removes ~<code>76 MB</code> q8 head reads/rd (~<code>0.2 ms/rd</code> / <code>+0.6%</code> est.) while cutting shortlist misses — 100% lossless.</p>
+    </div>
+    <aside><span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/UPSTREAM_AUDIT.md?line=287">UPSTREAM_AUDIT.md:287</a></span> · <span class="t3-source"><a href="t3-review://file/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/15-upstream-and-drafter-audit/evidence/frspec_vs_lamq_shortlist_coverage.json?line=1">coverage.json</a></span></aside>
+  </article>
+
+  <figure data-id="visual-1">
+    <figcaption>Model-card acceptance on 5 shared benchmarks (RedHatAI 8-draft vLLM vs <code>incoai</code> 7-draft SGLang) + RedHatAI MRCR</figcaption>
+    <svg viewBox="0 0 680 194" width="680" height="194" role="img" aria-label="Paired dot chart comparing RedHatAI 8-draft acceptance vs incoai 7-draft acceptance on MT-Bench, MATH-500, MBPP, HumanEval, and GSM8K plus RedHatAI MRCR range 4.23 to 4.75">
+      <circle cx="170" cy="10" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="179" y="14" text-anchor="start" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">RedHatAI (8-draft, vLLM)</text>
+      <circle cx="338" cy="10" r="3.5" fill="var(--foreground)"/>
+      <text x="347" y="14" text-anchor="start" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">incoai (7-draft, SGLang)</text>
+      <text x="668" y="14" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">Δ vs incoai</text>
+
+      <line x1="165" y1="22" x2="570" y2="22" stroke="var(--border)" stroke-width="1"/>
+      <line x1="165" y1="172" x2="570" y2="172" stroke="var(--border)" stroke-width="1"/>
+      <text x="165" y="187" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">2.5</text>
+      <text x="232.5" y="187" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">3.0</text>
+      <text x="300" y="187" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">3.5</text>
+      <text x="367.5" y="187" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">4.0</text>
+      <text x="435" y="187" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">4.5</text>
+      <text x="502.5" y="187" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">5.0</text>
+      <text x="570" y="187" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">5.5</text>
+      <text x="668" y="187" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">tok/step</text>
+
+      <line x1="165" y1="40" x2="267.6" y2="40" stroke="var(--border)" stroke-width="1"/>
+      <line x1="267.6" y1="40" x2="354.0" y2="40" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="0" y="44" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">MT-Bench</text>
+      <circle cx="267.6" cy="40" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="259" y="44" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">3.26</text>
+      <circle cx="354.0" cy="40" r="3.5" fill="var(--foreground)"/>
+      <text x="363" y="44" text-anchor="start" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">3.90</text>
+      <text x="668" y="44" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">−16.3%</text>
+
+      <line x1="165" y1="62" x2="389.1" y2="62" stroke="var(--border)" stroke-width="1"/>
+      <line x1="389.1" y1="62" x2="498.5" y2="62" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="0" y="66" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">MATH-500</text>
+      <circle cx="389.1" cy="62" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="380" y="66" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">4.16</text>
+      <circle cx="498.5" cy="62" r="3.5" fill="var(--foreground)"/>
+      <text x="507" y="66" text-anchor="start" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">4.97</text>
+      <text x="668" y="66" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">−16.3%</text>
+
+      <line x1="165" y1="84" x2="394.5" y2="84" stroke="var(--border)" stroke-width="1"/>
+      <line x1="394.5" y1="84" x2="486.3" y2="84" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="0" y="88" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">MBPP</text>
+      <circle cx="394.5" cy="84" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="386" y="88" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">4.20</text>
+      <circle cx="486.3" cy="84" r="3.5" fill="var(--foreground)"/>
+      <text x="495" y="88" text-anchor="start" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">4.88</text>
+      <text x="668" y="88" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">−13.9%</text>
+
+      <line x1="165" y1="106" x2="397.2" y2="106" stroke="var(--border)" stroke-width="1"/>
+      <line x1="397.2" y1="106" x2="475.5" y2="106" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="0" y="110" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">HumanEval</text>
+      <circle cx="397.2" cy="106" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="388" y="110" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">4.22</text>
+      <circle cx="475.5" cy="106" r="3.5" fill="var(--foreground)"/>
+      <text x="484" y="110" text-anchor="start" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">4.80</text>
+      <text x="668" y="110" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">−12.2%</text>
+
+      <line x1="165" y1="128" x2="482.3" y2="128" stroke="var(--border)" stroke-width="1"/>
+      <line x1="482.3" y1="128" x2="497.1" y2="128" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="0" y="132" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">GSM8K</text>
+      <circle cx="482.3" cy="128" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="473" y="132" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)" paint-order="stroke" stroke="var(--background)" stroke-width="4">4.85</text>
+      <circle cx="497.1" cy="128" r="3.5" fill="var(--foreground)"/>
+      <text x="506" y="132" text-anchor="start" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">4.96</text>
+      <text x="668" y="132" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">−2.3%</text>
+
+      <line x1="0" y1="142" x2="668" y2="142" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="165" y1="158" x2="398.0" y2="158" stroke="var(--border)" stroke-width="1"/>
+      <line x1="398.0" y1="158" x2="468.5" y2="158" stroke="var(--chart-1)" stroke-width="2.5"/>
+      <text x="0" y="162" font-family="var(--font-sans)" font-size="12.5" fill="var(--chart-1)">MRCR (4k–256k)</text>
+      <circle cx="398.0" cy="158" r="3" fill="var(--background)" stroke="var(--chart-1)" stroke-width="1.5"/>
+      <circle cx="432.4" cy="158" r="3.5" fill="var(--chart-1)"/>
+      <circle cx="468.5" cy="158" r="3" fill="var(--background)" stroke="var(--chart-1)" stroke-width="1.5"/>
+      <text x="389" y="162" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--chart-1)" paint-order="stroke" stroke="var(--background)" stroke-width="4">4.23</text>
+      <text x="477" y="162" text-anchor="start" font-family="var(--font-sans)" font-size="11" fill="var(--chart-1)">4.75</text>
+      <text x="668" y="162" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--chart-1)">4.48 mean</text>
+    </svg>
+  </figure>
+
+  <figure data-id="visual-2">
+    <figcaption>Shortlist coverage on Exp 14's sealed 206,451 generated tokens (static; 90%–100% scale)</figcaption>
+    <svg viewBox="0 0 680 158" width="680" height="158" role="img" aria-label="Zoomed lollipop chart of generated-token shortlist coverage from 90 to 100 percent showing LookAtMyQuant 32k at 98.95 percent beating live FR-Spec 65k at 98.36 percent">
+      <text x="195" y="14" text-anchor="start" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">Static coverage across 680 generated spans</text>
+      <text x="668" y="14" text-anchor="end" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">Covered</text>
+
+      <line x1="195" y1="22" x2="575" y2="22" stroke="var(--border)" stroke-width="1"/>
+      <line x1="512.8" y1="22" x2="512.8" y2="136" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="195" y1="136" x2="575" y2="136" stroke="var(--border)" stroke-width="1"/>
+
+      <text x="195" y="151" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">90%</text>
+      <text x="271" y="151" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">92%</text>
+      <text x="347" y="151" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">94%</text>
+      <text x="423" y="151" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">96%</text>
+      <text x="499" y="151" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">98%</text>
+      <text x="575" y="151" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted-foreground)">100%</text>
+
+      <line x1="195" y1="36" x2="290.9" y2="36" stroke="var(--border)" stroke-width="1.2"/>
+      <text x="0" y="40" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">FR-Spec 32k (ours)</text>
+      <circle cx="290.9" cy="36" r="3.5" fill="var(--muted-foreground)"/>
+      <text x="668" y="40" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">92.52%</text>
+
+      <line x1="195" y1="58" x2="433.5" y2="58" stroke="var(--border)" stroke-width="1.2"/>
+      <text x="0" y="62" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">FR-Spec 49k (default)</text>
+      <circle cx="433.5" cy="58" r="3.5" fill="var(--muted-foreground)"/>
+      <text x="668" y="62" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--muted-foreground)">96.28%</text>
+
+      <line x1="195" y1="80" x2="512.8" y2="80" stroke="var(--border)" stroke-width="1.2"/>
+      <text x="0" y="84" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">FR-Spec 65k (live)</text>
+      <circle cx="512.8" cy="80" r="3.5" fill="var(--foreground)"/>
+      <text x="668" y="84" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">98.36%</text>
+
+      <line x1="195" y1="102" x2="535.2" y2="102" stroke="var(--chart-1)" stroke-width="1.8"/>
+      <text x="0" y="106" font-family="var(--font-sans)" font-size="12.5" font-weight="600" fill="var(--chart-1)">Empirical 32k (LAMQ)</text>
+      <circle cx="535.2" cy="102" r="4" fill="var(--chart-1)"/>
+      <text x="668" y="106" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" font-weight="600" fill="var(--chart-1)">98.95%</text>
+
+      <line x1="195" y1="124" x2="548.9" y2="124" stroke="var(--border)" stroke-width="1.2"/>
+      <text x="0" y="128" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">Union 46.6k (32k+32k)</text>
+      <circle cx="548.9" cy="124" r="3.5" fill="var(--foreground)"/>
+      <text x="668" y="128" text-anchor="end" font-family="var(--font-sans)" font-size="12.5" fill="var(--foreground)">99.31%</text>
+    </svg>
+  </figure>
+</section>
+
+<section data-section="execution-status">
+  <h2>Execution Status (Locked Decisions)</h2>
+
+  <article data-id="item-7">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Finding 7</span> Option 5A executed (<code>−8.64 GiB</code>) and Experiment 15F launched on Claude Opus 5.5 in isolated staging</h3>
+      <p>Deleted <code>6</code> superseded Exp 14 checkpoint and merged weight directories (<code>15G → 6.3G</code>; <code>8.64 GiB</code> / <code>9,059,164 KiB</code> reclaimed) while preserving the <code>6.2G</code> <code>teacher_cache</code> with zero tracked file edits. Launched Experiment 15F (staging branches <code>exp15f-hardening</code> and <code>exp15f-shortlist</code>) on Claude Opus 5.5 (<code>xhigh</code>) with <code>mlx-dspark</code> <code>main</code> (<code>fcc1d88</code>) and live <code>:18128</code>/<code>:18129</code> untouched pending Gemini 4 Carbon's critic gate.</p>
+    </div>
+    <aside><span class="t3-source">exp15f-hardening</span> · <span class="t3-source">exp15f-shortlist</span></aside>
+  </article>
+</section>
+
+<section data-section="locked-decisions">
+  <h2>Locked Experiment 15 Decisions</h2>
+
+  <article data-id="item-3">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Question 3</span> Which Experiment 15 track should we run next now that the upstream audit is complete?</h3>
+      <p><strong>LOCKED Track 15F</strong> from v2 markup: run Hardening Bundle (<code>G0</code>/<code>G1</code>) + Disjoint Empirical <code>32k</code> FR-Spec Shortlist (<code>F1–F3</code>).</p>
+    </div>
+    <aside>LOCKED · Running asynchronously on Claude Opus 5.5.</aside>
+  </article>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Track</th>
+        <th>Scope &amp; Audited Yield</th>
+        <th class="t3-num">State</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="opt-3f" data-recommended="true">
+        <td>Track 15F — Hardening + <code>32k</code> Shortlist</td>
+        <td>Stage Patches <code>03</code> + <code>01</code> + <code>6793828</code> behind GPU Gates <code>G0</code>/<code>G1</code> on <code>exp15f-hardening</code>, then build &amp; ABBA-benchmark a license-clean, strictly disjoint empirical <code>32k</code> FR-Spec shortlist on <code>exp15f-shortlist</code> (Gates <code>F1–F3</code>).</td>
+        <td class="t3-num">RUNNING</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <article data-id="item-4">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Question 4</span> What promotion gate should we enforce before touching live <code>mlx-dspark</code> <code>main</code> or <code>:18129</code>?</h3>
+      <p><strong>LOCKED Option 4A</strong> from v2 markup: require staging worktree A/B + Gemini 4 Carbon critic gate before any <code>main</code> merge.</p>
+    </div>
+    <aside>LOCKED · Enforced across Phases 1 &amp; 2.</aside>
+  </article>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Policy</th>
+        <th>Verification Requirement</th>
+        <th class="t3-num">State</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="opt-4a" data-recommended="true">
+        <td>Option 4A — Staging A/B + Carbon Gate</td>
+        <td>Run all edits in temporary worktree branches (<code>exp15f-hardening</code>, <code>exp15f-shortlist</code>), pass GPU Gates <code>G0</code>/<code>G1</code>/<code>F1–F3</code>, and clear Gemini 4 Carbon critic audit before merging to <code>main</code> or restarting <code>:18129</code>.</td>
+        <td class="t3-num">LOCKED</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <article data-id="item-5">
+    <div class="t3-row-body">
+      <h3><span class="t3-id">Question 5</span> How should we handle Experiment 14's <code>14.7 GB</code> gitignored local binaries?</h3>
+      <p><strong>LOCKED &amp; EXECUTED Option 5A</strong> from v2 markup: kept <code>6.2G</code> <code>teacher_cache</code> and pruned <code>8.64 GiB</code> of superseded checkpoints &amp; merges.</p>
+    </div>
+    <aside>LOCKED · Executed before launching Exp 15F.</aside>
+  </article>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Option</th>
+        <th>Disk Action</th>
+        <th class="t3-num">State</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="opt-5a" data-recommended="true">
+        <td>Option 5A — Keep <code>6.2 GB</code> Cache Only</td>
+        <td>Retained reusable <code>6.2G</code> 532-rollout <code>teacher_cache</code> and removed <code>6</code> superseded checkpoint/merge directories (<code>15G → 6.3G</code>; <code>8.64 GiB</code> reclaimed, <code>0</code> tracked files modified).</td>
+        <td class="t3-num">DONE</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>

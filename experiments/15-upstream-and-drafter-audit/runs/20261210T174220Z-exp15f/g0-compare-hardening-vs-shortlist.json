@@ -1,0 +1,201 @@
+{
+  "base": "hardening",
+  "new": "shortlist",
+  "compile_ok": true,
+  "ruff_base": 38,
+  "ruff_new": 38,
+  "ruff_new_findings": [],
+  "ruff_removed_findings": [],
+  "pytest_base": {
+    "passed": 1271,
+    "failure": 8,
+    "skipped": 2
+  },
+  "pytest_new": {
+    "passed": 1277,
+    "failure": 8,
+    "skipped": 2
+  },
+  "pytest_new_failures": [],
+  "pytest_fixed": [],
+  "tests_added": [
+    "tests.test_frspec_table::test_a_corrupt_table_is_rejected",
+    "tests.test_frspec_table::test_missing_or_disabled_table_falls_back_to_the_stock_ranking",
+    "tests.test_frspec_table::test_packaged_table_decodes_and_matches_its_checksum",
+    "tests.test_frspec_table::test_selection_is_the_first_buckets_and_fills_past_the_table",
+    "tests.test_frspec_table::test_size_defaults_follow_the_table_and_the_env",
+    "tests.test_frspec_table::test_table_leads_with_the_pinned_structural_ids"
+  ],
+  "tests_removed": [],
+  "base_failures": [
+    "tests.test_docs_data::test_cli_snapshot_matches_the_live_parsers",
+    "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[dense]",
+    "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[hybrid]",
+    "tests.test_inkling::test_a_dflash_head_binds_the_inkling_embed_head_and_real_vocabulary",
+    "tests.test_inkling::test_target_inkling_target_bits_quantizes_tags_the_curve_and_still_rolls_back",
+    "tests.test_inkling_batch::test_a_lone_request_runs_the_single_stream_loop_and_hands_over_both_ways",
+    "tests.test_race_stock::test_inkling_engine_races_stock_against_its_own_plain_decode",
+    "tests.test_server::test_swap_makes_thinking_default_sticky"
+  ],
+  "new_failures": [
+    "tests.test_docs_data::test_cli_snapshot_matches_the_live_parsers",
+    "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[dense]",
+    "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[hybrid]",
+    "tests.test_inkling::test_a_dflash_head_binds_the_inkling_embed_head_and_real_vocabulary",
+    "tests.test_inkling::test_target_inkling_target_bits_quantizes_tags_the_curve_and_still_rolls_back",
+    "tests.test_inkling_batch::test_a_lone_request_runs_the_single_stream_loop_and_hands_over_both_ways",
+    "tests.test_race_stock::test_inkling_engine_races_stock_against_its_own_plain_decode",
+    "tests.test_server::test_swap_makes_thinking_default_sticky"
+  ],
+  "tree_gdn_dspine": {
+    "tests.test_deferred_commit::test_tree_gdn_gen_gate_allows_g17_and_blocks_g18": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_bidirectional_block_is_not_truncatable_negative_control": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_block_mask_semantics_follow_zlab_and_sglang": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_bridge_identity_with_zero_writes_and_anchor_never_written": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_bridge_messages_flow_forward_only": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_bridge_write_matches_numpy_reference_and_stashes_pre_write_state": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_candidates_are_the_head_topk_of_the_bridged_hidden": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_causal_block_truncation_is_exact_including_the_stash": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[dense]": {
+      "base": "failure",
+      "new": "failure"
+    },
+    "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[hybrid]": {
+      "base": "failure",
+      "new": "failure"
+    },
+    "tests.test_dspine::test_draft_width_follows_the_zlab_default_when_undeclared": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_dspine_param_names_match_the_real_checkpoint_layout": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_greedy_argmax_equals_the_reference_linearized_table": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_head_rows_dequantizes_a_quantized_head": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_is_causal_false_changes_the_sliding_block_output": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dflash2_is_causal_false_reaches_the_attention": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_quantizes_backbone_but_not_the_bridge": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_a_nonzero_terminal_projection": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_disagreeing_refinement_widths": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unknown_stamp_versions": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict0-terminal]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict1-write_mode]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict2-feature_writes]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict3-block-causal]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict4-decode_mode]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict5-last draft layer]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict6-selector]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict7-exact_sender]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_refuses_unsupported_contracts_with_the_reason[cfg_dict8-residual]": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_roundtrip_and_config_fields": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_load_dspine_takes_the_width_from_either_declaration": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_select_block_greedy_walks_the_table_in_graph": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_select_block_sampled_returns_scatterable_q": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_select_block_truncated_cap_equals_the_full_block_prefix": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_transition_table_matches_numpy_reference": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_dspine::test_tree_capable_and_cost_by_cap_recognize_a_dspine_head": {
+      "base": "passed",
+      "new": "passed"
+    },
+    "tests.test_resolve::test_drafter_lineage_from_a_local_config[dspine-cfg0-dflash]": {
+      "base": "passed",
+      "new": "passed"
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,142 @@
+From 67938288434078d0b97ab96abaebede41dba7a8a Mon Sep 17 00:00:00 2001
+From: ARahim3 <erahim3@gmail.com>
+Date: Wed, 25 Nov 2026 03:13:48 +0600
+Subject: [PATCH] Fix CI: a head kernel launch too large for the runner's GPU
+
+---
+ src/mlx_dspark/inkling_kernels.py | 11 +++++++++--
+ src/mlx_dspark/skinny_qmm.py      |  9 +++++++--
+ tests/conftest.py                 | 28 ++++++++++++++++++++++++++++
+ tests/test_inkling.py             | 11 ++++++++++-
+ tests/test_multirow_attn.py       |  2 +-
+ 5 files changed, 55 insertions(+), 6 deletions(-)
+
+diff --git a/src/mlx_dspark/inkling_kernels.py b/src/mlx_dspark/inkling_kernels.py
+index d4ea134..f4c13e6 100644
+--- a/src/mlx_dspark/inkling_kernels.py
++++ b/src/mlx_dspark/inkling_kernels.py
+@@ -818,6 +818,11 @@ def head_q8_f32(h: mx.array, qlinear) -> mx.array:
+ # head_q8_f32 (bit-identical to MLX's product at one row: decode and a 4-row verify unchanged).
+ HEAD_MMA_MIN_ROWS = {8: 5, 4: 5}
+ HEAD_MMA_MAX_ROWS = 16
++# Simdgroups per threadgroup of a head launch: what skinny_qmm's geometry picks for a real
++# vocabulary (4 tiles x 8 chunks, 256 threads). Held here for ANY head: a narrow one would ask
++# for 32 (1,024 threads), which a GPU may refuse for the compiled kernel (ceilings seen: 384,
++# 448, 832) — and this path runs without the calibration that lowers skinny_qmm's own cap.
++HEAD_MMA_SIMDGROUPS = 8
+ 
+ 
+ def head_mma_ok(qlinear) -> bool:
+@@ -840,8 +845,10 @@ def quantized_head_rows(h: mx.array, qlinear) -> mx.array:
+         if rows > HEAD_MMA_MAX_ROWS:
+             return mx.concatenate([quantized_head_rows(h[a: a + HEAD_MMA_MAX_ROWS], qlinear)
+                                    for a in range(0, rows, HEAD_MMA_MAX_ROWS)], axis=0)
+-        return sk.qmm(h, qlinear.weight, qlinear.scales, qlinear.biases, int(qlinear.bits),
+-                      out_dtype=mx.float32)
++        bits = int(qlinear.bits)
++        launch = sk.plan(rows, int(qlinear.weight.shape[0]), int(h.shape[1]), bits, h.dtype,
++                         mx.float32, s_max=HEAD_MMA_SIMDGROUPS)
++        return sk.qmm(h, qlinear.weight, qlinear.scales, qlinear.biases, bits, _plan=launch)
+     if head_q8_ok(qlinear):
+         return head_rows(head_q8_f32, h, qlinear)
+     return qlinear(h.astype(mx.float32)).astype(mx.float32)
+diff --git a/src/mlx_dspark/skinny_qmm.py b/src/mlx_dspark/skinny_qmm.py
+index a1b6641..c11d87f 100644
+--- a/src/mlx_dspark/skinny_qmm.py
++++ b/src/mlx_dspark/skinny_qmm.py
+@@ -227,12 +227,17 @@ def geometry(n: int, rt: int = 1) -> tuple[int, int]:
+     return nt, min(s, _s_cap)
+ 
+ 
+-def plan(rows: int, n: int, k: int, bits: int, dtype=mx.bfloat16, out_dtype=None):
++def plan(rows: int, n: int, k: int, bits: int, dtype=mx.bfloat16, out_dtype=None,
++         s_max: int | None = None):
+     """``(template, grid, threadgroup)`` for ``rows`` × [n, k] (cached per module per rows).
+     ``out_dtype``: the output's dtype (default the input's) — fp32 for a head whose logits
+-    must stay fp32 (Inkling 2); the accumulation is fp32 either way, only the store rounds."""
++    must stay fp32 (Inkling 2); the accumulation is fp32 either way, only the store rounds.
++    ``s_max``: a caller's own ceiling on the simdgroups per threadgroup, for a launch that must
++    be admitted without the calibration that sets :func:`s_cap` (see :func:`set_s_cap`)."""
+     rt = min(RT_MAX, (rows + 7) // 8)
+     nt, s = geometry(n, rt)
++    if s_max is not None:
++        s = max(1, min(s, int(s_max)))
+     template = [("T", dtype), ("TO", out_dtype or dtype), ("K", k), ("N", n), ("BITS", bits),
+                 ("NT", nt), ("RT", rt), ("S", s)]
+     grid = (math.ceil(n / (8 * nt)) * s * 32, math.ceil(rows / (8 * rt)), 1)
+diff --git a/tests/conftest.py b/tests/conftest.py
+index b1274fa..360cd34 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -6,3 +6,31 @@ import mlx.core as mx
+ 
+ if not mx.metal.is_available():
+     mx.set_default_device(mx.cpu)
++
++
++# MLX_DSPARK_TEST_THREADGROUP_CEILING=N: refuse any custom-kernel launch of more than N threads
++# per threadgroup, in mlx's own words. That ceiling belongs to a GPU and a compiled kernel (an
++# M4 Pro admits 1,024 everywhere; GitHub's runner and an M2 Pro have refused 1,024 and 768), so a
++# launch that only this Mac admits is invisible here until CI runs it. One suite run under the
++# lowest ceiling seen (384) before a release finds those: a failure is a code path without a
++# fallback, or a kernel test without its skip.
++import math
++import os
++
++_CEILING = int(os.environ.get("MLX_DSPARK_TEST_THREADGROUP_CEILING", "0") or 0)
++if _CEILING and mx.metal.is_available():
++    _metal_kernel = mx.fast.metal_kernel
++
++    def _capped_metal_kernel(*args, **kwargs):
++        kernel = _metal_kernel(*args, **kwargs)
++
++        def launch(*a, **kw):
++            threads = math.prod(int(x) for x in kw.get("threadgroup") or (0,))
++            if threads > _CEILING:
++                raise ValueError(f"Thread group size ({threads}) is greater than  the maximum "
++                                 f"allowed threads per threadgroup ({_CEILING}).")
++            return kernel(*a, **kw)
++
++        return launch
++
++    mx.fast.metal_kernel = _capped_metal_kernel
+diff --git a/tests/test_inkling.py b/tests/test_inkling.py
+index c7f7b78..28172cd 100644
+--- a/tests/test_inkling.py
++++ b/tests/test_inkling.py
+@@ -345,7 +345,16 @@ def test_fused_route_selects_weighs_and_sorts_like_the_stock_ops(rows):
+     logits = mx.random.normal((rows, experts), key=mx.random.key(rows)) * 3
+     bias = mx.random.normal((experts,), key=mx.random.key(99)) * 0.1
+     indices, weights = _route_reference(logits, bias, k, 8.0)
+-    eids, src, order, wts = fused_route(logits, bias, k, 8.0)
++    try:
++        eids, src, order, wts = fused_route(logits, bias, k, 8.0)
++        mx.eval(eids, src, order, wts)
++    except ValueError as e:
++        # one threadgroup holds every (row, expert): 1,024 threads at 8 rows, which a GPU may
++        # refuse for the compiled kernel. Production finds out at load (the self-test's first
++        # call is that launch) and keeps the stock experts.
++        if "threads per threadgroup" not in str(e):
++            raise
++        pytest.skip(f"launch geometry unavailable on this GPU: {e}")
+     assert bool(mx.array_equal(wts, weights.reshape(-1)))                  # bit for bit
+     flat = indices.reshape(-1).astype(mx.int32)
+     assert bool(mx.array_equal(flat[order], eids))                         # same selection ...
+diff --git a/tests/test_multirow_attn.py b/tests/test_multirow_attn.py
+index 130c423..0a83da3 100644
+--- a/tests/test_multirow_attn.py
++++ b/tests/test_multirow_attn.py
+@@ -63,9 +63,9 @@ CASES = [
+ def test_matches_reference_as_well_as_mlx(B, hq, hk, q_len, L, d, causal):
+     q, k, v = _mk(B, hq, hk, q_len, L, d, slack=37)
+     scale = d ** -0.5
+-    out = multirow_sdpa(q, k, v, scale=scale, causal=causal and q_len > 1)
+     mask = "causal" if causal and q_len > 1 else None
+     try:
++        out = multirow_sdpa(q, k, v, scale=scale, causal=causal and q_len > 1)
+         mine = _err(out, q, k, v, mask is not None)
+     except ValueError as e:
+         # A geometry this GPU won't launch (GitHub's virtualized M1 caps the compiled kernel
+-- 
+2.56.1
+

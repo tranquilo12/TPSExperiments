@@ -1,0 +1,6 @@
+benchmark,redhat_8_drafts_vllm_h100_T1_max_effort,incoai_7_drafts_sglang_h200_T1_default_effort,redhat_minus_incoai_pct
+gsm8k,4.8453,4.96,-2.3
+math500,4.1592,4.97,-16.3
+humaneval,4.2151,4.8,-12.2
+mbpp,4.2027,4.88,-13.9
+mtbench,3.2635,3.9,-16.3

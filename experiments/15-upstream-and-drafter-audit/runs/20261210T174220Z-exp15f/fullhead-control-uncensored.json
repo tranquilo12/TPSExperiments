@@ -1,0 +1,117 @@
+{
+  "key": "uncensored",
+  "units": 12,
+  "differing_units": 3,
+  "verified_one_ulp_ties": 2,
+  "stock_equals_g1_hardening": 12,
+  "differences": [
+    {
+      "unit": [
+        "anchor",
+        "long_code"
+      ],
+      "position": 172,
+      "stock_text": " by",
+      "full_text": " average",
+      "S": {
+        "reproduced": true,
+        "token": 149910,
+        "other": 151386,
+        "target_argmax": 149910,
+        "logit": 27.44222640991211,
+        "other_logit": 27.330810546875,
+        "gap": 0.11141586303710938,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "full": {
+        "reproduced": true,
+        "token": 151386,
+        "other": 149910,
+        "target_argmax": 151386,
+        "logit": 27.378997802734375,
+        "other_logit": 27.33073616027832,
+        "gap": 0.04826164245605469,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "gap_ulps": {
+        "S": 0.891326904296875,
+        "full": 0.3860931396484375
+      },
+      "verified_tie": true
+    },
+    {
+      "unit": [
+        "direct",
+        "chat_memo"
+      ],
+      "position": 163,
+      "stock_text": " Higher",
+      "full_text": " Add",
+      "S": {
+        "reproduced": true,
+        "token": 176007,
+        "other": 151993,
+        "target_argmax": 176007,
+        "logit": 26.44141387939453,
+        "other_logit": 26.206438064575195,
+        "gap": 0.23497581481933594,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": false
+      },
+      "full": {
+        "reproduced": true,
+        "token": 151993,
+        "other": 176007,
+        "target_argmax": 151993,
+        "logit": 26.34333038330078,
+        "other_logit": 26.330108642578125,
+        "gap": 0.01322174072265625,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "gap_ulps": {
+        "S": 1.8798065185546875,
+        "full": 0.10577392578125
+      },
+      "verified_tie": false
+    },
+    {
+      "unit": [
+        "direct",
+        "chat_compare"
+      ],
+      "position": 54,
+      "stock_text": " modified",
+      "full_text": " accessed",
+      "S": {
+        "reproduced": true,
+        "token": 157702,
+        "other": 178178,
+        "target_argmax": 157702,
+        "logit": 26.561368942260742,
+        "other_logit": 26.556419372558594,
+        "gap": 0.0049495697021484375,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "full": {
+        "reproduced": true,
+        "token": 178178,
+        "other": 157702,
+        "target_argmax": 178178,
+        "logit": 26.554489135742188,
+        "other_logit": 26.551952362060547,
+        "gap": 0.002536773681640625,
+        "bf16_ulp": 0.125,
+        "within_one_bf16_ulp": true
+      },
+      "gap_ulps": {
+        "S": 0.0395965576171875,
+        "full": 0.020294189453125
+      },
+      "verified_tie": true
+    }
+  ]
+}

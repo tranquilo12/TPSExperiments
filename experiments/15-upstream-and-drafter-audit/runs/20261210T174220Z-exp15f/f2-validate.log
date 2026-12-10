@@ -1,0 +1,8 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': False, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+{'id': 'heldout_codemath-000', 'prompt_len': 404, 'prompt_only': {'rows_equal': 7, 'overlap': [16, 16, 16, 16, 16, 16, 16]}, 'prompt_plus_gen': {'rows_equal': 0, 'overlap': [15, 15, 14, 14, 15, 14, 15]}}
+{'id': 'heldout_codemath-001', 'prompt_len': 85, 'prompt_only': {'rows_equal': 7, 'overlap': [16, 16, 16, 16, 16, 16, 16]}, 'prompt_plus_gen': {'rows_equal': 2, 'overlap': [15, 15, 16, 15, 14, 16, 15]}}
+{'id': 'heldout_codemath-002', 'prompt_len': 246, 'prompt_only': {'rows_equal': 7, 'overlap': [16, 16, 16, 16, 16, 16, 16]}, 'prompt_plus_gen': {'rows_equal': 1, 'overlap': [14, 15, 15, 14, 15, 15, 16]}}
+{'id': 'heldout_codemath-003', 'prompt_len': 232, 'prompt_only': {'rows_equal': 7, 'overlap': [16, 16, 16, 16, 16, 16, 16]}, 'prompt_plus_gen': {'rows_equal': 4, 'overlap': [15, 15, 16, 16, 16, 16, 15]}}
+{'id': 'heldout_codemath-004', 'prompt_len': 280, 'prompt_only': {'rows_equal': 7, 'overlap': [16, 16, 16, 16, 16, 16, 16]}, 'prompt_plus_gen': {'rows_equal': 0, 'overlap': [15, 14, 15, 13, 15, 15, 14]}}
+{'id': 'heldout_codemath-005', 'prompt_len': 176, 'prompt_only': {'rows_equal': 7, 'overlap': [16, 16, 16, 16, 16, 16, 16]}, 'prompt_plus_gen': {'rows_equal': 0, 'overlap': [15, 15, 15, 15, 15, 13, 15]}}

@@ -1,0 +1,531 @@
+{
+  "verdict": {
+    "G0": "PASS",
+    "G1": "PASS"
+  },
+  "branch": {
+    "name": "exp15f-hardening",
+    "base": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "head": "8daf9ced871826211873dd6e09697795e2fa801b",
+    "commits": [
+      "8daf9ced871826211873dd6e09697795e2fa801b ARahim3 | upstream(6793828): Fix CI: a head kernel launch too large for the runner's GPU",
+      "0b2b0e245de1111d37fafe9cef6bd27aa1bbc017 Inkling Local Maintainer | selective-sync: record upstream commits whose runtime blobs are already local as SUBSUMED",
+      "c7a6ab80ac03b4060de23976e4f330afc789e4ee Inkling Local Maintainer | mlx-lm layout compat: resolve moved mlx-lm helpers lazily, pre-#2082 location first"
+    ],
+    "diffstat": " 11 files changed, 262 insertions(+), 24 deletions(-)",
+    "trailer_6793828": true
+  },
+  "patches_applied_in_order": [
+    {
+      "file": "03-mlx-lm-layout-compat-imports.patch",
+      "sha256": "e033a26ea27e54b180bde297b1d601bf7c24c5361f5ec744cf1fc441a48c0989"
+    },
+    {
+      "file": "01-selective-sync-record-subsumed-upstream-commits.patch",
+      "sha256": "c8a9a007fa5ef938b688cb11ba1e7b3c5aaf4896b79b9e269294d27fbca9b176"
+    },
+    {
+      "file": "02-upstream-6793828-head-launch-threadgroup-ceiling.patch",
+      "sha256": "1e4631253cb7e117acdb1a94c5dc7c4848bc79961c2de81443e86e4ba66805ce"
+    }
+  ],
+  "G0": {
+    "py_compile": {
+      "fcc1d88": "{'files': 44, 'errors': []}",
+      "hardening": "{'files': 45, 'errors': []}",
+      "method": "compile() of every src/mlx_dspark/*.py + scripts/selective_upstream_sync.py, no bytecode written"
+    },
+    "ruff": {
+      "fcc1d88": 38,
+      "hardening": 38,
+      "new_findings": [],
+      "removed": [],
+      "method": "ruff 0.14.6 --no-cache, project config, compared by (file, rule, message)"
+    },
+    "pytest_gpu": {
+      "device": "Metal GPU (guard plugin asserted mx.default_device()==gpu and the engine path)",
+      "fcc1d88": {
+        "passed": 1270,
+        "failure": 8,
+        "skipped": 2
+      },
+      "hardening": {
+        "passed": 1271,
+        "failure": 8,
+        "skipped": 2
+      },
+      "new_failures": [],
+      "tests_added": [
+        "tests.test_selective_sync.TestSelectiveSyncPolicy::test_hotpath_commit_already_folded_in_locally_is_subsumed"
+      ],
+      "pre_existing_failures_both": [
+        "tests.test_docs_data::test_cli_snapshot_matches_the_live_parsers",
+        "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[dense]",
+        "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[hybrid]",
+        "tests.test_inkling::test_a_dflash_head_binds_the_inkling_embed_head_and_real_vocabulary",
+        "tests.test_inkling::test_target_inkling_target_bits_quantizes_tags_the_curve_and_still_rolls_back",
+        "tests.test_inkling_batch::test_a_lone_request_runs_the_single_stream_loop_and_hands_over_both_ways",
+        "tests.test_race_stock::test_inkling_engine_races_stock_against_its_own_plain_decode",
+        "tests.test_server::test_swap_makes_thinking_default_sticky"
+      ],
+      "audit_cpu_tree_gdn_7_on_gpu": {
+        "test_the_kernel_fixture_takes_the_tree_kernel": [
+          "passed",
+          "passed"
+        ],
+        "test_tree_gated_delta_matches_the_stock_kernel_along_every_path[tree0]": [
+          "passed",
+          "passed"
+        ],
+        "test_tree_gated_delta_matches_the_stock_kernel_along_every_path[tree1]": [
+          "passed",
+          "passed"
+        ],
+        "test_tree_gated_delta_matches_the_stock_kernel_along_every_path[tree2]": [
+          "passed",
+          "passed"
+        ],
+        "test_tree_gated_delta_eligibility": [
+          "passed",
+          "passed"
+        ],
+        "test_static_tree_never_calibrates_just_to_price_a_tree": [
+          "passed",
+          "passed"
+        ],
+        "test_tree_kernel_live_reflects_the_recurrence_path": [
+          "passed",
+          "passed"
+        ]
+      },
+      "dspine_2": {
+        "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[dense]": {
+          "base": "failure",
+          "new": "failure"
+        },
+        "tests.test_dspine::test_dflash_generate_with_a_dspine_head_reproduces_greedy[hybrid]": {
+          "base": "failure",
+          "new": "failure"
+        }
+      },
+      "dspine_note": "both DSpine sampled-greedy tests fail identically on fcc1d88 and hardening (assert tree_rounds == 0, got 6): pre-existing, same as the audit's CPU run"
+    },
+    "unittest_selective_sync": [
+      "Ran 9 tests in 1.195s",
+      "",
+      "OK"
+    ],
+    "selective_sync_check": {
+      "checks": {
+        "smoke_ok": true,
+        "required_invariants_ok": true,
+        "subsumed_2ebe3ed": true,
+        "imported_6793828": true,
+        "unittest_ok": true,
+        "live_main_unchanged": true,
+        "upgrade_state_unchanged": true
+      },
+      "statuses_wrapper_local_branch_exp15f_hardening": {
+        "30fb522": "SKIP_NON_RUNTIME",
+        "fdfe82e": "SKIP_NON_RUNTIME",
+        "1052292": "SKIP_NON_RUNTIME",
+        "5f46943": "SKIP_NON_RUNTIME",
+        "61feb25": "SKIP_OWNED",
+        "b0f0210": "SKIP_HOTPATH",
+        "19dd7d9": "SKIP_NON_RUNTIME",
+        "c802186": "SKIP_NON_RUNTIME",
+        "5cfa77d": "SKIP_NON_RUNTIME",
+        "2ebe3ed": "SUBSUMED",
+        "54ec050": "SKIP_OWNED",
+        "a11c4bb": "SKIP_OWNED"
+      },
+      "literal_check_stdout": "Fetching upstream...\nEvaluating 13 upstream commit(s) in v0.21.3..upstream/main inside an isolated worktree...\n\nSHA       DECISION           SUBJECT                                            REASON\n-------------------------------------------------------------------------------------------------------------------\n6793828   SKIP_HOTPATH       Fix CI: a head kernel launch too large for the ru  touches protected hot-path file(s): src/mlx_dspark/inkling_kernels.py, src/mlx_dspark/skinny_qmm.py\n30fb522   SKIP_NON_RUNTIME   Mac app: say what Inkling's faster option does     non-runtime only (apps/MacApp/Sources/AppHost/ModelsScreen.swift, apps/MacApp/Sources/AppHost/SettingsScreen.swift)\nfdfe82e   SKIP_NON_RUNTIME   Release helper: wait for the pushed commit's CI r  non-runtime only (scripts/wait_ci.sh)\n1052292   SKIP_NON_RUNTIME   app-v0.8.6 \u2014 a Faster switch for Inkling-2-Mini    non-runtime only (apps/MacApp/packaging/make_app.sh, apps/MacApp/packaging/make_dmg.sh, docs/content/start/mac-app.md)\n5f46943   SKIP_NON_RUNTIME   Cask: sha256 for the app-v0.8.6 DMG                non-runtime only (Casks/mlx-dspark.rb)\n61feb25   SKIP_OWNED         README: Inkling's speedups per prompt, like the o  touches locally owned path(s): README.md\nb0f0210   SKIP_HOTPATH       Load PrismML's Hadamard-rotated 2-bit packs (Tern  touches protected hot-path file(s): src/mlx_dspark/dflash_model.py\n19dd7d9   SKIP_NON_RUNTIME   Docs: Ternary-Bonsai 2.5 loads, no drafter yet     non-runtime only (docs/content/models/bring-your-own.md)\nc802186   SKIP_NON_RUNTIME   Merge PR #46 \u2014 server: break on_prefill_chunk ref  non-runtime only ()\n5cfa77d   SKIP_NON_RUNTIME   Merge PR #48 \u2014 tree_gdn: enable tree recurrence k  non-runtime only ()\n2ebe3ed   SUBSUMED           Per-width multi-row attention thresholds, tree ve  runtime blobs already byte-identical in the local branch; non-runtime files not compared: tests/test_multirow_attn.py, tests/test_sdpa_split.py\n54ec050   SKIP_OWNED         Require mlx 0.32.5                                 touches locally owned path(s): README.md\na11c4bb   SKIP_OWNED         README and docs: Qwen3.8-27B and Inkling-2-Mini i  touches locally owned path(s): README.md\n\nNo safe runtime upstream commits to apply. All local upgrades remain untouched.\n",
+      "literal_note": "Policy local_branch is 'main': imported trailers and the temp worktree come from main, so 6793828 is classified here, not recognized. The literal run fetches 'upstream' into the shared git dir and reads the live upgrade-state.json.",
+      "smoke": "SMOKE_OK /tmp/mlx-dspark-exp15f-staging/src/mlx_dspark/__init__.py",
+      "refs_before": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae refs/heads/main\n70dd0763b7e69fe18f7232578f5e1a0a0f940a62 refs/remotes/upstream/main",
+      "refs_after": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae refs/heads/main\n70dd0763b7e69fe18f7232578f5e1a0a0f940a62 refs/remotes/upstream/main"
+    }
+  },
+  "G1": {
+    "greedy_T0_identity": {
+      "base": {
+        "mismatched_units": 0,
+        "units": 12
+      },
+      "uncensored": {
+        "mismatched_units": 0,
+        "units": 12
+      }
+    },
+    "greedy_summary": "24/24 prompts (12 base + 12 Uncensored) token-identical fcc1d88 vs exp15f-hardening in every pass; also equal to the archived Exp 14 pass-0 outputs (base 96/96 rows over 8 passes, Uncensored 24/24)",
+    "sampled_T1_same_seed_identity": {
+      "base": 0,
+      "uncensored": 0,
+      "note": "0 = ids AND accept lengths identical for every (prompt, seed)"
+    },
+    "archive_exp14_pass0": {
+      "base": 96,
+      "base_compared": 96,
+      "uncensored": 24,
+      "uncensored_compared": 24
+    },
+    "turbo_flags_identical": {
+      "base": true,
+      "uncensored": true
+    },
+    "turbo_flags": {
+      "enabled": true,
+      "precision": "qvgo8",
+      "mega_moe_v3": true,
+      "frspec": true,
+      "dcut": true,
+      "drafter_turbo": true
+    },
+    "frspec": {
+      "v_short": 65536,
+      "sids_sha256": "f473cac2f5cbeaac5a9b68f46be0811c10762fc5ebc171d4df3642a01d7dc0a1",
+      "source": "stock"
+    },
+    "tps_block1_A1B1B2A2": {
+      "exp11_anchor_t0": {
+        "gain_pct": -0.514,
+        "A_tps": 110.06,
+        "B_tps": 109.49,
+        "ms_rd": [
+          35.38,
+          35.56
+        ],
+        "accept": [
+          3.894,
+          3.894
+        ],
+        "per_pass_tps": {
+          "A1": 109.75,
+          "A2": 110.36,
+          "B1": 108.99,
+          "B2": 110.0
+        }
+      },
+      "exp11_anchor_t1": {
+        "gain_pct": 1.018,
+        "A_tps": 100.05,
+        "B_tps": 101.07,
+        "ms_rd": [
+          35.05,
+          34.7
+        ],
+        "accept": [
+          3.507,
+          3.507
+        ],
+        "per_pass_tps": {
+          "A1": 98.75,
+          "A2": 101.39,
+          "B1": 100.94,
+          "B2": 101.2
+        }
+      },
+      "exp14_heldout_t0": {
+        "gain_pct": -0.447,
+        "A_tps": 89.73,
+        "B_tps": 89.33,
+        "ms_rd": [
+          33.93,
+          34.08
+        ],
+        "accept": [
+          3.044,
+          3.044
+        ],
+        "per_pass_tps": {
+          "A1": 89.62,
+          "A2": 89.85,
+          "B1": 88.99,
+          "B2": 89.68
+        }
+      },
+      "exp14_heldout_t1": {
+        "gain_pct": 1.018,
+        "A_tps": 100.05,
+        "B_tps": 101.07,
+        "ms_rd": [
+          35.05,
+          34.7
+        ],
+        "accept": [
+          3.507,
+          3.507
+        ],
+        "per_pass_tps": {
+          "A1": 98.75,
+          "A2": 101.39,
+          "B1": 100.94,
+          "B2": 101.2
+        }
+      }
+    },
+    "tps_block2_A3B3B4A4": {
+      "exp11_anchor_t0": {
+        "gain_pct": -0.948,
+        "A_tps": 110.03,
+        "B_tps": 108.98,
+        "ms_rd": [
+          35.39,
+          35.73
+        ],
+        "accept": [
+          3.894,
+          3.894
+        ],
+        "per_pass_tps": {
+          "g1b2:A3": 109.83,
+          "g1b2:A4": 110.23,
+          "g1b2:B3": 109.6,
+          "g1b2:B4": 108.38
+        }
+      },
+      "exp11_anchor_t1": {
+        "gain_pct": -0.173,
+        "A_tps": 100.33,
+        "B_tps": 100.15,
+        "ms_rd": [
+          34.95,
+          35.01
+        ],
+        "accept": [
+          3.507,
+          3.507
+        ],
+        "per_pass_tps": {
+          "g1b2:A3": 100.1,
+          "g1b2:A4": 100.56,
+          "g1b2:B3": 99.12,
+          "g1b2:B4": 101.21
+        }
+      },
+      "exp14_heldout_t0": {
+        "gain_pct": -0.567,
+        "A_tps": 89.51,
+        "B_tps": 89.01,
+        "ms_rd": [
+          34.01,
+          34.2
+        ],
+        "accept": [
+          3.044,
+          3.044
+        ],
+        "per_pass_tps": {
+          "g1b2:A3": 89.63,
+          "g1b2:A4": 89.4,
+          "g1b2:B3": 89.1,
+          "g1b2:B4": 88.91
+        }
+      },
+      "exp14_heldout_t1": {
+        "gain_pct": -0.173,
+        "A_tps": 100.33,
+        "B_tps": 100.15,
+        "ms_rd": [
+          34.95,
+          35.01
+        ],
+        "accept": [
+          3.507,
+          3.507
+        ],
+        "per_pass_tps": {
+          "g1b2:A3": 100.1,
+          "g1b2:A4": 100.56,
+          "g1b2:B3": 99.12,
+          "g1b2:B4": 101.21
+        }
+      }
+    },
+    "tps_8pass_pool": {
+      "exp11_anchor_t0": {
+        "gain_pct": -0.731,
+        "A_tps": 110.04,
+        "B_tps": 109.24,
+        "ms_rd": [
+          35.38,
+          35.64
+        ],
+        "accept": [
+          3.894,
+          3.894
+        ],
+        "per_pass_tps": {
+          "A1": 109.75,
+          "A2": 110.36,
+          "g1b2:A3": 109.83,
+          "g1b2:A4": 110.23,
+          "B1": 108.99,
+          "B2": 110.0,
+          "g1b2:B3": 109.6,
+          "g1b2:B4": 108.38
+        }
+      },
+      "exp11_anchor_t1": {
+        "gain_pct": 0.42,
+        "A_tps": 100.19,
+        "B_tps": 100.61,
+        "ms_rd": [
+          35.0,
+          34.86
+        ],
+        "accept": [
+          3.507,
+          3.507
+        ],
+        "per_pass_tps": {
+          "A1": 98.75,
+          "A2": 101.39,
+          "g1b2:A3": 100.1,
+          "g1b2:A4": 100.56,
+          "B1": 100.94,
+          "B2": 101.2,
+          "g1b2:B3": 99.12,
+          "g1b2:B4": 101.21
+        }
+      },
+      "exp14_heldout_t0": {
+        "gain_pct": -0.507,
+        "A_tps": 89.62,
+        "B_tps": 89.17,
+        "ms_rd": [
+          33.97,
+          34.14
+        ],
+        "accept": [
+          3.044,
+          3.044
+        ],
+        "per_pass_tps": {
+          "A1": 89.62,
+          "A2": 89.85,
+          "g1b2:A3": 89.63,
+          "g1b2:A4": 89.4,
+          "B1": 88.99,
+          "B2": 89.68,
+          "g1b2:B3": 89.1,
+          "g1b2:B4": 88.91
+        }
+      },
+      "exp14_heldout_t1": {
+        "gain_pct": 0.42,
+        "A_tps": 100.19,
+        "B_tps": 100.61,
+        "ms_rd": [
+          35.0,
+          34.86
+        ],
+        "accept": [
+          3.507,
+          3.507
+        ],
+        "per_pass_tps": {
+          "A1": 98.75,
+          "A2": 101.39,
+          "g1b2:A3": 100.1,
+          "g1b2:A4": 100.56,
+          "B1": 100.94,
+          "B2": 101.2,
+          "g1b2:B3": 99.12,
+          "g1b2:B4": 101.21
+        }
+      }
+    },
+    "tps_uncensored_AuBu": {
+      "exp11_anchor_t0": {
+        "gain_pct": 0.278,
+        "A_tps": 106.62,
+        "B_tps": 106.92,
+        "ms_rd": [
+          35.83,
+          35.74
+        ],
+        "accept": [
+          3.821,
+          3.821
+        ],
+        "per_pass_tps": {
+          "Au": 106.62,
+          "Bu": 106.92
+        }
+      },
+      "exp11_anchor_t1": {
+        "gain_pct": 0.61,
+        "A_tps": 92.22,
+        "B_tps": 92.78,
+        "ms_rd": [
+          34.27,
+          34.07
+        ],
+        "accept": [
+          3.16,
+          3.16
+        ],
+        "per_pass_tps": {
+          "Au": 92.22,
+          "Bu": 92.78
+        }
+      },
+      "exp14_heldout_t0": {
+        "gain_pct": 0.199,
+        "A_tps": 88.51,
+        "B_tps": 88.69,
+        "ms_rd": [
+          34.17,
+          34.11
+        ],
+        "accept": [
+          3.025,
+          3.025
+        ],
+        "per_pass_tps": {
+          "Au": 88.51,
+          "Bu": 88.69
+        }
+      },
+      "exp14_heldout_t1": {
+        "gain_pct": 0.534,
+        "A_tps": 78.59,
+        "B_tps": 79.0,
+        "ms_rd": [
+          33.27,
+          33.09
+        ],
+        "accept": [
+          2.614,
+          2.614
+        ],
+        "per_pass_tps": {
+          "Au": 78.59,
+          "Bu": 79.0
+        }
+      }
+    },
+    "confirmation_rule": "Run one confirmation block (A3 B3 B4 A4, base, g1-base schedule). Report block 1, block 2 and the 8-pass pool. The G1 throughput criterion passes iff the 8-pass pooled paired gain is within +/-1% for BOTH exp11_anchor_t0 and exp11_anchor_t1, AND block 2 alone is within +/-1% for both. Otherwise G1 is reported as FAILED (throughput) and Phase 2 stops.",
+    "tps_verdict": "PASS: block 2 alone (T0 -0.95%, T1 -0.17%) and the 8-pass pool (T0 -0.73%, T1 +0.42%) are within +/-1%. Block 1 T1 (+1.02%) came from the first pass A1 only.",
+    "contamination": {
+      "g1": false,
+      "g1b2": false,
+      "note": "server.log did not grow during any timed G1 phase; it grew once (memory guard WARN, freed 0.00 GB) during the untimed generation pass"
+    }
+  },
+  "evidence_files": [
+    "g0-static-*.json",
+    "g0-pytest-*.json/.xml/.log",
+    "g0-compare-fcc1d88-vs-hardening.json",
+    "g0-sync-exp15f-hardening.json",
+    "g1-*.json",
+    "g1b2-*.json",
+    "g1-analysis.json",
+    "g1-block2-analysis.json",
+    "g1-8pass-analysis.json",
+    "preflight-*.json",
+    "postflight-*.json",
+    "*-hardware.jsonl"
+  ]
+}

@@ -1,0 +1,6852 @@
+{
+  "chosen_config": "mix15",
+  "weights": {
+    "chat_en": 0.306,
+    "tech_en": 0.068,
+    "code_py": 0.1275,
+    "code_js": 0.051,
+    "code_cpp": 0.0255,
+    "code_rust": 0.0255,
+    "code_sh": 0.017,
+    "math": 0.1275,
+    "json": 0.059500000000000004,
+    "multi": 0.0425,
+    "onpolicy": 0.15
+  },
+  "preregistration": {
+    "written_utc": "2026-12-10T17:56:09.320148+00:00",
+    "status": "written before any sealed-set (S1/S2/S3) coverage or F2 result was computed",
+    "weight_configs": {
+      "public": "chat_en .36, tech_en .08, code_py .15, code_js .06, code_cpp .03, code_rust .03, code_sh .02, math .15, json .07, multi .05",
+      "mix15": "public x 0.85 + onpolicy 0.15 (base-model outputs on build-side prompts)",
+      "mix30": "public x 0.70 + onpolicy 0.30"
+    },
+    "score": "score(t) = sum_d w_d * count_d(t) / N_d; pinned ids first (tid<256, tid>=199998, empty, ASCII digit/whitespace/punctuation only), then score desc, id asc",
+    "dev_selection_rule": "choose the config with the highest dev-split merged coverage at 32,768; a config within dev_tie_tolerance of the best counts as tied; ties go to the lower on-policy weight (public < mix15 < mix30)",
+    "dev_tie_tolerance": 0.0002,
+    "sizes": {
+      "candidates": [
+        32768,
+        49152
+      ],
+      "reference_only": [
+        24576
+      ]
+    },
+    "reference_list": "stock_frspec_65536 (live FR-Spec, _build_inkling_frspec_ids at V=65536)",
+    "sealed_sets": {
+      "S1": "Exp 14 sealed teacher_cache (run2): 532 rollouts, 680 spans, 206,451 generated tokens",
+      "S2": "code+math: Exp 11 tier-4 code/math/struct outputs + Exp 11 v3 code replay + fresh heldout_codemath generations",
+      "S3": "multilingual: fresh heldout_multi generations (MMMLU odd rows native prompts + ASCII prompts with non-ASCII answers); MMMLU odd-row text static coverage as secondary"
+    },
+    "F1_rule": "size S passes F1 iff merged coverage(empirical_S) >= merged coverage(stock_frspec_65536) on S1, S2 and S3, AND static coverage(empirical_S) >= static coverage(stock 65k) on S1 and S2, AND the >5% non-ASCII fallback fires on every S3 native-language prompt",
+    "F2_rule": "size S passes F2 iff the exact top-16 candidate-set match rate vs the full 200,058-row head (runtime emulation incl. prompt extras and fallback) of empirical_S >= that of stock_frspec_65536 on BOTH chat (S1) and code+math (S2); all heads scored on the same drafter hidden rows from one greedy-chain replay",
+    "size_choice": "32,768 if F1 and F2 pass at 32,768; else 49,152 if F1 and F2 pass at 49,152; else NO-GO (no candidate is wired)",
+    "F3_rule": "only if F1 and F2 pass. ABBA paired GPU benchmark hardening(stock 65k) vs shortlist(empirical): PASS iff (a) 0 greedy (T=0) token mismatches on every unit, (b) pooled paired decode-TPS gain >= +0.5% on the combined primary suite AND the lower bound of its bootstrap 95% CI > 0, (c) no individual suite (exp11 anchor T0/T1, exp14 held-out T0/T1 per target) has a point estimate below -1.0%. If the CI cannot separate the arms, F3 is reported as NOT MET.",
+    "F3_primary_suite": "all units of both targets pooled per arm (exp11 anchor T0+T1 and exp14 held-out T0+T1)"
+  },
+  "lists": {
+    "stock_frspec_32768": {
+      "size": 32768,
+      "sha256": "13c84e5f1512b00d5a5b2b31e962e47cb43cb537c5747e43e01591bc85e1f135"
+    },
+    "stock_frspec_49152": {
+      "size": 49152,
+      "sha256": "7a46f6b58489d1681bba324ff152d70bd02689a8797ce167b66a92826da64fa5"
+    },
+    "stock_frspec_65536": {
+      "size": 65536,
+      "sha256": "f473cac2f5cbeaac5a9b68f46be0811c10762fc5ebc171d4df3642a01d7dc0a1"
+    },
+    "empirical_24576": {
+      "size": 24576,
+      "sha256": "02de777081a37067a35b5d2ea4a7b83f04b6df6eab0966ce690360fb211f142e"
+    },
+    "empirical_32768": {
+      "size": 32768,
+      "sha256": "bec325493f7f6ee75ee74bbbcdf5cae81508ef5195205f00a9deaaee039d3771"
+    },
+    "empirical_49152": {
+      "size": 49152,
+      "sha256": "d5478bb315726a20ac21f258f8cf451d1dd2f11ad178e260c941a48603057010"
+    }
+  },
+  "sets": {
+    "S1_teacher_cache": {
+      "spans": 680,
+      "sequences": 532,
+      "lists": {
+        "stock_frspec_32768": {
+          "gen": 206451,
+          "static": 191015,
+          "merged": 195041,
+          "audit": 194972,
+          "fallback_spans": 8,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9252316530314699,
+          "merged_cov": 0.94473264842505,
+          "audit_cov": 0.9443984286828352
+        },
+        "stock_frspec_49152": {
+          "gen": 206451,
+          "static": 198764,
+          "merged": 200399,
+          "audit": 200375,
+          "fallback_spans": 8,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9627659832115126,
+          "merged_cov": 0.9706855379726909,
+          "audit_cov": 0.9705692876275727
+        },
+        "stock_frspec_65536": {
+          "gen": 206451,
+          "static": 203074,
+          "merged": 203521,
+          "audit": 203515,
+          "fallback_spans": 8,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9836426076889916,
+          "merged_cov": 0.9858077703668183,
+          "audit_cov": 0.9857787077805388
+        },
+        "empirical_24576": {
+          "gen": 206451,
+          "static": 201135,
+          "merged": 201917,
+          "audit": 201900,
+          "fallback_spans": 8,
+          "extras_capped_spans": 0,
+          "static_cov": 0.974250548556316,
+          "merged_cov": 0.9780383723014178,
+          "audit_cov": 0.977956028306959
+        },
+        "empirical_32768": {
+          "gen": 206451,
+          "static": 203482,
+          "merged": 203883,
+          "audit": 203872,
+          "fallback_spans": 8,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9856188635560011,
+          "merged_cov": 0.9875612130723513,
+          "audit_cov": 0.9875079316641722
+        },
+        "empirical_49152": {
+          "gen": 206451,
+          "static": 205048,
+          "merged": 205199,
+          "audit": 205196,
+          "fallback_spans": 8,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9932041985749646,
+          "merged_cov": 0.9939356069963333,
+          "audit_cov": 0.9939210757031935
+        }
+      },
+      "generated_tokens": 206451,
+      "by_category_chat": {
+        "spans": 504,
+        "sequences": 372,
+        "lists": {
+          "stock_frspec_32768": {
+            "gen": 143809,
+            "static": 130409,
+            "merged": 133880,
+            "audit": 133811,
+            "fallback_spans": 8,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9068208526587348,
+            "merged_cov": 0.9309570332872074,
+            "audit_cov": 0.9304772302150769
+          },
+          "stock_frspec_49152": {
+            "gen": 143809,
+            "static": 137394,
+            "merged": 138716,
+            "audit": 138692,
+            "fallback_spans": 8,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9553922216272973,
+            "merged_cov": 0.9645849703426073,
+            "audit_cov": 0.9644180823175184
+          },
+          "stock_frspec_65536": {
+            "gen": 143809,
+            "static": 141055,
+            "merged": 141465,
+            "audit": 141459,
+            "fallback_spans": 8,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9808495991210564,
+            "merged_cov": 0.9837006028829907,
+            "audit_cov": 0.9836588808767184
+          },
+          "empirical_24576": {
+            "gen": 143809,
+            "static": 139484,
+            "merged": 140017,
+            "audit": 140000,
+            "fallback_spans": 8,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9699253871454498,
+            "merged_cov": 0.9736316920359643,
+            "audit_cov": 0.9735134796848598
+          },
+          "empirical_32768": {
+            "gen": 143809,
+            "static": 141322,
+            "merged": 141671,
+            "audit": 141660,
+            "fallback_spans": 8,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9827062284001696,
+            "merged_cov": 0.9851330584316698,
+            "audit_cov": 0.9850565680868374
+          },
+          "empirical_49152": {
+            "gen": 143809,
+            "static": 142665,
+            "merged": 142792,
+            "audit": 142789,
+            "fallback_spans": 8,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9920450041374322,
+            "merged_cov": 0.9929281199368607,
+            "audit_cov": 0.9929072589337246
+          }
+        }
+      },
+      "by_category_anchor": {
+        "spans": 176,
+        "sequences": 160,
+        "lists": {
+          "stock_frspec_32768": {
+            "gen": 62642,
+            "static": 60606,
+            "merged": 61161,
+            "audit": 61161,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9674978448963953,
+            "merged_cov": 0.9763577152709045,
+            "audit_cov": 0.9763577152709045
+          },
+          "stock_frspec_49152": {
+            "gen": 62642,
+            "static": 61370,
+            "merged": 61683,
+            "audit": 61683,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9796941349254494,
+            "merged_cov": 0.9846907825420644,
+            "audit_cov": 0.9846907825420644
+          },
+          "stock_frspec_65536": {
+            "gen": 62642,
+            "static": 62019,
+            "merged": 62056,
+            "audit": 62056,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9900545959579835,
+            "merged_cov": 0.9906452539829508,
+            "audit_cov": 0.9906452539829508
+          },
+          "empirical_24576": {
+            "gen": 62642,
+            "static": 61651,
+            "merged": 61900,
+            "audit": 61900,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9841799431691197,
+            "merged_cov": 0.9881549120398455,
+            "audit_cov": 0.9881549120398455
+          },
+          "empirical_32768": {
+            "gen": 62642,
+            "static": 62160,
+            "merged": 62212,
+            "audit": 62212,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9923054819450209,
+            "merged_cov": 0.993135595926056,
+            "audit_cov": 0.993135595926056
+          },
+          "empirical_49152": {
+            "gen": 62642,
+            "static": 62383,
+            "merged": 62407,
+            "audit": 62407,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9958653938252291,
+            "merged_cov": 0.9962485233549376,
+            "audit_cov": 0.9962485233549376
+          }
+        }
+      }
+    },
+    "S2_code_math": {
+      "spans": 52,
+      "sequences": 52,
+      "lists": {
+        "stock_frspec_32768": {
+          "gen": 19648,
+          "static": 18774,
+          "merged": 19115,
+          "audit": 19115,
+          "fallback_spans": 0,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9555171009771987,
+          "merged_cov": 0.9728725570032574,
+          "audit_cov": 0.9728725570032574
+        },
+        "stock_frspec_49152": {
+          "gen": 19648,
+          "static": 19230,
+          "merged": 19368,
+          "audit": 19368,
+          "fallback_spans": 0,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9787255700325733,
+          "merged_cov": 0.9857491856677525,
+          "audit_cov": 0.9857491856677525
+        },
+        "stock_frspec_65536": {
+          "gen": 19648,
+          "static": 19427,
+          "merged": 19474,
+          "audit": 19474,
+          "fallback_spans": 0,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9887520358306189,
+          "merged_cov": 0.9911441368078175,
+          "audit_cov": 0.9911441368078175
+        },
+        "empirical_24576": {
+          "gen": 19648,
+          "static": 19238,
+          "merged": 19455,
+          "audit": 19455,
+          "fallback_spans": 0,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9791327361563518,
+          "merged_cov": 0.9901771172638436,
+          "audit_cov": 0.9901771172638436
+        },
+        "empirical_32768": {
+          "gen": 19648,
+          "static": 19400,
+          "merged": 19521,
+          "audit": 19521,
+          "fallback_spans": 0,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9873778501628665,
+          "merged_cov": 0.9935362377850163,
+          "audit_cov": 0.9935362377850163
+        },
+        "empirical_49152": {
+          "gen": 19648,
+          "static": 19519,
+          "merged": 19588,
+          "audit": 19588,
+          "fallback_spans": 0,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9934344462540716,
+          "merged_cov": 0.9969462540716613,
+          "audit_cov": 0.9969462540716613
+        }
+      },
+      "generated_tokens": 19648,
+      "by_kind_code": {
+        "spans": 28,
+        "sequences": 28,
+        "lists": {
+          "stock_frspec_32768": {
+            "gen": 12100,
+            "static": 11594,
+            "merged": 11784,
+            "audit": 11784,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9581818181818181,
+            "merged_cov": 0.9738842975206612,
+            "audit_cov": 0.9738842975206612
+          },
+          "stock_frspec_49152": {
+            "gen": 12100,
+            "static": 11864,
+            "merged": 11957,
+            "audit": 11957,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.980495867768595,
+            "merged_cov": 0.9881818181818182,
+            "audit_cov": 0.9881818181818182
+          },
+          "stock_frspec_65536": {
+            "gen": 12100,
+            "static": 12000,
+            "merged": 12024,
+            "audit": 12024,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9917355371900827,
+            "merged_cov": 0.9937190082644628,
+            "audit_cov": 0.9937190082644628
+          },
+          "empirical_24576": {
+            "gen": 12100,
+            "static": 11813,
+            "merged": 11962,
+            "audit": 11962,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9762809917355372,
+            "merged_cov": 0.988595041322314,
+            "audit_cov": 0.988595041322314
+          },
+          "empirical_32768": {
+            "gen": 12100,
+            "static": 11936,
+            "merged": 12012,
+            "audit": 12012,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9864462809917356,
+            "merged_cov": 0.9927272727272727,
+            "audit_cov": 0.9927272727272727
+          },
+          "empirical_49152": {
+            "gen": 12100,
+            "static": 12029,
+            "merged": 12065,
+            "audit": 12065,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9941322314049587,
+            "merged_cov": 0.9971074380165289,
+            "audit_cov": 0.9971074380165289
+          }
+        }
+      },
+      "by_kind_math": {
+        "spans": 20,
+        "sequences": 20,
+        "lists": {
+          "stock_frspec_32768": {
+            "gen": 6850,
+            "static": 6522,
+            "merged": 6650,
+            "audit": 6650,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9521167883211679,
+            "merged_cov": 0.9708029197080292,
+            "audit_cov": 0.9708029197080292
+          },
+          "stock_frspec_49152": {
+            "gen": 6850,
+            "static": 6686,
+            "merged": 6722,
+            "audit": 6722,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9760583941605839,
+            "merged_cov": 0.9813138686131387,
+            "audit_cov": 0.9813138686131387
+          },
+          "stock_frspec_65536": {
+            "gen": 6850,
+            "static": 6733,
+            "merged": 6754,
+            "audit": 6754,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.982919708029197,
+            "merged_cov": 0.985985401459854,
+            "audit_cov": 0.985985401459854
+          },
+          "empirical_24576": {
+            "gen": 6850,
+            "static": 6742,
+            "merged": 6802,
+            "audit": 6802,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9842335766423358,
+            "merged_cov": 0.992992700729927,
+            "audit_cov": 0.992992700729927
+          },
+          "empirical_32768": {
+            "gen": 6850,
+            "static": 6778,
+            "merged": 6816,
+            "audit": 6816,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9894890510948905,
+            "merged_cov": 0.995036496350365,
+            "audit_cov": 0.995036496350365
+          },
+          "empirical_49152": {
+            "gen": 6850,
+            "static": 6799,
+            "merged": 6828,
+            "audit": 6828,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9925547445255475,
+            "merged_cov": 0.9967883211678832,
+            "audit_cov": 0.9967883211678832
+          }
+        }
+      },
+      "by_kind_struct": {
+        "spans": 4,
+        "sequences": 4,
+        "lists": {
+          "stock_frspec_32768": {
+            "gen": 698,
+            "static": 658,
+            "merged": 681,
+            "audit": 681,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9426934097421203,
+            "merged_cov": 0.9756446991404012,
+            "audit_cov": 0.9756446991404012
+          },
+          "stock_frspec_49152": {
+            "gen": 698,
+            "static": 680,
+            "merged": 689,
+            "audit": 689,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9742120343839542,
+            "merged_cov": 0.9871060171919771,
+            "audit_cov": 0.9871060171919771
+          },
+          "stock_frspec_65536": {
+            "gen": 698,
+            "static": 694,
+            "merged": 696,
+            "audit": 696,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.994269340974212,
+            "merged_cov": 0.997134670487106,
+            "audit_cov": 0.997134670487106
+          },
+          "empirical_24576": {
+            "gen": 698,
+            "static": 683,
+            "merged": 691,
+            "audit": 691,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9785100286532952,
+            "merged_cov": 0.9899713467048711,
+            "audit_cov": 0.9899713467048711
+          },
+          "empirical_32768": {
+            "gen": 698,
+            "static": 686,
+            "merged": 693,
+            "audit": 693,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9828080229226361,
+            "merged_cov": 0.9928366762177651,
+            "audit_cov": 0.9928366762177651
+          },
+          "empirical_49152": {
+            "gen": 698,
+            "static": 691,
+            "merged": 695,
+            "audit": 695,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9899713467048711,
+            "merged_cov": 0.995702005730659,
+            "audit_cov": 0.995702005730659
+          }
+        }
+      }
+    },
+    "S3_multilingual": {
+      "spans": 30,
+      "sequences": 30,
+      "lists": {
+        "stock_frspec_32768": {
+          "gen": 3569,
+          "static": 1837,
+          "merged": 3203,
+          "audit": 2675,
+          "fallback_spans": 14,
+          "extras_capped_spans": 0,
+          "static_cov": 0.5147100028019053,
+          "merged_cov": 0.8974502661810031,
+          "audit_cov": 0.7495096665732698
+        },
+        "stock_frspec_49152": {
+          "gen": 3569,
+          "static": 1942,
+          "merged": 3237,
+          "audit": 2721,
+          "fallback_spans": 14,
+          "extras_capped_spans": 0,
+          "static_cov": 0.5441300084057159,
+          "merged_cov": 0.9069767441860465,
+          "audit_cov": 0.7623984309330345
+        },
+        "stock_frspec_65536": {
+          "gen": 3569,
+          "static": 2032,
+          "merged": 3275,
+          "audit": 2766,
+          "fallback_spans": 14,
+          "extras_capped_spans": 0,
+          "static_cov": 0.569347156066125,
+          "merged_cov": 0.9176239843093303,
+          "audit_cov": 0.775007004763239
+        },
+        "empirical_24576": {
+          "gen": 3569,
+          "static": 2774,
+          "merged": 3283,
+          "audit": 3081,
+          "fallback_spans": 14,
+          "extras_capped_spans": 0,
+          "static_cov": 0.7772485289997199,
+          "merged_cov": 0.9198655085458112,
+          "audit_cov": 0.8632670215746707
+        },
+        "empirical_32768": {
+          "gen": 3569,
+          "static": 2987,
+          "merged": 3337,
+          "audit": 3197,
+          "fallback_spans": 14,
+          "extras_capped_spans": 0,
+          "static_cov": 0.8369291117960213,
+          "merged_cov": 0.9349957971420566,
+          "audit_cov": 0.8957691230036425
+        },
+        "empirical_49152": {
+          "gen": 3569,
+          "static": 3238,
+          "merged": 3423,
+          "audit": 3352,
+          "fallback_spans": 14,
+          "extras_capped_spans": 0,
+          "static_cov": 0.9072569347156066,
+          "merged_cov": 0.9590921826842252,
+          "audit_cov": 0.9391986550854581
+        }
+      },
+      "generated_tokens": 3569,
+      "native_prompts": {
+        "spans": 24,
+        "sequences": 24,
+        "lists": {
+          "stock_frspec_32768": {
+            "gen": 3305,
+            "static": 1768,
+            "merged": 3134,
+            "audit": 2606,
+            "fallback_spans": 14,
+            "extras_capped_spans": 0,
+            "static_cov": 0.534947049924357,
+            "merged_cov": 0.9482602118003026,
+            "audit_cov": 0.7885022692889562
+          },
+          "stock_frspec_49152": {
+            "gen": 3305,
+            "static": 1873,
+            "merged": 3168,
+            "audit": 2652,
+            "fallback_spans": 14,
+            "extras_capped_spans": 0,
+            "static_cov": 0.5667170953101361,
+            "merged_cov": 0.9585476550680787,
+            "audit_cov": 0.8024205748865355
+          },
+          "stock_frspec_65536": {
+            "gen": 3305,
+            "static": 1963,
+            "merged": 3206,
+            "audit": 2697,
+            "fallback_spans": 14,
+            "extras_capped_spans": 0,
+            "static_cov": 0.5939485627836611,
+            "merged_cov": 0.9700453857791226,
+            "audit_cov": 0.816036308623298
+          },
+          "empirical_24576": {
+            "gen": 3305,
+            "static": 2621,
+            "merged": 3130,
+            "audit": 2928,
+            "fallback_spans": 14,
+            "extras_capped_spans": 0,
+            "static_cov": 0.7930408472012103,
+            "merged_cov": 0.9470499243570348,
+            "audit_cov": 0.8859304084720121
+          },
+          "empirical_32768": {
+            "gen": 3305,
+            "static": 2828,
+            "merged": 3178,
+            "audit": 3038,
+            "fallback_spans": 14,
+            "extras_capped_spans": 0,
+            "static_cov": 0.8556732223903177,
+            "merged_cov": 0.9615733736762481,
+            "audit_cov": 0.9192133131618759
+          },
+          "empirical_49152": {
+            "gen": 3305,
+            "static": 3058,
+            "merged": 3243,
+            "audit": 3172,
+            "fallback_spans": 14,
+            "extras_capped_spans": 0,
+            "static_cov": 0.9252647503782149,
+            "merged_cov": 0.9812405446293495,
+            "audit_cov": 0.9597579425113465
+          }
+        }
+      },
+      "ascii_prompts_nonascii_output": {
+        "spans": 6,
+        "sequences": 6,
+        "lists": {
+          "stock_frspec_32768": {
+            "gen": 264,
+            "static": 69,
+            "merged": 69,
+            "audit": 69,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.26136363636363635,
+            "merged_cov": 0.26136363636363635,
+            "audit_cov": 0.26136363636363635
+          },
+          "stock_frspec_49152": {
+            "gen": 264,
+            "static": 69,
+            "merged": 69,
+            "audit": 69,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.26136363636363635,
+            "merged_cov": 0.26136363636363635,
+            "audit_cov": 0.26136363636363635
+          },
+          "stock_frspec_65536": {
+            "gen": 264,
+            "static": 69,
+            "merged": 69,
+            "audit": 69,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.26136363636363635,
+            "merged_cov": 0.26136363636363635,
+            "audit_cov": 0.26136363636363635
+          },
+          "empirical_24576": {
+            "gen": 264,
+            "static": 153,
+            "merged": 153,
+            "audit": 153,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.5795454545454546,
+            "merged_cov": 0.5795454545454546,
+            "audit_cov": 0.5795454545454546
+          },
+          "empirical_32768": {
+            "gen": 264,
+            "static": 159,
+            "merged": 159,
+            "audit": 159,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.6022727272727273,
+            "merged_cov": 0.6022727272727273,
+            "audit_cov": 0.6022727272727273
+          },
+          "empirical_49152": {
+            "gen": 264,
+            "static": 180,
+            "merged": 180,
+            "audit": 180,
+            "fallback_spans": 0,
+            "extras_capped_spans": 0,
+            "static_cov": 0.6818181818181818,
+            "merged_cov": 0.6818181818181818,
+            "audit_cov": 0.6818181818181818
+          }
+        }
+      },
+      "mmmlu_odd_text_static": {
+        "stock_frspec_32768": 0.6052360982565529,
+        "stock_frspec_49152": 0.6334465518539348,
+        "stock_frspec_65536": 0.6537975440290147,
+        "empirical_24576": 0.8115110908390423,
+        "empirical_32768": 0.8715969125442283,
+        "empirical_49152": 0.9428492983256354
+      }
+    }
+  },
+  "leakage_13gram": {
+    "S1_teacher_cache": {
+      "grams": 234592,
+      "hits": 432,
+      "rate": 0.001841495021143091,
+      "prompt_region_hits": 0,
+      "generated_region_hits": 432,
+      "distinct_matched_13grams": 206,
+      "matched_13grams": [
+        {
+          "text": "1, 2, 3, 4, 5",
+          "region": "generated",
+          "count": 8
+        },
+        {
+          "text": " 2, 3, 4, 5, ",
+          "region": "generated",
+          "count": 8
+        },
+        {
+          "text": ", 2, 3, 4, 5,",
+          "region": "generated",
+          "count": 7
+        },
+        {
+          "text": " 1, 2, 3, 4, ",
+          "region": "generated",
+          "count": 7
+        },
+        {
+          "text": "2, 3, 5, 6, 8",
+          "region": "generated",
+          "count": 6
+        },
+        {
+          "text": ", 3, 5, 6, 8,",
+          "region": "generated",
+          "count": 6
+        },
+        {
+          "text": " 3, 5, 6, 8, ",
+          "region": "generated",
+          "count": 6
+        },
+        {
+          "text": " 6, 7, 8, 9, ",
+          "region": "generated",
+          "count": 6
+        },
+        {
+          "text": ", 7, 4, 8, 3,",
+          "region": "generated",
+          "count": 6
+        },
+        {
+          "text": " 7, 4, 8, 3, ",
+          "region": "generated",
+          "count": 6
+        },
+        {
+          "text": ": 1, 2, 3, 4,",
+          "region": "generated",
+          "count": 6
+        },
+        {
+          "text": ", 5, 8, 2, 3,",
+          "region": "generated",
+          "count": 5
+        },
+        {
+          "text": " 5, 8, 2, 3, ",
+          "region": "generated",
+          "count": 5
+        },
+        {
+          "text": "3, 4, 5, 6, 7",
+          "region": "generated",
+          "count": 5
+        },
+        {
+          "text": ", 4, 5, 6, 7,",
+          "region": "generated",
+          "count": 5
+        },
+        {
+          "text": " 4, 5, 6, 7, ",
+          "region": "generated",
+          "count": 5
+        },
+        {
+          "text": " 7, 3, 8, 2, ",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": " 0, 2, 1, 4, ",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": "2, 3, 4, 5, 6",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": " 2, 3, 5, 6, ",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": ", 7, 8, 9, 12,",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": " 7, 8, 9, 12, ",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": "11, 12, 13, 14, 15",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": ", 12, 13, 14, 15,",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": " 12, 13, 14, 15, ",
+          "region": "generated",
+          "count": 4
+        },
+        {
+          "text": ", 24, 25, 26, 27,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 24, 25, 26, 27, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "12, 14, 16, 18, 20",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 3, 2, 5, 3,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 3, 2, 5, 3, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "5, 4, 3, 2, 6",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 4, 3, 2, 6,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 4, 3, 2, 6, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "4, 3, 2, 6, 1",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "0, 0, 1, 2, 3",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 0, 1, 2, 3,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 0, 1, 2, 3, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "0, 1, 2, 3, 4",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "3, 4, 5, 7, 8",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 18, 19, 21, 23,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 18, 19, 21, 23, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 4, 4, 3, 5, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "4, 4, 3, 5, 4",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 4, 3, 5, 4,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 4, 3, 5, 4, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "6, 7, 8, 9, 12",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 6, 1, 2, 5,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 6, 1, 2, 5, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 6, 7, 8, 10, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "6, 7, 8, 10, 11",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 7, 8, 10, 11,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 7, 8, 10, 11, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "7, 8, 10, 11, 13",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "4, 6, 7, 8, 9",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 6, 7, 8, 9,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "4, 5, 6, 7, 8",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "1, 3, 4, 5, 8",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": ", 3, 4, 5, 8,",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 3, 4, 5, 8, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "3, 5, 6, 8, 8",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " [3, 4, 5, 6, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": "2, 3, 4, 5, 12",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 11, 12, 13, 14, ",
+          "region": "generated",
+          "count": 3
+        },
+        {
+          "text": " 12, 14, 16, 18, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 7, 8, 3, 9, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 4, 3, 2, 5, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "3, 4, 6, 9, 12",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 4, 6, 9, 12,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 4, 6, 9, 12, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 10, 14, 16, 18,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 10, 14, 16, 18, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " [1, 2, 3, 4, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " [5, 4, 3, 2, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 0, 0, 1, 2, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "3, 5, 6, 8, 9",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 3, 4, 5, 7, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 14, 14, 18, 22,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 14, 14, 18, 22, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 4, 6, 7, 8, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "6, 7, 8, 9, 10",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 14, 16, 18, 20,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 14, 16, 18, 20, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 3, 4, 5, 6, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "2, 3, 3, 4, 4",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 3, 3, 4, 4,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 3, 3, 4, 4, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "3, 3, 4, 4, 5",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "12, 13, 14, 15, 16",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 4, 5, 7, 8,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 4, 5, 7, 8, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "4, 5, 7, 8, 9",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "4, 5, 6, 7, 9",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " [2, 3, 5, 6, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 1 + 2 + 3 + 4 + ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "1 + 2 + 3 + 4 + 5",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " + 2 + 3 + 4 + 5 +",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 2 + 3 + 4 + 5 + ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 1, 3, 4, 5, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 2, 2, 3, 5, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 2, 3, 5, 8,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 2, 3, 5, 8, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ", 5, 6, 7, 8]",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " 8, 9, 11, 12, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "\"\n          },\n          {\n           ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "\n          },\n          {\n            \"",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": " [10, 12, 14, 16, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "10, 12, 14, 16, 18",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 12, 14, 16, 18,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 14, 16, 18, 20]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 14, 16, 18, 20],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [2, 3, 5, 7, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 5, 7, 8,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 3, 5, 7, 8, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1, 2, 3, 4, 7",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 2, 3, 4, 7,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 2, 3, 4, 7, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "2, 3, 4, 7, 8",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 4, 5, 6]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [0, 0, 1, 2, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 1, 2, 3, 4]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 1, 2, 3, 4],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [0, 0, 1, 3, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "2, 3, 5, 6, 7",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 5, 6, 7,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 3, 5, 6, 7, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "3, 5, 6, 7, 8",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "2, 3, 4, 5, 7",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 4, 5, 7,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 3, 4, 4, 4, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "3, 4, 4, 4, 5",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 4, 4, 4, 5,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 4, 4, 4, 5, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "4, 4, 4, 5, 7",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1.5, 0.5, 0.5",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ".5, 0.5, 0.5,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "5, 0.5, 0.5, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 0.5, 0.5, 1",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 0.5, 0.5, 1.",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "0.5, 0.5, 1.5",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ".5, 0.5, 1.5,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "5, 0.5, 1.5, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "0.5, 1.5, 2.5",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ".5, 1.5, 2.5,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "5, 1.5, 2.5, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 1.5, 2.5, 2",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 1.5, 2.5, 2.",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1.5, 2.5, 2.5",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 6, 8, 9, 12,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 6, 8, 9, 12, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 3, 4, 6, 9, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 7, 8, 9, 10\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [1, 3, 4, 5, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " = 1, 2, 3, 4,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 2, 3, 3, 4, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [11, 12, 13, 14, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 13, 14, 15, 16]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 13, 14, 15, 16],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [3, 4, 5, 7, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 5, 7, 8, 9]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 5, 7, 8, 9],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [5, 9, 3, 7, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [1, 3, 5, 7, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1, 3, 5, 7, 9",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 5, 7, 9,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 3, 5, 7, 9, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "3, 5, 7, 9, 11",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 5, 7, 9, 11]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 5, 7, 9, 11],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [1, 4, 9, 16, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1, 4, 9, 16, 25",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 4, 9, 16, 25,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 4, 9, 16, 25, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "4, 9, 16, 25, 36",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 6, 3, 7, 5]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1, 2, 3, 6, 7",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 2, 3, 6, 7,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 2, 3, 6, 7, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "2, 3, 6, 7, 8",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 6, 7, 8]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 5, 6, 8, 9]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 5, 6, 8, 9],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 4, 9, 7, 1,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 4, 9, 7, 1, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 4, 7, 9, 10,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 4, 7, 9, 10, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 4, 5, 6.",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "2 + 3 + 4 + 5 + 6",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 9, 1, 7, 3,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 9, 1, 7, 3, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 4 + 2 + 4 + 1 + ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n    for i in range(n):\n       ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 2, 5, 3, 4]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " [2, 3, 3, 4, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 4, 4, 5]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 3, 4, 4, 5],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 4, 4, 6, 8,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 4, 4, 6, 8, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "4, 4, 6, 8, 10",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 10, 12, 14, 15,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 10, 12, 14, 15, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 5, 6, 7, 8],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 5, 6, 7, 8]\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 4, 9, 6, 3, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 7, 8, 9, 10]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 7, 8, 9, 10],",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n            if ch == '\"':\n               ",
+          "region": "generated",
+          "count": 1
+        }
+      ]
+    },
+    "S2_code_math": {
+      "grams": 31253,
+      "hits": 430,
+      "rate": 0.013758679166799986,
+      "prompt_region_hits": 338,
+      "generated_region_hits": 92,
+      "distinct_matched_13grams": 420,
+      "matched_13grams": [
+        {
+          "text": ".0, 2.0, 3.0,",
+          "region": "prompt",
+          "count": 2
+        },
+        {
+          "text": "0, 2.0, 3.0, ",
+          "region": "prompt",
+          "count": 2
+        },
+        {
+          "text": ".0, 3.0, 4.0,",
+          "region": "prompt",
+          "count": 2
+        },
+        {
+          "text": "0, 3.0, 4.0, ",
+          "region": "prompt",
+          "count": 2
+        },
+        {
+          "text": ".0, 4.0, 5.0,",
+          "region": "prompt",
+          "count": 2
+        },
+        {
+          "text": "0, 4.0, 5.0, ",
+          "region": "prompt",
+          "count": 2
+        },
+        {
+          "text": ".0, 2.0, 3.0,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "0, 2.0, 3.0, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ".0, 3.0, 4.0,",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": "0, 3.0, 4.0, ",
+          "region": "generated",
+          "count": 2
+        },
+        {
+          "text": ")\n        else:\n            try:\n            ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n        else:\n            try:\n               ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "))\n            except ValueError:\n                raise",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ")\n            except ValueError:\n                raise Value",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n            except ValueError:\n                raise ValueError",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "            except ValueError:\n                raise ValueError(",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "    except ValueError:\n                raise ValueError(\"",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ":\n            self.cache[key] = value\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ".split('.')\n        if len(",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " != 3:\n            raise ValueError(f\"",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "sum_{n=1}^\\infty \\left(",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " right:\n        mid = (left + right) //",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ":\n        mid = (left + right) // ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n        mid = (left + right) // 2",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "        mid = (left + right) // 2\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "    mid = (left + right) // 2\n    ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " mid = (left + right) // 2\n       ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " = (left + right) // 2\n        if",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n        else:\n            left = mid + ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "        else:\n            left = mid + 1",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "    else:\n            left = mid + 1\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " else:\n            left = mid + 1\n   ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ":\n            left = mid + 1\n    return",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 0, 1, 1, 2, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "0, 1, 1, 2, 3",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 1, 1, 2, 3,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 1, 1, 2, 3, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1, 1, 2, 3, 5",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 1, 2, 3, 5,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 1, 2, 3, 5, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1, 2, 3, 5, 8",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 2, 3, 5, 8,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 2, 3, 5, 8, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "2, 3, 5, 8, 13",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 3, 5, 8, 13,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 3, 5, 8, 13, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "3, 5, 8, 13, 21",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 5, 8, 13, 21,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 5, 8, 13, 21, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "5, 8, 13, 21, 34",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 8, 13, 21, 34,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 8, 13, 21, 34, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "1,2,3,4,5,6,7",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "3, 1, 2, 4, 5",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", 1, 2, 4, 5]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "3, 1, 2, 4, 5",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 1, 2, 4, 5]",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ".0, 4.0, 5.0,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "0, 4.0, 5.0, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ".0, 2.0, 2.0,",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "0, 2.0, 2.0, ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ", 2.0, 2.0, 3",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 2.0, 2.0, 3.",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "2.0, 2.0, 3.0",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 5 students be selected from a group of 6 students?",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " $P$, $Q$, $R$, and",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "P$, $Q$, $R$, and $",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "$, $Q$, $R$, and $S",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", $Q$, $R$, and $S$",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " $Q$, $R$, and $S$ are",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Q$, $R$, and $S$ are tangent",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "$, $R$, and $S$ are tangent to",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", $R$, and $S$ are tangent to one",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " $R$, and $S$ are tangent to one another",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "R$, and $S$ are tangent to one another and",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "$, and $S$ are tangent to one another and to",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", and $S$ are tangent to one another and to the",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " and $S$ are tangent to one another and to the sides",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " $S$ are tangent to one another and to the sides of",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "S$ are tangent to one another and to the sides of $",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "$ are tangent to one another and to the sides of $\\",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " are tangent to one another and to the sides of $\\triangle",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " tangent to one another and to the sides of $\\triangle ABC",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " to one another and to the sides of $\\triangle ABC$",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " one another and to the sides of $\\triangle ABC$,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " another and to the sides of $\\triangle ABC$, as",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " and to the sides of $\\triangle ABC$, as shown",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " to the sides of $\\triangle ABC$, as shown.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " the sides of $\\triangle ABC$, as shown. [",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " sides of $\\triangle ABC$, as shown. [asy",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " of $\\triangle ABC$, as shown. [asy]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " $\\triangle ABC$, as shown. [asy]\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\\triangle ABC$, as shown. [asy]\nsize",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "triangle ABC$, as shown. [asy]\nsize(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " ABC$, as shown. [asy]\nsize(200",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "$, as shown. [asy]\nsize(200)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", as shown. [asy]\nsize(200);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " as shown. [asy]\nsize(200);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " shown. [asy]\nsize(200);\npair",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". [asy]\nsize(200);\npair A",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " [asy]\nsize(200);\npair A,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "asy]\nsize(200);\npair A, B",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "]\nsize(200);\npair A, B,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nsize(200);\npair A, B, C",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "size(200);\npair A, B, C,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(200);\npair A, B, C, P",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "200);\npair A, B, C, P,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\npair A, B, C, P, Q",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\npair A, B, C, P, Q,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\npair A, B, C, P, Q, R",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "pair A, B, C, P, Q, R,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " A, B, C, P, Q, R, S",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", B, C, P, Q, R, S;",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " B, C, P, Q, R, S;\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", C, P, Q, R, S;\nR",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " C, P, Q, R, S;\nR=",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", P, Q, R, S;\nR=(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " P, Q, R, S;\nR=(0",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", Q, R, S;\nR=(0,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Q, R, S;\nR=(0,0",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", R, S;\nR=(0,0)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " R, S;\nR=(0,0);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", S;\nR=(0,0);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " S;\nR=(0,0);\nQ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nR=(0,0);\nQ=",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nR=(0,0);\nQ=(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "R=(0,0);\nQ=(-",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "=(0,0);\nQ=(-2",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(0,0);\nQ=(-2,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "0,0);\nQ=(-2,0",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ",0);\nQ=(-2,0)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "0);\nQ=(-2,0);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nQ=(-2,0);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nQ=(-2,0);\nS",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nQ=(-2,0);\nS=",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Q=(-2,0);\nS=(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "=(-2,0);\nS=(2",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(-2,0);\nS=(2,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "-2,0);\nS=(2,0",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "2,0);\nS=(2,0)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ",0);\nS=(2,0);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "0);\nS=(2,0);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nS=(2,0);\nP",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nS=(2,0);\nP=",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nS=(2,0);\nP=(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "S=(2,0);\nP=(1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "=(2,0);\nP=(1,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(2,0);\nP=(1,1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "2,0);\nP=(1,1.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ",0);\nP=(1,1.732",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "0);\nP=(1,1.732)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nP=(1,1.732);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nP=(1,1.732);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nP=(1,1.732);\nB",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "P=(1,1.732);\nB=",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "=(1,1.732);\nB=(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(1,1.732);\nB=(-",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1,1.732);\nB=(-5",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ",1.732);\nB=(-5.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1.732);\nB=(-5.73",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".732);\nB=(-5.73,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "732);\nB=(-5.73,-",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nB=(-5.73,-1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nB=(-5.73,-1)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nB=(-5.73,-1);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "B=(-5.73,-1);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "=(-5.73,-1);\nC",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(-5.73,-1);\nC=",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "-5.73,-1);\nC=(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "5.73,-1);\nC=(3",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".73,-1);\nC=(3.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "73,-1);\nC=(3.732",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ",-1);\nC=(3.732,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "-1);\nC=(3.732,-",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1);\nC=(3.732,-1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nC=(3.732,-1)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nC=(3.732,-1);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nC=(3.732,-1);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "C=(3.732,-1);\nA",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "=(3.732,-1);\nA=",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(3.732,-1);\nA=(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "3.732,-1);\nA=(1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".732,-1);\nA=(1.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "732,-1);\nA=(1.366",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ",-1);\nA=(1.366,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "-1);\nA=(1.366,3",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1);\nA=(1.366,3.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nA=(1.366,3.098",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nA=(1.366,3.098)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nA=(1.366,3.098);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "A=(1.366,3.098);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "=(1.366,3.098);\ndraw",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(1.366,3.098);\ndraw(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1.366,3.098);\ndraw(A",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".366,3.098);\ndraw(A--",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "366,3.098);\ndraw(A--B",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ",3.098);\ndraw(A--B--",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "3.098);\ndraw(A--B--C",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".098);\ndraw(A--B--C--",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "098);\ndraw(A--B--C--A",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndraw(A--B--C--A)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndraw(A--B--C--A);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndraw(A--B--C--A);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "draw(A--B--C--A);\ndraw",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(A--B--C--A);\ndraw(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "A--B--C--A);\ndraw(circle",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "--B--C--A);\ndraw(circle(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "B--C--A);\ndraw(circle(P",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "--C--A);\ndraw(circle(P,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "C--A);\ndraw(circle(P, ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "--A);\ndraw(circle(P, 1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "A);\ndraw(circle(P, 1)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndraw(circle(P, 1))",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndraw(circle(P, 1));",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndraw(circle(P, 1));\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "draw(circle(P, 1));\ndraw",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(circle(P, 1));\ndraw(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "circle(P, 1));\ndraw(circle",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(P, 1));\ndraw(circle(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "P, 1));\ndraw(circle(Q",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", 1));\ndraw(circle(Q,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " 1));\ndraw(circle(Q, ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1));\ndraw(circle(Q, 1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "));\ndraw(circle(Q, 1)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndraw(circle(Q, 1))",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndraw(circle(Q, 1));",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndraw(circle(Q, 1));\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "draw(circle(Q, 1));\ndraw",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(circle(Q, 1));\ndraw(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "circle(Q, 1));\ndraw(circle",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(Q, 1));\ndraw(circle(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Q, 1));\ndraw(circle(R",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", 1));\ndraw(circle(R,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " 1));\ndraw(circle(R, ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1));\ndraw(circle(R, 1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "));\ndraw(circle(R, 1)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndraw(circle(R, 1))",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndraw(circle(R, 1));",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndraw(circle(R, 1));\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "draw(circle(R, 1));\ndraw",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(circle(R, 1));\ndraw(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "circle(R, 1));\ndraw(circle",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(R, 1));\ndraw(circle(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "R, 1));\ndraw(circle(S",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", 1));\ndraw(circle(S,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " 1));\ndraw(circle(S, ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1));\ndraw(circle(S, 1",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "));\ndraw(circle(S, 1)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndraw(circle(S, 1))",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndraw(circle(S, 1));",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndraw(circle(S, 1));\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "draw(circle(S, 1));\nlabel",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(circle(S, 1));\nlabel(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "circle(S, 1));\nlabel(\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(S, 1));\nlabel(\"A",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "S, 1));\nlabel(\"A\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", 1));\nlabel(\"A\",",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " 1));\nlabel(\"A\", A",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1));\nlabel(\"A\", A,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "));\nlabel(\"A\", A, N",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nlabel(\"A\", A, N)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nlabel(\"A\", A, N);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nlabel(\"A\", A, N);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "label(\"A\", A, N);\nlabel",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(\"A\", A, N);\nlabel(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\"A\", A, N);\nlabel(\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "A\", A, N);\nlabel(\"B",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\", A, N);\nlabel(\"B\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", A, N);\nlabel(\"B\",",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " A, N);\nlabel(\"B\", B",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", N);\nlabel(\"B\", B,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " N);\nlabel(\"B\", B, SW",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nlabel(\"B\", B, SW)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nlabel(\"B\", B, SW);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nlabel(\"B\", B, SW);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "label(\"B\", B, SW);\nlabel",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(\"B\", B, SW);\nlabel(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\"B\", B, SW);\nlabel(\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "B\", B, SW);\nlabel(\"C",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\", B, SW);\nlabel(\"C\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", B, SW);\nlabel(\"C\",",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " B, SW);\nlabel(\"C\", C",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", SW);\nlabel(\"C\", C,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " SW);\nlabel(\"C\", C, SE",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nlabel(\"C\", C, SE)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nlabel(\"C\", C, SE);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nlabel(\"C\", C, SE);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "label(\"C\", C, SE);\ndot",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(\"C\", C, SE);\ndot(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\"C\", C, SE);\ndot(P",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "C\", C, SE);\ndot(P)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\", C, SE);\ndot(P);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", C, SE);\ndot(P);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " C, SE);\ndot(P);\ndot",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", SE);\ndot(P);\ndot(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " SE);\ndot(P);\ndot(Q",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndot(P);\ndot(Q)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndot(P);\ndot(Q);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndot(P);\ndot(Q);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "dot(P);\ndot(Q);\ndot",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(P);\ndot(Q);\ndot(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "P);\ndot(Q);\ndot(R",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndot(Q);\ndot(R)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndot(Q);\ndot(R);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndot(Q);\ndot(R);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "dot(Q);\ndot(R);\ndot",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(Q);\ndot(R);\ndot(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Q);\ndot(R);\ndot(S",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndot(R);\ndot(S)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndot(R);\ndot(S);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndot(R);\ndot(S);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "dot(R);\ndot(S);\nlabel",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(R);\ndot(S);\nlabel(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "R);\ndot(S);\nlabel(\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\ndot(S);\nlabel(\"P",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\ndot(S);\nlabel(\"P\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\ndot(S);\nlabel(\"P\",",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "dot(S);\nlabel(\"P\", P",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(S);\nlabel(\"P\", P,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "S);\nlabel(\"P\", P, N",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nlabel(\"P\", P, N)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nlabel(\"P\", P, N);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nlabel(\"P\", P, N);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "label(\"P\", P, N);\nlabel",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(\"P\", P, N);\nlabel(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\"P\", P, N);\nlabel(\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "P\", P, N);\nlabel(\"Q",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\", P, N);\nlabel(\"Q\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", P, N);\nlabel(\"Q\",",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " P, N);\nlabel(\"Q\", Q",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", N);\nlabel(\"Q\", Q,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " N);\nlabel(\"Q\", Q, SW",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nlabel(\"Q\", Q, SW)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nlabel(\"Q\", Q, SW);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nlabel(\"Q\", Q, SW);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "label(\"Q\", Q, SW);\nlabel",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(\"Q\", Q, SW);\nlabel(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\"Q\", Q, SW);\nlabel(\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Q\", Q, SW);\nlabel(\"R",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\", Q, SW);\nlabel(\"R\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", Q, SW);\nlabel(\"R\",",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Q, SW);\nlabel(\"R\", R",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", SW);\nlabel(\"R\", R,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " SW);\nlabel(\"R\", R, SW",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nlabel(\"R\", R, SW)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nlabel(\"R\", R, SW);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nlabel(\"R\", R, SW);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "label(\"R\", R, SW);\nlabel",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(\"R\", R, SW);\nlabel(",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\"R\", R, SW);\nlabel(\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "R\", R, SW);\nlabel(\"S",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\", R, SW);\nlabel(\"S\"",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", R, SW);\nlabel(\"S\",",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " R, SW);\nlabel(\"S\", S",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", SW);\nlabel(\"S\", S,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " SW);\nlabel(\"S\", S, SE",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ");\nlabel(\"S\", S, SE)",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ";\nlabel(\"S\", S, SE);",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nlabel(\"S\", S, SE);\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "label(\"S\", S, SE);\n[",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "(\"S\", S, SE);\n[/",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\"S\", S, SE);\n[/asy",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "S\", S, SE);\n[/asy]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "} = \\begin{pmatrix} 1 \\\\ 2 \\\\",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " = \\begin{pmatrix} 1 \\\\ 2 \\\\ ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " \\begin{pmatrix} 1 \\\\ 2 \\\\ 3",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "{pmatrix} 1 \\\\ 2 \\\\ 3 \\end",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "pmatrix} 1 \\\\ 2 \\\\ 3 \\end{",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "} 1 \\\\ 2 \\\\ 3 \\end{pmatrix",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " 1 \\\\ 2 \\\\ 3 \\end{pmatrix}",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "1 \\\\ 2 \\\\ 3 \\end{pmatrix}$",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " \\\\ -2 \\\\ 1 \\end{pmatrix}.$",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " -2 \\\\ 1 \\end{pmatrix}.$ ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "2 \\\\ 1 \\end{pmatrix}.$  Find",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " \\\\ 1 \\end{pmatrix}.$  Find the",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "}$ is written as a fraction $\\frac{a}",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "$ is written as a fraction $\\frac{a}{",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " is written as a fraction $\\frac{a}{b",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " written as a fraction $\\frac{a}{b}",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " as a fraction $\\frac{a}{b}$",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " positive integers with a greatest common divisor of 1, what is",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " integers with a greatest common divisor of 1, what is $",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " with a greatest common divisor of 1, what is $a",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " a greatest common divisor of 1, what is $a+",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " greatest common divisor of 1, what is $a+b",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " common divisor of 1, what is $a+b$",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " divisor of 1, what is $a+b$?",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\n            });\n        }\n       ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ">\n#include <mutex>\n#include <queue>",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n#include <mutex>\n#include <queue>\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "#include <mutex>\n#include <queue>\n#",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "include <mutex>\n#include <queue>\n#include",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " <mutex>\n#include <queue>\n#include <",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "size_t capacity) : capacity_(capacity) {\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " for (let attempt = 0; attempt <= maxRetries",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " (let attempt = 0; attempt <= maxRetries;",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "let attempt = 0; attempt <= maxRetries; attempt",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " attempt = 0; attempt <= maxRetries; attempt++",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " = 0; attempt <= maxRetries; attempt++)",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 0; attempt <= maxRetries; attempt++) {",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "0; attempt <= maxRetries; attempt++) {\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ") {\n        return response;\n      }\n",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ".status >= 400 && response.status < 500 &&",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "status >= 400 && response.status < 500 && response",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " >= 400 && response.status < 500 && response.",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " 400 && response.status < 500 && response.status",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "400 && response.status < 500 && response.status !==",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " && response.status < 500 && response.status !== ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "\n        throw new Error(`HTTP ${response.",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "        throw new Error(`HTTP ${response.status",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "    throw new Error(`HTTP ${response.status}",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": ");\n    } catch (error) {\n     ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " await new Promise((resolve, reject) => {\n    ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " new Promise((resolve, reject) => {\n       ",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": " Promise((resolve, reject) => {\n        const",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "#!/usr/bin/env bash\n\nset -eu",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "!/usr/bin/env bash\n\nset -euo",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "/usr/bin/env bash\n\nset -euo pipefail",
+          "region": "generated",
+          "count": 1
+        },
+        {
+          "text": "usr/bin/env bash\n\nset -euo pipefail\n\n",
+          "region": "generated",
+          "count": 1
+        }
+      ]
+    },
+    "S3_multilingual": {
+      "grams": 7111,
+      "hits": 339,
+      "rate": 0.0476726198846857,
+      "prompt_region_hits": 339,
+      "generated_region_hits": 0,
+      "distinct_matched_13grams": 339,
+      "matched_13grams": [
+        {
+          "text": "A. 7.0\nB. 9.0",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". 7.0\nB. 9.0\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " 7.0\nB. 9.0\nC",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "7.0\nB. 9.0\nC.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".0\nB. 9.0\nC. ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".0\nC. 12.0\nD. ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nC. A \u0914\u0930 B \u0926\u094b\u0928\u094b\u0902\nD. \u0907\u0928\u092e\u0947\u0902 \u0938\u0947",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "C. A \u0914\u0930 B \u0926\u094b\u0928\u094b\u0902\nD. \u0907\u0928\u092e\u0947\u0902 \u0938\u0947 \u0915\u094b\u0908",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". A \u0914\u0930 B \u0926\u094b\u0928\u094b\u0902\nD. \u0907\u0928\u092e\u0947\u0902 \u0938\u0947 \u0915\u094b\u0908 \u092d\u0940",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " A \u0914\u0930 B \u0926\u094b\u0928\u094b\u0902\nD. \u0907\u0928\u092e\u0947\u0902 \u0938\u0947 \u0915\u094b\u0908 \u092d\u0940 \u0928\u0939\u0940\u0902",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Pertanyaan ini mengacu pada informasi berikut.\n\u201cPur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "tanyaan ini mengacu pada informasi berikut.\n\u201cPurusa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "an ini mengacu pada informasi berikut.\n\u201cPurusa-",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " ini mengacu pada informasi berikut.\n\u201cPurusa-Suk",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " mengacu pada informasi berikut.\n\u201cPurusa-Sukta",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "acu pada informasi berikut.\n\u201cPurusa-Sukta\u201d",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " pada informasi berikut.\n\u201cPurusa-Sukta\u201d\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " informasi berikut.\n\u201cPurusa-Sukta\u201d\nPur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " berikut.\n\u201cPurusa-Sukta\u201d\nPurusa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".\n\u201cPurusa-Sukta\u201d\nPurusa adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\n\u201cPurusa-Sukta\u201d\nPurusa adalah de",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\u201cPurusa-Sukta\u201d\nPurusa adalah dewa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Purusa-Sukta\u201d\nPurusa adalah dewa para",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "usa-Sukta\u201d\nPurusa adalah dewa para ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "-Sukta\u201d\nPurusa adalah dewa para makhluk",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Sukta\u201d\nPurusa adalah dewa para makhluk ke",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ta\u201d\nPurusa adalah dewa para makhluk kekal",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\u201d\nPurusa adalah dewa para makhluk kekal,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nPurusa adalah dewa para makhluk kekal, yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Purusa adalah dewa para makhluk kekal, yang tum",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "usa adalah dewa para makhluk kekal, yang tumbuh",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah dewa para makhluk kekal, yang tumbuh melalui",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dewa para makhluk kekal, yang tumbuh melalui makanan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "wa para makhluk kekal, yang tumbuh melalui makanan [",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " para makhluk kekal, yang tumbuh melalui makanan [ritual",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " makhluk kekal, yang tumbuh melalui makanan [ritual]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "makhluk kekal, yang tumbuh melalui makanan [ritual].",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kekal, yang tumbuh melalui makanan [ritual]. Saat",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "kal, yang tumbuh melalui makanan [ritual]. Saat para",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", yang tumbuh melalui makanan [ritual]. Saat para de",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang tumbuh melalui makanan [ritual]. Saat para dewa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " tumbuh melalui makanan [ritual]. Saat para dewa melakukan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "buh melalui makanan [ritual]. Saat para dewa melakukan peng",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " melalui makanan [ritual]. Saat para dewa melakukan pengor",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " makanan [ritual]. Saat para dewa melakukan pengorbanan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " [ritual]. Saat para dewa melakukan pengorbanan dengan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ritual]. Saat para dewa melakukan pengorbanan dengan mena",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "]. Saat para dewa melakukan pengorbanan dengan menawarkan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Saat para dewa melakukan pengorbanan dengan menawarkan Pur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Saat para dewa melakukan pengorbanan dengan menawarkan Purusa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " para dewa melakukan pengorbanan dengan menawarkan Purusa,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dewa melakukan pengorbanan dengan menawarkan Purusa, mus",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "wa melakukan pengorbanan dengan menawarkan Purusa, musim",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " melakukan pengorbanan dengan menawarkan Purusa, musim semi",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " pengorbanan dengan menawarkan Purusa, musim semi adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "orbanan dengan menawarkan Purusa, musim semi adalah ment",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "banan dengan menawarkan Purusa, musim semi adalah menteg",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dengan menawarkan Purusa, musim semi adalah menteganya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " menawarkan Purusa, musim semi adalah menteganya,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "warkan Purusa, musim semi adalah menteganya, mus",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Purusa, musim semi adalah menteganya, musim",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "usa, musim semi adalah menteganya, musim pan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", musim semi adalah menteganya, musim panas",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " musim semi adalah menteganya, musim panas adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "im semi adalah menteganya, musim panas adalah kay",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " semi adalah menteganya, musim panas adalah kayu",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah menteganya, musim panas adalah kayu bak",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " menteganya, musim panas adalah kayu bakarnya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "eganya, musim panas adalah kayu bakarnya,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "anya, musim panas adalah kayu bakarnya, dan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", musim panas adalah kayu bakarnya, dan mus",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " musim panas adalah kayu bakarnya, dan musim",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "im panas adalah kayu bakarnya, dan musim g",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " panas adalah kayu bakarnya, dan musim gugur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "as adalah kayu bakarnya, dan musim gugur adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah kayu bakarnya, dan musim gugur adalah kor",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kayu bakarnya, dan musim gugur adalah korbann",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "u bakarnya, dan musim gugur adalah korbannya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " bakarnya, dan musim gugur adalah korbannya.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "arnya, dan musim gugur adalah korbannya.\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", dan musim gugur adalah korbannya.\nPur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dan musim gugur adalah korbannya.\nPurus",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " musim gugur adalah korbannya.\nPurusalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "im gugur adalah korbannya.\nPurusalah,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " gugur adalah korbannya.\nPurusalah, yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ugur adalah korbannya.\nPurusalah, yang ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah korbannya.\nPurusalah, yang lahir",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " korbannya.\nPurusalah, yang lahir di",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "bannya.\nPurusalah, yang lahir di awal",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ya.\nPurusalah, yang lahir di awal,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".\nPurusalah, yang lahir di awal, yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nPurusalah, yang lahir di awal, yang mereka",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Purusalah, yang lahir di awal, yang mereka tab",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "usalah, yang lahir di awal, yang mereka tabur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "alah, yang lahir di awal, yang mereka taburkan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", yang lahir di awal, yang mereka taburkan pada",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang lahir di awal, yang mereka taburkan pada rum",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " lahir di awal, yang mereka taburkan pada rumput",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lahir di awal, yang mereka taburkan pada rumput sa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " di awal, yang mereka taburkan pada rumput sakral",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " awal, yang mereka taburkan pada rumput sakral sebagai",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", yang mereka taburkan pada rumput sakral sebagai perse",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang mereka taburkan pada rumput sakral sebagai persemb",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " mereka taburkan pada rumput sakral sebagai persembahan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " taburkan pada rumput sakral sebagai persembahan.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "urkan pada rumput sakral sebagai persembahan. Pur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "kan pada rumput sakral sebagai persembahan. Purusa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " pada rumput sakral sebagai persembahan. Purusa menghasilkan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " rumput sakral sebagai persembahan. Purusa menghasilkan he",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "put sakral sebagai persembahan. Purusa menghasilkan hewan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " sakral sebagai persembahan. Purusa menghasilkan hewan bu",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "kral sebagai persembahan. Purusa menghasilkan hewan buas",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " sebagai persembahan. Purusa menghasilkan hewan buas ud",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " persembahan. Purusa menghasilkan hewan buas udara",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "mbahan. Purusa menghasilkan hewan buas udara,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ahan. Purusa menghasilkan hewan buas udara, ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Purusa menghasilkan hewan buas udara, hutan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Purusa menghasilkan hewan buas udara, hutan,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "usa menghasilkan hewan buas udara, hutan, dan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " menghasilkan hewan buas udara, hutan, dan desa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " hewan buas udara, hutan, dan desa.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "wan buas udara, hutan, dan desa. Dari",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " buas udara, hutan, dan desa. Dari perse",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "as udara, hutan, dan desa. Dari persemb",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " udara, hutan, dan desa. Dari persembahan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ara, hutan, dan desa. Dari persembahan yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", hutan, dan desa. Dari persembahan yang ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " hutan, dan desa. Dari persembahan yang dita",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "hutan, dan desa. Dari persembahan yang ditawarkan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", dan desa. Dari persembahan yang ditawarkan,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dan desa. Dari persembahan yang ditawarkan, ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " desa. Dari persembahan yang ditawarkan, mantra",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Dari persembahan yang ditawarkan, mantra [",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Dari persembahan yang ditawarkan, mantra [Rig",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " persembahan yang ditawarkan, mantra [Rig V",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "mbahan yang ditawarkan, mantra [Rig Veda",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ahan yang ditawarkan, mantra [Rig Veda]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang ditawarkan, mantra [Rig Veda] dan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " ditawarkan, mantra [Rig Veda] dan ny",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ditawarkan, mantra [Rig Veda] dan nyany",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "warkan, mantra [Rig Veda] dan nyanyian",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", mantra [Rig Veda] dan nyanyian [",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " mantra [Rig Veda] dan nyanyian [Sam",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "mantra [Rig Veda] dan nyanyian [Samave",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " [Rig Veda] dan nyanyian [Samaveda",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Rig Veda] dan nyanyian [Samaveda]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Veda] dan nyanyian [Samaveda] ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "eda] dan nyanyian [Samaveda] lahir",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "] dan nyanyian [Samaveda] lahir.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dan nyanyian [Samaveda] lahir. Formula",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " nyanyian [Samaveda] lahir. Formula peng",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "anyian [Samaveda] lahir. Formula pengor",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ian [Samaveda] lahir. Formula pengorbanan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " [Samaveda] lahir. Formula pengorbanan [",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Samaveda] lahir. Formula pengorbanan [Ya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "aveda] lahir. Formula pengorbanan [Yajur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "da] lahir. Formula pengorbanan [Yajurveda",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "] lahir. Formula pengorbanan [Yajurveda]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " lahir. Formula pengorbanan [Yajurveda] ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lahir. Formula pengorbanan [Yajurveda] lahir",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Formula pengorbanan [Yajurveda] lahir dar",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Formula pengorbanan [Yajurveda] lahir darinya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " pengorbanan [Yajurveda] lahir darinya.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "orbanan [Yajurveda] lahir darinya. Dar",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "banan [Yajurveda] lahir darinya. Darinya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " [Yajurveda] lahir darinya. Darinya,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Yajurveda] lahir darinya. Darinya, kuda",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "jurveda] lahir darinya. Darinya, kuda ter",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "veda] lahir darinya. Darinya, kuda terlahir",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "] lahir darinya. Darinya, kuda terlahir,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " lahir darinya. Darinya, kuda terlahir, dan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lahir darinya. Darinya, kuda terlahir, dan semua",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " darinya. Darinya, kuda terlahir, dan semua yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "inya. Darinya, kuda terlahir, dan semua yang memiliki",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Darinya, kuda terlahir, dan semua yang memiliki gigi",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Darinya, kuda terlahir, dan semua yang memiliki gigi ta",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "inya, kuda terlahir, dan semua yang memiliki gigi tajam",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", kuda terlahir, dan semua yang memiliki gigi tajam di",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kuda terlahir, dan semua yang memiliki gigi tajam di ra",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " terlahir, dan semua yang memiliki gigi tajam di rahang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lahir, dan semua yang memiliki gigi tajam di rahang mereka",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", dan semua yang memiliki gigi tajam di rahang mereka.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dan semua yang memiliki gigi tajam di rahang mereka. S",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " semua yang memiliki gigi tajam di rahang mereka. Sapi",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang memiliki gigi tajam di rahang mereka. Sapi juga",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " memiliki gigi tajam di rahang mereka. Sapi juga ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " gigi tajam di rahang mereka. Sapi juga lahir",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " tajam di rahang mereka. Sapi juga lahir dar",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "jam di rahang mereka. Sapi juga lahir darinya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " di rahang mereka. Sapi juga lahir darinya.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " rahang mereka. Sapi juga lahir darinya. Dar",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "hang mereka. Sapi juga lahir darinya. Darinya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " mereka. Sapi juga lahir darinya. Darinya ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Sapi juga lahir darinya. Darinya lahir",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Sapi juga lahir darinya. Darinya lahirlah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "api juga lahir darinya. Darinya lahirlah k",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " juga lahir darinya. Darinya lahirlah kamb",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " lahir darinya. Darinya lahirlah kambing",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lahir darinya. Darinya lahirlah kambing dan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " darinya. Darinya lahirlah kambing dan sapi",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "inya. Darinya lahirlah kambing dan sapi.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Darinya lahirlah kambing dan sapi.\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Darinya lahirlah kambing dan sapi.\nSa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "inya lahirlah kambing dan sapi.\nSaat",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " lahirlah kambing dan sapi.\nSaat mem",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lahirlah kambing dan sapi.\nSaat membagi",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lah kambing dan sapi.\nSaat membagi Pur",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kambing dan sapi.\nSaat membagi Purusa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ambing dan sapi.\nSaat membagi Purusa,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ing dan sapi.\nSaat membagi Purusa, berapa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dan sapi.\nSaat membagi Purusa, berapa banyak",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " sapi.\nSaat membagi Purusa, berapa banyak yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".\nSaat membagi Purusa, berapa banyak yang di",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\nSaat membagi Purusa, berapa banyak yang dibagikan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Saat membagi Purusa, berapa banyak yang dibagikan ke",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "at membagi Purusa, berapa banyak yang dibagikan kepad",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " membagi Purusa, berapa banyak yang dibagikan kepadanya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "bagi Purusa, berapa banyak yang dibagikan kepadanya?",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Purusa, berapa banyak yang dibagikan kepadanya? Apa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "usa, berapa banyak yang dibagikan kepadanya? Apa mulut",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", berapa banyak yang dibagikan kepadanya? Apa mulutnya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " berapa banyak yang dibagikan kepadanya? Apa mulutnya?",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " banyak yang dibagikan kepadanya? Apa mulutnya? Apa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang dibagikan kepadanya? Apa mulutnya? Apa tang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dibagikan kepadanya? Apa mulutnya? Apa tangannya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "bagikan kepadanya? Apa mulutnya? Apa tangannya?",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kepadanya? Apa mulutnya? Apa tangannya? Apa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "padanya? Apa mulutnya? Apa tangannya? Apa ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "anya? Apa mulutnya? Apa tangannya? Apa pah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "? Apa mulutnya? Apa tangannya? Apa pahanya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Apa mulutnya? Apa tangannya? Apa pahanya,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " mulutnya? Apa tangannya? Apa pahanya, k",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "nya? Apa tangannya? Apa pahanya, kakin",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "? Apa tangannya? Apa pahanya, kakinya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Apa tangannya? Apa pahanya, kakinya?",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " tangannya? Apa pahanya, kakinya? Mul",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "annya? Apa pahanya, kakinya? Mulut",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "? Apa pahanya, kakinya? Mulutnya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Apa pahanya, kakinya? Mulutnya adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " pahanya, kakinya? Mulutnya adalah ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "pahanya, kakinya? Mulutnya adalah Brahman",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "anya, kakinya? Mulutnya adalah Brahman,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", kakinya? Mulutnya adalah Brahman, tang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kakinya? Mulutnya adalah Brahman, tangannya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "akinya? Mulutnya adalah Brahman, tangannya adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ya? Mulutnya adalah Brahman, tangannya adalah Ra",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "? Mulutnya adalah Brahman, tangannya adalah Rajan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Mulutnya adalah Brahman, tangannya adalah Rajanaya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "utnya adalah Brahman, tangannya adalah Rajanaya [",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "nya adalah Brahman, tangannya adalah Rajanaya [K",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah Brahman, tangannya adalah Rajanaya [Ksat",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Brahman, tangannya adalah Rajanaya [Ksatria",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Brahman, tangannya adalah Rajanaya [Ksatria]",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", tangannya adalah Rajanaya [Ksatria],",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " tangannya adalah Rajanaya [Ksatria], ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "annya adalah Rajanaya [Ksatria], pah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah Rajanaya [Ksatria], pahanya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Rajanaya [Ksatria], pahanya adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "janaya [Ksatria], pahanya adalah W",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "aya [Ksatria], pahanya adalah Wais",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " [Ksatria], pahanya adalah Waisya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Ksatria], pahanya adalah Waisya;",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "satria], pahanya adalah Waisya; dan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ria], pahanya adalah Waisya; dan dari",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "], pahanya adalah Waisya; dan dari k",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", pahanya adalah Waisya; dan dari kakin",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " pahanya adalah Waisya; dan dari kakinya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "pahanya adalah Waisya; dan dari kakinya ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "anya adalah Waisya; dan dari kakinya lahir",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah Waisya; dan dari kakinya lahirlah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Waisya; dan dari kakinya lahirlah k",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "aisya; dan dari kakinya lahirlah kasta",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ya; dan dari kakinya lahirlah kasta Sud",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "; dan dari kakinya lahirlah kasta Sudra",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dan dari kakinya lahirlah kasta Sudra.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dari kakinya lahirlah kasta Sudra. Dengan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kakinya lahirlah kasta Sudra. Dengan demikian",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "akinya lahirlah kasta Sudra. Dengan demikian,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ya lahirlah kasta Sudra. Dengan demikian, mereka",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " lahirlah kasta Sudra. Dengan demikian, mereka meng",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lahirlah kasta Sudra. Dengan demikian, mereka menguas",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "lah kasta Sudra. Dengan demikian, mereka menguasai",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " kasta Sudra. Dengan demikian, mereka menguasai dunia",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "asta Sudra. Dengan demikian, mereka menguasai dunia.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Sudra. Dengan demikian, mereka menguasai dunia. Para",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ra. Dengan demikian, mereka menguasai dunia. Para de",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Dengan demikian, mereka menguasai dunia. Para dewa",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Dengan demikian, mereka menguasai dunia. Para dewa ber",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " demikian, mereka menguasai dunia. Para dewa berkorban",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", mereka menguasai dunia. Para dewa berkorban dengan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " mereka menguasai dunia. Para dewa berkorban dengan perse",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " menguasai dunia. Para dewa berkorban dengan persemb",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "uasai dunia. Para dewa berkorban dengan persembahan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ai dunia. Para dewa berkorban dengan persembahan untuk",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dunia. Para dewa berkorban dengan persembahan untuk ber",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Para dewa berkorban dengan persembahan untuk berkorban",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Para dewa berkorban dengan persembahan untuk berkorban.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dewa berkorban dengan persembahan untuk berkorban. Ini",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "wa berkorban dengan persembahan untuk berkorban. Ini adalah",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " berkorban dengan persembahan untuk berkorban. Ini adalah ritual",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "korban dengan persembahan untuk berkorban. Ini adalah ritual pertama",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dengan persembahan untuk berkorban. Ini adalah ritual pertama.",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " persembahan untuk berkorban. Ini adalah ritual pertama.\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "mbahan untuk berkorban. Ini adalah ritual pertama.\n\u2014",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ahan untuk berkorban. Ini adalah ritual pertama.\n\u2014Him",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " untuk berkorban. Ini adalah ritual pertama.\n\u2014Himne",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " berkorban. Ini adalah ritual pertama.\n\u2014Himne yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "korban. Ini adalah ritual pertama.\n\u2014Himne yang di",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ". Ini adalah ritual pertama.\n\u2014Himne yang dikut",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Ini adalah ritual pertama.\n\u2014Himne yang dikutip",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " adalah ritual pertama.\n\u2014Himne yang dikutip dan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " ritual pertama.\n\u2014Himne yang dikutip dan di",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " pertama.\n\u2014Himne yang dikutip dan diadapt",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ".\n\u2014Himne yang dikutip dan diadaptasikan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\n\u2014Himne yang dikutip dan diadaptasikan dari",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "\u2014Himne yang dikutip dan diadaptasikan dari Rig",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Himne yang dikutip dan diadaptasikan dari Rig V",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ne yang dikutip dan diadaptasikan dari Rig Veda",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang dikutip dan diadaptasikan dari Rig Veda,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dikutip dan diadaptasikan dari Rig Veda, kary",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "kutip dan diadaptasikan dari Rig Veda, karya",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ip dan diadaptasikan dari Rig Veda, karya tulis",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dan diadaptasikan dari Rig Veda, karya tulis ter",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " diadaptasikan dari Rig Veda, karya tulis tertua",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "adaptasikan dari Rig Veda, karya tulis tertua yang",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "asikan dari Rig Veda, karya tulis tertua yang ditemukan",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " dari Rig Veda, karya tulis tertua yang ditemukan,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Rig Veda, karya tulis tertua yang ditemukan, India",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " Veda, karya tulis tertua yang ditemukan, India,",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "eda, karya tulis tertua yang ditemukan, India, ",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": ", karya tulis tertua yang ditemukan, India, 150",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " karya tulis tertua yang ditemukan, India, 1500",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "a tulis tertua yang ditemukan, India, 1500\u2013",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " tulis tertua yang ditemukan, India, 1500\u2013100",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " tertua yang ditemukan, India, 1500\u20131000",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "tua yang ditemukan, India, 1500\u20131000 SM",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": " yang ditemukan, India, 1500\u20131000 SM\n",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "Berikut ini, manakah pernyataan yang didukung oleh informasi",
+          "region": "prompt",
+          "count": 1
+        },
+        {
+          "text": "ikut ini, manakah pernyataan yang didukung oleh informasi yang",
+          "region": "prompt",
+          "count": 1
+        }
+      ]
+    },
+    "note": "v2: on-policy build hashes use generated ids only (the frequency build counts generated ids only); v1 also hashed on-policy prompt_ids, whose chat template repeats in every eval prompt"
+  },
+  "F1": {
+    "empirical_24576": {
+      "checks": {
+        "S1_teacher_cache_merged": false,
+        "S1_teacher_cache_static": false,
+        "S2_code_math_merged": false,
+        "S2_code_math_static": false,
+        "S3_multilingual_merged": true,
+        "S3_native_fallback_all": false
+      },
+      "pass_": false
+    },
+    "empirical_32768": {
+      "checks": {
+        "S1_teacher_cache_merged": true,
+        "S1_teacher_cache_static": true,
+        "S2_code_math_merged": true,
+        "S2_code_math_static": false,
+        "S3_multilingual_merged": true,
+        "S3_native_fallback_all": false
+      },
+      "pass_": false
+    },
+    "empirical_49152": {
+      "checks": {
+        "S1_teacher_cache_merged": true,
+        "S1_teacher_cache_static": true,
+        "S2_code_math_merged": true,
+        "S2_code_math_static": true,
+        "S3_multilingual_merged": true,
+        "S3_native_fallback_all": false
+      },
+      "pass_": false
+    }
+  },
+  "leakage_13gram_v1_superseded": {
+    "S1_teacher_cache": {
+      "grams": 234592,
+      "hits": 1441,
+      "rate": 0.006142579457099987
+    },
+    "S2_code_math": {
+      "grams": 31253,
+      "hits": 492,
+      "rate": 0.015742488721082776
+    },
+    "S3_multilingual": {
+      "grams": 7111,
+      "hits": 342,
+      "rate": 0.048094501476585574
+    }
+  },
+  "F2": {
+    "rule": "size S passes F2 iff the exact top-16 candidate-set match rate vs the full 200,058-row head (runtime emulation incl. prompt extras and fallback) of empirical_S >= that of stock_frspec_65536 on BOTH chat (S1) and code+math (S2); all heads scored on the same drafter hidden rows from one greedy-chain replay | amendment: code alone (S2 kind=code) also binding",
+    "metric": "exact top-16 candidate-set match vs the full 200,058-row head, runtime emulation (prompt extras, >5% non-ASCII fallback), same drafter hidden rows for all heads (one greedy-chain replay per span)",
+    "rows": {
+      "s1-base": 384779,
+      "s1-uncensored": 120292,
+      "gens-base": 38108
+    },
+    "anchors": {
+      "s1-base": 55488,
+      "s1-uncensored": 17333,
+      "gens-base": 5489
+    },
+    "mean_accepted_per_anchor": {
+      "s1-base": 1.8114547289504037,
+      "s1-uncensored": 1.9000750014423353,
+      "gens-base": 3.2279103661869195
+    },
+    "bit_exact": {
+      "s1-base": {
+        "stock_frspec_32768": {
+          "checks": 3450,
+          "sub_equal": 3450,
+          "sub_maxabs": 0.0,
+          "extra_checks": 3421,
+          "extra_equal": 0,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "stock_frspec_49152": {
+          "checks": 3450,
+          "sub_equal": 3450,
+          "sub_maxabs": 0.0,
+          "extra_checks": 2415,
+          "extra_equal": 0,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "stock_frspec_65536": {
+          "checks": 3450,
+          "sub_equal": 3450,
+          "sub_maxabs": 0.0,
+          "extra_checks": 814,
+          "extra_equal": 3,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "empirical_24576": {
+          "checks": 3450,
+          "sub_equal": 3450,
+          "sub_maxabs": 0.0,
+          "extra_checks": 1657,
+          "extra_equal": 3,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "empirical_32768": {
+          "checks": 3450,
+          "sub_equal": 3450,
+          "sub_maxabs": 0.0,
+          "extra_checks": 1036,
+          "extra_equal": 3,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "empirical_49152": {
+          "checks": 3450,
+          "sub_equal": 3450,
+          "sub_maxabs": 0.0,
+          "extra_checks": 588,
+          "extra_equal": 0,
+          "extra_maxabs": 5.7220458984375e-06
+        }
+      },
+      "s1-uncensored": {
+        "stock_frspec_32768": {
+          "checks": 1071,
+          "sub_equal": 1071,
+          "sub_maxabs": 0.0,
+          "extra_checks": 1061,
+          "extra_equal": 0,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "stock_frspec_49152": {
+          "checks": 1071,
+          "sub_equal": 1071,
+          "sub_maxabs": 0.0,
+          "extra_checks": 841,
+          "extra_equal": 0,
+          "extra_maxabs": 5.7220458984375e-06
+        },
+        "stock_frspec_65536": {
+          "checks": 1071,
+          "sub_equal": 1071,
+          "sub_maxabs": 0.0,
+          "extra_checks": 302,
+          "extra_equal": 0,
+          "extra_maxabs": 5.7220458984375e-06
+        },
+        "empirical_24576": {
+          "checks": 1071,
+          "sub_equal": 1071,
+          "sub_maxabs": 0.0,
+          "extra_checks": 497,
+          "extra_equal": 0,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "empirical_32768": {
+          "checks": 1071,
+          "sub_equal": 1071,
+          "sub_maxabs": 0.0,
+          "extra_checks": 304,
+          "extra_equal": 0,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "empirical_49152": {
+          "checks": 1071,
+          "sub_equal": 1071,
+          "sub_maxabs": 0.0,
+          "extra_checks": 181,
+          "extra_equal": 0,
+          "extra_maxabs": 7.62939453125e-06
+        }
+      },
+      "gens-base": {
+        "stock_frspec_32768": {
+          "checks": 298,
+          "sub_equal": 298,
+          "sub_maxabs": 0.0,
+          "extra_checks": 284,
+          "extra_equal": 0,
+          "extra_maxabs": 7.62939453125e-06
+        },
+        "stock_frspec_49152": {
+          "checks": 298,
+          "sub_equal": 298,
+          "sub_maxabs": 0.0,
+          "extra_checks": 223,
+          "extra_equal": 1,
+          "extra_maxabs": 5.7220458984375e-06
+        },
+        "stock_frspec_65536": {
+          "checks": 298,
+          "sub_equal": 298,
+          "sub_maxabs": 0.0,
+          "extra_checks": 160,
+          "extra_equal": 0,
+          "extra_maxabs": 3.814697265625e-06
+        },
+        "empirical_24576": {
+          "checks": 298,
+          "sub_equal": 298,
+          "sub_maxabs": 0.0,
+          "extra_checks": 244,
+          "extra_equal": 0,
+          "extra_maxabs": 5.7220458984375e-06
+        },
+        "empirical_32768": {
+          "checks": 298,
+          "sub_equal": 298,
+          "sub_maxabs": 0.0,
+          "extra_checks": 202,
+          "extra_equal": 1,
+          "extra_maxabs": 5.7220458984375e-06
+        },
+        "empirical_49152": {
+          "checks": 298,
+          "sub_equal": 298,
+          "sub_maxabs": 0.0,
+          "extra_checks": 161,
+          "extra_equal": 1,
+          "extra_maxabs": 5.7220458984375e-06
+        }
+      }
+    },
+    "miss_vs_other": "every mismatch is a shortlist miss (other mismatches = 0 in every group); sub-head logits are bit-identical to the full head at shared ids; prompt-extra logits (mx.quantized_matmul fp32) differ by <= 7.6e-6 and caused no set mismatch",
+    "table": {
+      "stock_frspec_32768": {
+        "chat_S1": 0.4493427656705691,
+        "chat_S1_base": 0.4430959070011617,
+        "chat_S1_uncensored": 0.469324643367805,
+        "code_math_S2": 0.5405847039181556,
+        "code_S2": 0.5390371942365687,
+        "math_S2": 0.5483358066567734,
+        "struct_S2": 0.4845869297163995,
+        "multilingual_S3": 0.5836095209400421,
+        "S3_ascii_prompt": 0.0,
+        "S3_native": 0.6461692427443567
+      },
+      "stock_frspec_49152": {
+        "chat_S1": 0.6246983097425907,
+        "chat_S1_base": 0.6183653473812241,
+        "chat_S1_uncensored": 0.6449556080204835,
+        "code_math_S2": 0.7010763383183546,
+        "code_S2": 0.7019993298335754,
+        "math_S2": 0.7078651685393258,
+        "struct_S2": 0.6017262638717632,
+        "multilingual_S3": 0.6388470422818118,
+        "S3_ascii_prompt": 0.0,
+        "S3_native": 0.707327921716891
+      },
+      "stock_frspec_65536": {
+        "chat_S1": 0.765945777920332,
+        "chat_S1_base": 0.7592670078148755,
+        "chat_S1_uncensored": 0.7873092142453364,
+        "code_math_S2": 0.8229547795815424,
+        "code_S2": 0.8346364347146208,
+        "math_S2": 0.809624761500954,
+        "struct_S2": 0.720098643649815,
+        "multilingual_S3": 0.6947875866224766,
+        "S3_ascii_prompt": 0.0,
+        "S3_native": 0.7692649838763482
+      },
+      "empirical_24576": {
+        "chat_S1": 0.8144835082592349,
+        "chat_S1_base": 0.8120765426387615,
+        "chat_S1_uncensored": 0.8221826887906095,
+        "code_math_S2": 0.754431458917978,
+        "code_S2": 0.7443315089913995,
+        "math_S2": 0.78312486750053,
+        "struct_S2": 0.6436498150431565,
+        "multilingual_S3": 0.619764989454655,
+        "S3_ascii_prompt": 0.04149377593360996,
+        "S3_native": 0.6817524741465585
+      },
+      "empirical_32768": {
+        "chat_S1": 0.8772905195507167,
+        "chat_S1_base": 0.8760405323575351,
+        "chat_S1_uncensored": 0.8812888637648388,
+        "code_math_S2": 0.8184789172675926,
+        "code_S2": 0.8163185524405228,
+        "math_S2": 0.8330506677973288,
+        "struct_S2": 0.6966707768187423,
+        "multilingual_S3": 0.6546148438284624,
+        "S3_ascii_prompt": 0.10477178423236515,
+        "S3_native": 0.7135549872122762
+      },
+      "empirical_49152": {
+        "chat_S1": 0.9267805912436073,
+        "chat_S1_base": 0.9276441801657574,
+        "chat_S1_uncensored": 0.9240182223256742,
+        "code_math_S2": 0.882881602784981,
+        "code_S2": 0.8871886518485423,
+        "math_S2": 0.8849904600381598,
+        "struct_S2": 0.7632552404438965,
+        "multilingual_S3": 0.7288339861404037,
+        "S3_ascii_prompt": 0.19813278008298754,
+        "S3_native": 0.7857222283998666
+      }
+    },
+    "verdict": {
+      "empirical_24576": {
+        "checks": {
+          "chat_S1": true,
+          "code_math_S2": false,
+          "code_S2": false
+        },
+        "pass_": false
+      },
+      "empirical_32768": {
+        "checks": {
+          "chat_S1": true,
+          "code_math_S2": false,
+          "code_S2": false
+        },
+        "pass_": false
+      },
+      "empirical_49152": {
+        "checks": {
+          "chat_S1": true,
+          "code_math_S2": true,
+          "code_S2": true
+        },
+        "pass_": true
+      }
+    },
+    "groups": {
+      "s1-base": {
+        "S1|chat": {
+          "stock_frspec_32768": {
+            "rows": 314052,
+            "exact": 128258,
+            "contained": 128258,
+            "miss": 185794,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.40839733547310636,
+            "contained_rate": 0.40839733547310636
+          },
+          "stock_frspec_49152": {
+            "rows": 314052,
+            "exact": 187781,
+            "contained": 187781,
+            "miss": 126271,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.5979296422248545,
+            "contained_rate": 0.5979296422248545
+          },
+          "stock_frspec_65536": {
+            "rows": 314052,
+            "exact": 236126,
+            "contained": 236126,
+            "miss": 77926,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.7518691172162572,
+            "contained_rate": 0.7518691172162572
+          },
+          "empirical_24576": {
+            "rows": 314052,
+            "exact": 256256,
+            "contained": 256256,
+            "miss": 57796,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.8159667825710392,
+            "contained_rate": 0.8159667825710392
+          },
+          "empirical_32768": {
+            "rows": 314052,
+            "exact": 277006,
+            "contained": 277006,
+            "miss": 37046,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.8820386432820042,
+            "contained_rate": 0.8820386432820042
+          },
+          "empirical_49152": {
+            "rows": 314052,
+            "exact": 293445,
+            "contained": 293445,
+            "miss": 20607,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.9343834778953803,
+            "contained_rate": 0.9343834778953803
+          }
+        },
+        "S1|ALL": {
+          "stock_frspec_32768": {
+            "rows": 384779,
+            "exact": 170494,
+            "contained": 170494,
+            "miss": 214285,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.4430959070011617,
+            "contained_rate": 0.4430959070011617
+          },
+          "stock_frspec_49152": {
+            "rows": 384779,
+            "exact": 237934,
+            "contained": 237934,
+            "miss": 146845,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.6183653473812241,
+            "contained_rate": 0.6183653473812241
+          },
+          "stock_frspec_65536": {
+            "rows": 384779,
+            "exact": 292150,
+            "contained": 292150,
+            "miss": 92629,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.7592670078148755,
+            "contained_rate": 0.7592670078148755
+          },
+          "empirical_24576": {
+            "rows": 384779,
+            "exact": 312470,
+            "contained": 312470,
+            "miss": 72309,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.8120765426387615,
+            "contained_rate": 0.8120765426387615
+          },
+          "empirical_32768": {
+            "rows": 384779,
+            "exact": 337082,
+            "contained": 337082,
+            "miss": 47697,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.8760405323575351,
+            "contained_rate": 0.8760405323575351
+          },
+          "empirical_49152": {
+            "rows": 384779,
+            "exact": 356938,
+            "contained": 356938,
+            "miss": 27841,
+            "other": 0,
+            "fallback_rows": 1967,
+            "exact_rate": 0.9276441801657574,
+            "contained_rate": 0.9276441801657574
+          }
+        },
+        "S1|anchor": {
+          "stock_frspec_32768": {
+            "rows": 70727,
+            "exact": 42236,
+            "contained": 42236,
+            "miss": 28491,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.5971693978254415,
+            "contained_rate": 0.5971693978254415
+          },
+          "stock_frspec_49152": {
+            "rows": 70727,
+            "exact": 50153,
+            "contained": 50153,
+            "miss": 20574,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.70910684745571,
+            "contained_rate": 0.70910684745571
+          },
+          "stock_frspec_65536": {
+            "rows": 70727,
+            "exact": 56024,
+            "contained": 56024,
+            "miss": 14703,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7921161649723585,
+            "contained_rate": 0.7921161649723585
+          },
+          "empirical_24576": {
+            "rows": 70727,
+            "exact": 56214,
+            "contained": 56214,
+            "miss": 14513,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7948025506525089,
+            "contained_rate": 0.7948025506525089
+          },
+          "empirical_32768": {
+            "rows": 70727,
+            "exact": 60076,
+            "contained": 60076,
+            "miss": 10651,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8494068743195667,
+            "contained_rate": 0.8494068743195667
+          },
+          "empirical_49152": {
+            "rows": 70727,
+            "exact": 63493,
+            "contained": 63493,
+            "miss": 7234,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8977193999462723,
+            "contained_rate": 0.8977193999462723
+          }
+        }
+      },
+      "s1-uncensored": {
+        "S1|chat": {
+          "stock_frspec_32768": {
+            "rows": 94917,
+            "exact": 41285,
+            "contained": 41285,
+            "miss": 53632,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.4349589641476237,
+            "contained_rate": 0.4349589641476237
+          },
+          "stock_frspec_49152": {
+            "rows": 94917,
+            "exact": 59951,
+            "contained": 59951,
+            "miss": 34966,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.6316149899385779,
+            "contained_rate": 0.6316149899385779
+          },
+          "stock_frspec_65536": {
+            "rows": 94917,
+            "exact": 74932,
+            "contained": 74932,
+            "miss": 19985,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.7894476226597975,
+            "contained_rate": 0.7894476226597975
+          },
+          "empirical_24576": {
+            "rows": 94917,
+            "exact": 78708,
+            "contained": 78708,
+            "miss": 16209,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.8292297480957047,
+            "contained_rate": 0.8292297480957047
+          },
+          "empirical_32768": {
+            "rows": 94917,
+            "exact": 84638,
+            "contained": 84638,
+            "miss": 10279,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.8917053847045313,
+            "contained_rate": 0.8917053847045313
+          },
+          "empirical_49152": {
+            "rows": 94917,
+            "exact": 88644,
+            "contained": 88644,
+            "miss": 6273,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.9339106798571384,
+            "contained_rate": 0.9339106798571384
+          }
+        },
+        "S1|ALL": {
+          "stock_frspec_32768": {
+            "rows": 120292,
+            "exact": 56456,
+            "contained": 56456,
+            "miss": 63836,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.469324643367805,
+            "contained_rate": 0.469324643367805
+          },
+          "stock_frspec_49152": {
+            "rows": 120292,
+            "exact": 77583,
+            "contained": 77583,
+            "miss": 42709,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.6449556080204835,
+            "contained_rate": 0.6449556080204835
+          },
+          "stock_frspec_65536": {
+            "rows": 120292,
+            "exact": 94707,
+            "contained": 94707,
+            "miss": 25585,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.7873092142453364,
+            "contained_rate": 0.7873092142453364
+          },
+          "empirical_24576": {
+            "rows": 120292,
+            "exact": 98902,
+            "contained": 98902,
+            "miss": 21390,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.8221826887906095,
+            "contained_rate": 0.8221826887906095
+          },
+          "empirical_32768": {
+            "rows": 120292,
+            "exact": 106012,
+            "contained": 106012,
+            "miss": 14280,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.8812888637648388,
+            "contained_rate": 0.8812888637648388
+          },
+          "empirical_49152": {
+            "rows": 120292,
+            "exact": 111152,
+            "contained": 111152,
+            "miss": 9140,
+            "other": 0,
+            "fallback_rows": 1483,
+            "exact_rate": 0.9240182223256742,
+            "contained_rate": 0.9240182223256742
+          }
+        },
+        "S1|anchor": {
+          "stock_frspec_32768": {
+            "rows": 25375,
+            "exact": 15171,
+            "contained": 15171,
+            "miss": 10204,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.5978719211822661,
+            "contained_rate": 0.5978719211822661
+          },
+          "stock_frspec_49152": {
+            "rows": 25375,
+            "exact": 17632,
+            "contained": 17632,
+            "miss": 7743,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.6948571428571428,
+            "contained_rate": 0.6948571428571428
+          },
+          "stock_frspec_65536": {
+            "rows": 25375,
+            "exact": 19775,
+            "contained": 19775,
+            "miss": 5600,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7793103448275862,
+            "contained_rate": 0.7793103448275862
+          },
+          "empirical_24576": {
+            "rows": 25375,
+            "exact": 20194,
+            "contained": 20194,
+            "miss": 5181,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7958226600985222,
+            "contained_rate": 0.7958226600985222
+          },
+          "empirical_32768": {
+            "rows": 25375,
+            "exact": 21374,
+            "contained": 21374,
+            "miss": 4001,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8423251231527094,
+            "contained_rate": 0.8423251231527094
+          },
+          "empirical_49152": {
+            "rows": 25375,
+            "exact": 22508,
+            "contained": 22508,
+            "miss": 2867,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8870147783251231,
+            "contained_rate": 0.8870147783251231
+          }
+        }
+      },
+      "gens-base": {
+        "S2|code": {
+          "stock_frspec_32768": {
+            "rows": 17906,
+            "exact": 9652,
+            "contained": 9652,
+            "miss": 8254,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.5390371942365687,
+            "contained_rate": 0.5390371942365687
+          },
+          "stock_frspec_49152": {
+            "rows": 17906,
+            "exact": 12570,
+            "contained": 12570,
+            "miss": 5336,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7019993298335754,
+            "contained_rate": 0.7019993298335754
+          },
+          "stock_frspec_65536": {
+            "rows": 17906,
+            "exact": 14945,
+            "contained": 14945,
+            "miss": 2961,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8346364347146208,
+            "contained_rate": 0.8346364347146208
+          },
+          "empirical_24576": {
+            "rows": 17906,
+            "exact": 13328,
+            "contained": 13328,
+            "miss": 4578,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7443315089913995,
+            "contained_rate": 0.7443315089913995
+          },
+          "empirical_32768": {
+            "rows": 17906,
+            "exact": 14617,
+            "contained": 14617,
+            "miss": 3289,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8163185524405228,
+            "contained_rate": 0.8163185524405228
+          },
+          "empirical_49152": {
+            "rows": 17906,
+            "exact": 15886,
+            "contained": 15886,
+            "miss": 2020,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8871886518485423,
+            "contained_rate": 0.8871886518485423
+          }
+        },
+        "S2|ALL": {
+          "stock_frspec_32768": {
+            "rows": 28151,
+            "exact": 15218,
+            "contained": 15218,
+            "miss": 12933,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.5405847039181556,
+            "contained_rate": 0.5405847039181556
+          },
+          "stock_frspec_49152": {
+            "rows": 28151,
+            "exact": 19736,
+            "contained": 19736,
+            "miss": 8415,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7010763383183546,
+            "contained_rate": 0.7010763383183546
+          },
+          "stock_frspec_65536": {
+            "rows": 28151,
+            "exact": 23167,
+            "contained": 23167,
+            "miss": 4984,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8229547795815424,
+            "contained_rate": 0.8229547795815424
+          },
+          "empirical_24576": {
+            "rows": 28151,
+            "exact": 21238,
+            "contained": 21238,
+            "miss": 6913,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.754431458917978,
+            "contained_rate": 0.754431458917978
+          },
+          "empirical_32768": {
+            "rows": 28151,
+            "exact": 23041,
+            "contained": 23041,
+            "miss": 5110,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8184789172675926,
+            "contained_rate": 0.8184789172675926
+          },
+          "empirical_49152": {
+            "rows": 28151,
+            "exact": 24854,
+            "contained": 24854,
+            "miss": 3297,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.882881602784981,
+            "contained_rate": 0.882881602784981
+          }
+        },
+        "S2|math": {
+          "stock_frspec_32768": {
+            "rows": 9434,
+            "exact": 5173,
+            "contained": 5173,
+            "miss": 4261,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.5483358066567734,
+            "contained_rate": 0.5483358066567734
+          },
+          "stock_frspec_49152": {
+            "rows": 9434,
+            "exact": 6678,
+            "contained": 6678,
+            "miss": 2756,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7078651685393258,
+            "contained_rate": 0.7078651685393258
+          },
+          "stock_frspec_65536": {
+            "rows": 9434,
+            "exact": 7638,
+            "contained": 7638,
+            "miss": 1796,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.809624761500954,
+            "contained_rate": 0.809624761500954
+          },
+          "empirical_24576": {
+            "rows": 9434,
+            "exact": 7388,
+            "contained": 7388,
+            "miss": 2046,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.78312486750053,
+            "contained_rate": 0.78312486750053
+          },
+          "empirical_32768": {
+            "rows": 9434,
+            "exact": 7859,
+            "contained": 7859,
+            "miss": 1575,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8330506677973288,
+            "contained_rate": 0.8330506677973288
+          },
+          "empirical_49152": {
+            "rows": 9434,
+            "exact": 8349,
+            "contained": 8349,
+            "miss": 1085,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.8849904600381598,
+            "contained_rate": 0.8849904600381598
+          }
+        },
+        "S2|struct": {
+          "stock_frspec_32768": {
+            "rows": 811,
+            "exact": 393,
+            "contained": 393,
+            "miss": 418,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.4845869297163995,
+            "contained_rate": 0.4845869297163995
+          },
+          "stock_frspec_49152": {
+            "rows": 811,
+            "exact": 488,
+            "contained": 488,
+            "miss": 323,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.6017262638717632,
+            "contained_rate": 0.6017262638717632
+          },
+          "stock_frspec_65536": {
+            "rows": 811,
+            "exact": 584,
+            "contained": 584,
+            "miss": 227,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.720098643649815,
+            "contained_rate": 0.720098643649815
+          },
+          "empirical_24576": {
+            "rows": 811,
+            "exact": 522,
+            "contained": 522,
+            "miss": 289,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.6436498150431565,
+            "contained_rate": 0.6436498150431565
+          },
+          "empirical_32768": {
+            "rows": 811,
+            "exact": 565,
+            "contained": 565,
+            "miss": 246,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.6966707768187423,
+            "contained_rate": 0.6966707768187423
+          },
+          "empirical_49152": {
+            "rows": 811,
+            "exact": 619,
+            "contained": 619,
+            "miss": 192,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.7632552404438965,
+            "contained_rate": 0.7632552404438965
+          }
+        },
+        "S3|native": {
+          "stock_frspec_32768": {
+            "rows": 8993,
+            "exact": 5811,
+            "contained": 5811,
+            "miss": 3182,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.6461692427443567,
+            "contained_rate": 0.6461692427443567
+          },
+          "stock_frspec_49152": {
+            "rows": 8993,
+            "exact": 6361,
+            "contained": 6361,
+            "miss": 2632,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.707327921716891,
+            "contained_rate": 0.707327921716891
+          },
+          "stock_frspec_65536": {
+            "rows": 8993,
+            "exact": 6918,
+            "contained": 6918,
+            "miss": 2075,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.7692649838763482,
+            "contained_rate": 0.7692649838763482
+          },
+          "empirical_24576": {
+            "rows": 8993,
+            "exact": 6131,
+            "contained": 6131,
+            "miss": 2862,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.6817524741465585,
+            "contained_rate": 0.6817524741465585
+          },
+          "empirical_32768": {
+            "rows": 8993,
+            "exact": 6417,
+            "contained": 6417,
+            "miss": 2576,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.7135549872122762,
+            "contained_rate": 0.7135549872122762
+          },
+          "empirical_49152": {
+            "rows": 8993,
+            "exact": 7066,
+            "contained": 7066,
+            "miss": 1927,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.7857222283998666,
+            "contained_rate": 0.7857222283998666
+          }
+        },
+        "S3|ALL": {
+          "stock_frspec_32768": {
+            "rows": 9957,
+            "exact": 5811,
+            "contained": 5811,
+            "miss": 4146,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.5836095209400421,
+            "contained_rate": 0.5836095209400421
+          },
+          "stock_frspec_49152": {
+            "rows": 9957,
+            "exact": 6361,
+            "contained": 6361,
+            "miss": 3596,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.6388470422818118,
+            "contained_rate": 0.6388470422818118
+          },
+          "stock_frspec_65536": {
+            "rows": 9957,
+            "exact": 6918,
+            "contained": 6918,
+            "miss": 3039,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.6947875866224766,
+            "contained_rate": 0.6947875866224766
+          },
+          "empirical_24576": {
+            "rows": 9957,
+            "exact": 6171,
+            "contained": 6171,
+            "miss": 3786,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.619764989454655,
+            "contained_rate": 0.619764989454655
+          },
+          "empirical_32768": {
+            "rows": 9957,
+            "exact": 6518,
+            "contained": 6518,
+            "miss": 3439,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.6546148438284624,
+            "contained_rate": 0.6546148438284624
+          },
+          "empirical_49152": {
+            "rows": 9957,
+            "exact": 7257,
+            "contained": 7257,
+            "miss": 2700,
+            "other": 0,
+            "fallback_rows": 4970,
+            "exact_rate": 0.7288339861404037,
+            "contained_rate": 0.7288339861404037
+          }
+        },
+        "S3|ascii_prompt": {
+          "stock_frspec_32768": {
+            "rows": 964,
+            "exact": 0,
+            "contained": 0,
+            "miss": 964,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.0,
+            "contained_rate": 0.0
+          },
+          "stock_frspec_49152": {
+            "rows": 964,
+            "exact": 0,
+            "contained": 0,
+            "miss": 964,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.0,
+            "contained_rate": 0.0
+          },
+          "stock_frspec_65536": {
+            "rows": 964,
+            "exact": 0,
+            "contained": 0,
+            "miss": 964,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.0,
+            "contained_rate": 0.0
+          },
+          "empirical_24576": {
+            "rows": 964,
+            "exact": 40,
+            "contained": 40,
+            "miss": 924,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.04149377593360996,
+            "contained_rate": 0.04149377593360996
+          },
+          "empirical_32768": {
+            "rows": 964,
+            "exact": 101,
+            "contained": 101,
+            "miss": 863,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.10477178423236515,
+            "contained_rate": 0.10477178423236515
+          },
+          "empirical_49152": {
+            "rows": 964,
+            "exact": 191,
+            "contained": 191,
+            "miss": 773,
+            "other": 0,
+            "fallback_rows": 0,
+            "exact_rate": 0.19813278008298754,
+            "contained_rate": 0.19813278008298754
+          }
+        }
+      }
+    }
+  },
+  "F1_amended": {
+    "amendment_file": "f1_f2_f3_amendment.json",
+    "verdicts": {
+      "empirical_24576": {
+        "checks": {
+          "S1_teacher_cache_merged": false,
+          "S1_teacher_cache_static": false,
+          "S2_code_math_merged": false,
+          "S2_code_math_static": false,
+          "S3_multilingual_merged": true,
+          "S3_fallback_decisions_identical_to_stock": true,
+          "S2_code_alone_static": false,
+          "S2_code_alone_merged": false
+        },
+        "pass_": false
+      },
+      "empirical_32768": {
+        "checks": {
+          "S1_teacher_cache_merged": true,
+          "S1_teacher_cache_static": true,
+          "S2_code_math_merged": true,
+          "S2_code_math_static": false,
+          "S3_multilingual_merged": true,
+          "S3_fallback_decisions_identical_to_stock": true,
+          "S2_code_alone_static": false,
+          "S2_code_alone_merged": false
+        },
+        "pass_": false
+      },
+      "empirical_49152": {
+        "checks": {
+          "S1_teacher_cache_merged": true,
+          "S1_teacher_cache_static": true,
+          "S2_code_math_merged": true,
+          "S2_code_math_static": true,
+          "S3_multilingual_merged": true,
+          "S3_fallback_decisions_identical_to_stock": true,
+          "S2_code_alone_static": true,
+          "S2_code_alone_merged": true
+        },
+        "pass_": true
+      }
+    }
+  },
+  "winner": {
+    "size": 49152,
+    "rule": "32,768 if F1 and F2 pass at 32,768; else 49,152 if F1 and F2 pass at 49,152; else NO-GO (no candidate is wired)",
+    "note": "32,768 fails F1 (S2 static, code alone) and F2 (code alone, code+math pooled); 49,152 passes F1 (amended) and F2"
+  }
+}

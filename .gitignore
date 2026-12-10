@@ -29,3 +29,6 @@ experiments/14-dflash2-drafter-alignment/runs/**/checkpoints/
 experiments/14-dflash2-drafter-alignment/runs/**/micro_merged*/
 experiments/14-dflash2-drafter-alignment/runs/**/aligned_dflash2/
 experiments/14-dflash2-drafter-alignment/runs/**/*.safetensors
+
+# Experiment 15F pinned HF dataset downloads (~98 MB, sha256-recorded in corpus_manifest.json)
+experiments/15-upstream-and-drafter-audit/runs/**/sources/

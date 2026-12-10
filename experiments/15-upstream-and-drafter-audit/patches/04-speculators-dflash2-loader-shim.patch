@@ -1,0 +1,521 @@
+Subject: [PATCH 04/05] dflash: load vLLM-speculators DFlash 2 heads (RedHatAI/Inkling-2-Mini-speculator.dflash2)
+
+Target: tranquilo12/mlx-dspark fcc1d889d124d5c1f5036bfa963dd7adf3308eae (apply with `git apply`).
+Status: GATED EXPERIMENT. Loader / config shim only; the incoai path and every Turbo v3 kernel
+are unchanged. Do not make the RedHatAI head a default before gates B1-B4 in UPSTREAM_AUDIT.md.
+
+What it does
+  load.py         _translate_speculators_dflash2(): speculators `dflash2` config -> the z-lab /
+                  incoai schema load_dflash already reads; load_dflash calls it when
+                  speculators_model_type (or speculators_config.algorithm) == "dflash2".
+                    aux_hidden_state_layer_ids -> dflash_config.target_layer_ids, NOT shifted
+                    sample_from_anchor        -> DFlashConfig.sample_from_anchor
+                    sliding_window_non_causal -> top-level is_causal: false (explicit
+                                                 transformer_layer_config.is_causal wins)
+                    (always)                  -> DFlashConfig.raw_target_embed = True
+                    no final_logit_softcapping / selector_softcap_mode is declared -> none applied
+  dflash_model.py DFlashConfig.sample_from_anchor / raw_target_embed (default False);
+                  DFlashDraftModel.logits_start (0 | 1) and .max_drafts (block_size - logits_start);
+                  _lattice() and draft_width() read logits_start; bind() binds the target's raw
+                  embed_tokens table when raw_target_embed is set.
+  inkling_turbo.py FR-Spec _frspec_lattice() reads logits_start (was the literal 1).
+  generate.py     kdraft = drafter.max_drafts (was bs - 1); DFlash 1 calls read logits_start.
+  calibrate.py    dflash max_cap = drafter.max_drafts (was block_size - 1).
+  tests/test_speculators_dflash2.py  7 CPU tests (below).
+
+Semantics, from primary sources (speculators origin/main d8bf082; vLLM main)
+  * Capture ids: speculators validates ids in [0, logical depth] (f40d297, depth 48 for Inkling);
+    vLLM's Inkling2LoopModel appends stack[num_blocks] (the partial block ENTERING visit i) and
+    returns the final AttnRes mix + final norm as the last entry. inkling_fused._model_call and
+    mlx-vlm 0.8.1 TextModel.__call__ capture the same states (captures[visit] = x before the
+    visit; captures[48] = normalized). speculators' z-lab converter adds 1 only because z-lab ids
+    name a layer's OUTPUT.
+  * sample_from_anchor: BlockLayout says "slot k predicts source token p+k+1";
+    _build_targets() uses block_positions (not -1); predecessor_ids() = the block tokens, so
+    slot 0's predecessor is the anchor, exactly CandidateSelector.lattice's row-0 rule here.
+  * Window mask: create_anchor_block_mask_mod(): block row i sees base positions > p+i-W and
+    < p, i.e. W-1-i ctx rows = DFlashAttention._block_mask (block_window off).
+  * Embedding: speculators loads the verifier's `embed_tokens.weight` (raw table); vLLM shares
+    target_inner.embed_tokens (raw; Inkling's embed_norm runs only inside embed_input_ids).
+    incoai instead embeds with embed_norm ∘ embed_tokens (its SGLang patch), which stays.
+  * No softcap: speculators' CandidateSelector scores = unary + transition; vLLM's
+    DFlash2 candidate LogitsProcessor applies a softcap only when dflash_config declares one.
+
+Verification (scratch worktree, venv python, CPU device; no GPU work)
+  * new tests 7/7 pass, including full dflash_generate rounds with sample_from_anchor=True
+    (chain cap 8 = verify width 9, chain cap 7, tree=0): token-identical to greedy decoding.
+  * tests/test_dflash2, test_dspine, test_dflash_ctx_window, test_dflash_prefix,
+    test_sampled_round, test_tree: 165 passed / 9 failed on fcc1d88; 172 passed / the same 9
+    failed with the patch. 7 of the 9 fail because tree_gdn.eligible() needs the GPU device and
+    the runner forces the CPU device; 2 DSpine sampled tests (tree_rounds 6 != 0): not diagnosed.
+  * Real incoai config through the fcc1d88 and patched loaders: every existing DFlashConfig field
+    identical; only sample_from_anchor=False, raw_target_embed=False added; logits_start=1,
+    max_drafts=7 (the old literals).
+  * The test's 51-tensor spec equals the published RedHatAI safetensors header (c7850bd1).
+  * ruff: no new findings (pre-existing inkling_turbo.py findings unchanged).
+
+Known limits (see UPSTREAM_AUDIT.md, gates B1-B4)
+  * DFlashDraftModel.bind() keeps share_block_window(True) for every Inkling-bound head; for this
+    head (W=1024) early block rows then see 1016 instead of 1023-i ctx rows. A/B with
+    MLX_DSPARK_DFLASH_BLOCK_WINDOW=0.
+  * D-Cut tau_t0=0.20 / tau_t1=0.08 were tuned on incoai's softcapped (cap 30) selector scores;
+    this head's scores are uncapped.
+  * server.py / cli.py "full block" fallbacks keep block_size - 1 (7 drafts, W=8); pass
+    --max-draft 8 to verify 9 rows.
+  * mask_token_id 200058 is the first padded embedding row (unpadded_vocab_size = 200058).
+  * No test ran a sampled (T>0) round with sample_from_anchor=True: gate B1 covers it.
+
+ src/mlx_dspark/calibrate.py       |   2 +-
+ src/mlx_dspark/dflash_model.py    |  26 ++++-
+ src/mlx_dspark/generate.py        |   8 +-
+ src/mlx_dspark/inkling_turbo.py   |   3 +-
+ src/mlx_dspark/load.py            |  70 +++++++++++++
+ tests/test_speculators_dflash2.py | 213 ++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 315 insertions(+), 7 deletions(-)
+
+diff --git a/src/mlx_dspark/calibrate.py b/src/mlx_dspark/calibrate.py
+index 15cd950..5061055 100644
+--- a/src/mlx_dspark/calibrate.py
++++ b/src/mlx_dspark/calibrate.py
+@@ -1490,7 +1490,7 @@ def calibrate(target, drafter, *, mode: str, target_repo: str, drafter_repo: str
+         widths = list(range(1, max_cap + 2))     # verify width = cap + 1; width 1 = the
+         caps = list(range(1, max_cap + 1))       # plain step, needed to price cap 0
+     elif mode == "dflash":
+-        max_cap = int(cfg.block_size) - 1
++        max_cap = int(getattr(drafter, "max_drafts", int(cfg.block_size) - 1))
+         # sample + interpolate; 8 AND 9 are always measured: the 4-bit verify curve steps
+         # between them (the small-M / skinny_qmm tile edge), and interpolating across the
+         # step overcharged cap 7 by ~30 ms on a block-16 head (DSpine: width 8 unsampled,
+diff --git a/src/mlx_dspark/dflash_model.py b/src/mlx_dspark/dflash_model.py
+index b7cfb34..7bafe14 100644
+--- a/src/mlx_dspark/dflash_model.py
++++ b/src/mlx_dspark/dflash_model.py
+@@ -230,6 +230,14 @@ class DFlashConfig:
+     bridge_eps: float = 1e-6
+     bridge_layers: tuple[int, ...] = ()   # 0-based draft layers carrying a write (all, in practice)
+     bridge_top_k: int = 0            # K: candidates per slot in the last-write refinement
++    # vLLM-speculators heads (load._translate_speculators_dflash2; both off = z-lab / incoai).
++    # sample_from_anchor: the anchor row drafts too (row k -> token p+k+1), so the drafted rows
++    # start at 0 and a block drafts block_size tokens, not block_size - 1.
++    # raw_target_embed: the block embeds through the target's RAW token table, not Inkling 2's
++    # full input embedding (embed_norm ∘ embed_tokens) — what speculators trains with (the
++    # verifier's embed_tokens.weight) and vLLM serves (the target's embed_tokens module).
++    sample_from_anchor: bool = False
++    raw_target_embed: bool = False
+ 
+ 
+ def _build_rope(head_dim, rope_theta, max_position_embeddings, rope_scaling):
+@@ -678,6 +686,17 @@ class DFlashDraftModel(nn.Module):
+         per-slot argmax — what the generate loop, the tree builder and the calibrator key on."""
+         return self.candidate_selector is not None or self.selected_prefix_bridge is not None
+ 
++    @property
++    def logits_start(self) -> int:
++        """First block row that drafts: 1 (z-lab: row 0 is the verified anchor) or 0
++        (speculators' ``sample_from_anchor``: the anchor row drafts the next token)."""
++        return 0 if self.config.sample_from_anchor else 1
++
++    @property
++    def max_drafts(self) -> int:
++        """Tokens one block drafts: ``block_size - logits_start``."""
++        return int(self.config.block_size) - self.logits_start
++
+     @property
+     def block_causal(self) -> bool:
+         """Every layer attends the block causally (rows 0..t never see rows > t)."""
+@@ -699,7 +718,7 @@ class DFlashDraftModel(nn.Module):
+         forward only, so the first rows equal the full block's; DSpine), the trained block for
+         block diffusion (a bidirectional block depends on all of its rows)."""
+         bs = int(self.config.block_size)
+-        return max(2, min(bs, int(cap) + 1)) if self.block_causal else bs
++        return max(2, min(bs, int(cap) + self.logits_start)) if self.block_causal else bs
+ 
+     def bind(self, target_model):
+         """Wire the drafter to the *target's* embed_tokens + lm_head (DFlash reuses them).
+@@ -714,6 +733,8 @@ class DFlashDraftModel(nn.Module):
+         self.share_block_window(_block_window_default(measured=inkling is not None))
+         if inkling is not None:
+             embed, head, head_src, vocab = inkling
++            if self.config.raw_target_embed:
++                embed = target_model.language_model.model.embed_tokens
+             self.embed_tokens, self.embed_scale = embed, 1.0
+             self.lm_head, self._head_rows_src = head, head_src
+             self.valid_vocab = vocab
+@@ -896,7 +917,8 @@ class DFlashDraftModel(nn.Module):
+         if self.selected_prefix_bridge is not None:
+             return self._bridge_lattice(block, target_hidden, cache, cap, anchor_id)
+         sel = self.candidate_selector
+-        hidden = self.forward_hidden(block, target_hidden, cache, logits_start=1)[0][:cap]
++        hidden = self.forward_hidden(block, target_hidden, cache,
++                                     logits_start=self.logits_start)[0][:cap]
+         # trim a padded target head to the real vocab (reference: weight[:org_vocab_size],
+         # and the Inkling 2 patch's valid_vocab_size) — a candidate id beyond it would gather
+         # garbage codebook rows, or propose a token the target's logits do not cover
+diff --git a/src/mlx_dspark/generate.py b/src/mlx_dspark/generate.py
+index d8ff9f0..11b1909 100644
+--- a/src/mlx_dspark/generate.py
++++ b/src/mlx_dspark/generate.py
+@@ -769,7 +769,7 @@ def dflash_generate(
+     tap = list(cfg.target_layer_ids)
+     bs = int(cfg.block_size)
+     mask_id = int(cfg.mask_token_id)
+-    kdraft = bs - 1
++    kdraft = int(getattr(drafter, "max_drafts", bs - 1))   # bs with sample_from_anchor
+     cap_ceiling = kdraft if max_draft_tokens is None else max(1, min(max_draft_tokens, kdraft))
+     cap = cap_ceiling
+     eos_ids = eos_token_ids(tokenizer)
+@@ -1094,7 +1094,8 @@ def dflash_generate(
+                     mx.zeros((cap, getattr(drafter, "vocab_out", drafter.config.vocab_size))),
+                     cand_ids, q_rows, axis=1)
+             else:
+-                head = drafter(block, pending_ctx, dcache, logits_start=1)[0][:cap]
++                head = drafter(block, pending_ctx, dcache,
++                               logits_start=getattr(drafter, "logits_start", 1))[0][:cap]
+                 q_probs = truncate_probs(mx.softmax(head / temperature, axis=-1), top_p, top_k)
+                 draft_arr = sample_probs(q_probs)
+             if SAMPLED_ONE_SYNC:
+@@ -1167,7 +1168,8 @@ def dflash_generate(
+                 draft_arr = drafter.select_block(
+                     block, pending_ctx, dcache, cap=cap, anchor_id=pending)[0]
+             else:
+-                head = drafter(block, pending_ctx, dcache, logits_start=1)[0][:cap]
++                head = drafter(block, pending_ctx, dcache,
++                               logits_start=getattr(drafter, "logits_start", 1))[0][:cap]
+                 draft_arr = mx.argmax(head, axis=-1)
+             # Launch the drafter now: the GPU drafts (~12 ms on a 27B pair) while Python builds
+             # the verify graph (~3.4 ms of graph construction the GPU used to sit idle for —
+diff --git a/src/mlx_dspark/inkling_turbo.py b/src/mlx_dspark/inkling_turbo.py
+index fa16e15..15b80f6 100644
+--- a/src/mlx_dspark/inkling_turbo.py
++++ b/src/mlx_dspark/inkling_turbo.py
+@@ -2288,7 +2288,8 @@ def install_frspec_shortlist(drafter, vocab_size: int | None = None) -> bool:
+         from .dflash_model import topk_ids
+ 
+         sel = self.candidate_selector
+-        hidden = self.forward_hidden(block, target_hidden, cache, logits_start=1)[0][:cap]
++        hidden = self.forward_hidden(block, target_hidden, cache,
++                                     logits_start=self.logits_start)[0][:cap]
+         h_bf = hidden.astype(mx.bfloat16)
+         logits_s = K.quantized_head_rows(h_bf, st["sub_q"])
+         if st["extra_q"] is not None:
+diff --git a/src/mlx_dspark/load.py b/src/mlx_dspark/load.py
+index 1d355ee..eed04e8 100644
+--- a/src/mlx_dspark/load.py
++++ b/src/mlx_dspark/load.py
+@@ -911,6 +911,68 @@ def _dspine_fields(cfg: dict, dfc: dict, repo: str) -> dict:
+             "bridge_top_k": top_k}
+ 
+ 
++def _translate_speculators_dflash2(c: dict, path) -> dict:
++    """Rewrite a vLLM-``speculators`` DFlash 2 config (``speculators_model_type: dflash2``, e.g.
++    ``RedHatAI/Inkling-2-Mini-speculator.dflash2``) into the z-lab / incoai schema below.
++
++    The tensors already carry the z-lab names (``fc``, ``hidden_norm``, ``layers.N.*`` with
++    ``attention_conv`` / ``mlp_conv``, ``candidate_selector.*``, ``norm``), so this is a rename
++    plus four semantics read from speculators' source (models/dflash/core.py, components.py,
++    dflash/attention.py, dflash2/model_definitions.py) and vLLM's DFlash2 / Inkling 2 serving:
++      * ``aux_hidden_state_layer_ids`` number captures like mlx-dspark's taps (id i = the state
++        ENTERING layer visit i, id == depth = the final-norm output), so they are copied as they
++        are; speculators' z-lab converter adds 1 only because z-lab ids name a layer's output;
++      * ``sample_from_anchor``: row k of the block drafts token p+k+1 (the anchor row drafts);
++      * ``sliding_window_non_causal`` (default True): the block attends bidirectionally, z-lab's
++        top-level ``is_causal: false``; an explicit ``transformer_layer_config.is_causal`` wins;
++      * the block embeds through the target's RAW token table (speculators trains on the
++        verifier's ``embed_tokens.weight``; vLLM shares the target's ``embed_tokens`` module).
++    speculators' CandidateSelector has no softcap and the config declares none: none applied."""
++    tlc = c.get("transformer_layer_config") or {}
++    taps = c.get("aux_hidden_state_layer_ids")
++    need = ("hidden_size", "num_hidden_layers", "num_attention_heads", "num_key_value_heads",
++            "head_dim", "intermediate_size", "vocab_size", "rms_norm_eps")
++    absent = [k for k in need if k not in tlc]
++    if not taps or absent or c.get("block_size") is None or c.get("mask_token_id") is None:
++        raise ValueError(
++            f"{path}: speculators 'dflash2' config is incomplete (aux_hidden_state_layer_ids="
++            f"{taps!r}, block_size={c.get('block_size')!r}, mask_token_id="
++            f"{c.get('mask_token_id')!r}, transformer_layer_config missing {absent}).")
++    if c.get("draft_vocab_size") not in (None, tlc["vocab_size"]) or c.get(
++            "target_hidden_size") not in (None, tlc["hidden_size"]):
++        raise ValueError(
++            f"{path}: speculators 'dflash2' head with draft_vocab_size="
++            f"{c.get('draft_vocab_size')} / target_hidden_size={c.get('target_hidden_size')} — "
++            f"mlx-dspark runs DFlash 2 on the full vocabulary and the target's hidden size only.")
++    out = {k: tlc[k] for k in need}
++    out.update({
++        "architectures": list(c.get("architectures") or ["DFlash2DraftModel"]),
++        "model_type": tlc.get("model_type", "qwen3"),
++        "max_position_embeddings": tlc.get("max_position_embeddings", 32768),
++        "rope_parameters": tlc.get("rope_parameters") or {},
++        "rope_scaling": tlc.get("rope_scaling"),
++        "layer_types": tlc.get("layer_types"),
++        "sliding_window": tlc.get("sliding_window"),
++        "num_target_layers": max(int(t) for t in taps),
++        "dflash_config": {
++            "block_size": int(c["block_size"]),
++            "mask_token_id": int(c["mask_token_id"]),
++            "target_layer_ids": [int(t) for t in taps],
++            "selector_rank": int(c.get("selector_rank", 256)),
++            "selector_top_k": int(c.get("selector_top_k", 16)),
++            "conv_kernel_size": int(c.get("conv_kernel_size", 2)),
++            "conv_group_size": int(c.get("conv_group_size", 16)),
++            "sample_from_anchor": bool(c.get("sample_from_anchor", False)),
++            "raw_target_embed": True,
++        },
++    })
++    if tlc.get("is_causal") is not None:
++        out["is_causal"] = bool(tlc["is_causal"])
++    elif c.get("sliding_window_non_causal", True):
++        out["is_causal"] = False
++    return out
++
++
+ def load_dflash(repo_or_path: str, *, quantize: bool = True, bits: int = 4, group_size: int = 64):
+     """Return (drafter, config) for a z-lab DFlash checkpoint (block-diffusion drafter), a
+     DFlash 2 head, or a Tencent DSpine head (``dflash_config.selected_prefix_code_bridge`` — the
+@@ -928,6 +990,9 @@ def load_dflash(repo_or_path: str, *, quantize: bool = True, bits: int = 4, grou
+     path = _resolve(repo_or_path)
+     with open(os.path.join(path, "config.json")) as f:
+         cfg = json.load(f)
++    if (cfg.get("speculators_model_type")
++            or (cfg.get("speculators_config") or {}).get("algorithm")) == "dflash2":
++        cfg = _translate_speculators_dflash2(cfg, repo_or_path)
+     if cfg.get("markov_rank"):
+         # Community hybrids exist (DFlash block-16 backbone + a DSpark Markov head,
+         # e.g. Hikari07jp/DSpark-Gemma-4-31B-draft) — our vendored z-lab DFlashDraftModel
+@@ -972,6 +1037,9 @@ def load_dflash(repo_or_path: str, *, quantize: bool = True, bits: int = 4, grou
+     # Where the selector's softcap applies (incoai/Inkling-2-Mini-DFlash2 declares
+     # after_correction; its shipped SGLang patch defaults every other head to before_correction).
+     softcap_mode = str(dfc.get("selector_softcap_mode") or "before_correction")
++    sample_from_anchor = bool(dfc.get("sample_from_anchor", False))
++    if sample_from_anchor and dspine:
++        raise ValueError(f"{repo_or_path}: sample_from_anchor on a DSpine head is not implemented.")
+     if softcap_mode not in ("before_correction", "after_correction"):
+         raise ValueError(
+             f"{repo_or_path}: dflash_config.selector_softcap_mode={softcap_mode!r} — mlx-dspark "
+@@ -997,6 +1065,8 @@ def load_dflash(repo_or_path: str, *, quantize: bool = True, bits: int = 4, grou
+         selector_softcap_mode=softcap_mode,
+         block_causal=None if block_causal is None else bool(block_causal),
+         **dspine,
++        sample_from_anchor=sample_from_anchor,
++        raw_target_embed=bool(dfc.get("raw_target_embed", False)),
+     )
+     drafter = DFlashDraftModel(config)
+ 
+diff --git a/tests/test_speculators_dflash2.py b/tests/test_speculators_dflash2.py
+new file mode 100644
+index 0000000..cd36c1f
+--- /dev/null
++++ b/tests/test_speculators_dflash2.py
+@@ -0,0 +1,213 @@
++"""vLLM-speculators DFlash 2 heads (``speculators_model_type: dflash2``).
++
++Reference: ``RedHatAI/Inkling-2-Mini-speculator.dflash2`` at c7850bd1 (config.json and the
++safetensors header: 51 tensors, 385,819,392 parameters), and speculators' own source
++(models/dflash/core.py ``BlockLayout`` / ``_build_targets``, dflash/attention.py,
++dflash2/model_definitions.py). The z-lab / incoai path must not move: every new field defaults
++to the old behavior.
++"""
++import json
++from types import SimpleNamespace
++
++import mlx.core as mx
++import mlx.nn as nn
++
++from mlx_dspark import load as load_mod
++from mlx_dspark.dflash_model import DFlashConfig, DFlashDraftModel
++from mlx_dspark.load import _flatten_params, _translate_speculators_dflash2, load_dflash
++
++# RedHatAI/Inkling-2-Mini-speculator.dflash2 config.json (c7850bd1), verbatim fields.
++RH_CONFIG = {
++    "architectures": ["DFlash2DraftModel"],
++    "auto_map": {"": "config.DFlash2SpeculatorConfig"},
++    "aux_hidden_state_layer_ids": [0, 41, 42, 47, 48],
++    "block_size": 8, "conv_group_size": 16, "conv_kernel_size": 2,
++    "draft_vocab_size": 201024, "dtype": "bfloat16", "mask_token_id": 200058,
++    "sample_from_anchor": True, "selector_rank": 256, "selector_top_k": 16,
++    "sliding_window_non_causal": True,
++    "speculators_config": {
++        "algorithm": "dflash2", "default_proposal_method": "greedy",
++        "proposal_methods": [{"accept_tolerance": 0.0, "proposal_type": "greedy",
++                              "speculative_tokens": 8, "verifier_accept_k": 1}],
++        "verifier": {"architectures": ["Inkling2LoopForConditionalGeneration"],
++                     "name_or_path": "thinkingmachines/Inkling-2-Mini"},
++    },
++    "speculators_model_type": "dflash2", "speculators_version": "0.9.0.dev27",
++    "target_hidden_size": None, "tie_word_embeddings": False,
++    "transformer_layer_config": {
++        "attention_bias": False, "attention_dropout": 0.0, "head_dim": 128,
++        "hidden_act": "silu", "hidden_size": 2304, "intermediate_size": 9216,
++        "layer_types": ["sliding_attention"] * 3, "max_position_embeddings": 32768,
++        "max_window_layers": 28, "model_type": "qwen3", "num_attention_heads": 24,
++        "num_hidden_layers": 3, "num_key_value_heads": 8, "rms_norm_eps": 1e-06,
++        "rope_parameters": {"rope_theta": 1000000.0, "rope_type": "default"},
++        "sliding_window": 1024, "tie_word_embeddings": False, "use_cache": True,
++        "use_sliding_window": True, "vocab_size": 201024,
++    },
++}
++
++# The published safetensors header, tensor by tensor (no embed_tokens / lm_head: bound).
++_LAYER = {
++    "attention_conv.base_kernel": (2, 2, 2304),
++    "attention_conv.kernel_projection.weight": (576, 2304),
++    "input_layernorm.weight": (2304,),
++    "mlp.down_proj.weight": (2304, 9216),
++    "mlp.gate_proj.weight": (9216, 2304),
++    "mlp.up_proj.weight": (9216, 2304),
++    "mlp_conv.base_kernel": (2, 2, 2304),
++    "mlp_conv.kernel_projection.weight": (576, 2304),
++    "post_attention_layernorm.weight": (2304,),
++    "self_attn.k_norm.weight": (128,),
++    "self_attn.k_proj.weight": (1024, 2304),
++    "self_attn.o_proj.weight": (2304, 3072),
++    "self_attn.q_norm.weight": (128,),
++    "self_attn.q_proj.weight": (3072, 2304),
++    "self_attn.v_proj.weight": (1024, 2304),
++}
++RH_SHAPES = {
++    "candidate_selector.hidden_projection.weight": (256, 2304),
++    "candidate_selector.predecessor_codebook": (201024, 256),
++    "candidate_selector.successor_codebook": (201024, 256),
++    "fc.weight": (2304, 11520),
++    "hidden_norm.weight": (2304,),
++    "norm.weight": (2304,),
++    **{f"layers.{i}.{k}": v for i in range(3) for k, v in _LAYER.items()},
++}
++
++
++def _load_lazily(tmp_path, monkeypatch, cfg: dict, shapes: dict):
++    """load_dflash on ``cfg`` with lazy zero tensors of ``shapes`` (nothing is evaluated)."""
++    (tmp_path / "config.json").write_text(json.dumps(cfg))
++    (tmp_path / "model.safetensors").write_bytes(b"")
++    monkeypatch.setattr(load_mod.mx, "load",
++                        lambda _p: {k: mx.zeros(s, dtype=mx.bfloat16) for k, s in shapes.items()})
++    return load_dflash(str(tmp_path), quantize=False)
++
++
++def test_translation_keeps_capture_ids_and_reads_the_backbone():
++    out = _translate_speculators_dflash2(RH_CONFIG, "rh")
++    dfc = out["dflash_config"]
++    assert dfc["target_layer_ids"] == [0, 41, 42, 47, 48]        # not shifted
++    assert out["num_target_layers"] == 48
++    assert dfc["block_size"] == 8 and dfc["mask_token_id"] == 200058
++    assert dfc["sample_from_anchor"] is True and dfc["raw_target_embed"] is True
++    assert "final_logit_softcapping" not in dfc                  # none declared, none applied
++    assert out["is_causal"] is False                             # sliding_window_non_causal
++    assert out["sliding_window"] == 1024 and out["num_hidden_layers"] == 3
++    assert out["rope_parameters"]["rope_theta"] == 1000000.0
++
++
++def test_explicit_is_causal_wins_over_sliding_window_non_causal():
++    cfg = json.loads(json.dumps(RH_CONFIG))
++    cfg["transformer_layer_config"]["is_causal"] = True
++    assert _translate_speculators_dflash2(cfg, "rh")["is_causal"] is True
++    cfg = json.loads(json.dumps(RH_CONFIG))
++    cfg["sliding_window_non_causal"] = False
++    assert "is_causal" not in _translate_speculators_dflash2(cfg, "rh")   # z-lab default
++
++
++def test_redhat_inkling_head_loads_with_the_published_tensor_layout(tmp_path, monkeypatch):
++    assert len(RH_SHAPES) == 51
++    drafter, cfg = _load_lazily(tmp_path, monkeypatch, RH_CONFIG, RH_SHAPES)
++    got = {k: tuple(v.shape) for k, v in _flatten_params(drafter)}
++    assert got == RH_SHAPES
++    assert cfg.target_layer_ids == (0, 41, 42, 47, 48)
++    assert cfg.sample_from_anchor and cfg.raw_target_embed
++    assert cfg.final_logit_softcapping is None and cfg.block_causal is False
++    assert cfg.rope_theta == 1000000.0 and cfg.sliding_window == 1024
++    assert drafter.logits_start == 0 and drafter.max_drafts == 8
++    assert drafter.draft_width(7) == 8                           # bidirectional: whole block
++    assert drafter.ctx_window_rows == 1023
++
++
++def test_zlab_dflash2_defaults_are_unchanged(tmp_path):
++    zlab = {  # incoai's packaging: nested dflash_config, top-level is_causal, no speculators keys
++        "model_type": "qwen3", "architectures": ["DFlash2DraftModel"], "is_causal": False,
++        "hidden_size": 64, "vocab_size": 32, "num_hidden_layers": 2, "intermediate_size": 128,
++        "num_attention_heads": 2, "num_key_value_heads": 1, "head_dim": 16,
++        "rms_norm_eps": 1e-6, "max_position_embeddings": 512, "num_target_layers": 4,
++        "rope_parameters": {"rope_theta": 1e4, "rope_type": "default"},
++        "dflash_config": {"block_size": 8, "conv_group_size": 16, "conv_kernel_size": 2,
++                          "mask_token_id": 3, "selector_rank": 8, "selector_top_k": 4,
++                          "final_logit_softcapping": 30.0,
++                          "selector_softcap_mode": "after_correction",
++                          "target_layer_ids": [0, 2]},
++    }
++    (tmp_path / "config.json").write_text(json.dumps(zlab))
++    mx.save_safetensors(str(tmp_path / "model.safetensors"),
++                        dict(_flatten_params(DFlashDraftModel(_tiny_cfg(False)))))
++    drafter, cfg = load_dflash(str(tmp_path), quantize=False)
++    assert cfg.sample_from_anchor is False and cfg.raw_target_embed is False
++    assert cfg.final_logit_softcapping == 30.0 and cfg.selector_softcap_mode == "after_correction"
++    assert drafter.logits_start == 1 and drafter.max_drafts == 7
++
++
++def _tiny_cfg(sample_from_anchor: bool) -> DFlashConfig:
++    return DFlashConfig(
++        hidden_size=64, num_hidden_layers=2, num_attention_heads=2, num_key_value_heads=1,
++        head_dim=16, intermediate_size=128, vocab_size=32, rms_norm_eps=1e-6,
++        rope_theta=1e6, max_position_embeddings=512, block_size=8,
++        target_layer_ids=(0, 2), num_target_layers=4, mask_token_id=3,
++        selector_rank=8, selector_top_k=4, conv_kernel_size=2, conv_group_size=16,
++        block_causal=False, sample_from_anchor=sample_from_anchor,
++    )
++
++
++def _tiny(sample_from_anchor: bool) -> DFlashDraftModel:
++    """Random tiny DFlash 2 head with a fake embed / lm_head bound."""
++    mx.random.seed(0)
++    model = DFlashDraftModel(_tiny_cfg(sample_from_anchor))
++    model.embed_tokens = nn.Embedding(32, 64)
++    model.lm_head = nn.Linear(64, 32, bias=False)
++    sel = model.candidate_selector
++    sel.predecessor_codebook = mx.random.normal((32, 8))
++    sel.successor_codebook = mx.random.normal((32, 8))
++    return model
++
++
++def test_lattice_reads_the_rows_that_draft():
++    ctx = mx.random.normal((1, 5, 2 * 64))
++    block = mx.array([[7] + [3] * 7])
++    for anchor, start, cap in ((False, 1, 7), (True, 0, 8), (True, 0, 5)):
++        model = _tiny(anchor)
++        assert model.logits_start == start
++        _, _, hidden = model._lattice(block, ctx, model.make_cache(), cap, 7)
++        want = model.forward_hidden(block, ctx, model.make_cache(), logits_start=start)[0][:cap]
++        assert hidden.shape == (cap, 64)
++        assert bool(mx.array_equal(hidden, want))
++
++
++def test_bind_takes_the_raw_table_only_for_speculators_heads(monkeypatch):
++    import mlx_dspark.inkling as ink
++
++    full_embed = object()
++    raw_table = nn.Embedding(32, 64)
++    head = nn.Linear(64, 32, bias=False)
++    monkeypatch.setattr(ink, "dflash_bindings", lambda _m: (full_embed, head, head, 30))
++    target = SimpleNamespace(language_model=SimpleNamespace(model=SimpleNamespace(
++        embed_tokens=raw_table)))
++    for raw, want in ((False, full_embed), (True, raw_table)):
++        model = _tiny(False)
++        model.config.raw_target_embed = raw
++        model.bind(target)
++        assert model.embed_tokens is want and model.valid_vocab == 30
++
++
++def test_sample_from_anchor_head_reproduces_greedy_decoding():
++    """Full dflash_generate rounds with an anchor-drafting head (8 drafts a block, rows 0..7):
++    chain at the full block (verify width 9), chain capped at 7 (width 8, the Inkling floor),
++    and tree rounds must all reproduce plain greedy decoding token for token."""
++    from test_tree import PROMPT, _tiny_dense, _tiny_dflash2_for, _Tok
++
++    from mlx_dspark.generate import dflash_generate, greedy_generate
++    from mlx_dspark.target import Target
++
++    t = Target(_tiny_dense(), tokenizer=None)
++    ref = greedy_generate(t, _Tok(), prompt_ids=PROMPT, max_new_tokens=40).token_ids
++    d = _tiny_dflash2_for(t)
++    d.config.sample_from_anchor = True
++    assert d.logits_start == 0 and d.max_drafts == 8
++    for kw in ({}, {"max_draft_tokens": 7}, {"tree": 0}):
++        res = dflash_generate(t, _Tok(), d, prompt_ids=PROMPT, max_new_tokens=40, **kw)
++        assert res.token_ids[:40] == ref[:40], kw
++        assert max(res.accept_lengths) <= 9, kw          # at most 8 drafts + the bonus

@@ -1,0 +1,22 @@
+{
+  "written_utc": "2026-12-10T18:26:37.704343+00:00",
+  "status": "AMENDMENT written AFTER the sealed F1 results (shortlist_offline_eval.json) and BEFORE any F2 or F3 data. The literal pre-registered F1 verdicts stay unchanged in shortlist_offline_eval.json.",
+  "F1_literal_verdicts": "empirical_24576 FAIL, empirical_32768 FAIL (S2 static 98.738 < 98.875; S3 native-fallback clause), empirical_49152 FAIL (S3 native-fallback clause only)",
+  "amendment_1_S3_clause": {
+    "problem": "The clause 'the >5% non-ASCII fallback fires on every S3 native-language prompt' tests the runtime fallback rule, not the shortlist. It fails identically for all six lists, the live stock 65k included (14/24 native prompts fall back: all AR/HI/JA/KO/ZH and FR, 1/2 IT, 1/2 PT; DE/ES/ID/SW stay <= 5% non-ASCII).",
+    "replacement": "Per-prompt fallback decisions must be identical between stock and candidate (offline: same is_ascii mask and rule; on the wired branch: prepare_frspec_prompt on the 24 native prompts, both list sources).",
+    "effect_on_verdicts": "empirical_49152 passes F1 under the replacement; empirical_32768 still fails (S2 static)."
+  },
+  "amendment_2_code_binding": {
+    "rule": "Code alone (S2 kind=code) becomes binding for F1 (static and merged) and for F2, in addition to the pooled S2 set. Set before F2 runs.",
+    "effect_on_verdicts": "empirical_32768 also fails code alone (static 98.645 < 99.174, merged 99.273 < 99.372). empirical_49152 passes code alone (99.413 >= 99.174, 99.711 >= 99.372). No existing verdict changes."
+  },
+  "size_status": "empirical_32768: OUT (kept in F2 as reference only). empirical_49152: the only candidate. struct (4 spans) is reported with miss counts, not gated.",
+  "F3_amendment": {
+    "reason": "G1 showed that a bootstrap over units understates noise: on bit-identical work it gave CIs excluding zero ([-0.68,-0.36] T0, [+0.69,+1.33] T1, [+0.38,+0.69] Uncensored). Pass-level noise is shared by all units in a pass.",
+    "branch_ABBA": "Per target: one discarded warm-up pass (hardening), then ABBA blocks (base: 2 blocks; uncensored: 1 block). One pooled gain per block over all units of the target; report mean and the across-block range / t-interval. Null calibration: the same block statistic on the G1 passes (base blocks 1 and 2) must include zero.",
+    "in_process": "On exp15f-shortlist, one process loads the stack with the empirical table and also builds the stock 65k FR-Spec state; it alternates the two states per generation (S E E S per unit) over the f3 schedule for >= 3 full blocks. Precondition: the stock state's sids sha256 == f473cac2f5cb... and its greedy tokens equal the hardening-branch tokens. One gain per block; interval over blocks.",
+    "decision": "F3 PASS iff (a) 0 greedy token mismatches between arms in both the branch ABBA and the in-process run; (b) the in-process mean block gain >= +0.5% with the lower end of its across-block interval > 0; (c) the branch ABBA mean block gain is >= 0 and no suite point estimate is below -1.0%. The +0.5% bar does not move. If (b) cannot be resolved, F3 = NOT MET.",
+    "contamination": "server.log size and swap are logged per pass; any timed block with server.log growth is rerun once; a guard message beyond WARN stops the phase."
+  }
+}

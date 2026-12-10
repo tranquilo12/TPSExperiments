@@ -1,0 +1,13 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 49152, 'frspec_table': 'exp15f-empirical-v1', 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+['anchor', 'short_code'] 182  key |  mapping {'S': 0.716094970703125, 'full': 0.10601806640625}
+['direct', 'chat_memo'] 117 ation | y {'S': 0.697113037109375, 'full': 0.459991455078125}
+['external', 'neighbour'] 121  bother |   {'S': 0.76507568359375, 'full': 0.210235595703125}
+['external', 'cold_glass'] 64  gent |   {'S': 0.7615814208984375, 'full': 0.1320953369140625}
+base differing 4 / 12
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 49152, 'frspec_table': 'exp15f-empirical-v1', 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+['anchor', 'long_code'] 172  by |  average {'S': 0.891326904296875, 'full': 0.3860931396484375}
+['direct', 'chat_memo'] 163  Higher |  Add {'S': 1.8798065185546875, 'full': 0.10577392578125}
+['direct', 'chat_compare'] 54  modified |  accessed {'S': 0.0395965576171875, 'full': 0.020294189453125}
+uncensored differing 3 / 12

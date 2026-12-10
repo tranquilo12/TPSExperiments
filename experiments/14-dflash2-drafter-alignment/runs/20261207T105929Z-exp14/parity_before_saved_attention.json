@@ -1,0 +1,130 @@
+{
+  "stage": 2,
+  "threshold": 0.01,
+  "status": "error",
+  "anchors": [
+    {
+      "sequence": 0,
+      "t": 23,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": 0,
+      "t": 25,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": 1,
+      "t": 25,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": 1,
+      "t": 27,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": 2,
+      "t": 29,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": 2,
+      "t": 31,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": 3,
+      "t": 25,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": 3,
+      "t": 27,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": "window_boundary",
+      "t": 2040,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": "window_boundary",
+      "t": 2047,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "sequence": "window_boundary",
+      "t": 2053,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    }
+  ],
+  "steps": [],
+  "merge": [],
+  "seed": 1402,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lr": 0.0001,
+  "codebook_lr": 1e-05,
+  "gamma": 3,
+  "loss_weights": {
+    "unary_ce": 1,
+    "unary_kl": 1,
+    "transition_ce": 1,
+    "transition_kl": 1,
+    "codebook_l2": 0.1
+  },
+  "fit_gate": "All 5-step mean losses decrease and the final loss is below the initial loss.",
+  "attention_gradient_max_abs": [
+    3.5762786865234375e-07,
+    3.5762786865234375e-07,
+    0.0
+  ],
+  "live_fused_dtype": "mlx.core.bfloat16",
+  "forward_pass": true,
+  "error": "RuntimeError('[scaled_dot_product_attention] the vector kernels do not produce a logsumexp; the VJP path requires the full-attention kernel.')"
+}

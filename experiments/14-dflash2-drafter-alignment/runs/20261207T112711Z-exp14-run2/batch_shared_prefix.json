@@ -1,0 +1,79 @@
+{
+  "positions": [
+    13,
+    19,
+    35,
+    56,
+    87,
+    108,
+    160,
+    254
+  ],
+  "rows": [
+    {
+      "hidden_max_abs": 0.75,
+      "score_max_abs": null,
+      "matched_top16_slots": 6,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    },
+    {
+      "hidden_max_abs": 1.0,
+      "score_max_abs": null,
+      "matched_top16_slots": 5,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    },
+    {
+      "hidden_max_abs": 0.75,
+      "score_max_abs": 0.5679078102111816,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    },
+    {
+      "hidden_max_abs": 0.75,
+      "score_max_abs": null,
+      "matched_top16_slots": 6,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    },
+    {
+      "hidden_max_abs": 1.0,
+      "score_max_abs": null,
+      "matched_top16_slots": 5,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    },
+    {
+      "hidden_max_abs": 0.5,
+      "score_max_abs": null,
+      "matched_top16_slots": 6,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    },
+    {
+      "hidden_max_abs": 0.75,
+      "score_max_abs": null,
+      "matched_top16_slots": 4,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    },
+    {
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7,
+      "single_hidden_diff": 0.0
+    }
+  ],
+  "passed": false
+}

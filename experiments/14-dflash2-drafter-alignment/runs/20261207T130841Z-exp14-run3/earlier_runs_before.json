@@ -1,0 +1,2574 @@
+{
+  "20261207T105929Z-exp14": {
+    "baseline-hardware.jsonl": [
+      942794,
+      1796642107231343058
+    ],
+    "baseline-host.json": [
+      18445,
+      1796642114320439227
+    ],
+    "baseline-worker.log": [
+      1372,
+      1796642107240320330
+    ],
+    "baseline_dual_target.json": [
+      12335,
+      1796642129742590715
+    ],
+    "calibration/calibration.json": [
+      15521,
+      1796558248702231648
+    ],
+    "micro_merged/config.json": [
+      1311,
+      1796642257789878886
+    ],
+    "micro_merged/model.safetensors": [
+      989975624,
+      1796642257789217090
+    ],
+    "parity-hardware.jsonl": [
+      10958,
+      1796642140751478085
+    ],
+    "parity-host.json": [
+      3423,
+      1796642148933993379
+    ],
+    "parity-retry-hardware.jsonl": [
+      8708,
+      1796642182265610360
+    ],
+    "parity-retry-host.json": [
+      3250,
+      1796642190530917950
+    ],
+    "parity-retry-worker.log": [
+      1112,
+      1796642182463294804
+    ],
+    "parity-saved-hardware.jsonl": [
+      19805,
+      1796642258127454821
+    ],
+    "parity-saved-host.json": [
+      3390,
+      1796642267727468454
+    ],
+    "parity-saved-worker.log": [
+      533,
+      1796642257953263544
+    ],
+    "parity-worker.log": [
+      1112,
+      1796642140918474853
+    ],
+    "parity_before_saved_attention.json": [
+      2829,
+      1796642239094935616
+    ],
+    "parity_before_vjp_fix.json": [
+      2726,
+      1796642173386873840
+    ],
+    "parity_check.json": [
+      71325,
+      1796642257952975251
+    ],
+    "stock-base.json": [
+      1181759,
+      1796641667210317271
+    ],
+    "stock-uncensored.json": [
+      1201898,
+      1796642107240054745
+    ],
+    "stock_throughput.html": [
+      2215,
+      1796642129767720809
+    ],
+    "summary.json": [
+      20650,
+      1796642376336581378
+    ],
+    "target_files_before.json": [
+      1393,
+      1796641467768674199
+    ],
+    "target_files_verified.json": [
+      1749,
+      1796642355073742073
+    ]
+  },
+  "20261207T112711Z-exp14-run2": {
+    "A1-base.json": [
+      422496,
+      1796647211486461359
+    ],
+    "A1-uncensored.json": [
+      426176,
+      1796647472708165832
+    ],
+    "B1-base.json": [
+      434050,
+      1796647732251240313
+    ],
+    "B1-uncensored.json": [
+      430788,
+      1796647985503815396
+    ],
+    "B2-base.json": [
+      434057,
+      1796648243059368101
+    ],
+    "B2-uncensored.json": [
+      368640,
+      1796648449746902361
+    ],
+    "aligned_dflash2/config.json": [
+      1311,
+      1796646834749935390
+    ],
+    "aligned_dflash2/model.safetensors": [
+      989975624,
+      1796646834749285301
+    ],
+    "attention-hardware.jsonl": [
+      0,
+      1796642856103804124
+    ],
+    "attention-host.json": [
+      3269,
+      1796642867980491739
+    ],
+    "attention-worker.log": [
+      588,
+      1796642856180283647
+    ],
+    "attention_probe.py": [
+      912,
+      1796642855495271839
+    ],
+    "baseline_dual_target.json": [
+      12335,
+      1796642129742590715
+    ],
+    "batch-exact-hardware.jsonl": [
+      5468,
+      1796643205991997735
+    ],
+    "batch-exact-host.json": [
+      3222,
+      1796643214742229719
+    ],
+    "batch-exact-worker.log": [
+      1895,
+      1796643206119955680
+    ],
+    "batch-hardware.jsonl": [
+      4936,
+      1796643032370572190
+    ],
+    "batch-host.json": [
+      3222,
+      1796643040952841397
+    ],
+    "batch-prefix-hardware.jsonl": [
+      5494,
+      1796643180227543292
+    ],
+    "batch-prefix-host.json": [
+      3224,
+      1796643189689244987
+    ],
+    "batch-prefix-worker.log": [
+      1920,
+      1796643180418518285
+    ],
+    "batch-ragged-hardware.jsonl": [
+      5504,
+      1796643146960786955
+    ],
+    "batch-ragged-host.json": [
+      3223,
+      1796643156295468795
+    ],
+    "batch-ragged-worker.log": [
+      1615,
+      1796643146928629718
+    ],
+    "batch-rows-hardware.jsonl": [
+      5492,
+      1796643163886713471
+    ],
+    "batch-rows-host.json": [
+      3224,
+      1796643171947655949
+    ],
+    "batch-rows-worker.log": [
+      1610,
+      1796643163839254121
+    ],
+    "batch-worker.log": [
+      1446,
+      1796643032343591074
+    ],
+    "batch_padded.json": [
+      1371,
+      1796643141153639785
+    ],
+    "batch_parity.json": [
+      1557,
+      1796643206119667844
+    ],
+    "batch_ragged.json": [
+      1588,
+      1796643158090330047
+    ],
+    "batch_shared_prefix.json": [
+      1583,
+      1796643200146056529
+    ],
+    "calibration/calibration.json": [
+      15521,
+      1796558248702231648
+    ],
+    "checkpoints/optimizer-500.safetensors": [
+      966662249,
+      1796646833359644203
+    ],
+    "checkpoints/step-100.safetensors": [
+      483329913,
+      1796646597451574327
+    ],
+    "checkpoints/step-200.safetensors": [
+      483329913,
+      1796646656846005049
+    ],
+    "checkpoints/step-300.safetensors": [
+      483329913,
+      1796646715456903283
+    ],
+    "checkpoints/step-400.safetensors": [
+      483329913,
+      1796646774528853571
+    ],
+    "checkpoints/step-500.safetensors": [
+      483329913,
+      1796646832698975379
+    ],
+    "corpus_manifest.json": [
+      366859,
+      1796646490259517086
+    ],
+    "merge_best.json": [
+      3963,
+      1796646836576681176
+    ],
+    "micro_merged/config.json": [
+      1311,
+      1796643258818757788
+    ],
+    "micro_merged/model.safetensors": [
+      989975624,
+      1796643258818233618
+    ],
+    "micro_merged_before_batch/config.json": [
+      1311,
+      1796643014765682904
+    ],
+    "micro_merged_before_batch/model.safetensors": [
+      989975624,
+      1796643014765146275
+    ],
+    "paired-hardware.jsonl": [
+      227131,
+      1796647055196144460
+    ],
+    "paired-host.json": [
+      7210,
+      1796647158852353235
+    ],
+    "paired-resume-hardware.jsonl": [
+      1424307,
+      1796648449821010019
+    ],
+    "paired-resume-host.json": [
+      25943,
+      1796648450056989863
+    ],
+    "paired-resume-worker.log": [
+      3813,
+      1796648449747260281
+    ],
+    "paired-worker.log": [
+      604,
+      1796647048995233068
+    ],
+    "paired_eval_partial.json": [
+      9855,
+      1796648478104015908
+    ],
+    "parity-final-hardware.jsonl": [
+      44894,
+      1796643259356737135
+    ],
+    "parity-final-host.json": [
+      3907,
+      1796643270522810581
+    ],
+    "parity-final-worker.log": [
+      527,
+      1796643259226596424
+    ],
+    "parity-hardware.jsonl": [
+      10836,
+      1796642942078764551
+    ],
+    "parity-host.json": [
+      3391,
+      1796642950530174374
+    ],
+    "parity-native-hardware.jsonl": [
+      44847,
+      1796643015156565164
+    ],
+    "parity-native-host.json": [
+      3908,
+      1796643024527803778
+    ],
+    "parity-native-worker.log": [
+      527,
+      1796643015195843371
+    ],
+    "parity-worker.log": [
+      535,
+      1796642941848829812
+    ],
+    "parity_check.json": [
+      71360,
+      1796646533202012378
+    ],
+    "parity_explicit_fp32.json": [
+      2681,
+      1796642941848694519
+    ],
+    "parity_native_before_batch.json": [
+      71189,
+      1796643015195577244
+    ],
+    "parity_parameter_audit.json": [
+      74628,
+      1796646533199876277
+    ],
+    "resume-error.log": [
+      1095,
+      1796648450058985214
+    ],
+    "resume_paired.py": [
+      1654,
+      1796647158739604909
+    ],
+    "run_input.json": [
+      3281,
+      1796643622859804230
+    ],
+    "summary.json": [
+      2685,
+      1796648478104348328
+    ],
+    "target_files_before.json": [
+      1393,
+      1796642836192606639
+    ],
+    "teacher-base.json": [
+      307539,
+      1796645763521756629
+    ],
+    "teacher-hardware.jsonl": [
+      2986569,
+      1796646473645473335
+    ],
+    "teacher-host.json": [
+      49108,
+      1796646485405292561
+    ],
+    "teacher-initial-hardware.jsonl": [
+      520784,
+      1796643753702925695
+    ],
+    "teacher-initial-host.json": [
+      11618,
+      1796643767773664714
+    ],
+    "teacher-initial-worker.log": [
+      3773,
+      1796643750031375810
+    ],
+    "teacher-uncensored.json": [
+      100294,
+      1796646473645805296
+    ],
+    "teacher-worker.log": [
+      25891,
+      1796646473644979122
+    ],
+    "teacher_cache/lm_head-base.safetensors": [
+      521059291,
+      1796643276760649139
+    ],
+    "teacher_cache/lm_head-uncensored.safetensors": [
+      521059291,
+      1796645772042856420
+    ],
+    "teacher_cache/train-000.safetensors": [
+      8600522,
+      1796645776990026088
+    ],
+    "teacher_cache/train-001.safetensors": [
+      9684297,
+      1796645781928147307
+    ],
+    "teacher_cache/train-002.safetensors": [
+      10603052,
+      1796643282108952962
+    ],
+    "teacher_cache/train-003.safetensors": [
+      11309975,
+      1796645786459116813
+    ],
+    "teacher_cache/train-004.safetensors": [
+      10555937,
+      1796643288689065756
+    ],
+    "teacher_cache/train-005.safetensors": [
+      11875312,
+      1796643293039072124
+    ],
+    "teacher_cache/train-006.safetensors": [
+      10037617,
+      1796643298312088683
+    ],
+    "teacher_cache/train-007.safetensors": [
+      11710375,
+      1796643305981880106
+    ],
+    "teacher_cache/train-008.safetensors": [
+      9849215,
+      1796645790324806076
+    ],
+    "teacher_cache/train-009.safetensors": [
+      11097808,
+      1796643312686197858
+    ],
+    "teacher_cache/train-010.safetensors": [
+      10650154,
+      1796643319487248574
+    ],
+    "teacher_cache/train-011.safetensors": [
+      10438108,
+      1796643326591680989
+    ],
+    "teacher_cache/train-012.safetensors": [
+      9707785,
+      1796643330932662875
+    ],
+    "teacher_cache/train-013.safetensors": [
+      10414555,
+      1796643338043776422
+    ],
+    "teacher_cache/train-014.safetensors": [
+      10697298,
+      1796643343896707597
+    ],
+    "teacher_cache/train-015.safetensors": [
+      11639697,
+      1796643349749338518
+    ],
+    "teacher_cache/train-016.safetensors": [
+      10555950,
+      1796643360498633054
+    ],
+    "teacher_cache/train-017.safetensors": [
+      9896239,
+      1796643368902091727
+    ],
+    "teacher_cache/train-018.safetensors": [
+      10532391,
+      1796643376726684209
+    ],
+    "teacher_cache/train-019.safetensors": [
+      8435591,
+      1796645795241323535
+    ],
+    "teacher_cache/train-020.safetensors": [
+      11192069,
+      1796643384545750483
+    ],
+    "teacher_cache/train-021.safetensors": [
+      11639761,
+      1796645801774970664
+    ],
+    "teacher_cache/train-022.safetensors": [
+      10838656,
+      1796643394694486584
+    ],
+    "teacher_cache/train-023.safetensors": [
+      10014118,
+      1796645808071711015
+    ],
+    "teacher_cache/train-024.safetensors": [
+      10532359,
+      1796643404655115338
+    ],
+    "teacher_cache/train-025.safetensors": [
+      11121429,
+      1796645814391520141
+    ],
+    "teacher_cache/train-026.safetensors": [
+      10980017,
+      1796643414125805849
+    ],
+    "teacher_cache/train-027.safetensors": [
+      10485255,
+      1796643422360781612
+    ],
+    "teacher_cache/train-028.safetensors": [
+      10391017,
+      1796643431639692415
+    ],
+    "teacher_cache/train-029.safetensors": [
+      11521897,
+      1796643439909118349
+    ],
+    "teacher_cache/train-030.safetensors": [
+      10603030,
+      1796643446500247140
+    ],
+    "teacher_cache/train-031.safetensors": [
+      11945962,
+      1796643457848857351
+    ],
+    "teacher_cache/train-032.safetensors": [
+      10744413,
+      1796643469277478777
+    ],
+    "teacher_cache/train-033.safetensors": [
+      11639713,
+      1796643476555748410
+    ],
+    "teacher_cache/train-034.safetensors": [
+      10838649,
+      1796643483415905349
+    ],
+    "teacher_cache/train-035.safetensors": [
+      10744482,
+      1796645822132766874
+    ],
+    "teacher_cache/train-036.safetensors": [
+      10673707,
+      1796643490288157506
+    ],
+    "teacher_cache/train-037.safetensors": [
+      10061222,
+      1796645828032076468
+    ],
+    "teacher_cache/train-038.safetensors": [
+      11027141,
+      1796643494501366217
+    ],
+    "teacher_cache/train-039.safetensors": [
+      10202620,
+      1796645832163179531
+    ],
+    "teacher_cache/train-040.safetensors": [
+      10037675,
+      1796645838861847013
+    ],
+    "teacher_cache/train-041.safetensors": [
+      11050682,
+      1796643502247203535
+    ],
+    "teacher_cache/train-042.safetensors": [
+      9896233,
+      1796643508212122610
+    ],
+    "teacher_cache/train-043.safetensors": [
+      11616145,
+      1796643518074209977
+    ],
+    "teacher_cache/train-044.safetensors": [
+      11498340,
+      1796643524900036017
+    ],
+    "teacher_cache/train-045.safetensors": [
+      10485331,
+      1796645844408581175
+    ],
+    "teacher_cache/train-046.safetensors": [
+      11262738,
+      1796643531087667750
+    ],
+    "teacher_cache/train-047.safetensors": [
+      11097827,
+      1796643541389359786
+    ],
+    "teacher_cache/train-048.safetensors": [
+      10249662,
+      1796643548993130774
+    ],
+    "teacher_cache/train-049.safetensors": [
+      11828188,
+      1796643555900181292
+    ],
+    "teacher_cache/train-050.safetensors": [
+      11922427,
+      1796643561990966189
+    ],
+    "teacher_cache/train-051.safetensors": [
+      10343948,
+      1796645850239378751
+    ],
+    "teacher_cache/train-052.safetensors": [
+      10768051,
+      1796645857543445276
+    ],
+    "teacher_cache/train-053.safetensors": [
+      10956428,
+      1796643569473395086
+    ],
+    "teacher_cache/train-054.safetensors": [
+      11521953,
+      1796645863825882846
+    ],
+    "teacher_cache/train-055.safetensors": [
+      9472154,
+      1796643576376057324
+    ],
+    "teacher_cache/train-056.safetensors": [
+      11898950,
+      1796645870408024121
+    ],
+    "teacher_cache/train-057.safetensors": [
+      9919821,
+      1796643582466632939
+    ],
+    "teacher_cache/train-058.safetensors": [
+      10037572,
+      1796643589426309518
+    ],
+    "teacher_cache/train-059.safetensors": [
+      10485260,
+      1796643594602844801
+    ],
+    "teacher_cache/train-060.safetensors": [
+      11144977,
+      1796643600607720678
+    ],
+    "teacher_cache/train-061.safetensors": [
+      11380525,
+      1796643608266553647
+    ],
+    "teacher_cache/train-062.safetensors": [
+      10461664,
+      1796643616413930977
+    ],
+    "teacher_cache/train-063.safetensors": [
+      9048073,
+      1796643623139477679
+    ],
+    "teacher_cache/train-064.safetensors": [
+      11380557,
+      1796643629558734522
+    ],
+    "teacher_cache/train-065.safetensors": [
+      11239274,
+      1796645874696701851
+    ],
+    "teacher_cache/train-066.safetensors": [
+      9684181,
+      1796643638347687643
+    ],
+    "teacher_cache/train-067.safetensors": [
+      10603146,
+      1796645878318215030
+    ],
+    "teacher_cache/train-068.safetensors": [
+      10037624,
+      1796643643763852215
+    ],
+    "teacher_cache/train-069.safetensors": [
+      10367541,
+      1796645882826908354
+    ],
+    "teacher_cache/train-070.safetensors": [
+      11050681,
+      1796643651815036573
+    ],
+    "teacher_cache/train-071.safetensors": [
+      10391010,
+      1796643661857260687
+    ],
+    "teacher_cache/train-072.safetensors": [
+      10461716,
+      1796643670152814935
+    ],
+    "teacher_cache/train-073.safetensors": [
+      9566380,
+      1796643677722763889
+    ],
+    "teacher_cache/train-074.safetensors": [
+      11333474,
+      1796645889421196938
+    ],
+    "teacher_cache/train-075.safetensors": [
+      10791543,
+      1796643687664293671
+    ],
+    "teacher_cache/train-076.safetensors": [
+      10155423,
+      1796643693245395296
+    ],
+    "teacher_cache/train-077.safetensors": [
+      9872763,
+      1796645894915498381
+    ],
+    "teacher_cache/train-078.safetensors": [
+      11239200,
+      1796643699356198224
+    ],
+    "teacher_cache/train-079.safetensors": [
+      11592589,
+      1796643704378195912
+    ],
+    "teacher_cache/train-080.safetensors": [
+      11027238,
+      1796645901289980204
+    ],
+    "teacher_cache/train-081.safetensors": [
+      9896264,
+      1796643710326985385
+    ],
+    "teacher_cache/train-082.safetensors": [
+      10014050,
+      1796643715668024146
+    ],
+    "teacher_cache/train-083.safetensors": [
+      10744398,
+      1796643723795187311
+    ],
+    "teacher_cache/train-084.safetensors": [
+      11451210,
+      1796643732798358930
+    ],
+    "teacher_cache/train-085.safetensors": [
+      10108292,
+      1796643744527548216
+    ],
+    "teacher_cache/train-086.safetensors": [
+      10273235,
+      1796643750029463212
+    ],
+    "teacher_cache/train-087.safetensors": [
+      11003659,
+      1796643788168018238
+    ],
+    "teacher_cache/train-088.safetensors": [
+      11097935,
+      1796645905597425963
+    ],
+    "teacher_cache/train-089.safetensors": [
+      11592633,
+      1796643795278910787
+    ],
+    "teacher_cache/train-090.safetensors": [
+      9849196,
+      1796643802093514431
+    ],
+    "teacher_cache/train-091.safetensors": [
+      10296862,
+      1796645908953656008
+    ],
+    "teacher_cache/train-092.safetensors": [
+      12158114,
+      1796645917071532369
+    ],
+    "teacher_cache/train-093.safetensors": [
+      11027194,
+      1796645922689056573
+    ],
+    "teacher_cache/train-094.safetensors": [
+      9590011,
+      1796643808445095475
+    ],
+    "teacher_cache/train-095.safetensors": [
+      11498403,
+      1796643816269366979
+    ],
+    "teacher_cache/train-096.safetensors": [
+      10414678,
+      1796645929115031943
+    ],
+    "teacher_cache/train-097.safetensors": [
+      11145023,
+      1796645933402018158
+    ],
+    "teacher_cache/train-098.safetensors": [
+      10768055,
+      1796643822107630219
+    ],
+    "teacher_cache/train-099.safetensors": [
+      8883215,
+      1796643828352741349
+    ],
+    "teacher_cache/train-100.safetensors": [
+      9189516,
+      1796643834189098990
+    ],
+    "teacher_cache/train-101.safetensors": [
+      9778519,
+      1796645939296273047
+    ],
+    "teacher_cache/train-102.safetensors": [
+      10932944,
+      1796643840459793518
+    ],
+    "teacher_cache/train-103.safetensors": [
+      9071713,
+      1796643846021916502
+    ],
+    "teacher_cache/train-104.safetensors": [
+      10626675,
+      1796643853644879346
+    ],
+    "teacher_cache/train-105.safetensors": [
+      10367517,
+      1796643859968638726
+    ],
+    "teacher_cache/train-106.safetensors": [
+      10461791,
+      1796643864641298032
+    ],
+    "teacher_cache/train-107.safetensors": [
+      10226183,
+      1796645942555560923
+    ],
+    "teacher_cache/train-108.safetensors": [
+      9754946,
+      1796645947902006320
+    ],
+    "teacher_cache/train-109.safetensors": [
+      11474826,
+      1796643871169202132
+    ],
+    "teacher_cache/train-110.safetensors": [
+      10909395,
+      1796643877816570494
+    ],
+    "teacher_cache/train-111.safetensors": [
+      10131930,
+      1796643884240737535
+    ],
+    "teacher_cache/train-112.safetensors": [
+      11592643,
+      1796645955842962935
+    ],
+    "teacher_cache/train-113.safetensors": [
+      11474835,
+      1796643891896522082
+    ],
+    "teacher_cache/train-114.safetensors": [
+      11027191,
+      1796643898342822536
+    ],
+    "teacher_cache/train-115.safetensors": [
+      8435584,
+      1796643904077798760
+    ],
+    "teacher_cache/train-116.safetensors": [
+      11168576,
+      1796643908850976102
+    ],
+    "teacher_cache/train-117.safetensors": [
+      11168561,
+      1796643915435447082
+    ],
+    "teacher_cache/train-118.safetensors": [
+      9849177,
+      1796643921799155798
+    ],
+    "teacher_cache/train-119.safetensors": [
+      11168569,
+      1796643930640350175
+    ],
+    "teacher_cache/train-120.safetensors": [
+      11521972,
+      1796643935676278257
+    ],
+    "teacher_cache/train-121.safetensors": [
+      11050779,
+      1796645959950083676
+    ],
+    "teacher_cache/train-122.safetensors": [
+      9990540,
+      1796643943009870914
+    ],
+    "teacher_cache/train-123.safetensors": [
+      9967009,
+      1796643946935951936
+    ],
+    "teacher_cache/train-124.safetensors": [
+      12158089,
+      1796645968574441308
+    ],
+    "teacher_cache/train-125.safetensors": [
+      10956537,
+      1796643951959469510
+    ],
+    "teacher_cache/train-126.safetensors": [
+      11451272,
+      1796643959158718712
+    ],
+    "teacher_cache/train-127.safetensors": [
+      10673848,
+      1796643964454959724
+    ],
+    "teacher_cache/train-128.safetensors": [
+      11404159,
+      1796645975526829281
+    ],
+    "teacher_cache/train-129.safetensors": [
+      9872743,
+      1796643969444563130
+    ],
+    "teacher_cache/train-130.safetensors": [
+      11710424,
+      1796643977265906527
+    ],
+    "teacher_cache/train-131.safetensors": [
+      9825649,
+      1796643984552773419
+    ],
+    "teacher_cache/train-132.safetensors": [
+      11215697,
+      1796643992437479950
+    ],
+    "teacher_cache/train-133.safetensors": [
+      10131916,
+      1796643999337778059
+    ],
+    "teacher_cache/train-134.safetensors": [
+      10296834,
+      1796644006145696857
+    ],
+    "teacher_cache/train-135.safetensors": [
+      10791619,
+      1796644010998697291
+    ],
+    "teacher_cache/train-136.safetensors": [
+      10909408,
+      1796644019304299691
+    ],
+    "teacher_cache/train-137.safetensors": [
+      9990569,
+      1796644025671696100
+    ],
+    "teacher_cache/train-138.safetensors": [
+      11875391,
+      1796644030422123064
+    ],
+    "teacher_cache/train-139.safetensors": [
+      9118813,
+      1796644036973600338
+    ],
+    "teacher_cache/train-140.safetensors": [
+      10461796,
+      1796645980202114510
+    ],
+    "teacher_cache/train-141.safetensors": [
+      10084791,
+      1796644042888443683
+    ],
+    "teacher_cache/train-142.safetensors": [
+      10909427,
+      1796644047805941052
+    ],
+    "teacher_cache/train-143.safetensors": [
+      9283746,
+      1796644054567517133
+    ],
+    "teacher_cache/train-144.safetensors": [
+      11781131,
+      1796645984700847668
+    ],
+    "teacher_cache/train-145.safetensors": [
+      10367548,
+      1796644059419913853
+    ],
+    "teacher_cache/train-146.safetensors": [
+      11521945,
+      1796644067901067889
+    ],
+    "teacher_cache/train-147.safetensors": [
+      10697373,
+      1796644074712006418
+    ],
+    "teacher_cache/train-148.safetensors": [
+      11050767,
+      1796645991807043401
+    ],
+    "teacher_cache/train-149.safetensors": [
+      11592652,
+      1796644079784879314
+    ],
+    "teacher_cache/train-150.safetensors": [
+      9849222,
+      1796645995013469426
+    ],
+    "teacher_cache/train-151.safetensors": [
+      11097892,
+      1796644084544042010
+    ],
+    "teacher_cache/train-152.safetensors": [
+      11993156,
+      1796644092927456030
+    ],
+    "teacher_cache/train-153.safetensors": [
+      9660706,
+      1796644098436820077
+    ],
+    "teacher_cache/train-154.safetensors": [
+      10579540,
+      1796644105098542168
+    ],
+    "teacher_cache/train-155.safetensors": [
+      10744474,
+      1796646001137385819
+    ],
+    "teacher_cache/train-156.safetensors": [
+      10673817,
+      1796646006709764775
+    ],
+    "teacher_cache/train-157.safetensors": [
+      10603131,
+      1796646012705159989
+    ],
+    "teacher_cache/train-158.safetensors": [
+      9731415,
+      1796644110347785038
+    ],
+    "teacher_cache/train-159.safetensors": [
+      9071719,
+      1796644115942118591
+    ],
+    "teacher_cache/train-160.safetensors": [
+      11215655,
+      1796644123597832675
+    ],
+    "teacher_cache/train-161.safetensors": [
+      11003649,
+      1796644127611459344
+    ],
+    "teacher_cache/train-162.safetensors": [
+      9684286,
+      1796646017131607220
+    ],
+    "teacher_cache/train-163.safetensors": [
+      11380602,
+      1796646023789943284
+    ],
+    "teacher_cache/train-164.safetensors": [
+      10650263,
+      1796646027889920758
+    ],
+    "teacher_cache/train-165.safetensors": [
+      11286350,
+      1796646033344344871
+    ],
+    "teacher_cache/train-166.safetensors": [
+      9825625,
+      1796644133362318224
+    ],
+    "teacher_cache/train-167.safetensors": [
+      10956551,
+      1796644139004456173
+    ],
+    "teacher_cache/train-168.safetensors": [
+      11357034,
+      1796644147065208259
+    ],
+    "teacher_cache/train-169.safetensors": [
+      10508906,
+      1796644150889739485
+    ],
+    "teacher_cache/train-170.safetensors": [
+      10673790,
+      1796646037886275883
+    ],
+    "teacher_cache/train-171.safetensors": [
+      11946058,
+      1796644154959697446
+    ],
+    "teacher_cache/train-172.safetensors": [
+      11781132,
+      1796644159344582575
+    ],
+    "teacher_cache/train-173.safetensors": [
+      9684252,
+      1796644165044893789
+    ],
+    "teacher_cache/train-174.safetensors": [
+      10909374,
+      1796644170947191167
+    ],
+    "teacher_cache/train-175.safetensors": [
+      10414659,
+      1796644177978050327
+    ],
+    "teacher_cache/train-176.safetensors": [
+      11733990,
+      1796644186696980417
+    ],
+    "teacher_cache/train-177.safetensors": [
+      11521943,
+      1796644193370404177
+    ],
+    "teacher_cache/train-178.safetensors": [
+      10508894,
+      1796644197787800464
+    ],
+    "teacher_cache/train-179.safetensors": [
+      12040322,
+      1796644203041883787
+    ],
+    "teacher_cache/train-180.safetensors": [
+      11262820,
+      1796644210524666880
+    ],
+    "teacher_cache/train-181.safetensors": [
+      10838745,
+      1796644214813079294
+    ],
+    "teacher_cache/train-182.safetensors": [
+      10084815,
+      1796644218743663306
+    ],
+    "teacher_cache/train-183.safetensors": [
+      11427732,
+      1796644225622781466
+    ],
+    "teacher_cache/train-184.safetensors": [
+      11357056,
+      1796644230025537729
+    ],
+    "teacher_cache/train-185.safetensors": [
+      11545546,
+      1796644235203899197
+    ],
+    "teacher_cache/train-186.safetensors": [
+      9519345,
+      1796644240723391696
+    ],
+    "teacher_cache/train-187.safetensors": [
+      11309947,
+      1796646041938630300
+    ],
+    "teacher_cache/train-188.safetensors": [
+      10014133,
+      1796646048654379417
+    ],
+    "teacher_cache/train-189.safetensors": [
+      11121435,
+      1796646054543376009
+    ],
+    "teacher_cache/train-190.safetensors": [
+      10296830,
+      1796644246969160537
+    ],
+    "teacher_cache/train-191.safetensors": [
+      11168557,
+      1796644254771286914
+    ],
+    "teacher_cache/train-192.safetensors": [
+      11380621,
+      1796646058488638964
+    ],
+    "teacher_cache/train-193.safetensors": [
+      11521953,
+      1796644260804351302
+    ],
+    "teacher_cache/train-194.safetensors": [
+      10697341,
+      1796644267249675496
+    ],
+    "teacher_cache/train-195.safetensors": [
+      10461776,
+      1796644273963863476
+    ],
+    "teacher_cache/train-196.safetensors": [
+      12063831,
+      1796644281945613019
+    ],
+    "teacher_cache/train-197.safetensors": [
+      9684265,
+      1796646063730506753
+    ],
+    "teacher_cache/train-198.safetensors": [
+      10791587,
+      1796646069000553773
+    ],
+    "teacher_cache/train-199.safetensors": [
+      9095287,
+      1796644287389749291
+    ],
+    "teacher_cache/train-200.safetensors": [
+      10273278,
+      1796644293993394452
+    ],
+    "teacher_cache/train-201.safetensors": [
+      11309921,
+      1796644299963298872
+    ],
+    "teacher_cache/train-202.safetensors": [
+      10909411,
+      1796644305004313240
+    ],
+    "teacher_cache/train-203.safetensors": [
+      11074342,
+      1796644309746958479
+    ],
+    "teacher_cache/train-204.safetensors": [
+      10202619,
+      1796644313725744765
+    ],
+    "teacher_cache/train-205.safetensors": [
+      11168551,
+      1796644320637908337
+    ],
+    "teacher_cache/train-206.safetensors": [
+      10084809,
+      1796644324806039610
+    ],
+    "teacher_cache/train-207.safetensors": [
+      11734019,
+      1796646075520979790
+    ],
+    "teacher_cache/train-208.safetensors": [
+      8741884,
+      1796644330396195423
+    ],
+    "teacher_cache/train-209.safetensors": [
+      11875385,
+      1796644335774037955
+    ],
+    "teacher_cache/train-210.safetensors": [
+      11286368,
+      1796644342363846970
+    ],
+    "teacher_cache/train-211.safetensors": [
+      11616237,
+      1796646083072615381
+    ],
+    "teacher_cache/train-212.safetensors": [
+      10061247,
+      1796644346483437591
+    ],
+    "teacher_cache/train-213.safetensors": [
+      11427740,
+      1796644350720913961
+    ],
+    "teacher_cache/train-214.safetensors": [
+      10932986,
+      1796644355879606036
+    ],
+    "teacher_cache/train-215.safetensors": [
+      10202612,
+      1796644363072805149
+    ],
+    "teacher_cache/train-216.safetensors": [
+      8718287,
+      1796644368011032005
+    ],
+    "teacher_cache/train-217.safetensors": [
+      11286356,
+      1796646089550364548
+    ],
+    "teacher_cache/train-218.safetensors": [
+      10414634,
+      1796644373828710505
+    ],
+    "teacher_cache/train-219.safetensors": [
+      10768053,
+      1796644377609399322
+    ],
+    "teacher_cache/train-220.safetensors": [
+      11239249,
+      1796646096115820975
+    ],
+    "teacher_cache/train-221.safetensors": [
+      10626693,
+      1796644383023253121
+    ],
+    "teacher_cache/train-222.safetensors": [
+      10980070,
+      1796646101540237469
+    ],
+    "teacher_cache/train-223.safetensors": [
+      12252333,
+      1796644390812773280
+    ],
+    "teacher_cache/train-224.safetensors": [
+      11757573,
+      1796646108849584492
+    ],
+    "teacher_cache/train-225.safetensors": [
+      10131936,
+      1796644394334008424
+    ],
+    "teacher_cache/train-226.safetensors": [
+      10391091,
+      1796644397893996230
+    ],
+    "teacher_cache/train-227.safetensors": [
+      9001072,
+      1796646112253370426
+    ],
+    "teacher_cache/train-228.safetensors": [
+      10885852,
+      1796644402132044520
+    ],
+    "teacher_cache/train-229.safetensors": [
+      10650231,
+      1796644408411887238
+    ],
+    "teacher_cache/train-230.safetensors": [
+      10179026,
+      1796644415033063071
+    ],
+    "teacher_cache/train-231.safetensors": [
+      10391091,
+      1796644420951437234
+    ],
+    "teacher_cache/train-232.safetensors": [
+      10626708,
+      1796644428110193092
+    ],
+    "teacher_cache/train-233.safetensors": [
+      10202591,
+      1796644434044826450
+    ],
+    "teacher_cache/train-234.safetensors": [
+      10720952,
+      1796646116081903342
+    ],
+    "teacher_cache/train-235.safetensors": [
+      9001020,
+      1796644439108625653
+    ],
+    "teacher_cache/train-236.safetensors": [
+      10391090,
+      1796646123076024657
+    ],
+    "teacher_cache/train-237.safetensors": [
+      10014112,
+      1796644444550741686
+    ],
+    "teacher_cache/train-238.safetensors": [
+      11474851,
+      1796644448892661316
+    ],
+    "teacher_cache/train-239.safetensors": [
+      8788991,
+      1796644454445448039
+    ],
+    "teacher_cache/train-240.safetensors": [
+      11898930,
+      1796644461245435468
+    ],
+    "teacher_cache/train-241.safetensors": [
+      9966984,
+      1796646128635972886
+    ],
+    "teacher_cache/train-242.safetensors": [
+      11074304,
+      1796644468039855377
+    ],
+    "teacher_cache/train-243.safetensors": [
+      9990572,
+      1796644472105870333
+    ],
+    "teacher_cache/train-244.safetensors": [
+      9825618,
+      1796644478500108708
+    ],
+    "teacher_cache/train-245.safetensors": [
+      10720939,
+      1796644483169419868
+    ],
+    "teacher_cache/train-246.safetensors": [
+      11922504,
+      1796646132463504877
+    ],
+    "teacher_cache/train-247.safetensors": [
+      9307310,
+      1796644489203746560
+    ],
+    "teacher_cache/train-248.safetensors": [
+      10273273,
+      1796644496351071206
+    ],
+    "teacher_cache/train-249.safetensors": [
+      10343973,
+      1796644500382381711
+    ],
+    "teacher_cache/train-250.safetensors": [
+      12087416,
+      1796644506409958980
+    ],
+    "teacher_cache/train-251.safetensors": [
+      11639777,
+      1796644514542873773
+    ],
+    "teacher_cache/train-252.safetensors": [
+      11427764,
+      1796644519302703818
+    ],
+    "teacher_cache/train-253.safetensors": [
+      11239231,
+      1796644525519297606
+    ],
+    "teacher_cache/train-254.safetensors": [
+      10226175,
+      1796644529837169631
+    ],
+    "teacher_cache/train-255.safetensors": [
+      9071710,
+      1796644535029016985
+    ],
+    "teacher_cache/train-256.safetensors": [
+      11357068,
+      1796644541840714102
+    ],
+    "teacher_cache/train-257.safetensors": [
+      10556015,
+      1796644547871149403
+    ],
+    "teacher_cache/train-258.safetensors": [
+      10226144,
+      1796644552913410404
+    ],
+    "teacher_cache/train-259.safetensors": [
+      11145002,
+      1796644560461684778
+    ],
+    "teacher_cache/train-260.safetensors": [
+      10744463,
+      1796644566904503403
+    ],
+    "teacher_cache/train-261.safetensors": [
+      10108337,
+      1796644572493636205
+    ],
+    "teacher_cache/train-262.safetensors": [
+      10603145,
+      1796646136016843995
+    ],
+    "teacher_cache/train-263.safetensors": [
+      10343965,
+      1796644580654939246
+    ],
+    "teacher_cache/train-264.safetensors": [
+      8859652,
+      1796646140072393021
+    ],
+    "teacher_cache/train-265.safetensors": [
+      9707827,
+      1796644586062934691
+    ],
+    "teacher_cache/train-266.safetensors": [
+      9943421,
+      1796644592411692061
+    ],
+    "teacher_cache/train-267.safetensors": [
+      12323049,
+      1796644597589956921
+    ],
+    "teacher_cache/train-268.safetensors": [
+      11309925,
+      1796644604757697682
+    ],
+    "teacher_cache/train-269.safetensors": [
+      9966994,
+      1796644610796213448
+    ],
+    "teacher_cache/train-270.safetensors": [
+      9990572,
+      1796644614186289611
+    ],
+    "teacher_cache/train-271.safetensors": [
+      10579577,
+      1796644618862541604
+    ],
+    "teacher_cache/train-272.safetensors": [
+      11451292,
+      1796644626463705878
+    ],
+    "teacher_cache/train-273.safetensors": [
+      12110970,
+      1796644631309901218
+    ],
+    "teacher_cache/train-274.safetensors": [
+      10697326,
+      1796644637434280118
+    ],
+    "teacher_cache/train-275.safetensors": [
+      12158076,
+      1796646148008857183
+    ],
+    "teacher_cache/train-276.safetensors": [
+      10249734,
+      1796644643542771651
+    ],
+    "teacher_cache/train-277.safetensors": [
+      9990552,
+      1796644648786956581
+    ],
+    "teacher_cache/train-278.safetensors": [
+      11262786,
+      1796644655732211261
+    ],
+    "teacher_cache/train-279.safetensors": [
+      11427746,
+      1796644662066180808
+    ],
+    "teacher_cache/train-280.safetensors": [
+      9189501,
+      1796644668156546832
+    ],
+    "teacher_cache/train-281.safetensors": [
+      10980071,
+      1796644674507355338
+    ],
+    "teacher_cache/train-282.safetensors": [
+      9731369,
+      1796644679538727057
+    ],
+    "teacher_cache/train-283.safetensors": [
+      10391085,
+      1796644687067817837
+    ],
+    "teacher_cache/train-284.safetensors": [
+      11993165,
+      1796644695011858416
+    ],
+    "teacher_cache/train-285.safetensors": [
+      11003655,
+      1796644699388729012
+    ],
+    "teacher_cache/train-286.safetensors": [
+      11781122,
+      1796644706714764279
+    ],
+    "teacher_cache/train-287.safetensors": [
+      11922507,
+      1796646155582595831
+    ],
+    "teacher_cache/train-288.safetensors": [
+      10014133,
+      1796644710322105685
+    ],
+    "teacher_cache/train-289.safetensors": [
+      10862284,
+      1796644716716703932
+    ],
+    "teacher_cache/train-290.safetensors": [
+      10791591,
+      1796644722860227434
+    ],
+    "teacher_cache/train-291.safetensors": [
+      8506268,
+      1796644727554394060
+    ],
+    "teacher_cache/train-292.safetensors": [
+      10273271,
+      1796644734721393767
+    ],
+    "teacher_cache/train-293.safetensors": [
+      11286344,
+      1796644741020935016
+    ],
+    "teacher_cache/train-294.safetensors": [
+      11474818,
+      1796644747218511086
+    ],
+    "teacher_cache/train-295.safetensors": [
+      12205213,
+      1796644755599727670
+    ],
+    "teacher_cache/train-296.safetensors": [
+      11474863,
+      1796644763035309878
+    ],
+    "teacher_cache/train-297.safetensors": [
+      11144990,
+      1796644769712058809
+    ],
+    "teacher_cache/train-298.safetensors": [
+      9849171,
+      1796644775505961708
+    ],
+    "teacher_cache/train-299.safetensors": [
+      8576938,
+      1796644780814212198
+    ],
+    "teacher_cache/train-300.safetensors": [
+      10885850,
+      1796644787373877049
+    ],
+    "teacher_cache/train-301.safetensors": [
+      9778484,
+      1796644793172416942
+    ],
+    "teacher_cache/train-302.safetensors": [
+      11686894,
+      1796646161789874449
+    ],
+    "teacher_cache/train-303.safetensors": [
+      12346564,
+      1796644800479843194
+    ],
+    "teacher_cache/train-304.safetensors": [
+      11498423,
+      1796644807035239931
+    ],
+    "teacher_cache/train-305.safetensors": [
+      11239268,
+      1796644813287880370
+    ],
+    "teacher_cache/train-306.safetensors": [
+      9990567,
+      1796644817053948584
+    ],
+    "teacher_cache/train-307.safetensors": [
+      12228805,
+      1796646167011592572
+    ],
+    "teacher_cache/train-308.safetensors": [
+      10697381,
+      1796646171077688101
+    ],
+    "teacher_cache/train-309.safetensors": [
+      11003670,
+      1796646174969717079
+    ],
+    "teacher_cache/train-310.safetensors": [
+      11804668,
+      1796644823110558188
+    ],
+    "teacher_cache/train-311.safetensors": [
+      11427768,
+      1796646179825317328
+    ],
+    "teacher_cache/train-312.safetensors": [
+      10061260,
+      1796644826976224767
+    ],
+    "teacher_cache/train-313.safetensors": [
+      10226180,
+      1796644830773320420
+    ],
+    "teacher_cache/train-314.safetensors": [
+      10273274,
+      1796646185253728853
+    ],
+    "teacher_cache/train-315.safetensors": [
+      10296840,
+      1796644837043256114
+    ],
+    "teacher_cache/train-316.safetensors": [
+      10367539,
+      1796644843840169066
+    ],
+    "teacher_cache/train-317.safetensors": [
+      10603129,
+      1796644850576043146
+    ],
+    "teacher_cache/train-318.safetensors": [
+      11592667,
+      1796644855174462016
+    ],
+    "teacher_cache/train-319.safetensors": [
+      9330880,
+      1796644862080396738
+    ],
+    "teacher_cache/train-320.safetensors": [
+      11003617,
+      1796644869364655236
+    ],
+    "teacher_cache/train-321.safetensors": [
+      10909391,
+      1796646191307249502
+    ],
+    "teacher_cache/train-322.safetensors": [
+      9731390,
+      1796646196697275922
+    ],
+    "teacher_cache/train-323.safetensors": [
+      10438226,
+      1796644874159793905
+    ],
+    "teacher_cache/train-324.safetensors": [
+      11145025,
+      1796646200154234334
+    ],
+    "teacher_cache/train-325.safetensors": [
+      10697375,
+      1796644878605846641
+    ],
+    "teacher_cache/train-326.safetensors": [
+      11144982,
+      1796644886408806042
+    ],
+    "teacher_cache/train-327.safetensors": [
+      10556017,
+      1796644892177877257
+    ],
+    "teacher_cache/train-328.safetensors": [
+      11569094,
+      1796644896025007366
+    ],
+    "teacher_cache/train-329.safetensors": [
+      10037665,
+      1796644901870439897
+    ],
+    "teacher_cache/train-330.safetensors": [
+      9707817,
+      1796644906321953881
+    ],
+    "teacher_cache/train-331.safetensors": [
+      8647630,
+      1796644911247435355
+    ],
+    "teacher_cache/train-332.safetensors": [
+      10461755,
+      1796644917761784827
+    ],
+    "teacher_cache/train-333.safetensors": [
+      10909409,
+      1796646205634430785
+    ],
+    "teacher_cache/train-334.safetensors": [
+      11168573,
+      1796644923785251019
+    ],
+    "teacher_cache/train-335.safetensors": [
+      10838709,
+      1796644930712087395
+    ],
+    "teacher_cache/train-336.safetensors": [
+      10485343,
+      1796644934415486724
+    ],
+    "teacher_cache/train-337.safetensors": [
+      9542915,
+      1796644939045784039
+    ],
+    "teacher_cache/train-338.safetensors": [
+      10037664,
+      1796644944957653480
+    ],
+    "teacher_cache/train-339.safetensors": [
+      9613623,
+      1796644950252713661
+    ],
+    "teacher_cache/train-340.safetensors": [
+      8671200,
+      1796644955824165942
+    ],
+    "teacher_cache/train-341.safetensors": [
+      10343947,
+      1796644961255607139
+    ],
+    "teacher_cache/train-342.safetensors": [
+      10768052,
+      1796644965529466257
+    ],
+    "teacher_cache/train-343.safetensors": [
+      10626725,
+      1796644969612930415
+    ],
+    "teacher_cache/train-344.safetensors": [
+      10438221,
+      1796644973472246446
+    ],
+    "teacher_cache/train-345.safetensors": [
+      10650230,
+      1796644979152021785
+    ],
+    "teacher_cache/train-346.safetensors": [
+      10956509,
+      1796644984493206892
+    ],
+    "teacher_cache/train-347.safetensors": [
+      9943426,
+      1796644990447362648
+    ],
+    "teacher_cache/train-348.safetensors": [
+      10932978,
+      1796644993736541017
+    ],
+    "teacher_cache/train-349.safetensors": [
+      10343987,
+      1796646209387547374
+    ],
+    "teacher_cache/train-350.safetensors": [
+      10720949,
+      1796646212985838985
+    ],
+    "teacher_cache/train-351.safetensors": [
+      11239253,
+      1796644997754485355
+    ],
+    "teacher_cache/train-352.safetensors": [
+      9071704,
+      1796645003437422133
+    ],
+    "teacher_cache/train-353.safetensors": [
+      11781142,
+      1796645008480346436
+    ],
+    "teacher_cache/train-354.safetensors": [
+      10650237,
+      1796645013300881292
+    ],
+    "teacher_cache/train-355.safetensors": [
+      10650248,
+      1796645017183951334
+    ],
+    "teacher_cache/train-356.safetensors": [
+      11875381,
+      1796645025242546595
+    ],
+    "teacher_cache/train-357.safetensors": [
+      10720908,
+      1796645030922165598
+    ],
+    "teacher_cache/train-358.safetensors": [
+      10744470,
+      1796645036855422573
+    ],
+    "teacher_cache/train-359.safetensors": [
+      10673794,
+      1796645043268924207
+    ],
+    "teacher_cache/train-360.safetensors": [
+      9142385,
+      1796646217778478510
+    ],
+    "teacher_cache/train-361.safetensors": [
+      10508884,
+      1796645048554761362
+    ],
+    "teacher_cache/train-362.safetensors": [
+      11074344,
+      1796645052780828875
+    ],
+    "teacher_cache/train-363.safetensors": [
+      12181661,
+      1796645060540025489
+    ],
+    "teacher_cache/train-364.safetensors": [
+      11804698,
+      1796646221919889032
+    ],
+    "teacher_cache/train-365.safetensors": [
+      11686901,
+      1796646228696152894
+    ],
+    "teacher_cache/train-366.safetensors": [
+      10414641,
+      1796645066150842897
+    ],
+    "teacher_cache/train-367.safetensors": [
+      9260176,
+      1796645071402550713
+    ],
+    "teacher_cache/train-368.safetensors": [
+      11003664,
+      1796646235788533806
+    ],
+    "teacher_cache/train-369.safetensors": [
+      11569082,
+      1796645077419058933
+    ],
+    "teacher_cache/train-370.safetensors": [
+      10131910,
+      1796645082925072602
+    ],
+    "teacher_cache/train-371.safetensors": [
+      10956525,
+      1796646242941948760
+    ],
+    "teacher_cache/train-372.safetensors": [
+      10862286,
+      1796645089277342864
+    ],
+    "teacher_cache/train-373.safetensors": [
+      10697394,
+      1796645093488292264
+    ],
+    "teacher_cache/train-374.safetensors": [
+      10108356,
+      1796645099311650379
+    ],
+    "teacher_cache/train-375.safetensors": [
+      11545555,
+      1796645106656163239
+    ],
+    "teacher_cache/train-376.safetensors": [
+      11027205,
+      1796645113336295401
+    ],
+    "teacher_cache/train-377.safetensors": [
+      10108370,
+      1796645117236282194
+    ],
+    "teacher_cache/train-378.safetensors": [
+      10650254,
+      1796645122925716021
+    ],
+    "teacher_cache/train-379.safetensors": [
+      10697380,
+      1796645129754978335
+    ],
+    "teacher_cache/train-380.safetensors": [
+      9071707,
+      1796645134962867992
+    ],
+    "teacher_cache/train-381.safetensors": [
+      11380632,
+      1796645139024584114
+    ],
+    "teacher_cache/train-382.safetensors": [
+      11592649,
+      1796645145319536782
+    ],
+    "teacher_cache/train-383.safetensors": [
+      9307314,
+      1796645150868819315
+    ],
+    "teacher_cache/train-384.safetensors": [
+      11145010,
+      1796645154868610434
+    ],
+    "teacher_cache/train-385.safetensors": [
+      10885827,
+      1796646248332666518
+    ],
+    "teacher_cache/train-386.safetensors": [
+      10626685,
+      1796645160513371177
+    ],
+    "teacher_cache/train-387.safetensors": [
+      11239247,
+      1796645167343183204
+    ],
+    "teacher_cache/train-388.safetensors": [
+      11239249,
+      1796645174529800805
+    ],
+    "teacher_cache/train-389.safetensors": [
+      11757563,
+      1796645180776108528
+    ],
+    "teacher_cache/train-390.safetensors": [
+      10320413,
+      1796646253499505276
+    ],
+    "teacher_cache/train-391.safetensors": [
+      9071692,
+      1796645185540572800
+    ],
+    "teacher_cache/train-392.safetensors": [
+      11309944,
+      1796645190149463789
+    ],
+    "teacher_cache/train-393.safetensors": [
+      9660699,
+      1796645194967095581
+    ],
+    "teacher_cache/train-394.safetensors": [
+      11262834,
+      1796645199369225445
+    ],
+    "teacher_cache/train-395.safetensors": [
+      11451282,
+      1796645206578464048
+    ],
+    "teacher_cache/train-396.safetensors": [
+      10556036,
+      1796646259340961187
+    ],
+    "teacher_cache/train-397.safetensors": [
+      10343948,
+      1796645211875348951
+    ],
+    "teacher_cache/train-398.safetensors": [
+      9590018,
+      1796646264870456167
+    ],
+    "teacher_cache/train-399.safetensors": [
+      10391077,
+      1796645217968833037
+    ],
+    "teacher_cache/train-400.safetensors": [
+      12016742,
+      1796645222518866669
+    ],
+    "teacher_cache/train-401.safetensors": [
+      11003639,
+      1796646271291405576
+    ],
+    "teacher_cache/train-402.safetensors": [
+      9731365,
+      1796645227517972063
+    ],
+    "teacher_cache/train-403.safetensors": [
+      10838751,
+      1796645231578084423
+    ],
+    "teacher_cache/train-404.safetensors": [
+      9637142,
+      1796645237105096249
+    ],
+    "teacher_cache/train-405.safetensors": [
+      10532428,
+      1796645242669336184
+    ],
+    "teacher_cache/train-406.safetensors": [
+      10296839,
+      1796645248621002255
+    ],
+    "teacher_cache/train-407.safetensors": [
+      9802098,
+      1796646274496976595
+    ],
+    "teacher_cache/train-408.safetensors": [
+      10461742,
+      1796645254580825387
+    ],
+    "teacher_cache/train-409.safetensors": [
+      9966982,
+      1796646280098572165
+    ],
+    "teacher_cache/train-410.safetensors": [
+      10956493,
+      1796645260918454082
+    ],
+    "teacher_cache/train-411.safetensors": [
+      11262827,
+      1796645264710563696
+    ],
+    "teacher_cache/train-412.safetensors": [
+      10768062,
+      1796645268791457043
+    ],
+    "teacher_cache/train-413.safetensors": [
+      9778492,
+      1796645274166709906
+    ],
+    "teacher_cache/train-414.safetensors": [
+      10956506,
+      1796645280144269336
+    ],
+    "teacher_cache/train-415.safetensors": [
+      10438229,
+      1796646284101014214
+    ],
+    "teacher_cache/train-416.safetensors": [
+      10461757,
+      1796645287384990005
+    ],
+    "teacher_cache/train-417.safetensors": [
+      11239270,
+      1796645291658491580
+    ],
+    "teacher_cache/train-418.safetensors": [
+      11239231,
+      1796645298284180961
+    ],
+    "teacher_cache/train-419.safetensors": [
+      10343968,
+      1796645305931058406
+    ],
+    "teacher_cache/train-420.safetensors": [
+      10980096,
+      1796646290446110044
+    ],
+    "teacher_cache/train-421.safetensors": [
+      9778492,
+      1796645314984690910
+    ],
+    "teacher_cache/train-422.safetensors": [
+      11757578,
+      1796646296564808393
+    ],
+    "teacher_cache/train-423.safetensors": [
+      10155478,
+      1796645322320165452
+    ],
+    "teacher_cache/train-424.safetensors": [
+      8600500,
+      1796645327758308032
+    ],
+    "teacher_cache/train-425.safetensors": [
+      9966986,
+      1796645335027973543
+    ],
+    "teacher_cache/train-426.safetensors": [
+      11498388,
+      1796645343597767860
+    ],
+    "teacher_cache/train-427.safetensors": [
+      10037668,
+      1796646302755069621
+    ],
+    "teacher_cache/train-428.safetensors": [
+      12252319,
+      1796646310931481208
+    ],
+    "teacher_cache/train-429.safetensors": [
+      11639762,
+      1796646316434242134
+    ],
+    "teacher_cache/train-430.safetensors": [
+      11192100,
+      1796646322393114258
+    ],
+    "teacher_cache/train-431.safetensors": [
+      12181638,
+      1796645354804108103
+    ],
+    "teacher_cache/train-432.safetensors": [
+      11404189,
+      1796646326060648437
+    ],
+    "teacher_cache/train-433.safetensors": [
+      10155507,
+      1796645359672792734
+    ],
+    "teacher_cache/train-434.safetensors": [
+      10697373,
+      1796645364885317843
+    ],
+    "teacher_cache/train-435.safetensors": [
+      12370180,
+      1796646331309409199
+    ],
+    "teacher_cache/train-436.safetensors": [
+      9872748,
+      1796645372219305749
+    ],
+    "teacher_cache/train-437.safetensors": [
+      10980096,
+      1796646336258284045
+    ],
+    "teacher_cache/train-438.safetensors": [
+      9825621,
+      1796646341272668387
+    ],
+    "teacher_cache/train-439.safetensors": [
+      10320420,
+      1796645376556438338
+    ],
+    "teacher_cache/train-440.safetensors": [
+      10485303,
+      1796645383094194649
+    ],
+    "teacher_cache/train-441.safetensors": [
+      9943467,
+      1796645387295344350
+    ],
+    "teacher_cache/train-442.safetensors": [
+      11215659,
+      1796646347606268956
+    ],
+    "teacher_cache/train-443.safetensors": [
+      11922518,
+      1796645392561302543
+    ],
+    "teacher_cache/train-444.safetensors": [
+      10485339,
+      1796646350872928807
+    ],
+    "teacher_cache/train-445.safetensors": [
+      9613567,
+      1796645397409348221
+    ],
+    "teacher_cache/train-446.safetensors": [
+      11616189,
+      1796645404426799663
+    ],
+    "teacher_cache/train-447.safetensors": [
+      10391088,
+      1796646356690799716
+    ],
+    "teacher_cache/train-448.safetensors": [
+      11027244,
+      1796645409526408675
+    ],
+    "teacher_cache/train-449.safetensors": [
+      10037680,
+      1796645413874213273
+    ],
+    "teacher_cache/train-450.safetensors": [
+      11215681,
+      1796645420429581384
+    ],
+    "teacher_cache/train-451.safetensors": [
+      12134533,
+      1796646361920333708
+    ],
+    "teacher_cache/train-452.safetensors": [
+      11357031,
+      1796645427676795382
+    ],
+    "teacher_cache/train-453.safetensors": [
+      10885832,
+      1796646367848334152
+    ],
+    "teacher_cache/train-454.safetensors": [
+      11733999,
+      1796645435168178020
+    ],
+    "teacher_cache/train-455.safetensors": [
+      9519335,
+      1796645440796138170
+    ],
+    "teacher_cache/train-456.safetensors": [
+      10391096,
+      1796646371519759900
+    ],
+    "teacher_cache/train-457.safetensors": [
+      11145034,
+      1796645445021626580
+    ],
+    "teacher_cache/train-458.safetensors": [
+      10061254,
+      1796645448787455254
+    ],
+    "teacher_cache/train-459.safetensors": [
+      8953898,
+      1796646376636100819
+    ],
+    "teacher_cache/train-460.safetensors": [
+      10438219,
+      1796645454856190541
+    ],
+    "teacher_cache/train-461.safetensors": [
+      10862269,
+      1796645461089733534
+    ],
+    "teacher_cache/train-462.safetensors": [
+      11545513,
+      1796645466980902023
+    ],
+    "teacher_cache/train-463.safetensors": [
+      12063883,
+      1796646384254775363
+    ],
+    "teacher_cache/train-464.safetensors": [
+      11946056,
+      1796645471231826852
+    ],
+    "teacher_cache/train-465.safetensors": [
+      9802088,
+      1796645475831570202
+    ],
+    "teacher_cache/train-466.safetensors": [
+      10909390,
+      1796645481873346902
+    ],
+    "teacher_cache/train-467.safetensors": [
+      10179064,
+      1796646388966738459
+    ],
+    "teacher_cache/train-468.safetensors": [
+      10438214,
+      1796645485451851892
+    ],
+    "teacher_cache/train-469.safetensors": [
+      9707817,
+      1796645490520442665
+    ],
+    "teacher_cache/train-470.safetensors": [
+      11121462,
+      1796645495055141365
+    ],
+    "teacher_cache/train-471.safetensors": [
+      10697381,
+      1796646394089469301
+    ],
+    "teacher_cache/train-472.safetensors": [
+      9802076,
+      1796646400399303224
+    ],
+    "teacher_cache/train-473.safetensors": [
+      10084793,
+      1796645500516117374
+    ],
+    "teacher_cache/train-474.safetensors": [
+      11309923,
+      1796645506757721412
+    ],
+    "teacher_cache/train-475.safetensors": [
+      11121456,
+      1796645511271917009
+    ],
+    "teacher_cache/train-476.safetensors": [
+      11498408,
+      1796645518981203999
+    ],
+    "teacher_cache/train-477.safetensors": [
+      11168558,
+      1796645525003360423
+    ],
+    "teacher_cache/train-478.safetensors": [
+      10650246,
+      1796645531482007548
+    ],
+    "teacher_cache/train-479.safetensors": [
+      11616221,
+      1796645539168826993
+    ],
+    "teacher_cache/train-480.safetensors": [
+      11333504,
+      1796646404339660610
+    ],
+    "teacher_cache/train-481.safetensors": [
+      10626672,
+      1796645545188111736
+    ],
+    "teacher_cache/train-482.safetensors": [
+      11734026,
+      1796646408923359661
+    ],
+    "teacher_cache/train-483.safetensors": [
+      9213058,
+      1796645550654900822
+    ],
+    "teacher_cache/train-484.safetensors": [
+      9354427,
+      1796645556902375665
+    ],
+    "teacher_cache/train-485.safetensors": [
+      11262827,
+      1796645561745425306
+    ],
+    "teacher_cache/train-486.safetensors": [
+      10296828,
+      1796645567067967909
+    ],
+    "teacher_cache/train-487.safetensors": [
+      11946062,
+      1796646416992682502
+    ],
+    "teacher_cache/train-488.safetensors": [
+      9071700,
+      1796645572111661011
+    ],
+    "teacher_cache/train-489.safetensors": [
+      10296856,
+      1796645575820475667
+    ],
+    "teacher_cache/train-490.safetensors": [
+      11333463,
+      1796645581983922565
+    ],
+    "teacher_cache/train-491.safetensors": [
+      10343972,
+      1796645588356931219
+    ],
+    "teacher_cache/train-492.safetensors": [
+      10508878,
+      1796645594486164079
+    ],
+    "teacher_cache/train-493.safetensors": [
+      11192106,
+      1796646423798375198
+    ],
+    "teacher_cache/train-494.safetensors": [
+      11121438,
+      1796645600812366056
+    ],
+    "teacher_cache/train-495.safetensors": [
+      10485340,
+      1796645604062649195
+    ],
+    "teacher_cache/train-496.safetensors": [
+      11875363,
+      1796645611806772791
+    ],
+    "teacher_cache/train-497.safetensors": [
+      11215659,
+      1796645617898287005
+    ],
+    "teacher_cache/train-498.safetensors": [
+      11427739,
+      1796646429001505655
+    ],
+    "teacher_cache/train-499.safetensors": [
+      9448680,
+      1796645623499895163
+    ],
+    "teacher_cache/val-000.safetensors": [
+      9966867,
+      1796645629839903329
+    ],
+    "teacher_cache/val-001.safetensors": [
+      10744352,
+      1796646435570430672
+    ],
+    "teacher_cache/val-002.safetensors": [
+      11097754,
+      1796645636607858836
+    ],
+    "teacher_cache/val-003.safetensors": [
+      10626556,
+      1796646442307583258
+    ],
+    "teacher_cache/val-004.safetensors": [
+      11097768,
+      1796645642683179500
+    ],
+    "teacher_cache/val-005.safetensors": [
+      10791501,
+      1796645648937712131
+    ],
+    "teacher_cache/val-006.safetensors": [
+      10909318,
+      1796645653979611451
+    ],
+    "teacher_cache/val-007.safetensors": [
+      9825512,
+      1796645660355325117
+    ],
+    "teacher_cache/val-008.safetensors": [
+      8647553,
+      1796645664301289622
+    ],
+    "teacher_cache/val-009.safetensors": [
+      9801928,
+      1796645669767708754
+    ],
+    "teacher_cache/val-010.safetensors": [
+      10296772,
+      1796646447599725540
+    ],
+    "teacher_cache/val-011.safetensors": [
+      10980011,
+      1796646451975089173
+    ],
+    "teacher_cache/val-012.safetensors": [
+      9377881,
+      1796645675704361656
+    ],
+    "teacher_cache/val-013.safetensors": [
+      9684172,
+      1796645681470861663
+    ],
+    "teacher_cache/val-014.safetensors": [
+      11121300,
+      1796645687737898189
+    ],
+    "teacher_cache/val-015.safetensors": [
+      10579439,
+      1796645695523303284
+    ],
+    "teacher_cache/val-016.safetensors": [
+      8058517,
+      1796645700595130766
+    ],
+    "teacher_cache/val-017.safetensors": [
+      9637057,
+      1796646456299061096
+    ],
+    "teacher_cache/val-018.safetensors": [
+      10367423,
+      1796646461459388505
+    ],
+    "teacher_cache/val-019.safetensors": [
+      9307197,
+      1796645706885515858
+    ],
+    "teacher_cache/val-020.safetensors": [
+      9613466,
+      1796646467750276335
+    ],
+    "teacher_cache/val-021.safetensors": [
+      9825539,
+      1796645712273967309
+    ],
+    "teacher_cache/val-022.safetensors": [
+      9589925,
+      1796645717118605263
+    ],
+    "teacher_cache/val-023.safetensors": [
+      9754825,
+      1796645723111729918
+    ],
+    "teacher_cache/val-024.safetensors": [
+      10815087,
+      1796645727240398295
+    ],
+    "teacher_cache/val-025.safetensors": [
+      11003503,
+      1796646473644620786
+    ],
+    "teacher_cache/val-026.safetensors": [
+      9495670,
+      1796645732803413511
+    ],
+    "teacher_cache/val-027.safetensors": [
+      8694631,
+      1796645738372561568
+    ],
+    "teacher_cache/val-028.safetensors": [
+      11568964,
+      1796645745357690854
+    ],
+    "teacher_cache/val-029.safetensors": [
+      11050624,
+      1796645752853484076
+    ],
+    "teacher_cache/val-030.safetensors": [
+      11215577,
+      1796645758937699728
+    ],
+    "teacher_cache/val-031.safetensors": [
+      9825561,
+      1796645763519930572
+    ],
+    "train_log.jsonl": [
+      132804,
+      1796646827539293394
+    ],
+    "training-hardware.jsonl": [
+      383966,
+      1796646836575932628
+    ],
+    "training-host.json": [
+      9282,
+      1796646848960071475
+    ],
+    "training-worker.log": [
+      1029,
+      1796646833930275059
+    ],
+    "val_eval.json": [
+      71065,
+      1796646833360582669
+    ]
+  }
+}

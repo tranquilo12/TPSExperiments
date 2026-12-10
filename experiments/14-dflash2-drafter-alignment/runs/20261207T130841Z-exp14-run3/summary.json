@@ -1,0 +1,546 @@
+{
+  "experiment": 14,
+  "run": "20261207T130841Z-exp14-run3",
+  "status": "stopped_at_stage_4_gate",
+  "gate": {
+    "threshold": 2.32,
+    "value": 2.3170589650630045,
+    "passed": false
+  },
+  "winner": "joint_calibrated",
+  "best_step": 100,
+  "last_step": 300,
+  "stage_5": "Not run. The gate did not pass, so there is no merged drafter, no paired benchmark and no Option 6A result.",
+  "result": "No trained checkpoint exceeds the stock score. The best one is joint_calibrated step 100.",
+  "evaluations": {
+    "joint_calibrated": [
+      {
+        "step": 0,
+        "selection_score": 2.3199956074750245,
+        "greedy_expected_accept": 2.5859375,
+        "t1_expected_tree_accept": 2.054053714950049,
+        "active_dcut_nodes": 5.328125,
+        "top16_coverage": 0.7243303917348385,
+        "chain_entropy": 0.7924377066748483,
+        "chain_max_p": 0.7277466314179557,
+        "greedy_accept_without_dcut": 2.84375,
+        "kl_unary": 2.7710460983216763,
+        "kl_selector": 1.6750781587325037
+      },
+      {
+        "step": 25,
+        "selection_score": 2.31152943853774,
+        "greedy_expected_accept": 2.578125,
+        "t1_expected_tree_accept": 2.04493387707548,
+        "active_dcut_nodes": 5.5,
+        "top16_coverage": 0.7260044980794191,
+        "chain_entropy": 0.7396739806447711,
+        "chain_max_p": 0.7426561287471226,
+        "greedy_accept_without_dcut": 2.828125,
+        "kl_unary": 2.735962677747011,
+        "kl_selector": 1.7107495428062975
+      },
+      {
+        "step": 50,
+        "selection_score": 2.2726175226891554,
+        "greedy_expected_accept": 2.5390625,
+        "t1_expected_tree_accept": 2.0061725453783104,
+        "active_dcut_nodes": 6.0625,
+        "top16_coverage": 0.7254464644938707,
+        "chain_entropy": 0.6062069450105939,
+        "chain_max_p": 0.785334655216762,
+        "greedy_accept_without_dcut": 2.765625,
+        "kl_unary": 2.582590429112315,
+        "kl_selector": 1.9125715997070074
+      },
+      {
+        "step": 75,
+        "selection_score": 2.2938890605816113,
+        "greedy_expected_accept": 2.59375,
+        "t1_expected_tree_accept": 1.9940281211632227,
+        "active_dcut_nodes": 6.390625,
+        "top16_coverage": 0.7282366417348385,
+        "chain_entropy": 0.5597117713519505,
+        "chain_max_p": 0.8007426943097796,
+        "greedy_accept_without_dcut": 2.7421875,
+        "kl_unary": 2.5760983992367983,
+        "kl_selector": 1.967864986974746
+      },
+      {
+        "step": 100,
+        "selection_score": 2.3170589650630045,
+        "greedy_expected_accept": 2.65625,
+        "t1_expected_tree_accept": 1.977867930126009,
+        "active_dcut_nodes": 6.484375,
+        "top16_coverage": 0.7293527126312256,
+        "chain_entropy": 0.5444771179131099,
+        "chain_max_p": 0.8075245363371713,
+        "greedy_accept_without_dcut": 2.7421875,
+        "kl_unary": 2.5663174772635102,
+        "kl_selector": 1.951550870668143
+      },
+      {
+        "step": 150,
+        "selection_score": 2.284965036913837,
+        "greedy_expected_accept": 2.59375,
+        "t1_expected_tree_accept": 1.9761800738276742,
+        "active_dcut_nodes": 6.609375,
+        "top16_coverage": 0.7254464607685804,
+        "chain_entropy": 0.5506413962159838,
+        "chain_max_p": 0.8031914404460362,
+        "greedy_accept_without_dcut": 2.6875,
+        "kl_unary": 2.558927319943905,
+        "kl_selector": 1.9530816171318293
+      },
+      {
+        "step": 200,
+        "selection_score": 2.268157641654298,
+        "greedy_expected_accept": 2.5625,
+        "t1_expected_tree_accept": 1.9738152833085967,
+        "active_dcut_nodes": 6.609375,
+        "top16_coverage": 0.7243303880095482,
+        "chain_entropy": 0.5519968909876687,
+        "chain_max_p": 0.8036615167345319,
+        "greedy_accept_without_dcut": 2.671875,
+        "kl_unary": 2.552474613301456,
+        "kl_selector": 1.9545447095297277
+      },
+      {
+        "step": 250,
+        "selection_score": 2.259256583996332,
+        "greedy_expected_accept": 2.5390625,
+        "t1_expected_tree_accept": 1.979450667992664,
+        "active_dcut_nodes": 6.53125,
+        "top16_coverage": 0.7243303917348385,
+        "chain_entropy": 0.553096170936312,
+        "chain_max_p": 0.8026829361915588,
+        "greedy_accept_without_dcut": 2.609375,
+        "kl_unary": 2.5479073086753488,
+        "kl_selector": 1.8995804800651968
+      },
+      {
+        "step": 300,
+        "selection_score": 2.2585934911729018,
+        "greedy_expected_accept": 2.53125,
+        "t1_expected_tree_accept": 1.9859369823458035,
+        "active_dcut_nodes": 6.578125,
+        "top16_coverage": 0.7276786044239998,
+        "chain_entropy": 0.5474884339741298,
+        "chain_max_p": 0.8049873283931187,
+        "greedy_accept_without_dcut": 2.65625,
+        "kl_unary": 2.5443374374881387,
+        "kl_selector": 1.934306910727173
+      }
+    ],
+    "lora_only_control": [
+      {
+        "step": 0,
+        "selection_score": 2.3199956074750245,
+        "greedy_expected_accept": 2.5859375,
+        "t1_expected_tree_accept": 2.054053714950049,
+        "active_dcut_nodes": 5.328125,
+        "top16_coverage": 0.7243303917348385,
+        "chain_entropy": 0.7924377066748483,
+        "chain_max_p": 0.7277466314179557,
+        "greedy_accept_without_dcut": 2.84375,
+        "kl_unary": 2.7710460983216763,
+        "kl_selector": 1.6750781587325037
+      },
+      {
+        "step": 25,
+        "selection_score": 2.2720204292145807,
+        "greedy_expected_accept": 2.4921875,
+        "t1_expected_tree_accept": 2.051853358429161,
+        "active_dcut_nodes": 5.09375,
+        "top16_coverage": 0.7265625335276127,
+        "chain_entropy": 0.8118212478501456,
+        "chain_max_p": 0.7210022040775844,
+        "greedy_accept_without_dcut": 2.84375,
+        "kl_unary": 2.728301687166095,
+        "kl_selector": 1.638888141606003
+      },
+      {
+        "step": 50,
+        "selection_score": 2.2358244356749344,
+        "greedy_expected_accept": 2.4453125,
+        "t1_expected_tree_accept": 2.0263363713498688,
+        "active_dcut_nodes": 4.65625,
+        "top16_coverage": 0.7260044980794191,
+        "chain_entropy": 0.8715043408530099,
+        "chain_max_p": 0.6999142510550362,
+        "greedy_accept_without_dcut": 2.875,
+        "kl_unary": 2.573619647882879,
+        "kl_selector": 1.5206391126848757
+      },
+      {
+        "step": 75,
+        "selection_score": 2.3066549327806554,
+        "greedy_expected_accept": 2.5546875,
+        "t1_expected_tree_accept": 2.058622365561311,
+        "active_dcut_nodes": 5.28125,
+        "top16_coverage": 0.7248884253203869,
+        "chain_entropy": 0.751823399748121,
+        "chain_max_p": 0.7363859415054321,
+        "greedy_accept_without_dcut": 2.8515625,
+        "kl_unary": 2.5697068544104695,
+        "kl_selector": 1.7435227502137423
+      },
+      {
+        "step": 100,
+        "selection_score": 2.3063938947743887,
+        "greedy_expected_accept": 2.53125,
+        "t1_expected_tree_accept": 2.081537789548778,
+        "active_dcut_nodes": 5.515625,
+        "top16_coverage": 0.7271205689758062,
+        "chain_entropy": 0.6905033332960946,
+        "chain_max_p": 0.757686904498509,
+        "greedy_accept_without_dcut": 2.75,
+        "kl_unary": 2.5630927877500653,
+        "kl_selector": 1.8714983323588967
+      }
+    ]
+  },
+  "paired_delta_against_stock": {
+    "joint_calibrated@25": {
+      "delta": -0.008466168937284625,
+      "ci95": [
+        -0.04795321124985558,
+        0.028700208961610726
+      ],
+      "delta_t0": -0.0078125,
+      "delta_t1": -0.009119837874569249
+    },
+    "joint_calibrated@50": {
+      "delta": -0.047378084785869426,
+      "ci95": [
+        -0.11273140427442382,
+        0.013714430200011785
+      ],
+      "delta_t0": -0.046875,
+      "delta_t1": -0.047881169571738845
+    },
+    "joint_calibrated@75": {
+      "delta": -0.026106546893413306,
+      "ci95": [
+        -0.12234372572982224,
+        0.07116423108221413
+      ],
+      "delta_t0": 0.0078125,
+      "delta_t1": -0.06002559378682661
+    },
+    "joint_calibrated@100": {
+      "delta": -0.002936642412020213,
+      "ci95": [
+        -0.07921485502465218,
+        0.074772263736426
+      ],
+      "delta_t0": 0.0703125,
+      "delta_t1": -0.07618578482404043
+    },
+    "joint_calibrated@150": {
+      "delta": -0.03503057056118748,
+      "ci95": [
+        -0.1182194594388732,
+        0.04754847808607033
+      ],
+      "delta_t0": 0.0078125,
+      "delta_t1": -0.07787364112237496
+    },
+    "joint_calibrated@200": {
+      "delta": -0.05183796582072626,
+      "ci95": [
+        -0.12880916857818284,
+        0.02572461985629331
+      ],
+      "delta_t0": -0.0234375,
+      "delta_t1": -0.08023843164145252
+    },
+    "joint_calibrated@250": {
+      "delta": -0.0607390234786926,
+      "ci95": [
+        -0.12932873343028703,
+        0.00976940698264707
+      ],
+      "delta_t0": -0.046875,
+      "delta_t1": -0.0746030469573852
+    },
+    "joint_calibrated@300": {
+      "delta": -0.06140211630212285,
+      "ci95": [
+        -0.1355028366214525,
+        0.014316243186285757
+      ],
+      "delta_t0": -0.0546875,
+      "delta_t1": -0.0681167326042457
+    },
+    "lora_only_control@25": {
+      "delta": -0.047975178260444146,
+      "ci95": [
+        -0.08817574998593995,
+        -0.013075872415687171
+      ],
+      "delta_t0": -0.09375,
+      "delta_t1": -0.0022003565208882844
+    },
+    "lora_only_control@50": {
+      "delta": -0.08417117180009019,
+      "ci95": [
+        -0.14634329844996263,
+        -0.028147529099453884
+      ],
+      "delta_t0": -0.140625,
+      "delta_t1": -0.027717343600180376
+    },
+    "lora_only_control@75": {
+      "delta": -0.013340674694369024,
+      "ci95": [
+        -0.07596947802457635,
+        0.0476816170324781
+      ],
+      "delta_t0": -0.03125,
+      "delta_t1": 0.004568650611261951
+    },
+    "lora_only_control@100": {
+      "delta": -0.013601712700635801,
+      "ci95": [
+        -0.09182117083090034,
+        0.06097613603523208
+      ],
+      "delta_t0": -0.0546875,
+      "delta_t1": 0.027484074598728397
+    }
+  },
+  "paired_method": "Bootstrap over the 32 validation rollouts, 20000 resamples, stratified by temperature. The interval does not correct for the choice of the best of 12 evaluations.",
+  "stock_score_scale_control": {
+    "0.8": {
+      "selection_score": 2.2387484571643848,
+      "greedy_expected_accept": 2.40625,
+      "t1_expected_tree_accept": 2.071246914328769,
+      "active_dcut_nodes": 4.453125,
+      "top16_coverage": 0.7243303917348385,
+      "chain_entropy": 0.9616912603378296,
+      "chain_max_p": 0.675830066204071,
+      "greedy_accept_without_dcut": 2.8515625,
+      "kl_unary": 2.7710460983216763,
+      "kl_selector": 1.6750781587325037
+    },
+    "1.0": {
+      "selection_score": 2.3199956074750245,
+      "greedy_expected_accept": 2.5859375,
+      "t1_expected_tree_accept": 2.054053714950049,
+      "active_dcut_nodes": 5.328125,
+      "top16_coverage": 0.7243303917348385,
+      "chain_entropy": 0.7924377066748483,
+      "chain_max_p": 0.7277466314179557,
+      "greedy_accept_without_dcut": 2.84375,
+      "kl_unary": 2.7710460983216763,
+      "kl_selector": 1.6750781587325037
+    },
+    "1.15": {
+      "selection_score": 2.3495844555481544,
+      "greedy_expected_accept": 2.671875,
+      "t1_expected_tree_accept": 2.027293911096309,
+      "active_dcut_nodes": 5.859375,
+      "top16_coverage": 0.7243303917348385,
+      "chain_entropy": 0.6963159356798444,
+      "chain_max_p": 0.7574747460229057,
+      "greedy_accept_without_dcut": 2.8046875,
+      "kl_unary": 2.7710460983216763,
+      "kl_selector": 1.6750781587325037
+    },
+    "1.3": {
+      "selection_score": 2.3153805595210226,
+      "greedy_expected_accept": 2.6328125,
+      "t1_expected_tree_accept": 1.9979486190420448,
+      "active_dcut_nodes": 6.125,
+      "top16_coverage": 0.7243303917348385,
+      "chain_entropy": 0.6188587035451617,
+      "chain_max_p": 0.7816063335963658,
+      "greedy_accept_without_dcut": 2.75,
+      "kl_unary": 2.7710460983216763,
+      "kl_selector": 1.6750781587325037
+    },
+    "1.6": {
+      "selection_score": 2.2882130804246086,
+      "greedy_expected_accept": 2.6328125,
+      "t1_expected_tree_accept": 1.9436136608492172,
+      "active_dcut_nodes": 6.6875,
+      "top16_coverage": 0.7243303917348385,
+      "chain_entropy": 0.5029837105955396,
+      "chain_max_p": 0.8181363599640983,
+      "greedy_accept_without_dcut": 2.6875,
+      "kl_unary": 2.7710460983216763,
+      "kl_selector": 1.6750781587325037
+    }
+  },
+  "stock_control_at_matched_entropy": {
+    "joint_calibrated@100": {
+      "selection_score": 2.297941419967457,
+      "greedy_expected_accept": 2.6328125,
+      "t1_expected_tree_accept": 1.9630703399349139,
+      "active_dcut_nodes": 6.486075680377555,
+      "greedy_accept_without_dcut": 2.7098804799580494
+    },
+    "lora_only_control@75": {
+      "selection_score": 2.33249777576438,
+      "greedy_expected_accept": 2.6222486495490136,
+      "t1_expected_tree_accept": 2.0427469019797457,
+      "active_dcut_nodes": 5.552593924484812,
+      "greedy_accept_without_dcut": 2.8272449320231754
+    },
+    "lora_only_control@100": {
+      "selection_score": 2.3470177017137916,
+      "greedy_expected_accept": 2.6689436432453406,
+      "t1_expected_tree_accept": 2.0250917601822427,
+      "active_dcut_nodes": 5.879308225931685,
+      "greedy_accept_without_dcut": 2.8005836005434768
+    }
+  },
+  "control_note": "Scaled stock scores change D-Cut without training. Scale 1.15 gives 2.3496, so a score above 2.3200 alone does not prove better drafts. Matched values are linear interpolations between measured scales. The sweep saved no per-rollout data, so it has no interval.",
+  "calibration": {
+    "rollouts": 96,
+    "blocks": 768,
+    "h0": [
+      0.7409782409667969,
+      0.7048630118370056,
+      0.7243549227714539,
+      0.6747834086418152,
+      0.6810188293457031,
+      0.6420392990112305,
+      0.674044132232666
+    ],
+    "h0_std": [
+      0.792809784412384,
+      0.7190281748771667,
+      0.6920568943023682,
+      0.6565052270889282,
+      0.6504130959510803,
+      0.6153283715248108,
+      0.6176049113273621
+    ],
+    "max_p0": [
+      0.7616202235221863,
+      0.7584594488143921,
+      0.7547821998596191,
+      0.7658263444900513,
+      0.7614578604698181,
+      0.7700059413909912,
+      0.7636806964874268
+    ],
+    "target_entropy": [
+      0.6456373929977417,
+      0.49114784598350525,
+      0.42838582396507263,
+      0.37413570284843445,
+      0.30040979385375977,
+      0.27922356128692627,
+      0.2756476402282715
+    ],
+    "selector": {
+      "temperature": [
+        1.4500000000000002,
+        1.85,
+        2.3,
+        2.7,
+        2.9000000000000004,
+        3.0,
+        3.0
+      ],
+      "kl_before": [
+        0.43552133440971375,
+        0.859885573387146,
+        1.3344753980636597,
+        1.7648181915283203,
+        2.0726709365844727,
+        2.2759790420532227,
+        2.572690486907959
+      ],
+      "kl_after": [
+        0.3772795796394348,
+        0.6802648305892944,
+        0.941311776638031,
+        1.1381070613861084,
+        1.2835693359375,
+        1.3768651485443115,
+        1.5309251546859741
+      ],
+      "at_limit": [
+        6,
+        7
+      ]
+    },
+    "literal_guard_at_step_0": 0.27725034952163696
+  },
+  "step_0_reproduces_run2": true,
+  "run2_step_400": {
+    "step": 400,
+    "selection_score": 1.9310894135334182,
+    "greedy_expected_accept": 2.1171875,
+    "t1_expected_tree_accept": 1.7449913270668362,
+    "active_dcut_nodes": 3.3125,
+    "top16_coverage": 0.7031250298023224,
+    "chain_entropy": 1.4146238565444946,
+    "chain_max_p": 0.5066223910876683,
+    "greedy_accept_without_dcut": 2.671875,
+    "kl_unary": 2.6627920791506767,
+    "kl_selector": 1.0256175845861435
+  },
+  "choices": {
+    "active_dcut_nodes": "Run 2 diagnosis definition: active rows with the root, first eight validation rollouts. Stock 5.33, Run 2 step 400 3.31.",
+    "guard": "joint_calibrated uses relu(H - H0[s])^2 with the per-slot stock mean, as the brief states. lora_only_control uses H0 of the same anchor from frozen stock. Both read the greedy-chain rows.",
+    "anchor": "Sum form. The gradient is lambda * (W - W0), added before the norm clip. The Run 2 mean form gave almost no gradient.",
+    "adam": "bias_correction=True. MLX disables it by default, and Run 2 used the default.",
+    "unary_teacher": "Cached top 64, renormalized to 1, as in Run 2.",
+    "selector_temperature": "Slots 6 and 7 reached the 3.0 limit of the search range.",
+    "schedule": "25 warmup steps, then cosine decay to 0.1x at step 400.",
+    "score_rows": "The selector KL uses the row of the observed predecessor. The guard uses the greedy-chain row, which D-Cut reads.",
+    "arm_confound": "The arms differ in the guard reference and in the trainable set. Their peak difference of 0.010 is inside the noise.",
+    "h0_source": "H0 comes from 96 training rollouts (0.64 to 0.74 per slot). Stock entropy on validation is 0.74 to 0.84, so the target was below the validation value."
+  },
+  "guardrails": {
+    "engine": {
+      "revision": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+      "status": ""
+    },
+    "earlier_runs_unchanged": {
+      "20261207T105929Z-exp14": true,
+      "20261207T112711Z-exp14-run2": true
+    },
+    "target_files_same_size_and_mtime": true,
+    "plist_unchanged": true,
+    "ready_backends": 1,
+    "models": [
+      "Inkling-2-Mini-Uncensored"
+    ],
+    "target_check": "Size and mtime only. The SHA-256 check belongs to Stage 5."
+  },
+  "telemetry": {
+    "samples": 3517,
+    "gpu_watts_median": 25.223179779753014,
+    "gpu_mhz_median": 1378.7481427695986,
+    "power": [
+      "Now drawing from 'AC Power'"
+    ],
+    "battery": [
+      "39%; charging; 20:00 remaining present: true",
+      "37%; charging; (no estimate) present: true"
+    ],
+    "minutes": 30.060372213522594,
+    "phase": "Training. Stage 5 did not run."
+  },
+  "artifacts": [
+    "probe_comparison.json",
+    "val_eval.json",
+    "val-joint_calibrated.json",
+    "val-lora_only_control.json",
+    "train_log.jsonl",
+    "stock_reference.json",
+    "checkpoints"
+  ],
+  "scripts": [
+    "distill_v3.py",
+    "train_v3.py",
+    "merge_v3.py (not run)",
+    "stage5_v3.py (not run)"
+  ]
+}

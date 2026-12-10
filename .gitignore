@@ -22,3 +22,10 @@ bench/serving-bench/hw_telemetry
 *.swo
 .t3-progress.html
 .t3-progress.json
+
+# Experiment 14 large teacher caches, training checkpoints, and merged drafter weights (~14.7 GB local)
+experiments/14-dflash2-drafter-alignment/runs/**/teacher_cache/
+experiments/14-dflash2-drafter-alignment/runs/**/checkpoints/
+experiments/14-dflash2-drafter-alignment/runs/**/micro_merged*/
+experiments/14-dflash2-drafter-alignment/runs/**/aligned_dflash2/
+experiments/14-dflash2-drafter-alignment/runs/**/*.safetensors

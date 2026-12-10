@@ -23,6 +23,7 @@ Every attempt is isolated under `experiments/NN-<slug>/` with its hypothesis, ex
 | **11** | Inkling Turbo v2 and v3 on M3 Max | Nov 28–29 | Turbo v3: **113.05 tok/s** T=0 (+4.83%), **105.60 tok/s** T=1 (+4.16%) vs Turbo v2; chat diagnosis: 94.98 / 86.84 tok/s (visible prose 84.0–85.5 T=0, 74.0 T=1) | Tiers 1–4 **PASS** (0-byte kernel diff, KL≤0.00242, PPL≤0.262%, 5/576 greedy near-ties, T3b ΔNLL +0.009, 22/22 visible T4) | **KEEP** Turbo v3 (locked at `fcc1d88`) | [11-m3max-turbo-v2-v3](experiments/11-m3max-turbo-v2-v3/README.md) |
 | **12** | NVFP4 (`L20–23`) Quality & Visible-Chat Bench + Decoupled `T=1` Replay & 100%-Accounted Verify Floor | Dec 1 | NVFP4 saved **1.91 GB** active RAM but slowed decode (**−6.13%** T=0, **−3.29%** T=1, **−3.20%** direct T=0); decoupled `T=1` max **+0.0007 tok/rd**; `verify_tree` reconciled within **0.11%–1.17%** (MoE 55–62%); side-branch commit ≤**0.86 ms/rd** | NVFP4 **FAIL** Tier 2 (`M=1` +0.532% > 0.50%) & Tier 4 (`21/22` vs `22/22`); 12B bit-exact Metal parity (`0.0` diff) | **REJECT** NVFP4 default (opt-in low-RAM only); **NO-GO** 12B-1 & 12B-2B; **KEEP** Turbo v3 (`fcc1d88`) | [12-nvfp4-and-chat-probes](experiments/12-nvfp4-and-chat-probes/README.md) |
 | **13** | Turbo v3 Batched Speculation & MoE Expert-Union Micro-Probe | Dec 1 | Lone raw pass (`T=0 chat_prose B=4, W=4`: **203.03** agg / **50.76/user**) collapsed under Carbon audit (**43.70/user** @ `E=2.6667`, `39.50` `direct_chat`); `mixed` union hit **46.1–51.5** experts (`B=4`, `95.8% >32`), clearing **0/144** clean configs; `W=1` `MegaMoE+QRSG` saved **+0.47–1.70 ms/step** | Option 7A **FAIL**; `slots_cap=32 vs 64` bit-exact **0.0** diff across `2,304` visits (`32` faster **0.14–1.56 ms**); batched drafter `chain_match=0.0` on `chat_tcp` | **NO-GO / ARCHIVE** Exp 13A; zero `mlx-dspark/` 13B changes; **KEEP** Turbo v3 (`fcc1d88`) | [13-turbo-v3-batched-spec](experiments/13-turbo-v3-batched-spec/README.md) |
+| **14** | DFlash 2 Dual-Target Drafter Alignment & `ste_bf16` Self-Distillation (Runs 1–3) | Dec 7–10 | Base vs Uncensored gap **0.0204 tok/rd** (`2.820` vs `2.800`); `ste_bf16` merged with **0.0** diff; Run 2 lost **−7.5% to −22.3%** accept/rd; Run 3 peaked at **2.3171** vs **2.3200** stock (`12/12` below stock); `stock×1.15` (`2.3496`) proven **~−1.9%** `D-Cut` width artifact | Option 6A **NO-GO** (halted at Stage 4 `val > 2.3200` gate); Carbon audit verified `0` train/val/eval overlap & ruled out `+10%` chat gain | **NO-GO / ARCHIVE** Exp 14; keep stock DFlash 2 & Turbo v3 (`fcc1d88`) | [14-dflash2-drafter-alignment](experiments/14-dflash2-drafter-alignment/README.md) |
 
 ---
 
@@ -56,7 +57,8 @@ TPSExperiments/                          # Git repo (research harness, docs, bif
     ├── 10-unified-single-stream-baseline/
     ├── 11-m3max-turbo-v2-v3/
     ├── 12-nvfp4-and-chat-probes/
-    └── 13-turbo-v3-batched-spec/
+    ├── 13-turbo-v3-batched-spec/
+    └── 14-dflash2-drafter-alignment/
 ```
 
 ---

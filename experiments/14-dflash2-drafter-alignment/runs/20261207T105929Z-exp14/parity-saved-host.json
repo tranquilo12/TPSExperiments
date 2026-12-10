@@ -1,0 +1,134 @@
+{
+  "start": 1796642239.148457,
+  "original": {
+    "status": "ok",
+    "model": "Inkling-2-Mini-Uncensored",
+    "mode": "dflash",
+    "target": "OpenUncensored/Inkling-2-Mini-Uncensored",
+    "drafter": "incoai/Inkling-2-Mini-DFlash2",
+    "max_draft": "6",
+    "lookup_drafts": false,
+    "tree": {
+      "setting": "auto",
+      "nodes": 0
+    },
+    "confidence_threshold": 0.0,
+    "race_arm_confidence": true,
+    "race_stock": null,
+    "small_m": false,
+    "sdpa_split": true,
+    "multirow_attn": true,
+    "drafter_window": null,
+    "cpu_split": null,
+    "cpu_split_suspended": null,
+    "warmup": true,
+    "context_window": 65536,
+    "kv_bits": 0,
+    "target_bits": 8,
+    "target_bits_supported": true,
+    "turbo": {
+      "enabled": true,
+      "precision": "qvgo8",
+      "mega_moe": true,
+      "mega_moe_v2": true,
+      "mega_moe_v3": true,
+      "qrsg": true,
+      "strided_p2": true,
+      "frspec": true,
+      "frspec_v": 65536,
+      "metal_tree": true,
+      "dcut": true,
+      "dcut_tau_t0": 0.2,
+      "dcut_tau_t1": 0.08,
+      "dcut_gamma_t0": 1.0,
+      "dcut_gamma_t1": 1.35,
+      "smart_lookup": false,
+      "mxfp8_to_nvfp4": false,
+      "packed_min_keys": 64,
+      "drafter_turbo": true
+    },
+    "warnings": [],
+    "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": null,
+      "sheds": 0,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+    },
+    "max_output_tokens": 32768,
+    "supports_reasoning_effort": true,
+    "thinking_default": "on",
+    "reasoning_effort": "high",
+    "pid": 13105,
+    "max_batch": 1,
+    "active_requests": 0,
+    "queued_requests": 0
+  },
+  "engine_start": {
+    "revision": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "status": ""
+  },
+  "config_start": "7a63bacd94f77c6f4ecd77a69a7c93ee86922cc1deb2cc3448042472843e2b9c",
+  "commands": [
+    [
+      "parity.py"
+    ]
+  ],
+  "power": [
+    {
+      "wall": 1796642239.686462,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t77%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796642249.699905,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t77%; AC attached; not charging present: true"
+    }
+  ],
+  "worker_success": true,
+  "restored": {
+    "status": "ok",
+    "router": "mlx-pool-router",
+    "port": 18128,
+    "ready_backends": 1,
+    "fan_control": {
+      "label": "Standby \u00b7 fewer than two models"
+    },
+    "total_backends": 1,
+    "models": {
+      "Inkling-2-Mini-Uncensored": {
+        "id": "Inkling-2-Mini-Uncensored",
+        "mode": "dflash",
+        "precision": "qvgo8",
+        "context_window": 65536,
+        "max_output_tokens": 32768,
+        "reasoning": true,
+        "replicas": 1,
+        "ports": [
+          18129
+        ]
+      }
+    },
+    "backends": [
+      {
+        "port": 18129,
+        "pid": 15239,
+        "status": "ok",
+        "model": "Inkling-2-Mini-Uncensored",
+        "mode": "dflash",
+        "precision": "qvgo8",
+        "context_window": 65536,
+        "in_flight": 0,
+        "reported_active": 0,
+        "ready": true
+      }
+    ]
+  },
+  "end": 1796642267.699722,
+  "engine_end": {
+    "revision": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "status": ""
+  },
+  "config_end": "7a63bacd94f77c6f4ecd77a69a7c93ee86922cc1deb2cc3448042472843e2b9c"
+}

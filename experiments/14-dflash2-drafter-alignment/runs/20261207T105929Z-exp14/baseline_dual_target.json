@@ -1,0 +1,347 @@
+{
+  "targets": {
+    "base": {
+      "revision": [
+        "thinkingmachines/Inkling-2-Mini",
+        "c9d028302cd0f035fdf8e7e91f089a4ce94d2195"
+      ],
+      "trace_file": "stock-base.json",
+      "all": {
+        "requests": 60,
+        "tokens": 14569,
+        "rounds": 5166,
+        "decode_s": 177.39037322998047,
+        "tok_s": 82.1295977607071,
+        "accept_rd": 2.8201703445605886,
+        "ms_rd": 34.33805134145963
+      },
+      "cells": {
+        "anchor_T0": {
+          "requests": 8,
+          "tokens": 2048,
+          "rounds": 526,
+          "decode_s": 19.535751819610596,
+          "tok_s": 104.83343660949633,
+          "accept_rd": 3.893536121673004,
+          "ms_rd": 37.14021258481102,
+          "trace_rounds": 263,
+          "eligible": 220,
+          "counts": {
+            "full_depth_bonus": 43,
+            "placed_masked": 33,
+            "in_top16_unplaced": 146,
+            "outside_top16": 41
+          },
+          "in_top16_unplaced_pct": 66.36363636363636,
+          "outside_top16_pct": 18.636363636363637,
+          "unplaced_target_mass_pct": null,
+          "outside_target_mass_pct": null
+        },
+        "anchor_T1": {
+          "requests": 12,
+          "tokens": 3072,
+          "rounds": 895,
+          "decode_s": 31.175323724746704,
+          "tok_s": 98.53947394815576,
+          "accept_rd": 3.4324022346368714,
+          "ms_rd": 34.83276393826447,
+          "trace_rounds": 895,
+          "eligible": 802,
+          "counts": {
+            "in_top16_unplaced": 507,
+            "placed_masked": 82,
+            "outside_top16": 213,
+            "full_depth_bonus": 93
+          },
+          "in_top16_unplaced_pct": 63.21695760598504,
+          "outside_top16_pct": 26.55860349127182,
+          "unplaced_target_mass_pct": 54.262510770151216,
+          "outside_target_mass_pct": 21.501862955144244
+        },
+        "direct_T0": {
+          "requests": 8,
+          "tokens": 2048,
+          "rounds": 756,
+          "decode_s": 26.320139169692993,
+          "tok_s": 77.81113871761828,
+          "accept_rd": 2.708994708994709,
+          "ms_rd": 34.81499890171031,
+          "trace_rounds": 378,
+          "eligible": 370,
+          "counts": {
+            "outside_top16": 104,
+            "in_top16_unplaced": 208,
+            "placed_masked": 58,
+            "full_depth_bonus": 8
+          },
+          "in_top16_unplaced_pct": 56.21621621621622,
+          "outside_top16_pct": 28.10810810810811,
+          "unplaced_target_mass_pct": null,
+          "outside_target_mass_pct": null
+        },
+        "direct_T1": {
+          "requests": 12,
+          "tokens": 3072,
+          "rounds": 1221,
+          "decode_s": 41.151841163635254,
+          "tok_s": 74.65036589212542,
+          "accept_rd": 2.515970515970516,
+          "ms_rd": 33.70339161640889,
+          "trace_rounds": 1221,
+          "eligible": 1199,
+          "counts": {
+            "outside_top16": 424,
+            "in_top16_unplaced": 712,
+            "placed_masked": 63,
+            "full_depth_bonus": 22
+          },
+          "in_top16_unplaced_pct": 59.382819015846536,
+          "outside_top16_pct": 35.3628023352794,
+          "unplaced_target_mass_pct": 51.55921785610013,
+          "outside_target_mass_pct": 29.65639124796385
+        },
+        "external_T0": {
+          "requests": 8,
+          "tokens": 1664,
+          "rounds": 610,
+          "decode_s": 20.693922996520996,
+          "tok_s": 80.4100798229387,
+          "accept_rd": 2.7278688524590162,
+          "ms_rd": 33.92446392872294,
+          "trace_rounds": 305,
+          "eligible": 303,
+          "counts": {
+            "in_top16_unplaced": 171,
+            "placed_masked": 46,
+            "outside_top16": 86,
+            "full_depth_bonus": 2
+          },
+          "in_top16_unplaced_pct": 56.43564356435643,
+          "outside_top16_pct": 28.382838283828384,
+          "unplaced_target_mass_pct": null,
+          "outside_target_mass_pct": null
+        },
+        "external_T1": {
+          "requests": 12,
+          "tokens": 2665,
+          "rounds": 1158,
+          "decode_s": 38.513394355773926,
+          "tok_s": 69.1967053171584,
+          "accept_rd": 2.3013816925734023,
+          "ms_rd": 33.25854434868214,
+          "trace_rounds": 1158,
+          "eligible": 1154,
+          "counts": {
+            "in_top16_unplaced": 579,
+            "outside_top16": 504,
+            "placed_masked": 71,
+            "full_depth_bonus": 4
+          },
+          "in_top16_unplaced_pct": 50.17331022530329,
+          "outside_top16_pct": 43.67417677642981,
+          "unplaced_target_mass_pct": 46.09505972706624,
+          "outside_target_mass_pct": 33.90542172080447
+        }
+      }
+    },
+    "uncensored": {
+      "revision": [
+        "OpenUncensored/Inkling-2-Mini-Uncensored",
+        "4e5f06d72b5a70c9dcd5e8046aea576eb3ee8487"
+      ],
+      "trace_file": "stock-uncensored.json",
+      "all": {
+        "requests": 60,
+        "tokens": 14727,
+        "rounds": 5260,
+        "decode_s": 185.044127702713,
+        "tok_s": 79.5864218056139,
+        "accept_rd": 2.799809885931559,
+        "ms_rd": 35.17949195869069
+      },
+      "cells": {
+        "anchor_T0": {
+          "requests": 8,
+          "tokens": 2048,
+          "rounds": 536,
+          "decode_s": 20.44396948814392,
+          "tok_s": 100.17624029363267,
+          "accept_rd": 3.8208955223880596,
+          "ms_rd": 38.1417341196715,
+          "trace_rounds": 268,
+          "eligible": 230,
+          "counts": {
+            "full_depth_bonus": 38,
+            "placed_masked": 26,
+            "in_top16_unplaced": 154,
+            "outside_top16": 50
+          },
+          "in_top16_unplaced_pct": 66.95652173913044,
+          "outside_top16_pct": 21.73913043478261,
+          "unplaced_target_mass_pct": null,
+          "outside_target_mass_pct": null
+        },
+        "anchor_T1": {
+          "requests": 12,
+          "tokens": 3072,
+          "rounds": 941,
+          "decode_s": 33.29150700569153,
+          "tok_s": 92.275786718661,
+          "accept_rd": 3.2646121147715195,
+          "ms_rd": 35.37885972974657,
+          "trace_rounds": 941,
+          "eligible": 866,
+          "counts": {
+            "full_depth_bonus": 75,
+            "in_top16_unplaced": 535,
+            "outside_top16": 235,
+            "placed_masked": 96
+          },
+          "in_top16_unplaced_pct": 61.77829099307159,
+          "outside_top16_pct": 27.136258660508084,
+          "unplaced_target_mass_pct": 56.83836955674454,
+          "outside_target_mass_pct": 21.546164744248635
+        },
+        "direct_T0": {
+          "requests": 8,
+          "tokens": 2048,
+          "rounds": 754,
+          "decode_s": 26.90664505958557,
+          "tok_s": 76.1150264354639,
+          "accept_rd": 2.716180371352785,
+          "ms_rd": 35.68520564931774,
+          "trace_rounds": 377,
+          "eligible": 359,
+          "counts": {
+            "full_depth_bonus": 18,
+            "outside_top16": 107,
+            "in_top16_unplaced": 205,
+            "placed_masked": 47
+          },
+          "in_top16_unplaced_pct": 57.10306406685237,
+          "outside_top16_pct": 29.805013927576603,
+          "unplaced_target_mass_pct": null,
+          "outside_target_mass_pct": null
+        },
+        "direct_T1": {
+          "requests": 12,
+          "tokens": 3072,
+          "rounds": 1190,
+          "decode_s": 41.572598695755005,
+          "tok_s": 73.89482727510328,
+          "accept_rd": 2.581512605042017,
+          "ms_rd": 34.93495688718908,
+          "trace_rounds": 1190,
+          "eligible": 1176,
+          "counts": {
+            "outside_top16": 440,
+            "in_top16_unplaced": 677,
+            "placed_masked": 59,
+            "full_depth_bonus": 14
+          },
+          "in_top16_unplaced_pct": 57.56802721088435,
+          "outside_top16_pct": 37.414965986394556,
+          "unplaced_target_mass_pct": 51.49669055477052,
+          "outside_target_mass_pct": 30.74586503790923
+        },
+        "external_T0": {
+          "requests": 8,
+          "tokens": 1742,
+          "rounds": 640,
+          "decode_s": 21.989028215408325,
+          "tok_s": 79.22132724261694,
+          "accept_rd": 2.721875,
+          "ms_rd": 34.35785658657551,
+          "trace_rounds": 320,
+          "eligible": 316,
+          "counts": {
+            "in_top16_unplaced": 168,
+            "placed_masked": 39,
+            "outside_top16": 109,
+            "full_depth_bonus": 4
+          },
+          "in_top16_unplaced_pct": 53.164556962025316,
+          "outside_top16_pct": 34.49367088607595,
+          "unplaced_target_mass_pct": null,
+          "outside_target_mass_pct": null
+        },
+        "external_T1": {
+          "requests": 12,
+          "tokens": 2745,
+          "rounds": 1199,
+          "decode_s": 40.84037923812866,
+          "tok_s": 67.21289202518625,
+          "accept_rd": 2.2894078398665556,
+          "ms_rd": 34.06203439376869,
+          "trace_rounds": 1199,
+          "eligible": 1196,
+          "counts": {
+            "outside_top16": 524,
+            "in_top16_unplaced": 594,
+            "placed_masked": 78,
+            "full_depth_bonus": 3
+          },
+          "in_top16_unplaced_pct": 49.66555183946488,
+          "outside_top16_pct": 43.812709030100336,
+          "unplaced_target_mass_pct": 46.39834270850765,
+          "outside_target_mass_pct": 33.136081008341584
+        }
+      }
+    }
+  },
+  "overall_accept_gap": 0.020360458629029576,
+  "training_split": [
+    380,
+    120
+  ],
+  "metric": "Emitted tokens divided by decode seconds or verify rounds. Decode seconds exclude prefill.",
+  "funnel": "One replay per unique prompt, channel and seed. Denominator is terminal slots 1-7. Full-depth bonuses are excluded. Counts use the actual terminal token and children of its causal parent before masking. T=1 mass uses the verifier distribution at the same parent.",
+  "hardware": {
+    "samples": 927,
+    "gpu_watts": {
+      "min": 19.603205483122142,
+      "median": 32.84977209703102,
+      "mean": 33.34535870911869,
+      "max": 51.66587780692271
+    },
+    "gpu_freq_mhz": {
+      "min": 1000.182619239103,
+      "median": 1320.0467503455343,
+      "mean": 1302.6651385002922,
+      "max": 1379.7564807565593
+    },
+    "thermal": {
+      "nominal": 715,
+      "fair": 212
+    },
+    "memory_pressure": {
+      "normal": 927
+    },
+    "sources": {
+      "Now drawing from 'AC Power'": 89
+    },
+    "battery_readings": [
+      "-InternalBattery-0 (id=23068771)\t78%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t79%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t80%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t81%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t82%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t83%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t84%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t85%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t86%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t87%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t88%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t89%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t90%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t91%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t92%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t93%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t94%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t95%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t96%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t97%; AC attached; not charging present: true",
+      "-InternalBattery-0 (id=23068771)\t98%; AC attached; not charging present: true"
+    ]
+  }
+}

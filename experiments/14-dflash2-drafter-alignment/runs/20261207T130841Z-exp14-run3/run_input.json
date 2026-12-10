@@ -1,0 +1,19 @@
+{
+  "created": 1796648921.39808,
+  "engine": {
+    "revision": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "status": ""
+  },
+  "plist": "7a63bacd94f77c6f4ecd77a69a7c93ee86922cc1deb2cc3448042472843e2b9c",
+  "references": {
+    "teacher_cache": "../20261207T112711Z-exp14-run2/teacher_cache",
+    "corpus_manifest": "../20261207T112711Z-exp14-run2/corpus_manifest.json",
+    "baseline": "../20261207T105929Z-exp14/baseline_dual_target.json"
+  },
+  "sha256": {
+    "corpus_manifest": "0b02717ff5687daa3fb47497acc6a5f8a5071d16ccbc7d63889ccd7d70359cb4",
+    "baseline": "ee50d0502a46ae7816548fc53fa83359077a2dea5bf8bea5388aaac883e7c3ce"
+  },
+  "entropy_reference": null,
+  "note": "The Run 2 thread stopped its own benchmark at 2026-12-07T13:00:50Z and then wrote paired_eval_partial.json, before this folder existed."
+}

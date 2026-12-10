@@ -1,0 +1,25 @@
+{
+  "status": "stopped_partial",
+  "experiment": 14,
+  "run": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/14-dflash2-drafter-alignment/runs/20261207T112711Z-exp14-run2",
+  "summary": "Stages 2 through 4 finished. Stage 5 stopped at 348 of 480 requests because Run 3 (Option 9A) replaced this checkpoint and needs the GPU. The aligned drafter accepts fewer tokens per round than stock in every measured cell.",
+  "handoff": {
+    "archive": "../20261207T105929Z-exp14/baseline_dual_target.json",
+    "protocol": "run_input.json",
+    "progress_command": null,
+    "process_check": "pgrep -fl 'benchmark.py|resume_paired' (expect no output)",
+    "stage_supervisor": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/14-dflash2-drafter-alignment/runs/20261207T112711Z-exp14-run2/resume_paired.py",
+    "teacher_host_receipt": "teacher-host.json",
+    "recovery": "Check the worker and host receipt before a restart. The collector resumes from completed safetensors shards. Use a fresh telemetry label for a retry. The training script can resume from the last validation checkpoint.",
+    "service_restore": "host.py restores the primary service in finally. Check ready_backends == 1 on port 18128 after each phase.",
+    "outstanding": "None for this run. Do not resume resume_paired.py: its finish() step does not detect the interference windows. Continue in Run 3.",
+    "pending_approvals": [],
+    "repository_state": "repository: /Users/shriramsunder/Projects/MLResearch/TPSExperiments\nbranch: main; no upstream\nchanged paths: 6\n  ?? AGENTS.md\n  ?? CLAUDE.md\n  ?? bench/qa-harness/\n  ?? docs/project-status-roadmap.html\n  ?? docs/voice-calibration.html\n  ?? experiments/14-dflash2-drafter-alignment/\nlinked worktrees: 0\norch runs: 0\ndrift check: clean\n",
+    "git_log": "adf8e0e Document Experiment 13: Batched-speculation NO-GO and MoE expert-union audit\n9b871de Document Experiment 12: NVFP4 opt-in verdict and Turbo v3 probes\n0f1480a exp11: archive Turbo v3 quality gates and chat throughput diagnosis\n527f675 docs(paper): refactor Part I to Riso 4-figure edition and add Part II (Turbo v2/v3, D-Cut, 16k scaling)\n84598ab Re-theme Chasing 100 TPS on Metal figures and PDF to Two-Ink Riso\n",
+    "completed": "500 training rollouts, 32 validation rollouts, 500 updates, five validation checkpoints and an 81-tensor export.",
+    "interruption": "The first 49 A1 requests finished before the interruption. The original service passed its health checks. A separate worker resumed the remaining requests."
+  },
+  "promote": false,
+  "option_6a": "NOT_PASSED (Stage 5 incomplete)",
+  "stage5": "paired_eval_partial.json"
+}

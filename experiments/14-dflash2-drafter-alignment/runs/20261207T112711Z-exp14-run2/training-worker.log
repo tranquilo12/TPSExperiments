@@ -1,0 +1,10 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+passed_parameter_audit
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+validation 100 1.637348973543884 best 100
+validation 200 1.8372683783392696 best 200
+validation 300 1.8220992270552592 best 200
+validation 400 1.9310894135334182 best 400
+validation 500 1.9159633239711575 best 400
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.

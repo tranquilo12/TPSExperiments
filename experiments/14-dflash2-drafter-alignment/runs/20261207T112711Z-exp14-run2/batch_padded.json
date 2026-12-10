@@ -1,0 +1,71 @@
+{
+  "positions": [
+    13,
+    19,
+    35,
+    56,
+    87,
+    108,
+    160,
+    254
+  ],
+  "rows": [
+    {
+      "hidden_max_abs": 0.625,
+      "score_max_abs": 0.3033294677734375,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "hidden_max_abs": 1.125,
+      "score_max_abs": 0.5115742683410645,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "hidden_max_abs": 0.875,
+      "score_max_abs": null,
+      "matched_top16_slots": 6,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "hidden_max_abs": 0.625,
+      "score_max_abs": null,
+      "matched_top16_slots": 6,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "hidden_max_abs": 1.0,
+      "score_max_abs": 0.47284555435180664,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "hidden_max_abs": 1.5,
+      "score_max_abs": 0.46430301666259766,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "hidden_max_abs": 1.25,
+      "score_max_abs": null,
+      "matched_top16_slots": 3,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "hidden_max_abs": 1.625,
+      "score_max_abs": null,
+      "matched_top16_slots": 3,
+      "slots": 7,
+      "greedy_matches": 7
+    }
+  ],
+  "passed": false
+}

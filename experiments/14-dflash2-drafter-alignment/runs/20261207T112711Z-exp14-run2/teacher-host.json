@@ -1,0 +1,1211 @@
+{
+  "start": 1796643772.224247,
+  "original": {
+    "status": "ok",
+    "model": "Inkling-2-Mini-Uncensored",
+    "mode": "dflash",
+    "target": "OpenUncensored/Inkling-2-Mini-Uncensored",
+    "drafter": "incoai/Inkling-2-Mini-DFlash2",
+    "max_draft": "6",
+    "lookup_drafts": false,
+    "tree": {
+      "setting": "auto",
+      "nodes": 0
+    },
+    "confidence_threshold": 0.0,
+    "race_arm_confidence": true,
+    "race_stock": null,
+    "small_m": false,
+    "sdpa_split": true,
+    "multirow_attn": true,
+    "drafter_window": null,
+    "cpu_split": null,
+    "cpu_split_suspended": null,
+    "warmup": true,
+    "context_window": 65536,
+    "kv_bits": 0,
+    "target_bits": 8,
+    "target_bits_supported": true,
+    "turbo": {
+      "enabled": true,
+      "precision": "qvgo8",
+      "mega_moe": true,
+      "mega_moe_v2": true,
+      "mega_moe_v3": true,
+      "qrsg": true,
+      "strided_p2": true,
+      "frspec": true,
+      "frspec_v": 65536,
+      "metal_tree": true,
+      "dcut": true,
+      "dcut_tau_t0": 0.2,
+      "dcut_tau_t1": 0.08,
+      "dcut_gamma_t0": 1.0,
+      "dcut_gamma_t1": 1.35,
+      "smart_lookup": false,
+      "mxfp8_to_nvfp4": false,
+      "packed_min_keys": 64,
+      "drafter_turbo": true
+    },
+    "warnings": [],
+    "memory_guard": {
+      "enabled": true,
+      "level": "normal",
+      "pending": null,
+      "last_shed": null,
+      "sheds": 0,
+      "rearm_s": 120.0,
+      "defer_s": 60.0
+    },
+    "max_output_tokens": 32768,
+    "supports_reasoning_effort": true,
+    "thinking_default": "on",
+    "reasoning_effort": "high",
+    "pid": 67880,
+    "max_batch": 1,
+    "active_requests": 0,
+    "queued_requests": 0
+  },
+  "engine_start": {
+    "revision": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "status": ""
+  },
+  "config_start": "7a63bacd94f77c6f4ecd77a69a7c93ee86922cc1deb2cc3448042472843e2b9c",
+  "commands": [
+    [
+      "collect_teacher.py",
+      "base"
+    ],
+    [
+      "collect_teacher.py",
+      "uncensored"
+    ]
+  ],
+  "power": [
+    {
+      "wall": 1796643772.767472,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t76%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643782.784192,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t76%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643792.800266,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643802.81488,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643812.828564,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643822.844723,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643832.861863,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643842.8750012,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; AC attached; not charging present: true"
+    },
+    {
+      "wall": 1796643852.8937972,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643862.908075,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643872.924715,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643882.942114,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643892.961897,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643902.980601,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643913.001344,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643923.020931,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643933.043875,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643943.0599208,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643953.075897,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643963.092386,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643973.1095989,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643983.1267688,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796643993.14374,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644003.160224,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644013.175391,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644023.1980228,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644033.2142,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644043.23333,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644053.246187,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644063.266415,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t75%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644073.292799,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644083.3094919,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644093.3255239,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644103.3413792,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644113.3586822,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644123.371784,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644133.391715,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644143.4055948,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644153.424881,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644163.440825,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644173.4562712,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644183.474873,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644193.495657,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644203.510582,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644213.5270212,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644223.54339,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t74%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644233.560401,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644243.574764,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644253.58931,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644263.603735,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644273.620933,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644283.632677,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644293.648984,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644303.664942,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644313.6795561,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644323.694129,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644333.70874,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644343.724472,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644353.739726,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644363.755255,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644373.770468,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644383.788295,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644393.803817,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644403.816181,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644413.8365529,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644423.851457,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644433.8642619,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t73%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644443.879916,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644453.893533,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644463.9061918,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644473.920751,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644483.936578,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644493.958205,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644503.977393,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644513.998455,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644524.014696,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644534.032686,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644544.048247,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644554.065244,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644564.081585,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t72%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644574.101105,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644584.11736,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644594.141901,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644604.156478,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644614.17193,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644624.1890838,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644634.2084732,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644644.2259252,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644654.24177,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644664.263136,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644674.279957,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644684.298319,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644694.3156438,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t71%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644704.329112,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644714.344893,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644724.359005,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644734.3718028,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644744.38543,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644754.399318,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644764.4120262,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644774.4265568,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644784.4398851,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644794.454677,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t70%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644804.468823,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644814.486582,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644824.503385,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644834.5189319,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644844.533546,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644854.54975,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644864.614604,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644874.6727328,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644884.718257,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t69%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644894.744757,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t68%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644904.7594712,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t68%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644914.772782,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t68%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644924.8056479,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t68%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644935.002847,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t68%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644945.015659,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t68%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644955.028919,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644965.0459661,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644975.0586739,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644985.0723531,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796644995.085889,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645005.100482,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645015.1186361,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645025.132652,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t67%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645035.151149,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t66%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645045.1688142,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t66%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645055.1859782,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t66%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645065.2084281,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t66%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645075.2268832,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t66%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645085.242527,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t66%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645095.258263,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t66%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645105.320351,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t65%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645115.334717,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t65%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645125.351927,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t65%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645135.368622,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t65%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645145.3835468,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t65%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645155.3979971,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t65%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645165.4148102,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t65%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645175.4331882,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t64%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645185.447374,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t64%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645195.461979,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t64%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645205.477679,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t64%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645215.4944892,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t64%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645225.5101252,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t64%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645235.5279639,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t64%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645245.5419881,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t63%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645255.5619001,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t63%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645265.5805922,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t63%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645275.6044102,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t63%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645285.621186,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t63%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645295.6533,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t63%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645305.669666,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t63%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645315.697825,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t62%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645325.721904,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t62%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645335.7564511,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t62%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645345.784203,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t62%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645355.811672,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t62%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645365.831648,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t62%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645375.866579,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t62%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645385.884109,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t61%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645395.9055,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t61%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645405.921372,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t61%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645415.9396758,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t61%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645425.955484,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t61%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645435.973631,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t61%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645445.9931772,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t61%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645456.0077708,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645466.021466,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645476.0392718,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645486.053787,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645496.070142,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645506.086368,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645516.103447,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645526.116435,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645536.1291578,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645546.144515,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t60%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645556.161869,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t59%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645566.179033,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t59%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645576.191926,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t59%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645586.2096379,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t59%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645596.2248929,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t59%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645606.2416399,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t59%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645616.258878,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t59%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645626.273731,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t58%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645636.2870688,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t58%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645646.306717,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t58%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645656.321259,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t58%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645666.335853,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t58%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645676.350472,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t58%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645686.368007,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t58%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645696.385612,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645706.403268,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645716.419323,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645726.434746,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645736.452419,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645746.473407,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645756.4907572,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645763.740693,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645773.750564,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t57%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645783.768672,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t56%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645793.786531,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t56%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645803.802489,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t56%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645813.8156009,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t56%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645823.832691,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t56%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645833.8500018,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t56%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645843.8651571,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t56%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645853.878483,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t55%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645863.894434,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t55%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645873.9089768,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t55%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645883.9246159,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t55%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645893.942854,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t55%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645903.959028,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t55%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645913.977139,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t54%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645924.0090072,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t54%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645934.0344782,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t54%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645944.054076,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t54%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645954.0694249,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t54%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645964.087981,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t54%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645974.1066592,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t54%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645984.120862,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796645994.1370082,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646004.152098,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646014.165954,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646024.181082,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646034.198561,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646044.213273,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646054.230567,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646064.24855,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t53%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646074.2669282,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646084.282295,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646094.296198,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646104.3144782,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646114.3321228,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646124.3466592,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646134.363502,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646144.377312,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t52%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646154.396757,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646164.412452,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646174.427052,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646184.445355,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646194.461312,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646204.4781508,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646214.493831,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646224.507196,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t51%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646234.5248399,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646244.5388858,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646254.5538938,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646264.571558,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646274.585994,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646284.60201,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646294.617909,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646304.6348329,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646314.6525471,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646324.6694999,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t50%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646334.687414,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646344.7020218,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646354.716608,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646364.732189,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646374.746526,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646384.764199,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646394.7857542,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646404.801825,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t49%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646414.816979,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t48%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646424.83388,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t48%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646434.86807,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t48%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646444.881857,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t48%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646454.8997362,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t48%; charging; (no estimate) present: true"
+    },
+    {
+      "wall": 1796646464.912956,
+      "pmset": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23068771)\t48%; charging; (no estimate) present: true"
+    }
+  ],
+  "worker_success": true,
+  "restored": {
+    "status": "ok",
+    "router": "mlx-pool-router",
+    "port": 18128,
+    "ready_backends": 1,
+    "fan_control": {
+      "label": "Standby \u00b7 fewer than two models"
+    },
+    "total_backends": 1,
+    "models": {
+      "Inkling-2-Mini-Uncensored": {
+        "id": "Inkling-2-Mini-Uncensored",
+        "mode": "dflash",
+        "precision": "qvgo8",
+        "context_window": 65536,
+        "max_output_tokens": 32768,
+        "reasoning": true,
+        "replicas": 1,
+        "ports": [
+          18129
+        ]
+      }
+    },
+    "backends": [
+      {
+        "port": 18129,
+        "pid": 51727,
+        "status": "ok",
+        "model": "Inkling-2-Mini-Uncensored",
+        "mode": "dflash",
+        "precision": "qvgo8",
+        "context_window": 65536,
+        "in_flight": 0,
+        "reported_active": 0,
+        "ready": true
+      }
+    ]
+  },
+  "end": 1796646485.3778272,
+  "engine_end": {
+    "revision": "fcc1d889d124d5c1f5036bfa963dd7adf3308eae",
+    "status": ""
+  },
+  "config_end": "7a63bacd94f77c6f4ecd77a69a7c93ee86922cc1deb2cc3448042472843e2b9c"
+}

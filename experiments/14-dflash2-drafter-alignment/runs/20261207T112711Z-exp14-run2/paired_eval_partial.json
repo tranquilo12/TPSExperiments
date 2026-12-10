@@ -1,0 +1,341 @@
+{
+  "status": "partial",
+  "stopped_utc": "2026-12-07T13:00:50Z",
+  "completed_rows": {
+    "A1-base": 60,
+    "A1-uncensored": 60,
+    "B1-base": 60,
+    "B1-uncensored": 60,
+    "B2-base": 60,
+    "B2-uncensored": 48
+  },
+  "planned_rows": 480,
+  "missing": "B2-uncensored rows 49-60, all of A2, the greedy audit and the final target hash check.",
+  "interference": [
+    {
+      "utc": "12:47:41 to 13:00:50",
+      "cause": "The parent thread started the live server on port 18129 while the benchmark ran.",
+      "affected": "B1-base rows 43-60, all of B1-uncensored, all of B2."
+    },
+    {
+      "utc": "12:40 to 12:42",
+      "cause": "The parent thread ran diagnostic MLX jobs. Their GPU use overlaps the slow minute 12:41 (50.9 ms per round). The link is probable, not proved.",
+      "affected": "A1-uncensored, mainly the anchor suite at T=1."
+    }
+  ],
+  "limit": "Tokens per second is not a valid counterbalanced result. Accepted tokens per round comes from the token streams and does not depend on host load.",
+  "quiet_base_pairs": {
+    "direct_T0": {
+      "pairs": 4,
+      "stock": {
+        "requests": 4,
+        "accept_rd": 2.708994708994709,
+        "ms_rd": 34.68267879788838,
+        "tok_s": 78.10800096443657
+      },
+      "aligned": {
+        "requests": 4,
+        "accept_rd": 2.2407002188183807,
+        "ms_rd": 30.456711479036763,
+        "tok_s": 73.56999853252857
+      },
+      "accept_change_pct": -17.286652078774612,
+      "tok_s_change_pct": -5.809907276943626
+    },
+    "direct_T1": {
+      "pairs": 10,
+      "stock": {
+        "requests": 10,
+        "accept_rd": 2.4951267056530213,
+        "ms_rd": 35.15308107781364,
+        "tok_s": 70.97889087246423
+      },
+      "aligned": {
+        "requests": 10,
+        "accept_rd": 2.271517302573203,
+        "ms_rd": 32.06017573745037,
+        "tok_s": 70.85167970304609
+      },
+      "accept_change_pct": -8.961845607808339,
+      "tok_s_change_pct": -0.17922394652055695
+    },
+    "external_T0": {
+      "pairs": 4,
+      "stock": {
+        "requests": 4,
+        "accept_rd": 2.7278688524590162,
+        "ms_rd": 33.915160913936425,
+        "tok_s": 80.43213651208359
+      },
+      "aligned": {
+        "requests": 4,
+        "accept_rd": 2.1215189873417724,
+        "ms_rd": 29.58828165561338,
+        "tok_s": 71.70132459987873
+      },
+      "accept_change_pct": -22.22796981499512,
+      "tok_s_change_pct": -10.854880015394341
+    },
+    "external_T1": {
+      "pairs": 8,
+      "stock": {
+        "requests": 8,
+        "accept_rd": 2.305941845764855,
+        "ms_rd": 34.05138605313114,
+        "tok_s": 67.71947086579212
+      },
+      "aligned": {
+        "requests": 8,
+        "accept_rd": 2.0286343612334803,
+        "ms_rd": 31.258897634329774,
+        "tok_s": 64.89782157274647
+      },
+      "accept_change_pct": -12.025779619754239,
+      "tok_s_change_pct": -4.166673568134716
+    },
+    "anchor_T0": {
+      "pairs": 4,
+      "stock": {
+        "requests": 4,
+        "accept_rd": 3.893536121673004,
+        "ms_rd": 36.077279101759764,
+        "tok_s": 107.92211105196918
+      },
+      "aligned": {
+        "requests": 4,
+        "accept_rd": 3.220125786163522,
+        "ms_rd": 32.97642791796031,
+        "tok_s": 97.64932072614543
+      },
+      "accept_change_pct": -17.295597484276726,
+      "tok_s_change_pct": -9.51870772883321
+    },
+    "anchor_T1": {
+      "pairs": 12,
+      "stock": {
+        "requests": 12,
+        "accept_rd": 3.4324022346368714,
+        "ms_rd": 36.11611121193657,
+        "tok_s": 95.03797943512933
+      },
+      "aligned": {
+        "requests": 12,
+        "accept_rd": 2.9340974212034383,
+        "ms_rd": 33.472619288971906,
+        "tok_s": 87.65664245971105
+      },
+      "accept_change_pct": -14.51766953199618,
+      "tok_s_change_pct": -7.766723387102948
+    }
+  },
+  "A1_vs_B1": {
+    "base": {
+      "direct_T0": {
+        "pairs": 8,
+        "stock": {
+          "requests": 8,
+          "accept_rd": 2.708994708994709,
+          "ms_rd": 35.6706456532554,
+          "tok_s": 75.94465026868609
+        },
+        "aligned": {
+          "requests": 8,
+          "accept_rd": 2.2407002188183807,
+          "ms_rd": 31.974922645535457,
+          "tok_s": 70.07679873562545
+        },
+        "accept_change_pct": -17.286652078774612,
+        "tok_s_change_pct": -7.726484370262632
+      },
+      "direct_T1": {
+        "pairs": 12,
+        "stock": {
+          "requests": 12,
+          "accept_rd": 2.515970515970516,
+          "ms_rd": 35.5049567960697,
+          "tok_s": 70.86251450527119
+        },
+        "aligned": {
+          "requests": 12,
+          "accept_rd": 2.242335766423358,
+          "ms_rd": 32.157595836333115,
+          "tok_s": 69.7295835744619
+        },
+        "accept_change_pct": -10.875912408759113,
+        "tok_s_change_pct": -1.5987732565219903
+      },
+      "external_T0": {
+        "pairs": 8,
+        "stock": {
+          "requests": 8,
+          "accept_rd": 2.7278688524590162,
+          "ms_rd": 34.05010778395856,
+          "tok_s": 80.11336909024853
+        },
+        "aligned": {
+          "requests": 8,
+          "accept_rd": 2.1215189873417724,
+          "ms_rd": 30.922978739195234,
+          "tok_s": 68.60655324426176
+        },
+        "accept_change_pct": -22.22796981499512,
+        "tok_s_change_pct": -14.36316556981172
+      },
+      "external_T1": {
+        "pairs": 12,
+        "stock": {
+          "requests": 12,
+          "accept_rd": 2.3013816925734023,
+          "ms_rd": 34.46644060764082,
+          "tok_s": 66.77166693166488
+        },
+        "aligned": {
+          "requests": 12,
+          "accept_rd": 2.0059127864005912,
+          "ms_rd": 31.945705237603594,
+          "tok_s": 62.791313307411734
+        },
+        "accept_change_pct": -12.838761476477123,
+        "tok_s_change_pct": -5.961141614641285
+      },
+      "anchor_T0": {
+        "pairs": 8,
+        "stock": {
+          "requests": 8,
+          "accept_rd": 3.893536121673004,
+          "ms_rd": 38.124493772992615,
+          "tok_s": 102.12689366727236
+        },
+        "aligned": {
+          "requests": 8,
+          "accept_rd": 3.220125786163522,
+          "ms_rd": 33.30202485030552,
+          "tok_s": 96.69459441695119
+        },
+        "accept_change_pct": -17.295597484276726,
+        "tok_s_change_pct": -5.319166240402362
+      },
+      "anchor_T1": {
+        "pairs": 12,
+        "stock": {
+          "requests": 12,
+          "accept_rd": 3.4324022346368714,
+          "ms_rd": 36.11611121193657,
+          "tok_s": 95.03797943512933
+        },
+        "aligned": {
+          "requests": 12,
+          "accept_rd": 2.9340974212034383,
+          "ms_rd": 33.472619288971906,
+          "tok_s": 87.65664245971105
+        },
+        "accept_change_pct": -14.51766953199618,
+        "tok_s_change_pct": -7.766723387102948
+      }
+    },
+    "uncensored": {
+      "direct_T0": {
+        "pairs": 8,
+        "stock": {
+          "requests": 8,
+          "accept_rd": 2.716180371352785,
+          "ms_rd": 34.278932869908665,
+          "tok_s": 79.23760000525427
+        },
+        "aligned": {
+          "requests": 8,
+          "accept_rd": 2.392523364485981,
+          "ms_rd": 30.633565699942757,
+          "tok_s": 78.10136723621605
+        },
+        "accept_change_pct": -11.91588785046729,
+        "tok_s_change_pct": -1.4339565672898624
+      },
+      "direct_T1": {
+        "pairs": 12,
+        "stock": {
+          "requests": 12,
+          "accept_rd": 2.581512605042017,
+          "ms_rd": 34.218586392763285,
+          "tok_s": 75.44182496060002
+        },
+        "aligned": {
+          "requests": 12,
+          "accept_rd": 2.2850746268656716,
+          "ms_rd": 32.38316507481817,
+          "tok_s": 70.56365928365025
+        },
+        "accept_change_pct": -11.483111784825873,
+        "tok_s_change_pct": -6.466128940408611
+      },
+      "external_T0": {
+        "pairs": 8,
+        "stock": {
+          "requests": 8,
+          "accept_rd": 2.721875,
+          "ms_rd": 33.89338552951813,
+          "tok_s": 80.30696719952891
+        },
+        "aligned": {
+          "requests": 8,
+          "accept_rd": 2.1140776699029127,
+          "ms_rd": 30.05608366531076,
+          "tok_s": 70.33776234602635
+        },
+        "accept_change_pct": -22.330097087378633,
+        "tok_s_change_pct": -12.413872919311341
+      },
+      "external_T1": {
+        "pairs": 12,
+        "stock": {
+          "requests": 12,
+          "accept_rd": 2.2894078398665556,
+          "ms_rd": 32.61155024282728,
+          "tok_s": 70.2023615197532
+        },
+        "aligned": {
+          "requests": 12,
+          "accept_rd": 1.9930662557781202,
+          "ms_rd": 31.648185477234733,
+          "tok_s": 62.97568804416223
+        },
+        "accept_change_pct": -12.944027662004876,
+        "tok_s_change_pct": -10.294060369404468
+      },
+      "anchor_T0": {
+        "pairs": 8,
+        "stock": {
+          "requests": 8,
+          "accept_rd": 3.8208955223880596,
+          "ms_rd": 36.666754911194985,
+          "tok_s": 104.20599073035163
+        },
+        "aligned": {
+          "requests": 8,
+          "accept_rd": 3.292604501607717,
+          "ms_rd": 33.94657354262864,
+          "tok_s": 96.99372154521005
+        },
+        "accept_change_pct": -13.826366559485525,
+        "tok_s_change_pct": -6.921165601509793
+      },
+      "anchor_T1": {
+        "pairs": 12,
+        "stock": {
+          "requests": 12,
+          "accept_rd": 3.2646121147715195,
+          "ms_rd": 48.79083694230991,
+          "tok_s": 66.9103528318562
+        },
+        "aligned": {
+          "requests": 12,
+          "accept_rd": 3.0206489675516224,
+          "ms_rd": 33.564643522279454,
+          "tok_s": 89.99496644576558
+        },
+        "accept_change_pct": -7.472959685349057,
+        "tok_s_change_pct": 34.50080987006652
+      }
+    }
+  }
+}

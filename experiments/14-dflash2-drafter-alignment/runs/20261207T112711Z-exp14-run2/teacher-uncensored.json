@@ -1,0 +1,3491 @@
+{
+  "rows": [
+    {
+      "generated": 308,
+      "spans": [
+        [
+          58,
+          366
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-000",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A museum stores its oldest maps flat while visitors ask to handle the originals. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 429,
+        "seed": 1403000
+      },
+      "n": 365,
+      "seconds": 4.9448089599609375,
+      "vocab": 200058,
+      "active_gib": 20.37694630678743,
+      "cache_gib": 0.9995332201942801
+    },
+    {
+      "generated": 352,
+      "spans": [
+        [
+          60,
+          412
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-001",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A school invites children to design a playground that welcomes wheelchair users. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 352,
+        "seed": 1403001
+      },
+      "n": 411,
+      "seconds": 4.934467077255249,
+      "vocab": 200058,
+      "active_gib": 20.424738614819944,
+      "cache_gib": 0.9994867024943233
+    },
+    {
+      "generated": 387,
+      "spans": [
+        [
+          73,
+          300
+        ],
+        [
+          321,
+          481
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-003",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are lap times for a miniature train: 24 27 22 29 26 25. Present a valid JSON object with the raw observations, sorted observations, median, range, and cumulative totals. Include an array of explanatory notes and boundary cases.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 387,
+        "seed": 1403003
+      },
+      "n": 480,
+      "seconds": 4.528171062469482,
+      "vocab": 200058,
+      "active_gib": 20.487710691057146,
+      "cache_gib": 0.9999188967049122
+    },
+    {
+      "generated": 350,
+      "spans": [
+        [
+          69,
+          419
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-008",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are minutes spent sorting photographs: 7 11 8 13 10 6. Design pseudocode for a streaming summary with a count, total, and two largest distinct values. Walk through each update and discuss a one-value input.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 445,
+        "seed": 1403008
+      },
+      "n": 418,
+      "seconds": 3.863185167312622,
+      "vocab": 200058,
+      "active_gib": 20.417564417235553,
+      "cache_gib": 0.9999750154092908
+    },
+    {
+      "generated": 303,
+      "spans": [
+        [
+          56,
+          359
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-019",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "An aquarium guide explains why a fish tank seems shallower from above. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 432,
+        "seed": 1403019
+      },
+      "n": 358,
+      "seconds": 4.914069890975952,
+      "vocab": 200058,
+      "active_gib": 20.37414739187807,
+      "cache_gib": 0.9995790822431445
+    },
+    {
+      "generated": 435,
+      "spans": [
+        [
+          60,
+          495
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-021",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A family wants to keep the story of an heirloom after it leaves the house. Stage a conversation between two people who disagree. Let each make a fair point, revise an assumption and reach a practical compromise.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 435,
+        "seed": 1403021
+      },
+      "n": 494,
+      "seconds": 6.530578851699829,
+      "vocab": 200058,
+      "active_gib": 20.4884538827464,
+      "cache_gib": 0.9999660551548004
+    },
+    {
+      "generated": 367,
+      "spans": [
+        [
+          59,
+          426
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-023",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A family sorts inherited recipes whose ingredient quantities use teacups and handfuls. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 367,
+        "seed": 1403023
+      },
+      "n": 425,
+      "seconds": 6.29378604888916,
+      "vocab": 200058,
+      "active_gib": 20.4312955243513,
+      "cache_gib": 0.9989400822669268
+    },
+    {
+      "generated": 416,
+      "spans": [
+        [
+          57,
+          473
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-025",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "An archivist finds a box of postcards sorted by color instead of date. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 416,
+        "seed": 1403025
+      },
+      "n": 472,
+      "seconds": 6.316771984100342,
+      "vocab": 200058,
+      "active_gib": 20.48060220386833,
+      "cache_gib": 0.8734254948794842
+    },
+    {
+      "generated": 379,
+      "spans": [
+        [
+          57,
+          352
+        ],
+        [
+          373,
+          457
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-035",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A rural cinema loses power just as an audience arrives for a matinee. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 379,
+        "seed": 1403035
+      },
+      "n": 456,
+      "seconds": 7.7380311489105225,
+      "vocab": 200058,
+      "active_gib": 20.46347777824849,
+      "cache_gib": 0.9986447030678391
+    },
+    {
+      "generated": 372,
+      "spans": [
+        [
+          56,
+          428
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-037",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A gallery labels works in two languages on a wall with little space. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 372,
+        "seed": 1403037
+      },
+      "n": 427,
+      "seconds": 5.896524906158447,
+      "vocab": 200058,
+      "active_gib": 20.443722940050066,
+      "cache_gib": 0.9990159515291452
+    },
+    {
+      "generated": 364,
+      "spans": [
+        [
+          70,
+          434
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-039",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are tram arrivals in quarter hours: 4 3 2 5 3 4. Divide these observations in order between two workers with one cut. Minimize the larger total. Compare every possible cut and explain how you verify optimality.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 364,
+        "seed": 1403039
+      },
+      "n": 433,
+      "seconds": 4.128756999969482,
+      "vocab": 200058,
+      "active_gib": 20.45414876844734,
+      "cache_gib": 0.999993497505784
+    },
+    {
+      "generated": 367,
+      "spans": [
+        [
+          60,
+          427
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-040",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A coffee roaster tests two batches with the same beans and different roast times. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 367,
+        "seed": 1403040
+      },
+      "n": 426,
+      "seconds": 6.69591498374939,
+      "vocab": 200058,
+      "active_gib": 20.444445381872356,
+      "cache_gib": 0.9999597640708089
+    },
+    {
+      "generated": 387,
+      "spans": [
+        [
+          59,
+          446
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-045",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A gardener compares shallow daily watering with a deep weekly soak. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 387,
+        "seed": 1403045
+      },
+      "n": 445,
+      "seconds": 5.543673992156982,
+      "vocab": 200058,
+      "active_gib": 20.474571864120662,
+      "cache_gib": 0.9995842278003693
+    },
+    {
+      "generated": 363,
+      "spans": [
+        [
+          56,
+          294
+        ],
+        [
+          315,
+          440
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-051",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "An editor wants a tactile edition of a children's atlas. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 363,
+        "seed": 1403051
+      },
+      "n": 439,
+      "seconds": 5.827808856964111,
+      "vocab": 200058,
+      "active_gib": 20.471773150376976,
+      "cache_gib": 0.999982200562954
+    },
+    {
+      "generated": 379,
+      "spans": [
+        [
+          58,
+          344
+        ],
+        [
+          365,
+          458
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-052",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A rural cinema loses power just as an audience arrives for a matinee. Stage a conversation between two people who disagree. Let each make a fair point, revise an assumption and reach a practical compromise.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 379,
+        "seed": 1403052
+      },
+      "n": 457,
+      "seconds": 7.299593925476074,
+      "vocab": 200058,
+      "active_gib": 20.482969573698938,
+      "cache_gib": 0.9995942329987884
+    },
+    {
+      "generated": 439,
+      "spans": [
+        [
+          51,
+          490
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-054",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A photographer must choose between freezing movement and showing motion blur. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 439,
+        "seed": 1403054
+      },
+      "n": 489,
+      "seconds": 6.275684118270874,
+      "vocab": 200058,
+      "active_gib": 20.509062155149877,
+      "cache_gib": 0.996887557208538
+    },
+    {
+      "generated": 425,
+      "spans": [
+        [
+          60,
+          223
+        ],
+        [
+          244,
+          506
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-056",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A rehearsal pianist wants to signal changes to a singer without speaking. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 432,
+        "seed": 1403056
+      },
+      "n": 505,
+      "seconds": 6.577578067779541,
+      "vocab": 200058,
+      "active_gib": 20.538805729709566,
+      "cache_gib": 0.9994492931291461
+    },
+    {
+      "generated": 406,
+      "spans": [
+        [
+          72,
+          478
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-065",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are fabric bolts measured in meters: 7 3 8 2 5 4. Present a valid JSON object with the raw observations, sorted observations, median, range, and cumulative totals. Include an array of explanatory notes and boundary cases.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 406,
+        "seed": 1403065
+      },
+      "n": 477,
+      "seconds": 4.28351616859436,
+      "vocab": 200058,
+      "active_gib": 20.478759895078838,
+      "cache_gib": 0.999780329875648
+    },
+    {
+      "generated": 382,
+      "spans": [
+        [
+          69,
+          451
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-067",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are orchard baskets filled each hour: 3 6 2 8 5 7. Write readable Python to identify the longest consecutive interval whose sum stays within half the overall total. Trace the example and justify how ties work.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 382,
+        "seed": 1403067
+      },
+      "n": 450,
+      "seconds": 3.6152679920196533,
+      "vocab": 200058,
+      "active_gib": 20.438605341129005,
+      "cache_gib": 0.9996702689677477
+    },
+    {
+      "generated": 383,
+      "spans": [
+        [
+          58,
+          441
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-069",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A new edition of a dictionary must decide when regional words merit an entry. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 383,
+        "seed": 1403069
+      },
+      "n": 440,
+      "seconds": 4.505770921707153,
+      "vocab": 200058,
+      "active_gib": 20.448039482347667,
+      "cache_gib": 0.9995926190167665
+    },
+    {
+      "generated": 430,
+      "spans": [
+        [
+          52,
+          482
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-074",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A new edition of a dictionary must decide when regional words merit an entry. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 430,
+        "seed": 1403074
+      },
+      "n": 481,
+      "seconds": 6.5882158279418945,
+      "vocab": 200058,
+      "active_gib": 20.464120781980455,
+      "cache_gib": 0.999474298208952
+    },
+    {
+      "generated": 362,
+      "spans": [
+        [
+          58,
+          420
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-077",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A survey asks commuters about travel times only on a sunny Tuesday. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 362,
+        "seed": 1403077
+      },
+      "n": 419,
+      "seconds": 5.487804174423218,
+      "vocab": 200058,
+      "active_gib": 20.417719054035842,
+      "cache_gib": 0.829118400812149
+    },
+    {
+      "generated": 389,
+      "spans": [
+        [
+          59,
+          312
+        ],
+        [
+          333,
+          469
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-080",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A seamstress fits an old dress pattern to modern fabric with a different stretch. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 389,
+        "seed": 1403080
+      },
+      "n": 468,
+      "seconds": 6.371257781982422,
+      "vocab": 200058,
+      "active_gib": 20.475802927277982,
+      "cache_gib": 0.9997214106842875
+    },
+    {
+      "generated": 379,
+      "spans": [
+        [
+          72,
+          336
+        ],
+        [
+          357,
+          472
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-088",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are counts of spelling corrections per page: 0 2 1 4 0 3. Present a valid JSON object with the raw observations, sorted observations, median, range, and cumulative totals. Include an array of explanatory notes and boundary cases.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 379,
+        "seed": 1403088
+      },
+      "n": 471,
+      "seconds": 4.302174091339111,
+      "vocab": 200058,
+      "active_gib": 20.48784157540649,
+      "cache_gib": 0.841224892064929
+    },
+    {
+      "generated": 373,
+      "spans": [
+        [
+          65,
+          438
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-091",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are postcard counts by destination: 8 5 3 9 6 2. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 373,
+        "seed": 1403091
+      },
+      "n": 437,
+      "seconds": 3.3486721515655518,
+      "vocab": 200058,
+      "active_gib": 20.460532470606267,
+      "cache_gib": 0.9993721190840006
+    },
+    {
+      "generated": 435,
+      "spans": [
+        [
+          61,
+          261
+        ],
+        [
+          282,
+          517
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-092",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A bicycle designer must choose between a folding frame and wider luggage racks. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 435,
+        "seed": 1403092
+      },
+      "n": 516,
+      "seconds": 8.11267375946045,
+      "vocab": 200058,
+      "active_gib": 20.51615738403052,
+      "cache_gib": 0.9950273400172591
+    },
+    {
+      "generated": 408,
+      "spans": [
+        [
+          61,
+          469
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-093",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A pair of beginner weavers try to copy a pattern from a worn scarf. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 408,
+        "seed": 1403093
+      },
+      "n": 468,
+      "seconds": 5.611238241195679,
+      "vocab": 200058,
+      "active_gib": 20.49128783773631,
+      "cache_gib": 0.9998622704297304
+    },
+    {
+      "generated": 360,
+      "spans": [
+        [
+          62,
+          285
+        ],
+        [
+          306,
+          443
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-096",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A coffee roaster tests two batches with the same beans and different roast times. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 360,
+        "seed": 1403096
+      },
+      "n": 442,
+      "seconds": 6.418923854827881,
+      "vocab": 200058,
+      "active_gib": 20.481547120027244,
+      "cache_gib": 0.9999637715518475
+    },
+    {
+      "generated": 408,
+      "spans": [
+        [
+          66,
+          474
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-097",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are lit windows on successive floors: 3 2 7 8 1 4. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 408,
+        "seed": 1403097
+      },
+      "n": 473,
+      "seconds": 4.2828779220581055,
+      "vocab": 200058,
+      "active_gib": 20.506453002803028,
+      "cache_gib": 0.9993649236857891
+    },
+    {
+      "generated": 358,
+      "spans": [
+        [
+          58,
+          416
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-101",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A geography class compares a globe with a rectangular world map. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 358,
+        "seed": 1403101
+      },
+      "n": 415,
+      "seconds": 5.888059854507446,
+      "vocab": 200058,
+      "active_gib": 20.4661876661703,
+      "cache_gib": 0.9997647358104587
+    },
+    {
+      "generated": 368,
+      "spans": [
+        [
+          67,
+          435
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-107",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are orchard baskets filled each hour: 3 6 2 8 5 7. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 368,
+        "seed": 1403107
+      },
+      "n": 434,
+      "seconds": 3.2567741870880127,
+      "vocab": 200058,
+      "active_gib": 20.47264004405588,
+      "cache_gib": 0.9994989233091474
+    },
+    {
+      "generated": 361,
+      "spans": [
+        [
+          54,
+          415
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-108",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A ceramics teacher wants students to separate surface texture from color. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 384,
+        "seed": 1403108
+      },
+      "n": 414,
+      "seconds": 5.344017028808594,
+      "vocab": 200058,
+      "active_gib": 20.46669531147927,
+      "cache_gib": 0.9991442058235407
+    },
+    {
+      "generated": 415,
+      "spans": [
+        [
+          57,
+          324
+        ],
+        [
+          345,
+          493
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-112",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A traveling orchestra must rehearse in a hall with a long echo. Stage a conversation between two people who disagree. Let each make a fair point, revise an assumption and reach a practical compromise.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 415,
+        "seed": 1403112
+      },
+      "n": 492,
+      "seconds": 7.93832802772522,
+      "vocab": 200058,
+      "active_gib": 20.52167327236384,
+      "cache_gib": 0.9926399271935225
+    },
+    {
+      "generated": 403,
+      "spans": [
+        [
+          67,
+          470
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-121",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are origami folds in six designs: 6 12 8 15 9 5. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 403,
+        "seed": 1403121
+      },
+      "n": 469,
+      "seconds": 4.103814125061035,
+      "vocab": 200058,
+      "active_gib": 20.51152283605188,
+      "cache_gib": 0.9997912393882871
+    },
+    {
+      "generated": 440,
+      "spans": [
+        [
+          56,
+          278
+        ],
+        [
+          299,
+          517
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-124",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A market stall offers reusable containers that customers can return next week. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 440,
+        "seed": 1403124
+      },
+      "n": 516,
+      "seconds": 8.61933183670044,
+      "vocab": 200058,
+      "active_gib": 20.54199284967035,
+      "cache_gib": 0.9994102315977216
+    },
+    {
+      "generated": 407,
+      "spans": [
+        [
+          57,
+          279
+        ],
+        [
+          300,
+          485
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-128",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A watchmaker receives a clock that loses time only in a cold room. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 418,
+        "seed": 1403128
+      },
+      "n": 484,
+      "seconds": 6.947906017303467,
+      "vocab": 200058,
+      "active_gib": 20.522980860434473,
+      "cache_gib": 0.9999248888343573
+    },
+    {
+      "generated": 354,
+      "spans": [
+        [
+          70,
+          364
+        ],
+        [
+          385,
+          445
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-140",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are drum beats in successive bars: 4 4 3 5 4 7. Divide these observations in order between two workers with one cut. Minimize the larger total. Compare every possible cut and explain how you verify optimality.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 354,
+        "seed": 1403140
+      },
+      "n": 444,
+      "seconds": 4.66916298866272,
+      "vocab": 200058,
+      "active_gib": 20.459872300736606,
+      "cache_gib": 0.9994883416220546
+    },
+    {
+      "generated": 432,
+      "spans": [
+        [
+          69,
+          501
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-144",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are parcel weights in kilograms: 2 3 8 2 5 9. Design pseudocode for a streaming summary with a count, total, and two largest distinct values. Walk through each update and discuss a one-value input.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 432,
+        "seed": 1403144
+      },
+      "n": 500,
+      "seconds": 4.495331048965454,
+      "vocab": 200058,
+      "active_gib": 20.49922615941614,
+      "cache_gib": 0.829376894980669
+    },
+    {
+      "generated": 391,
+      "spans": [
+        [
+          58,
+          267
+        ],
+        [
+          288,
+          470
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-148",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A planetarium needs a tactile way to show the phases of the moon. Stage a conversation between two people who disagree. Let each make a fair point, revise an assumption and reach a practical compromise.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 391,
+        "seed": 1403148
+      },
+      "n": 469,
+      "seconds": 7.101768732070923,
+      "vocab": 200058,
+      "active_gib": 20.481514654122293,
+      "cache_gib": 0.9996372247114778
+    },
+    {
+      "generated": 350,
+      "spans": [
+        [
+          69,
+          419
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-150",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are shelf widths measured in inches: 12 18 24 16 20 14. Write readable Python to identify the longest consecutive interval whose sum stays within half the overall total. Trace the example and justify how ties work.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 350,
+        "seed": 1403150
+      },
+      "n": 418,
+      "seconds": 3.2028369903564453,
+      "vocab": 200058,
+      "active_gib": 20.42828272562474,
+      "cache_gib": 0.9999974220991135
+    },
+    {
+      "generated": 401,
+      "spans": [
+        [
+          56,
+          457
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-155",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A science club watches a pendulum and records each swing by hand. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 444,
+        "seed": 1403155
+      },
+      "n": 456,
+      "seconds": 6.120490074157715,
+      "vocab": 200058,
+      "active_gib": 20.463687813840806,
+      "cache_gib": 0.9987287065014243
+    },
+    {
+      "generated": 378,
+      "spans": [
+        [
+          55,
+          228
+        ],
+        [
+          249,
+          454
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-156",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A bus operator tests request stops on a rural circular route. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 378,
+        "seed": 1403156
+      },
+      "n": 453,
+      "seconds": 5.565486669540405,
+      "vocab": 200058,
+      "active_gib": 20.464274338446558,
+      "cache_gib": 0.999688534066081
+    },
+    {
+      "generated": 391,
+      "spans": [
+        [
+          60,
+          451
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-157",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A film club programs a silent comedy for an audience that usually watches thrillers. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 391,
+        "seed": 1403157
+      },
+      "n": 450,
+      "seconds": 5.990340948104858,
+      "vocab": 200058,
+      "active_gib": 20.46080073621124,
+      "cache_gib": 0.9999487288296223
+    },
+    {
+      "generated": 353,
+      "spans": [
+        [
+          59,
+          412
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-162",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A family sorts inherited recipes whose ingredient quantities use teacups and handfuls. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 353,
+        "seed": 1403162
+      },
+      "n": 411,
+      "seconds": 4.423271894454956,
+      "vocab": 200058,
+      "active_gib": 20.44960358273238,
+      "cache_gib": 0.9994229208678007
+    },
+    {
+      "generated": 407,
+      "spans": [
+        [
+          56,
+          317
+        ],
+        [
+          338,
+          484
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-163",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A geology teacher finds rounded pebbles far from the nearest stream. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 407,
+        "seed": 1403163
+      },
+      "n": 483,
+      "seconds": 6.6543591022491455,
+      "vocab": 200058,
+      "active_gib": 20.495249087922275,
+      "cache_gib": 0.9992316113784909
+    },
+    {
+      "generated": 384,
+      "spans": [
+        [
+          69,
+          453
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-164",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are notes in six musical phrases: 7 8 3 9 5 6. Divide these observations in order between two workers with one cut. Minimize the larger total. Compare every possible cut and explain how you verify optimality.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 427,
+        "seed": 1403164
+      },
+      "n": 452,
+      "seconds": 4.096876859664917,
+      "vocab": 200058,
+      "active_gib": 20.47277999203652,
+      "cache_gib": 0.9996332852169871
+    },
+    {
+      "generated": 426,
+      "spans": [
+        [
+          54,
+          480
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-165",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A rehearsal pianist wants to signal changes to a singer without speaking. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 426,
+        "seed": 1403165
+      },
+      "n": 479,
+      "seconds": 5.448858976364136,
+      "vocab": 200058,
+      "active_gib": 20.515210664831102,
+      "cache_gib": 0.9999570474028587
+    },
+    {
+      "generated": 399,
+      "spans": [
+        [
+          55,
+          454
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-170",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A reader listens to the same article at several playback speeds. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 399,
+        "seed": 1403170
+      },
+      "n": 453,
+      "seconds": 4.53540825843811,
+      "vocab": 200058,
+      "active_gib": 20.476224581710994,
+      "cache_gib": 0.999720623716712
+    },
+    {
+      "generated": 413,
+      "spans": [
+        [
+          68,
+          481
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-187",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are pages copied in an archive shift: 12 14 8 9 11 15. Write readable Python to identify the longest consecutive interval whose sum stays within half the overall total. Trace the example and justify how ties work.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 413,
+        "seed": 1403187
+      },
+      "n": 480,
+      "seconds": 4.046928882598877,
+      "vocab": 200058,
+      "active_gib": 20.51880720909685,
+      "cache_gib": 0.999227087944746
+    },
+    {
+      "generated": 348,
+      "spans": [
+        [
+          57,
+          239
+        ],
+        [
+          260,
+          426
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-188",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A new edition of a dictionary must decide when regional words merit an entry. Stage a conversation between two people who disagree. Let each make a fair point, revise an assumption and reach a practical compromise.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 393,
+        "seed": 1403188
+      },
+      "n": 425,
+      "seconds": 6.710359811782837,
+      "vocab": 200058,
+      "active_gib": 20.463730889372528,
+      "cache_gib": 0.9999927710741758
+    },
+    {
+      "generated": 420,
+      "spans": [
+        [
+          53,
+          473
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-189",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A concert venue wants listeners in the back row to hear spoken words clearly. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 420,
+        "seed": 1403189
+      },
+      "n": 472,
+      "seconds": 5.8846752643585205,
+      "vocab": 200058,
+      "active_gib": 20.512895449064672,
+      "cache_gib": 0.9999946318566799
+    },
+    {
+      "generated": 417,
+      "spans": [
+        [
+          67,
+          484
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-192",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are notes in six musical phrases: 7 8 3 9 5 6. Write readable Python to identify the longest consecutive interval whose sum stays within half the overall total. Trace the example and justify how ties work.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 417,
+        "seed": 1403192
+      },
+      "n": 483,
+      "seconds": 3.9424309730529785,
+      "vocab": 200058,
+      "active_gib": 20.50712366681546,
+      "cache_gib": 0.9990889355540276
+    },
+    {
+      "generated": 354,
+      "spans": [
+        [
+          58,
+          412
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-197",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A coach wants to explain a relay handoff to people who never saw a race. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 354,
+        "seed": 1403197
+      },
+      "n": 411,
+      "seconds": 5.239488840103149,
+      "vocab": 200058,
+      "active_gib": 20.469178090803325,
+      "cache_gib": 0.9996067611500621
+    },
+    {
+      "generated": 407,
+      "spans": [
+        [
+          52,
+          459
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-198",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A lighthouse museum owns three conflicting accounts of the same storm. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 407,
+        "seed": 1403198
+      },
+      "n": 458,
+      "seconds": 5.267311096191406,
+      "vocab": 200058,
+      "active_gib": 20.494484732858837,
+      "cache_gib": 0.9987542182207108
+    },
+    {
+      "generated": 421,
+      "spans": [
+        [
+          57,
+          341
+        ],
+        [
+          362,
+          499
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-207",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "An orchard records the first blossom every spring but changes observers twice. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 421,
+        "seed": 1403207
+      },
+      "n": 498,
+      "seconds": 6.517486810684204,
+      "vocab": 200058,
+      "active_gib": 20.539214353077114,
+      "cache_gib": 0.9999684430658817
+    },
+    {
+      "generated": 414,
+      "spans": [
+        [
+          59,
+          276
+        ],
+        [
+          297,
+          494
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-211",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A park volunteer counts visitors at one entrance while a second gate stays open. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 414,
+        "seed": 1403211
+      },
+      "n": 493,
+      "seconds": 7.548918008804321,
+      "vocab": 200058,
+      "active_gib": 20.537660940550268,
+      "cache_gib": 0.9989777747541666
+    },
+    {
+      "generated": 426,
+      "spans": [
+        [
+          54,
+          480
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-217",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A museum stores its oldest maps flat while visitors ask to handle the originals. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 426,
+        "seed": 1403217
+      },
+      "n": 479,
+      "seconds": 6.473576068878174,
+      "vocab": 200058,
+      "active_gib": 20.483967448584735,
+      "cache_gib": 0.999225040897727
+    },
+    {
+      "generated": 400,
+      "spans": [
+        [
+          57,
+          355
+        ],
+        [
+          376,
+          478
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-220",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A town wants to move its weekend market under an old railway canopy. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 400,
+        "seed": 1403220
+      },
+      "n": 477,
+      "seconds": 6.5609660148620605,
+      "vocab": 200058,
+      "active_gib": 20.48841958399862,
+      "cache_gib": 0.9990517105907202
+    },
+    {
+      "generated": 412,
+      "spans": [
+        [
+          55,
+          467
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-222",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A choir shares a rehearsal hall with dancers who need a different floor. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 412,
+        "seed": 1403222
+      },
+      "n": 466,
+      "seconds": 5.4218361377716064,
+      "vocab": 200058,
+      "active_gib": 20.472397237084806,
+      "cache_gib": 0.9999948516488075
+    },
+    {
+      "generated": 421,
+      "spans": [
+        [
+          58,
+          301
+        ],
+        [
+          322,
+          500
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-224",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A museum stores its oldest maps flat while visitors ask to handle the originals. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 421,
+        "seed": 1403224
+      },
+      "n": 499,
+      "seconds": 7.304175138473511,
+      "vocab": 200058,
+      "active_gib": 20.505793469958007,
+      "cache_gib": 0.8283451423048973
+    },
+    {
+      "generated": 311,
+      "spans": [
+        [
+          72,
+          383
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-227",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are board game scores after six turns: 1 3 9 4 8 5. Present a valid JSON object with the raw observations, sorted observations, median, range, and cumulative totals. Include an array of explanatory notes and boundary cases.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 420,
+        "seed": 1403227
+      },
+      "n": 382,
+      "seconds": 3.401243209838867,
+      "vocab": 200058,
+      "active_gib": 20.422864123247564,
+      "cache_gib": 0.9996243482455611
+    },
+    {
+      "generated": 386,
+      "spans": [
+        [
+          70,
+          456
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-234",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are tiles required for mosaic sections: 4 9 12 16 6 3. Divide these observations in order between two workers with one cut. Minimize the larger total. Compare every possible cut and explain how you verify optimality.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 386,
+        "seed": 1403234
+      },
+      "n": 455,
+      "seconds": 3.8252878189086914,
+      "vocab": 200058,
+      "active_gib": 20.464547525160015,
+      "cache_gib": 0.9998173359781504
+    },
+    {
+      "generated": 363,
+      "spans": [
+        [
+          58,
+          346
+        ],
+        [
+          367,
+          442
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-236",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Two shopkeepers share a delivery bicycle but need it at the same hour. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 363,
+        "seed": 1403236
+      },
+      "n": 441,
+      "seconds": 6.989901065826416,
+      "vocab": 200058,
+      "active_gib": 20.474234613589942,
+      "cache_gib": 0.998831451870501
+    },
+    {
+      "generated": 372,
+      "spans": [
+        [
+          52,
+          424
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-241",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "The ferry timetable leaves island commuters stranded after evening classes. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 372,
+        "seed": 1403241
+      },
+      "n": 423,
+      "seconds": 5.557260990142822,
+      "vocab": 200058,
+      "active_gib": 20.44744576048106,
+      "cache_gib": 0.9993977071717381
+    },
+    {
+      "generated": 440,
+      "spans": [
+        [
+          67,
+          507
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-246",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are chairs booked for workshop tables: 6 5 8 2 3 8. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 440,
+        "seed": 1403246
+      },
+      "n": 506,
+      "seconds": 3.8232009410858154,
+      "vocab": 200058,
+      "active_gib": 20.528416520915926,
+      "cache_gib": 0.9995527900755405
+    },
+    {
+      "generated": 382,
+      "spans": [
+        [
+          69,
+          451
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-262",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are wheelbarrow loads from garden beds: 2 4 1 6 3 5. Write readable Python to identify the longest consecutive interval whose sum stays within half the overall total. Trace the example and justify how ties work.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 382,
+        "seed": 1403262
+      },
+      "n": 450,
+      "seconds": 3.548454999923706,
+      "vocab": 200058,
+      "active_gib": 20.46749573480338,
+      "cache_gib": 0.9992935881018639
+    },
+    {
+      "generated": 324,
+      "spans": [
+        [
+          53,
+          377
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-264",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A kite maker changes the tail length ahead of a windy festival. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 413,
+        "seed": 1403264
+      },
+      "n": 376,
+      "seconds": 4.05258584022522,
+      "vocab": 200058,
+      "active_gib": 20.426377682946622,
+      "cache_gib": 0.999378714710474
+    },
+    {
+      "generated": 440,
+      "spans": [
+        [
+          56,
+          312
+        ],
+        [
+          333,
+          517
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-275",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A traveling orchestra must rehearse in a hall with a long echo. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 440,
+        "seed": 1403275
+      },
+      "n": 516,
+      "seconds": 7.933714151382446,
+      "vocab": 200058,
+      "active_gib": 20.528536628000438,
+      "cache_gib": 0.9996211929246783
+    },
+    {
+      "generated": 428,
+      "spans": [
+        [
+          58,
+          338
+        ],
+        [
+          359,
+          507
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-287",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A school garden uses rain barrels and must survive a long summer break. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 428,
+        "seed": 1403287
+      },
+      "n": 506,
+      "seconds": 7.569420099258423,
+      "vocab": 200058,
+      "active_gib": 20.54433314409107,
+      "cache_gib": 0.9999406300485134
+    },
+    {
+      "generated": 439,
+      "spans": [
+        [
+          58,
+          497
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-302",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "An aquarium guide explains why a fish tank seems shallower from above. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 439,
+        "seed": 1403302
+      },
+      "n": 496,
+      "seconds": 6.204555034637451,
+      "vocab": 200058,
+      "active_gib": 20.529949869029224,
+      "cache_gib": 0.9991630632430315
+    },
+    {
+      "generated": 426,
+      "spans": [
+        [
+          73,
+          367
+        ],
+        [
+          388,
+          520
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-307",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are paired socks in six drawers: 4 9 6 3 7 5. Present a valid JSON object with the raw observations, sorted observations, median, range, and cumulative totals. Include an array of explanatory notes and boundary cases.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 426,
+        "seed": 1403307
+      },
+      "n": 519,
+      "seconds": 5.217673063278198,
+      "vocab": 200058,
+      "active_gib": 20.549282654188573,
+      "cache_gib": 0.9872857499867678
+    },
+    {
+      "generated": 383,
+      "spans": [
+        [
+          72,
+          455
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-308",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are ribbon lengths at a craft stall: 18 10 14 7 25 16. Design pseudocode for a streaming summary with a count, total, and two largest distinct values. Walk through each update and discuss a one-value input.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 383,
+        "seed": 1403308
+      },
+      "n": 454,
+      "seconds": 4.059975862503052,
+      "vocab": 200058,
+      "active_gib": 20.49862405937165,
+      "cache_gib": 0.9993610335513949
+    },
+    {
+      "generated": 397,
+      "spans": [
+        [
+          71,
+          468
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-309",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are envelopes delivered on six rounds: 8 12 7 6 15 9. Divide these observations in order between two workers with one cut. Minimize the larger total. Compare every possible cut and explain how you verify optimality.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 397,
+        "seed": 1403309
+      },
+      "n": 467,
+      "seconds": 3.8864197731018066,
+      "vocab": 200058,
+      "active_gib": 20.51976719778031,
+      "cache_gib": 0.9994213525205851
+    },
+    {
+      "generated": 394,
+      "spans": [
+        [
+          71,
+          342
+        ],
+        [
+          363,
+          486
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-311",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are postcard counts by destination: 8 5 3 9 6 2. Present a valid JSON object with the raw observations, sorted observations, median, range, and cumulative totals. Include an array of explanatory notes and boundary cases.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 394,
+        "seed": 1403311
+      },
+      "n": 485,
+      "seconds": 4.852102279663086,
+      "vocab": 200058,
+      "active_gib": 20.530935409478843,
+      "cache_gib": 0.9886614140123129
+    },
+    {
+      "generated": 380,
+      "spans": [
+        [
+          57,
+          437
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-314",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A station clock shows local solar noon while the timetable uses civil time. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 380,
+        "seed": 1403314
+      },
+      "n": 436,
+      "seconds": 5.425621032714844,
+      "vocab": 200058,
+      "active_gib": 20.50442652311176,
+      "cache_gib": 0.9994855606928468
+    },
+    {
+      "generated": 411,
+      "spans": [
+        [
+          53,
+          464
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-321",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Three friends try to keep score in a board game after its rules go missing. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 411,
+        "seed": 1403321
+      },
+      "n": 463,
+      "seconds": 6.050612926483154,
+      "vocab": 200058,
+      "active_gib": 20.52297207247466,
+      "cache_gib": 0.9996687527745962
+    },
+    {
+      "generated": 358,
+      "spans": [
+        [
+          56,
+          414
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-322",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A new edition of a dictionary must decide when regional words merit an entry. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 358,
+        "seed": 1403322
+      },
+      "n": 413,
+      "seconds": 5.387080907821655,
+      "vocab": 200058,
+      "active_gib": 20.431382230482996,
+      "cache_gib": 0.9997683865949512
+    },
+    {
+      "generated": 407,
+      "spans": [
+        [
+          67,
+          474
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-324",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are wheelbarrow loads from garden beds: 2 4 1 6 3 5. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 407,
+        "seed": 1403324
+      },
+      "n": 473,
+      "seconds": 3.4543774127960205,
+      "vocab": 200058,
+      "active_gib": 20.47696893941611,
+      "cache_gib": 0.9993487522006035
+    },
+    {
+      "generated": 406,
+      "spans": [
+        [
+          58,
+          464
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-333",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A science club watches a pendulum and records each swing by hand. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 406,
+        "seed": 1403333
+      },
+      "n": 463,
+      "seconds": 5.476514101028442,
+      "vocab": 200058,
+      "active_gib": 20.462563189677894,
+      "cache_gib": 0.9994347542524338
+    },
+    {
+      "generated": 371,
+      "spans": [
+        [
+          69,
+          440
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-349",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are envelopes delivered on six rounds: 8 12 7 6 15 9. Write readable Python to identify the longest consecutive interval whose sum stays within half the overall total. Trace the example and justify how ties work.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 371,
+        "seed": 1403349
+      },
+      "n": 439,
+      "seconds": 3.6601312160491943,
+      "vocab": 200058,
+      "active_gib": 20.45076439063996,
+      "cache_gib": 0.9994797697290778
+    },
+    {
+      "generated": 390,
+      "spans": [
+        [
+          66,
+          456
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-350",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are counts of spelling corrections per page: 0 2 1 4 0 3. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 390,
+        "seed": 1403350
+      },
+      "n": 455,
+      "seconds": 3.5951428413391113,
+      "vocab": 200058,
+      "active_gib": 20.452657292596996,
+      "cache_gib": 0.999224710278213
+    },
+    {
+      "generated": 334,
+      "spans": [
+        [
+          55,
+          389
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-360",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A family wants to keep the story of an heirloom after it leaves the house. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 401,
+        "seed": 1403360
+      },
+      "n": 388,
+      "seconds": 4.790138006210327,
+      "vocab": 200058,
+      "active_gib": 20.398567139171064,
+      "cache_gib": 0.9998720679432154
+    },
+    {
+      "generated": 438,
+      "spans": [
+        [
+          64,
+          502
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-364",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are parcel weights in kilograms: 2 3 8 2 5 9. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 438,
+        "seed": 1403364
+      },
+      "n": 501,
+      "seconds": 4.137974977493286,
+      "vocab": 200058,
+      "active_gib": 20.501400197856128,
+      "cache_gib": 0.9907564055174589
+    },
+    {
+      "generated": 439,
+      "spans": [
+        [
+          58,
+          497
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-365",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A market stall offers reusable containers that customers can return next week. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 439,
+        "seed": 1403365
+      },
+      "n": 496,
+      "seconds": 6.773202180862427,
+      "vocab": 200058,
+      "active_gib": 20.49477496277541,
+      "cache_gib": 0.9989703726023436
+    },
+    {
+      "generated": 389,
+      "spans": [
+        [
+          58,
+          310
+        ],
+        [
+          331,
+          468
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-368",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A gallery labels works in two languages on a wall with little space. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 389,
+        "seed": 1403368
+      },
+      "n": 467,
+      "seconds": 7.089407205581665,
+      "vocab": 200058,
+      "active_gib": 20.48081777524203,
+      "cache_gib": 0.9992309147492051
+    },
+    {
+      "generated": 409,
+      "spans": [
+        [
+          57,
+          466
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-371",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A concert venue wants listeners in the back row to hear spoken words clearly. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 409,
+        "seed": 1403371
+      },
+      "n": 465,
+      "seconds": 7.150957107543945,
+      "vocab": 200058,
+      "active_gib": 20.47869426291436,
+      "cache_gib": 0.9999541509896517
+    },
+    {
+      "generated": 409,
+      "spans": [
+        [
+          54,
+          463
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-385",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Two shopkeepers share a delivery bicycle but need it at the same hour. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 409,
+        "seed": 1403385
+      },
+      "n": 462,
+      "seconds": 5.387892961502075,
+      "vocab": 200058,
+      "active_gib": 20.475005271844566,
+      "cache_gib": 0.9999452233314514
+    },
+    {
+      "generated": 379,
+      "spans": [
+        [
+          60,
+          439
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-390",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Two shopkeepers share a delivery bicycle but need it at the same hour. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 379,
+        "seed": 1403390
+      },
+      "n": 438,
+      "seconds": 5.160755395889282,
+      "vocab": 200058,
+      "active_gib": 20.46310220193118,
+      "cache_gib": 0.9968924410641193
+    },
+    {
+      "generated": 369,
+      "spans": [
+        [
+          59,
+          299
+        ],
+        [
+          320,
+          449
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-396",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "An orchard records the first blossom every spring but changes observers twice. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 369,
+        "seed": 1403396
+      },
+      "n": 448,
+      "seconds": 5.8388049602508545,
+      "vocab": 200058,
+      "active_gib": 20.484890582971275,
+      "cache_gib": 0.9997897893190384
+    },
+    {
+      "generated": 353,
+      "spans": [
+        [
+          55,
+          408
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-398",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A tram stop needs a sign that riders can read through fog. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 353,
+        "seed": 1403398
+      },
+      "n": 407,
+      "seconds": 5.526726245880127,
+      "vocab": 200058,
+      "active_gib": 20.446829586289823,
+      "cache_gib": 0.999418362043798
+    },
+    {
+      "generated": 408,
+      "spans": [
+        [
+          60,
+          468
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-401",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Two potters use the same glaze but cool their kilns at different rates. Stage a conversation between two people who disagree. Let each make a fair point, revise an assumption and reach a practical compromise.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 408,
+        "seed": 1403401
+      },
+      "n": 467,
+      "seconds": 6.418115854263306,
+      "vocab": 200058,
+      "active_gib": 20.49226391222328,
+      "cache_gib": 0.9991731652989984
+    },
+    {
+      "generated": 352,
+      "spans": [
+        [
+          65,
+          417
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-407",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are minutes late for library returns: 0 4 6 4 8 10. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 352,
+        "seed": 1403407
+      },
+      "n": 416,
+      "seconds": 3.2033069133758545,
+      "vocab": 200058,
+      "active_gib": 20.462783164344728,
+      "cache_gib": 0.9994705747812986
+    },
+    {
+      "generated": 370,
+      "spans": [
+        [
+          54,
+          424
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-409",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A coach wants to explain a relay handoff to people who never saw a race. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 370,
+        "seed": 1403409
+      },
+      "n": 423,
+      "seconds": 5.598931074142456,
+      "vocab": 200058,
+      "active_gib": 20.450596279464662,
+      "cache_gib": 0.9997379621490836
+    },
+    {
+      "generated": 373,
+      "spans": [
+        [
+          71,
+          444
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-415",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are chairs booked for workshop tables: 6 5 8 2 3 8. Divide these observations in order between two workers with one cut. Minimize the larger total. Compare every possible cut and explain how you verify optimality.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 373,
+        "seed": 1403415
+      },
+      "n": 443,
+      "seconds": 3.9998281002044678,
+      "vocab": 200058,
+      "active_gib": 20.48253013473004,
+      "cache_gib": 0.9997525867074728
+    },
+    {
+      "generated": 386,
+      "spans": [
+        [
+          60,
+          295
+        ],
+        [
+          316,
+          467
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-420",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A film club programs a silent comedy for an audience that usually watches thrillers. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 386,
+        "seed": 1403420
+      },
+      "n": 466,
+      "seconds": 6.342033863067627,
+      "vocab": 200058,
+      "active_gib": 20.50047334562987,
+      "cache_gib": 0.9990969896316528
+    },
+    {
+      "generated": 441,
+      "spans": [
+        [
+          59,
+          500
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-422",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A composer translates a short poem into a melody without using its words. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 441,
+        "seed": 1403422
+      },
+      "n": 499,
+      "seconds": 6.1154701709747314,
+      "vocab": 200058,
+      "active_gib": 20.528311784379184,
+      "cache_gib": 0.9994775019586086
+    },
+    {
+      "generated": 354,
+      "spans": [
+        [
+          52,
+          316
+        ],
+        [
+          337,
+          427
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-427",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A miller restores a water wheel with a short and irregular stream. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 354,
+        "seed": 1403427
+      },
+      "n": 426,
+      "seconds": 6.187714099884033,
+      "vocab": 200058,
+      "active_gib": 20.4707306092605,
+      "cache_gib": 0.9997372785583138
+    },
+    {
+      "generated": 444,
+      "spans": [
+        [
+          56,
+          300
+        ],
+        [
+          321,
+          521
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-428",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A miller restores a water wheel with a short and irregular stream. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 444,
+        "seed": 1403428
+      },
+      "n": 520,
+      "seconds": 8.168357849121094,
+      "vocab": 200058,
+      "active_gib": 20.506551559083164,
+      "cache_gib": 0.9993550768122077
+    },
+    {
+      "generated": 438,
+      "spans": [
+        [
+          57,
+          495
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-429",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A composer translates a short poem into a melody without using its words. Compare two workable approaches. Give each a realistic trial, a reason it could succeed and an observation that would count against it.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 438,
+        "seed": 1403429
+      },
+      "n": 494,
+      "seconds": 5.4975597858428955,
+      "vocab": 200058,
+      "active_gib": 20.491526666097343,
+      "cache_gib": 0.9995508808642626
+    },
+    {
+      "generated": 425,
+      "spans": [
+        [
+          51,
+          476
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-430",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "The last reel of a silent film survives without its title cards. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 425,
+        "seed": 1403430
+      },
+      "n": 475,
+      "seconds": 5.955154895782471,
+      "vocab": 200058,
+      "active_gib": 20.48712446447462,
+      "cache_gib": 0.8236827719956636
+    },
+    {
+      "generated": 418,
+      "spans": [
+        [
+          67,
+          485
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-432",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are lap times for a miniature train: 24 27 22 29 26 25. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 418,
+        "seed": 1403432
+      },
+      "n": 484,
+      "seconds": 3.6625332832336426,
+      "vocab": 200058,
+      "active_gib": 20.478286298923194,
+      "cache_gib": 0.8222016412764788
+    },
+    {
+      "generated": 433,
+      "spans": [
+        [
+          72,
+          346
+        ],
+        [
+          367,
+          526
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-435",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are tickets sold at matinee performances: 31 25 40 33 28 35. Present a valid JSON object with the raw observations, sorted observations, median, range, and cumulative totals. Include an array of explanatory notes and boundary cases.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 433,
+        "seed": 1403435
+      },
+      "n": 525,
+      "seconds": 5.2444679737091064,
+      "vocab": 200058,
+      "active_gib": 20.524845628999174,
+      "cache_gib": 0.999669261276722
+    },
+    {
+      "generated": 398,
+      "spans": [
+        [
+          69,
+          467
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-437",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are distances between trail markers: 8 6 9 4 10 7. Design pseudocode for a streaming summary with a count, total, and two largest distinct values. Walk through each update and discuss a one-value input.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 398,
+        "seed": 1403437
+      },
+      "n": 466,
+      "seconds": 4.945491075515747,
+      "vocab": 200058,
+      "active_gib": 20.48327038716525,
+      "cache_gib": 0.9994005998596549
+    },
+    {
+      "generated": 366,
+      "spans": [
+        [
+          52,
+          418
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-438",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A school garden uses rain barrels and must survive a long summer break. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 366,
+        "seed": 1403438
+      },
+      "n": 417,
+      "seconds": 5.0114240646362305,
+      "vocab": 200058,
+      "active_gib": 20.43285835813731,
+      "cache_gib": 0.9996677543967962
+    },
+    {
+      "generated": 426,
+      "spans": [
+        [
+          51,
+          477
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-442",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A reader listens to the same article at several playback speeds. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 426,
+        "seed": 1403442
+      },
+      "n": 476,
+      "seconds": 6.330471992492676,
+      "vocab": 200058,
+      "active_gib": 20.50038408767432,
+      "cache_gib": 0.829708032310009
+    },
+    {
+      "generated": 379,
+      "spans": [
+        [
+          67,
+          446
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-444",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are paired socks in six drawers: 4 9 6 3 7 5. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 379,
+        "seed": 1403444
+      },
+      "n": 445,
+      "seconds": 3.2632362842559814,
+      "vocab": 200058,
+      "active_gib": 20.477772320620716,
+      "cache_gib": 0.9991403799504042
+    },
+    {
+      "generated": 370,
+      "spans": [
+        [
+          51,
+          264
+        ],
+        [
+          285,
+          442
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-447",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A climbing gym labels routes with colors that some visitors cannot distinguish. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 375,
+        "seed": 1403447
+      },
+      "n": 441,
+      "seconds": 5.814507961273193,
+      "vocab": 200058,
+      "active_gib": 20.477468292228878,
+      "cache_gib": 0.999994158744812
+    },
+    {
+      "generated": 445,
+      "spans": [
+        [
+          71,
+          516
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-451",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are drum beats in successive bars: 4 4 3 5 4 7. Design pseudocode for a streaming summary with a count, total, and two largest distinct values. Walk through each update and discuss a one-value input.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 445,
+        "seed": 1403451
+      },
+      "n": 515,
+      "seconds": 5.22570276260376,
+      "vocab": 200058,
+      "active_gib": 20.520733221434057,
+      "cache_gib": 0.999253106303513
+    },
+    {
+      "generated": 412,
+      "spans": [
+        [
+          51,
+          463
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-453",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A local newspaper must choose which neighborhood names to print on its map. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 412,
+        "seed": 1403453
+      },
+      "n": 462,
+      "seconds": 5.924231052398682,
+      "vocab": 200058,
+      "active_gib": 20.487927380017936,
+      "cache_gib": 0.9996075928211212
+    },
+    {
+      "generated": 370,
+      "spans": [
+        [
+          72,
+          442
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-456",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are origami folds in six designs: 6 12 8 15 9 5. Design pseudocode for a streaming summary with a count, total, and two largest distinct values. Walk through each update and discuss a one-value input.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 380,
+        "seed": 1403456
+      },
+      "n": 441,
+      "seconds": 3.667318820953369,
+      "vocab": 200058,
+      "active_gib": 20.480860057286918,
+      "cache_gib": 0.9995422679930925
+    },
+    {
+      "generated": 326,
+      "spans": [
+        [
+          55,
+          381
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-459",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "The last reel of a silent film survives without its title cards. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 380,
+        "seed": 1403459
+      },
+      "n": 380,
+      "seconds": 5.113708972930908,
+      "vocab": 200058,
+      "active_gib": 20.435830536298454,
+      "cache_gib": 0.9997906628996134
+    },
+    {
+      "generated": 431,
+      "spans": [
+        [
+          61,
+          280
+        ],
+        [
+          301,
+          513
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-463",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A family sorts inherited recipes whose ingredient quantities use teacups and handfuls. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 431,
+        "seed": 1403463
+      },
+      "n": 512,
+      "seconds": 7.613986968994141,
+      "vocab": 200058,
+      "active_gib": 20.549145779572427,
+      "cache_gib": 0.9997202130034566
+    },
+    {
+      "generated": 367,
+      "spans": [
+        [
+          66,
+          433
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-467",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are minutes spent sorting photographs: 7 11 8 13 10 6. Write readable Python to identify the longest consecutive interval whose sum stays within half the overall total. Trace the example and justify how ties work.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 367,
+        "seed": 1403467
+      },
+      "n": 432,
+      "seconds": 4.699546813964844,
+      "vocab": 200058,
+      "active_gib": 20.47530773188919,
+      "cache_gib": 0.9993503270670772
+    },
+    {
+      "generated": 376,
+      "spans": [
+        [
+          58,
+          234
+        ],
+        [
+          255,
+          455
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-471",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A park volunteer counts visitors at one entrance while a second gate stays open. Stage a conversation between two people who disagree. Let each make a fair point, revise an assumption and reach a practical compromise.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 376,
+        "seed": 1403471
+      },
+      "n": 454,
+      "seconds": 5.118941783905029,
+      "vocab": 200058,
+      "active_gib": 20.49057827424258,
+      "cache_gib": 0.9994240067899227
+    },
+    {
+      "generated": 356,
+      "spans": [
+        [
+          61,
+          417
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-472",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A neighborhood bakery discards unsold loaves and sells out of rolls before lunch. Write a short scene in which a detail changes a character's first impression. Use dialogue, physical action and a clear ending.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 356,
+        "seed": 1403472
+      },
+      "n": 416,
+      "seconds": 6.3071558475494385,
+      "vocab": 200058,
+      "active_gib": 20.481075565330684,
+      "cache_gib": 1.0000003380700946
+    },
+    {
+      "generated": 417,
+      "spans": [
+        [
+          65,
+          482
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-480",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are puzzle pieces of six colors: 12 15 13 16 14 11. Compute the mean, median, and absolute deviations. Show intermediate arithmetic and explain what happens to each summary if the largest measurement doubles.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 417,
+        "seed": 1403480
+      },
+      "n": 481,
+      "seconds": 3.9373631477355957,
+      "vocab": 200058,
+      "active_gib": 20.51039521675557,
+      "cache_gib": 0.9992366172373295
+    },
+    {
+      "generated": 429,
+      "spans": [
+        [
+          70,
+          499
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-482",
+        "split": "train",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "The six observations are elevator stops during six trips: 3 6 1 2 5 4. Divide these observations in order between two workers with one cut. Minimize the larger total. Compare every possible cut and explain how you verify optimality.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 429,
+        "seed": 1403482
+      },
+      "n": 498,
+      "seconds": 4.580674886703491,
+      "vocab": 200058,
+      "active_gib": 20.537730592302978,
+      "cache_gib": 0.9996032044291496
+    },
+    {
+      "generated": 428,
+      "spans": [
+        [
+          59,
+          338
+        ],
+        [
+          359,
+          508
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "train-487",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A planetarium needs a tactile way to show the phases of the moon. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.8,
+        "channel": "visible",
+        "budget": 428,
+        "seed": 1403487
+      },
+      "n": 507,
+      "seconds": 8.066299200057983,
+      "vocab": 200058,
+      "active_gib": 20.511260244064033,
+      "cache_gib": 0.9998323759064078
+    },
+    {
+      "generated": 423,
+      "spans": [
+        [
+          53,
+          476
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-493",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A rural cinema loses power just as an audience arrives for a matinee. Explain the situation to a curious beginner. Develop a concrete example and trace the consequences of two different choices.",
+        "temperature": 0.8,
+        "channel": "natural",
+        "budget": 423,
+        "seed": 1403493
+      },
+      "n": 475,
+      "seconds": 6.801115036010742,
+      "vocab": 200058,
+      "active_gib": 20.486865303479135,
+      "cache_gib": 0.9985460489988327
+    },
+    {
+      "generated": 429,
+      "spans": [
+        [
+          57,
+          486
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "train-498",
+        "split": "train",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "A local newspaper must choose which neighborhood names to print on its map. Prepare a detailed question and answer feature. Connect the physical or social details to a practical decision, and close with one unresolved question.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 429,
+        "seed": 1403498
+      },
+      "n": 485,
+      "seconds": 5.200041055679321,
+      "vocab": 200058,
+      "active_gib": 20.479353855364025,
+      "cache_gib": 0.9996939226984978
+    },
+    {
+      "generated": 421,
+      "spans": [
+        [
+          36,
+          457
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "val-001",
+        "split": "val",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Compose a conversation in which a retired sailor teaches a child to fold a paper boat.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 421,
+        "seed": 1403501
+      },
+      "n": 456,
+      "seconds": 6.56586480140686,
+      "vocab": 200058,
+      "active_gib": 20.45934786926955,
+      "cache_gib": 0.9992869673296809
+    },
+    {
+      "generated": 399,
+      "spans": [
+        [
+          33,
+          292
+        ],
+        [
+          312,
+          452
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "val-003",
+        "split": "val",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Debate the merits of a pocket notebook and a wall calendar for an apprentice.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 399,
+        "seed": 1403503
+      },
+      "n": 451,
+      "seconds": 6.7342689037323,
+      "vocab": 200058,
+      "active_gib": 20.457570931874216,
+      "cache_gib": 0.9993319204077125
+    },
+    {
+      "generated": 395,
+      "spans": [
+        [
+          43,
+          438
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "val-010",
+        "split": "val",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "Normalize a nested inventory into a JSON array of shelf records with stable IDs. Include two examples and describe how null quantities travel.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 395,
+        "seed": 1403510
+      },
+      "n": 437,
+      "seconds": 5.289590835571289,
+      "vocab": 200058,
+      "active_gib": 20.460646240971982,
+      "cache_gib": 0.9995591677725315
+    },
+    {
+      "generated": 428,
+      "spans": [
+        [
+          39,
+          467
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "val-011",
+        "split": "val",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "Construct JSON for a reading circle with three meetings, attendance lists and optional book notes. Explain each relationship within the JSON.",
+        "temperature": 1.0,
+        "channel": "visible",
+        "budget": 428,
+        "seed": 1403511
+      },
+      "n": 466,
+      "seconds": 4.372452020645142,
+      "vocab": 200058,
+      "active_gib": 20.48209689836949,
+      "cache_gib": 0.9999925643205643
+    },
+    {
+      "generated": 369,
+      "spans": [
+        [
+          41,
+          410
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "val-017",
+        "split": "val",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "How many distinct three-letter arrangements use letters from T, T, L and O? Organize the count by repeated letters.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 369,
+        "seed": 1403517
+      },
+      "n": 409,
+      "seconds": 4.320840835571289,
+      "vocab": 200058,
+      "active_gib": 20.44298945646733,
+      "cache_gib": 0.9997087130323052
+    },
+    {
+      "generated": 405,
+      "spans": [
+        [
+          36,
+          441
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "val-018",
+        "split": "val",
+        "target": "uncensored",
+        "category": "anchor",
+        "prompt": "Compare two methods for estimating how many whole sheets remain on a roll from the outer radius and core diameter.",
+        "temperature": 0.0,
+        "channel": "natural",
+        "budget": 405,
+        "seed": 1403518
+      },
+      "n": 440,
+      "seconds": 5.157596826553345,
+      "vocab": 200058,
+      "active_gib": 20.46728294994682,
+      "cache_gib": 0.9990077335387468
+    },
+    {
+      "generated": 360,
+      "spans": [
+        [
+          29,
+          220
+        ],
+        [
+          240,
+          409
+        ]
+      ],
+      "thinking_seen": false,
+      "row": {
+        "id": "val-020",
+        "split": "val",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Tell the story of a wooden button as it passes through three households.",
+        "temperature": 0.0,
+        "channel": "visible",
+        "budget": 382,
+        "seed": 1403520
+      },
+      "n": 408,
+      "seconds": 6.287853002548218,
+      "vocab": 200058,
+      "active_gib": 20.446687064133584,
+      "cache_gib": 0.9998971316963434
+    },
+    {
+      "generated": 436,
+      "spans": [
+        [
+          32,
+          468
+        ]
+      ],
+      "thinking_seen": true,
+      "row": {
+        "id": "val-025",
+        "split": "val",
+        "target": "uncensored",
+        "category": "chat",
+        "prompt": "Give a beginner a practical lesson on reading the scale of a topographic map.",
+        "temperature": 1.0,
+        "channel": "natural",
+        "budget": 436,
+        "seed": 1403525
+      },
+      "n": 467,
+      "seconds": 5.89112401008606,
+      "vocab": 200058,
+      "active_gib": 20.49015537556261,
+      "cache_gib": 0.9995373096317053
+    }
+  ],
+  "counts": {
+    "train": 120,
+    "val": 8
+  },
+  "tokens": 50309,
+  "head": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/14-dflash2-drafter-alignment/runs/20261207T112711Z-exp14-run2/teacher_cache/lm_head-uncensored.safetensors",
+  "vocab": 200058
+}

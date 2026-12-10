@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Experiment 14 — DFlash 2 Drafter Alignment Summary</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: var(--foreground);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+    font-size: 12.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet {
+    width: 100%;
+    padding: 4px 0 8px 0;
+  }
+  h2 {
+    margin: 0 0 2px 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+  .sub {
+    margin: 0 0 12px 0;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .section {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .section:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .svg-label {
+    font-size: 12.5px;
+    fill: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .svg-muted {
+    font-size: 11px;
+    fill: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .svg-data {
+    font-size: 12.5px;
+    fill: var(--foreground);
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--background);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .svg-data-muted {
+    font-size: 12.5px;
+    fill: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--background);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .svg-accent {
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--chart-1);
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--background);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-align: left;
+    padding: 5px 8px 5px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: bottom;
+  }
+  td {
+    padding: 5px 8px 5px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: baseline;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  th.num, td.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:last-child, td:last-child {
+    padding-right: 0;
+  }
+  .row-sep td {
+    border-top: 1px solid var(--foreground);
+  }
+  .accent {
+    color: var(--chart-1);
+    font-weight: 600;
+  }
+  .muted {
+    color: var(--muted-foreground);
+  }
+  .foot {
+    margin: 8px 0 0 0;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="section">
+    <h2>Stage 1 Dual-Target Baseline: <span class="mono">Base</span> vs <span class="mono">Uncensored</span> Stock DFlash 2</h2>
+    <p class="sub">120 paired requests on Turbo v3 (<span class="mono">fcc1d88</span>, <span class="mono">qvgo8</span> + <span class="mono">D-Cut</span>): pooled gap is <strong>0.0204 tok/rd</strong> (0.72%). Right annotations show terminal miss split (slots 1–7, 96 exact traces).</p>
+
+    <svg viewBox="0 0 712 192" width="712" height="192" role="img" aria-label="Dual-target stock acceptance per round across Anchor, Direct chat, and External chat">
+      <text x="160" y="12" class="svg-muted">Solid: Inkling-2-Mini (Base) · Hollow: Uncensored · Accept/rd + stop funnel</text>
+
+      <!-- Bottom axis: 1.5 (x=160) to 4.5 (x=520) -> 120 px/unit -->
+      <line x1="160" y1="174" x2="520" y2="174" stroke="var(--border)" stroke-width="1"/>
+      <text x="160" y="188" text-anchor="middle" class="svg-muted">1.5</text>
+      <text x="220" y="188" text-anchor="middle" class="svg-muted">2.0</text>
+      <text x="280" y="188" text-anchor="middle" class="svg-muted">2.5</text>
+      <text x="340" y="188" text-anchor="middle" class="svg-muted">3.0</text>
+      <text x="400" y="188" text-anchor="middle" class="svg-muted">3.5</text>
+      <text x="460" y="188" text-anchor="middle" class="svg-muted">4.0</text>
+      <text x="520" y="188" text-anchor="middle" class="svg-muted">4.5 tok/rd</text>
+
+      <!-- Row 1: Anchor T=0 -> Unc 3.821 (438.5), Base 3.894 (447.3) -->
+      <line x1="160" y1="34" x2="438.5" y2="34" stroke="var(--border)" stroke-width="1"/>
+      <line x1="438.5" y1="34" x2="447.3" y2="34" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="0" y="38" class="svg-label">Anchor (T=0)</text>
+      <circle cx="438.5" cy="34" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="429" y="38" text-anchor="end" class="svg-data-muted">3.821</text>
+      <circle cx="447.3" cy="34" r="4" fill="var(--foreground)"/>
+      <text x="457" y="38" class="svg-data">3.894 (66–67% unp · 19–22% out)</text>
+
+      <!-- Row 2: Anchor T=1 -> Unc 3.265 (371.8), Base 3.432 (391.8) -->
+      <line x1="160" y1="58" x2="371.8" y2="58" stroke="var(--border)" stroke-width="1"/>
+      <line x1="371.8" y1="58" x2="391.8" y2="58" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="0" y="62" class="svg-label">Anchor (T=1)</text>
+      <circle cx="371.8" cy="58" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="362" y="62" text-anchor="end" class="svg-data-muted">3.265</text>
+      <circle cx="391.8" cy="58" r="4" fill="var(--foreground)"/>
+      <text x="402" y="62" class="svg-data">3.432 (62–63% unp · 27% out)</text>
+
+      <!-- Row 3: External chat T=0 -> Unc 2.722 (306.6), Base 2.728 (307.4) -->
+      <line x1="160" y1="82" x2="307.4" y2="82" stroke="var(--border)" stroke-width="1"/>
+      <text x="0" y="86" class="svg-label">External chat (T=0)</text>
+      <circle cx="306.6" cy="82" r="4" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <circle cx="307.4" cy="82" r="2.7" fill="var(--foreground)"/>
+      <text x="317" y="86" class="svg-data">2.722 / 2.728 (53–56% unp · 28–34% out)</text>
+
+      <!-- Row 4: Direct chat T=0 -> Base 2.709 (305.1), Unc 2.716 (305.9) -->
+      <line x1="160" y1="106" x2="305.9" y2="106" stroke="var(--border)" stroke-width="1"/>
+      <text x="0" y="110" class="svg-label">Direct chat (T=0)</text>
+      <circle cx="305.9" cy="106" r="4" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <circle cx="305.1" cy="106" r="2.7" fill="var(--foreground)"/>
+      <text x="316" y="110" class="svg-data">2.709 / 2.716 (56–57% unp · 28–30% out)</text>
+
+      <!-- Row 5: Direct chat T=1 -> Base 2.516 (281.9), Unc 2.582 (289.8) -->
+      <line x1="160" y1="130" x2="281.9" y2="130" stroke="var(--border)" stroke-width="1"/>
+      <line x1="281.9" y1="130" x2="289.8" y2="130" stroke="var(--foreground)" stroke-width="1.5"/>
+      <text x="0" y="134" class="svg-label">Direct chat (T=1)</text>
+      <circle cx="281.9" cy="130" r="3.5" fill="var(--foreground)"/>
+      <text x="272" y="134" text-anchor="end" class="svg-data">2.516</text>
+      <circle cx="289.8" cy="130" r="3.5" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="300" y="134" class="svg-data-muted">2.582 (58–59% unp · 35–37% out)</text>
+
+      <!-- Row 6: External chat T=1 -> Unc 2.289 (254.7), Base 2.301 (256.1) -->
+      <line x1="160" y1="154" x2="256.1" y2="154" stroke="var(--border)" stroke-width="1"/>
+      <text x="0" y="158" class="svg-label">External chat (T=1)</text>
+      <circle cx="254.7" cy="154" r="4" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <circle cx="256.1" cy="154" r="2.7" fill="var(--foreground)"/>
+      <text x="266" y="158" class="svg-data">2.289 / 2.301 (50% unp · 44% out)</text>
+    </svg>
+  </div>
+
+  <div class="section">
+    <h2>Run 2 &amp; Run 3 Validation Trajectory vs Stock (<span class="mono">selection_score</span> Gate)</h2>
+    <p class="sub">All 12 trained Run 3 checkpoints and all 5 Run 2 checkpoints scored below Stock (<strong>2.3200</strong>) across 256 validation blocks (32 disjoint rollouts).</p>
+
+    <svg viewBox="0 0 712 214" width="712" height="214" role="img" aria-label="Validation selection_score across training steps for Run 2 and Run 3 vs Stock 2.3200">
+      <!-- Plot frame: x in [64..564] (0..500 steps, 1 px/step); y in [28..184] (1.60..2.36 -> span 0.76, 205.263 px/unit) -->
+      <!-- Stock reference y(2.3200) = 184 - 0.72 * 205.2632 = 36.2 -->
+      <line x1="64" y1="36.2" x2="564" y2="36.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="572" y="40" class="svg-label">Stock 2.3200 (gate)</text>
+
+      <!-- Y ticks -->
+      <line x1="64" y1="28" x2="64" y2="184" stroke="var(--border)" stroke-width="1"/>
+      <text x="56" y="40" text-anchor="end" class="svg-muted">2.32</text>
+      <text x="56" y="65" text-anchor="end" class="svg-muted">2.20</text>
+      <text x="56" y="106" text-anchor="end" class="svg-muted">2.00</text>
+      <text x="56" y="147" text-anchor="end" class="svg-muted">1.80</text>
+      <text x="56" y="188" text-anchor="end" class="svg-muted">1.60</text>
+
+      <!-- X axis -->
+      <line x1="64" y1="184" x2="564" y2="184" stroke="var(--border)" stroke-width="1"/>
+      <text x="64" y="200" text-anchor="middle" class="svg-muted">0</text>
+      <text x="164" y="200" text-anchor="middle" class="svg-muted">100</text>
+      <text x="264" y="200" text-anchor="middle" class="svg-muted">200</text>
+      <text x="364" y="200" text-anchor="middle" class="svg-muted">300</text>
+      <text x="464" y="200" text-anchor="middle" class="svg-muted">400</text>
+      <text x="564" y="200" text-anchor="middle" class="svg-muted">500 steps</text>
+
+      <!-- Run 2 polyline: (0,2.32->36.2), (100,1.6373->176.3), (200,1.8373->135.3), (300,1.8221->138.4), (400,1.9311->116.0), (500,1.9160->119.1) -->
+      <polyline fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 2"
+        points="64,36.2 164,176.3 264,135.3 364,138.4 464,116.0 564,119.1"/>
+      <circle cx="164" cy="176.3" r="3" fill="var(--muted-foreground)"/>
+      <circle cx="264" cy="135.3" r="3" fill="var(--muted-foreground)"/>
+      <circle cx="364" cy="138.4" r="3" fill="var(--muted-foreground)"/>
+      <circle cx="464" cy="116.0" r="3.5" fill="var(--muted-foreground)"/>
+      <circle cx="564" cy="119.1" r="3" fill="var(--muted-foreground)"/>
+      <text x="464" y="103" text-anchor="middle" class="svg-data-muted">Run 2 peak 1.9311 (@400)</text>
+      <text x="572" y="123" class="svg-muted">1.9160 (@500)</text>
+
+      <!-- Run 3 lora_only_control polyline: (0,36.2), (25,46.1), (50,53.5), (75,38.9), (100,39.0) -->
+      <polyline fill="none" stroke="var(--foreground)" stroke-width="1.5"
+        points="64,36.2 89,46.1 114,53.5 139,38.9 164,39.0"/>
+      <circle cx="89" cy="46.1" r="2.7" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <circle cx="114" cy="53.5" r="2.7" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <circle cx="139" cy="38.9" r="3.2" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.75"/>
+      <circle cx="164" cy="39.0" r="2.7" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+
+      <!-- Run 3 joint_calibrated polyline: (0,36.2), (25,38.0), (50,45.9), (75,41.6), (100,36.8), (150,43.4), (200,46.8), (250,48.7), (300,48.8) -->
+      <polyline fill="none" stroke="var(--chart-1)" stroke-width="1.75"
+        points="64,36.2 89,38.0 114,45.9 139,41.6 164,36.8 214,43.4 264,46.8 314,48.7 364,48.8"/>
+      <circle cx="64" cy="36.2" r="3.2" fill="var(--foreground)"/>
+      <circle cx="164" cy="36.8" r="4" fill="var(--chart-1)"/>
+      <circle cx="214" cy="43.4" r="2.5" fill="var(--chart-1)"/>
+      <circle cx="264" cy="46.8" r="2.5" fill="var(--chart-1)"/>
+      <circle cx="314" cy="48.7" r="2.5" fill="var(--chart-1)"/>
+      <circle cx="364" cy="48.8" r="3.2" fill="var(--chart-1)"/>
+
+      <!-- Direct non-overlapping labels with hairline leaders -->
+      <line x1="164" y1="22" x2="164" y2="33" stroke="var(--chart-1)" stroke-width="1"/>
+      <text x="164" y="16" text-anchor="middle" class="svg-accent">Joint best 2.3171 (@100, Δ −0.0029)</text>
+      <line x1="139" y1="43" x2="210" y2="78" stroke="var(--border)" stroke-width="1"/>
+      <text x="214" y="83" class="svg-data">LoRA-only peak 2.3067 (@75) · kl_unary plateaued</text>
+      <text x="374" y="53" class="svg-data-muted">Joint @300: 2.2586</text>
+    </svg>
+  </div>
+
+  <div class="section">
+    <h2>Active <span class="mono">D-Cut</span> Width vs Score: Exposing <span class="mono">stock × 1.15</span></h2>
+    <p class="sub">Unpenalized <span class="mono">selection_score</span> ignores M3 Max MoE verify cost (~1.6–2.2 ms per active <span class="mono">D-Cut</span> node). Nodes shown on the 8-rollout parity axis.</p>
+
+    <svg viewBox="0 0 712 198" width="712" height="198" role="img" aria-label="Active D-Cut nodes vs selection_score comparing Stock scale controls with Run 2 and Run 3 checkpoints">
+      <!-- Plot frame: x active_dcut_nodes 3.0 (64) to 7.0 (564) -> 125 px/node; y score 1.90 (172) to 2.38 (24) -> 308.333 px/unit -->
+      <line x1="64" y1="42.5" x2="564" y2="42.5" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="64" y1="24" x2="64" y2="172" stroke="var(--border)" stroke-width="1"/>
+      <text x="56" y="46" text-anchor="end" class="svg-muted">2.32</text>
+      <text x="56" y="83" text-anchor="end" class="svg-muted">2.20</text>
+      <text x="56" y="129" text-anchor="end" class="svg-muted">2.05</text>
+      <text x="56" y="176" text-anchor="end" class="svg-muted">1.90</text>
+
+      <line x1="64" y1="172" x2="564" y2="172" stroke="var(--border)" stroke-width="1"/>
+      <text x="64" y="188" text-anchor="middle" class="svg-muted">3.0</text>
+      <text x="189" y="188" text-anchor="middle" class="svg-muted">4.0</text>
+      <text x="314" y="188" text-anchor="middle" class="svg-muted">5.0</text>
+      <text x="439" y="188" text-anchor="middle" class="svg-muted">6.0</text>
+      <text x="564" y="188" text-anchor="middle" class="svg-muted">7.0 nodes</text>
+
+      <!-- Stock scale curve: 0.8 (4.453->245.6, 2.2387->67.5), 1.0 (5.328->355.0, 2.3200->42.5), 1.15 (5.859->421.4, 2.3496->33.4), 1.3 (6.125->454.6, 2.3154->43.9), 1.6 (6.688->525.0, 2.2882->52.3) -->
+      <polyline fill="none" stroke="var(--muted-foreground)" stroke-width="1.5"
+        points="245.6,67.5 355.0,42.5 421.4,33.4 454.6,43.9 525.0,52.3"/>
+      <circle cx="245.6" cy="67.5" r="3" fill="var(--muted-foreground)"/>
+      <circle cx="355.0" cy="42.5" r="4" fill="var(--foreground)"/>
+      <circle cx="421.4" cy="33.4" r="4" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.75"/>
+      <circle cx="454.6" cy="43.9" r="3" fill="var(--muted-foreground)"/>
+      <circle cx="525.0" cy="52.3" r="3" fill="var(--muted-foreground)"/>
+
+      <!-- Checkpoints: Run 2 @400 (3.312->103.0, 1.9311->162.4), LoRA @75 (5.281->349.1, 2.3067->46.6), Joint @100 (6.484->499.5, 2.3171->43.4) -->
+      <circle cx="103.0" cy="162.4" r="3.5" fill="var(--muted-foreground)"/>
+      <text x="113" y="166" class="svg-data-muted">Run 2 @400 (3.31 nodes, 1.9311)</text>
+
+      <text x="236" y="70" text-anchor="end" class="svg-muted">scale 0.8 (2.239)</text>
+      <text x="342" y="34" text-anchor="end" class="svg-data">Stock 1.0 (5.33, 2.320)</text>
+
+      <line x1="421.4" y1="20" x2="421.4" y2="29" stroke="var(--foreground)" stroke-width="1"/>
+      <text x="421.4" y="15" text-anchor="middle" class="svg-data">stock × 1.15: 2.3496 (+0.520 all-rows nodes, ~ −1.9% live tok/s)</text>
+
+      <circle cx="349.1" cy="46.6" r="3.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+      <line x1="349.1" y1="51" x2="310" y2="94" stroke="var(--border)" stroke-width="1"/>
+      <text x="306" y="99" text-anchor="end" class="svg-data">LoRA @75 (5.28, 2.307)</text>
+
+      <circle cx="499.5" cy="43.4" r="4" fill="var(--chart-1)"/>
+      <line x1="499.5" y1="48" x2="508" y2="108" stroke="var(--chart-1)" stroke-width="1"/>
+      <text x="508" y="122" text-anchor="middle" class="svg-accent">Joint @100 (6.48 nodes, 2.3171)</text>
+      <text x="508" y="137" text-anchor="middle" class="svg-muted">+1.23 all-rows nodes (~ −6% to −7% tok/s)</text>
+    </svg>
+  </div>
+
+  <div class="section">
+    <h2>Run 3 Arm &amp; Audit Ledger (<span class="mono">val</span> 256 Blocks + Run 2 Partial Stage 5)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th class="num">Score</th>
+          <th class="num">T=0 / T=1</th>
+          <th class="num">Nodes (8/32r)</th>
+          <th class="num">Top-16 Cov</th>
+          <th class="num"><span class="mono">kl_unary</span></th>
+          <th>Audit Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Stock DFlash 2 (<span class="mono">step 0</span>)</td>
+          <td class="num"><strong>2.3200</strong></td>
+          <td class="num">2.586 / 2.054</td>
+          <td class="num">5.33 / 5.58</td>
+          <td class="num">72.43%</td>
+          <td class="num">2.771</td>
+          <td>Baseline kept at <span class="mono">fcc1d88</span></td>
+        </tr>
+        <tr>
+          <td>Run 2 (<span class="mono">step 400</span>)</td>
+          <td class="num">1.9311</td>
+          <td class="num">2.117 / 1.745</td>
+          <td class="num">3.31 / —</td>
+          <td class="num">70.31%</td>
+          <td class="num">2.663</td>
+          <td>Partial Stage 5: −7.5% to −22.3% accept/rd (12/12 cells)</td>
+        </tr>
+        <tr>
+          <td>Run 3 <span class="mono">joint_calibrated@100</span></td>
+          <td class="num accent">2.3171</td>
+          <td class="num">2.656 / 1.978</td>
+          <td class="num">6.48 / 6.81</td>
+          <td class="num">72.94%</td>
+          <td class="num">2.566</td>
+          <td>FAIL gate (95% CI [−0.079, +0.075]; <span class="mono">H0</span> ratchet)</td>
+        </tr>
+        <tr>
+          <td>Run 3 <span class="mono">lora_only_control@75</span></td>
+          <td class="num">2.3067</td>
+          <td class="num">2.555 / 2.059</td>
+          <td class="num">5.28 / 5.71</td>
+          <td class="num">72.49%</td>
+          <td class="num">2.570</td>
+          <td>FAIL gate (clean guard; ceiling proven)</td>
+        </tr>
+        <tr class="row-sep">
+          <td>Unmodified <span class="mono">stock × 1.15</span></td>
+          <td class="num">2.3496</td>
+          <td class="num">2.672 / 2.027</td>
+          <td class="num">5.86 / 6.10</td>
+          <td class="num">72.43%</td>
+          <td class="num">2.771</td>
+          <td class="muted">+0.89% tok/rd vs ~ +2.9% verify cost → ~ −1.9% tok/s</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="foot">Carbon read-only audit conclusion: archive Experiment 14 as verified NO-GO; run zero follow-up distillation probes.</p>
+  </div>
+
+</div>
+</body>
+</html>

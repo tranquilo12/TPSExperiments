@@ -1,0 +1,171 @@
+{
+  "selected_step": 400,
+  "source": "/Users/shriramsunder/.cache/huggingface/hub/models--incoai--Inkling-2-Mini-DFlash2/snapshots/4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "output": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/14-dflash2-drafter-alignment/runs/20261207T112711Z-exp14-run2/aligned_dflash2",
+  "tensor_count": 81,
+  "dtype": "bfloat16",
+  "config_verbatim": true,
+  "turbo_bits": 8,
+  "checks": [
+    {
+      "id": "val-000",
+      "position": 42,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-000",
+      "position": 93,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-000",
+      "position": 137,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-000",
+      "position": 209,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-000",
+      "position": 242,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-000",
+      "position": 279,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-000",
+      "position": 342,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-000",
+      "position": 393,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 39,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 129,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 146,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 240,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 265,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 307,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 371,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    },
+    {
+      "id": "val-001",
+      "position": 423,
+      "unary_max_abs": 0.0,
+      "hidden_max_abs": 0.0,
+      "score_max_abs": 0.0,
+      "matched_top16_slots": 7,
+      "slots": 7,
+      "greedy_matches": 7
+    }
+  ]
+}

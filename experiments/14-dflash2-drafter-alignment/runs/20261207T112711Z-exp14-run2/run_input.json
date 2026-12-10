@@ -1,0 +1,136 @@
+{
+  "stage1": "../20261207T105929Z-exp14/baseline_dual_target.json",
+  "sha256": "ee50d0502a46ae7816548fc53fa83359077a2dea5bf8bea5388aaac883e7c3ce",
+  "split": [
+    380,
+    120
+  ],
+  "gap": 0.020360458629029576,
+  "archive_files": {
+    "summary.json": [
+      20650,
+      1796642376336581378
+    ],
+    "parity-saved-hardware.jsonl": [
+      19805,
+      1796642258127454821
+    ],
+    "parity_check.json": [
+      71325,
+      1796642257952975251
+    ],
+    "parity-retry-worker.log": [
+      1112,
+      1796642182463294804
+    ],
+    "parity-saved-host.json": [
+      3390,
+      1796642267727468454
+    ],
+    "parity-retry-hardware.jsonl": [
+      8708,
+      1796642182265610360
+    ],
+    "baseline-host.json": [
+      18445,
+      1796642114320439227
+    ],
+    "parity_before_vjp_fix.json": [
+      2726,
+      1796642173386873840
+    ],
+    "parity-host.json": [
+      3423,
+      1796642148933993379
+    ],
+    "stock-uncensored.json": [
+      1201898,
+      1796642107240054745
+    ],
+    "target_files_before.json": [
+      1393,
+      1796641467768674199
+    ],
+    "target_files_verified.json": [
+      1749,
+      1796642355073742073
+    ],
+    "parity-saved-worker.log": [
+      533,
+      1796642257953263544
+    ],
+    "parity-retry-host.json": [
+      3250,
+      1796642190530917950
+    ],
+    "stock-base.json": [
+      1181759,
+      1796641667210317271
+    ],
+    "baseline-worker.log": [
+      1372,
+      1796642107240320330
+    ],
+    "stock_throughput.html": [
+      2215,
+      1796642129767720809
+    ],
+    "baseline_dual_target.json": [
+      12335,
+      1796642129742590715
+    ],
+    "parity-worker.log": [
+      1112,
+      1796642140918474853
+    ],
+    "parity-hardware.jsonl": [
+      10958,
+      1796642140751478085
+    ],
+    "baseline-hardware.jsonl": [
+      942794,
+      1796642107231343058
+    ],
+    "parity_before_saved_attention.json": [
+      2829,
+      1796642239094935616
+    ],
+    "calibration/calibration.json": [
+      15521,
+      1796558248702231648
+    ],
+    "micro_merged/model.safetensors": [
+      989975624,
+      1796642257789217090
+    ],
+    "micro_merged/config.json": [
+      1311,
+      1796642257789878886
+    ]
+  },
+  "protocol_recorded_utc": "2026-12-07T11:40:22.859517+00:00",
+  "training_protocol": {
+    "optimizer": "Adam",
+    "seed": 1402,
+    "shuffle_seed": 1404,
+    "updates": 500,
+    "epochs": 1,
+    "blocks_per_update": 8,
+    "warmup_updates": 25,
+    "peak_lr": 0.0001,
+    "codebook_peak_lr": 1e-05,
+    "final_lr_factor": 0.1,
+    "validation_interval": 100,
+    "baseline_eligible": false,
+    "selection": "maximum equal-weight mean of greedy and T=1 estimated accepted draft tokens over native pruned trees; earlier checkpoint wins ties"
+  },
+  "gate_protocol": {
+    "required_direct_gain_pct": 10.0,
+    "maximum_anchor_regression_pct": 1.5,
+    "gate_anchor": "frozen anchor suite (four workloads)",
+    "additional_anchor_report": "three code and math workloads, excluding chat_prose",
+    "strata": "each target and temperature",
+    "greedy_tie": "Native target logits at first differing output token must select the recorded token in each replay and place the peer token within one bf16 ULP in both.",
+    "pooling": "sum tokens / sum decode seconds; A1+A2 vs B1+B2"
+  }
+}

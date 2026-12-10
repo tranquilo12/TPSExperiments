@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/14-dflash2-drafter-alignment/scripts/attention_probe.py", line 18, in <module>
+    main()
+    ~~~~^^
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/14-dflash2-drafter-alignment/scripts/attention_probe.py", line 15, in main
+    print(val.item(), mx.linalg.norm(grad).item(), flush=True)
+          ~~~~~~~~^^
+RuntimeError: [scaled_dot_product_attention] the vector kernels do not produce a logsumexp; the VJP path requires the full-attention kernel.

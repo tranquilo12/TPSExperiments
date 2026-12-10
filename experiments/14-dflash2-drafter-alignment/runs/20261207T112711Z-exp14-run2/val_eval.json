@@ -1,0 +1,3330 @@
+{
+  "steps": 500,
+  "blocks_per_step": 8,
+  "warmup": 25,
+  "loss": "gamma 3; four loss terms with unit weight; codebook L2 coefficient 0.1",
+  "selection": "Highest equal-weight mean of greedy and T=1 validation accepted draft tokens, excluding bonus. Earlier step wins a tie.",
+  "validation": "Eight fixed anchors per rollout. Greedy uses observed T=0 paths in the native pruned tree. T=1 integrates sibling rejection over eight sampled trees and importance-weights observed T=1 prefixes. Teacher probabilities outside the cached top 64 and observed token use the uniform tail.",
+  "validation_only": true,
+  "evaluations": [
+    {
+      "step": 0,
+      "top16_coverage": 0.7243303917348385,
+      "greedy_expected_accept": 2.5859375,
+      "t1_expected_tree_accept": 2.054053714950049,
+      "selection_score": 2.3199956074750245,
+      "rollouts": [
+        {
+          "id": "val-000",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            42,
+            93,
+            137,
+            209,
+            242,
+            279,
+            342,
+            393
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 2.875
+        },
+        {
+          "id": "val-001",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            39,
+            129,
+            146,
+            240,
+            265,
+            307,
+            371,
+            423
+          ],
+          "coverage": 0.660714328289032,
+          "mean_accepted": 1.966935627247788
+        },
+        {
+          "id": "val-002",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            52,
+            123,
+            150,
+            235,
+            252,
+            337,
+            358,
+            452
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 1.75
+        },
+        {
+          "id": "val-003",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            32,
+            117,
+            172,
+            189,
+            235,
+            329,
+            356,
+            420
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 0.7293739388192827
+        },
+        {
+          "id": "val-004",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            105,
+            176,
+            259,
+            278,
+            351,
+            413,
+            464
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 2.5
+        },
+        {
+          "id": "val-005",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            71,
+            116,
+            169,
+            196,
+            268,
+            334,
+            369,
+            430
+          ],
+          "coverage": 0.625,
+          "mean_accepted": 1.6082008359009974
+        },
+        {
+          "id": "val-006",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            47,
+            114,
+            146,
+            236,
+            263,
+            331,
+            364,
+            438
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 2.5
+        },
+        {
+          "id": "val-007",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            122,
+            183,
+            278,
+            294,
+            349,
+            397
+          ],
+          "coverage": 0.4642857313156128,
+          "mean_accepted": 1.2720720971873651
+        },
+        {
+          "id": "val-008",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            66,
+            115,
+            134,
+            186,
+            231,
+            242,
+            312,
+            340
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 4.0
+        },
+        {
+          "id": "val-009",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            67,
+            89,
+            155,
+            185,
+            249,
+            269,
+            354,
+            382
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 2.2185802534481676
+        },
+        {
+          "id": "val-010",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            67,
+            113,
+            159,
+            214,
+            241,
+            325,
+            369,
+            403
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-011",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            55,
+            95,
+            164,
+            226,
+            289,
+            326,
+            379,
+            437
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.780228898887816
+        },
+        {
+          "id": "val-012",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            90,
+            122,
+            180,
+            244,
+            307,
+            320,
+            361
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 1.625
+        },
+        {
+          "id": "val-013",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            70,
+            102,
+            134,
+            217,
+            238,
+            284,
+            313,
+            373
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 1.8018248049122123
+        },
+        {
+          "id": "val-014",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            118,
+            167,
+            237,
+            281,
+            304,
+            407,
+            458
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 2.75
+        },
+        {
+          "id": "val-015",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            33,
+            80,
+            169,
+            212,
+            290,
+            303,
+            370,
+            436
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 1.8722834900149465
+        },
+        {
+          "id": "val-016",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            87,
+            114,
+            152,
+            216,
+            232,
+            273,
+            305
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 0.875
+        },
+        {
+          "id": "val-017",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            49,
+            128,
+            142,
+            185,
+            249,
+            308,
+            356,
+            368
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 3.0383179994824103
+        },
+        {
+          "id": "val-018",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            78,
+            91,
+            143,
+            211,
+            242,
+            305,
+            340,
+            387
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 2.75
+        },
+        {
+          "id": "val-019",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            147,
+            189,
+            230,
+            278,
+            325,
+            376
+          ],
+          "coverage": 0.6428571939468384,
+          "mean_accepted": 1.5602335513134562
+        },
+        {
+          "id": "val-020",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            51,
+            85,
+            144,
+            195,
+            249,
+            305,
+            349,
+            400
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-021",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            79,
+            104,
+            152,
+            187,
+            259,
+            294,
+            361,
+            373
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 2.198940999292258
+        },
+        {
+          "id": "val-022",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            48,
+            117,
+            150,
+            183,
+            222,
+            292,
+            337,
+            394
+          ],
+          "coverage": 0.910714328289032,
+          "mean_accepted": 3.625
+        },
+        {
+          "id": "val-023",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            111,
+            125,
+            199,
+            246,
+            303,
+            360,
+            384
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 1.4252465895363604
+        },
+        {
+          "id": "val-024",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            53,
+            108,
+            173,
+            223,
+            279,
+            336,
+            392,
+            424
+          ],
+          "coverage": 0.9821429252624512,
+          "mean_accepted": 6.5
+        },
+        {
+          "id": "val-025",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            115,
+            161,
+            244,
+            291,
+            308,
+            373,
+            458
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 2.381570283202881
+        },
+        {
+          "id": "val-026",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            59,
+            110,
+            133,
+            171,
+            232,
+            292,
+            339,
+            364
+          ],
+          "coverage": 0.5714285969734192,
+          "mean_accepted": 1.375
+        },
+        {
+          "id": "val-027",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            44,
+            108,
+            140,
+            209,
+            235,
+            280,
+            313,
+            341
+          ],
+          "coverage": 0.6071428656578064,
+          "mean_accepted": 1.218793880649894
+        },
+        {
+          "id": "val-028",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            55,
+            118,
+            182,
+            236,
+            279,
+            312,
+            396,
+            478
+          ],
+          "coverage": 0.7321428656578064,
+          "mean_accepted": 2.625
+        },
+        {
+          "id": "val-029",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            48,
+            97,
+            187,
+            235,
+            263,
+            338,
+            399,
+            412
+          ],
+          "coverage": 0.5178571939468384,
+          "mean_accepted": 1.1252690921985848
+        },
+        {
+          "id": "val-030",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            54,
+            127,
+            169,
+            210,
+            291,
+            316,
+            411,
+            457
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 2.625
+        },
+        {
+          "id": "val-031",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            62,
+            124,
+            146,
+            177,
+            242,
+            256,
+            322,
+            404
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 4.666987097106368
+        }
+      ]
+    },
+    {
+      "step": 100,
+      "top16_coverage": 0.6858259290456772,
+      "greedy_expected_accept": 1.765625,
+      "t1_expected_tree_accept": 1.5090729470877677,
+      "selection_score": 1.637348973543884,
+      "rollouts": [
+        {
+          "id": "val-000",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            42,
+            93,
+            137,
+            209,
+            242,
+            279,
+            342,
+            393
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.25
+        },
+        {
+          "id": "val-001",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            39,
+            129,
+            146,
+            240,
+            265,
+            307,
+            371,
+            423
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 1.5518367185719446
+        },
+        {
+          "id": "val-002",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            52,
+            123,
+            150,
+            235,
+            252,
+            337,
+            358,
+            452
+          ],
+          "coverage": 0.660714328289032,
+          "mean_accepted": 1.625
+        },
+        {
+          "id": "val-003",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            32,
+            117,
+            172,
+            189,
+            235,
+            329,
+            356,
+            420
+          ],
+          "coverage": 0.5178571939468384,
+          "mean_accepted": 0.48784777945736923
+        },
+        {
+          "id": "val-004",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            105,
+            176,
+            259,
+            278,
+            351,
+            413,
+            464
+          ],
+          "coverage": 0.6785714626312256,
+          "mean_accepted": 0.875
+        },
+        {
+          "id": "val-005",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            71,
+            116,
+            169,
+            196,
+            268,
+            334,
+            369,
+            430
+          ],
+          "coverage": 0.535714328289032,
+          "mean_accepted": 1.2520112199959457
+        },
+        {
+          "id": "val-006",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            47,
+            114,
+            146,
+            236,
+            263,
+            331,
+            364,
+            438
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.875
+        },
+        {
+          "id": "val-007",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            122,
+            183,
+            278,
+            294,
+            349,
+            397
+          ],
+          "coverage": 0.5,
+          "mean_accepted": 1.0210941023091964
+        },
+        {
+          "id": "val-008",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            66,
+            115,
+            134,
+            186,
+            231,
+            242,
+            312,
+            340
+          ],
+          "coverage": 0.8750000596046448,
+          "mean_accepted": 3.0
+        },
+        {
+          "id": "val-009",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            67,
+            89,
+            155,
+            185,
+            249,
+            269,
+            354,
+            382
+          ],
+          "coverage": 0.6785714626312256,
+          "mean_accepted": 1.5217550751845406
+        },
+        {
+          "id": "val-010",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            67,
+            113,
+            159,
+            214,
+            241,
+            325,
+            369,
+            403
+          ],
+          "coverage": 0.660714328289032,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-011",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            55,
+            95,
+            164,
+            226,
+            289,
+            326,
+            379,
+            437
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.0275206619358643
+        },
+        {
+          "id": "val-012",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            90,
+            122,
+            180,
+            244,
+            307,
+            320,
+            361
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 0.5
+        },
+        {
+          "id": "val-013",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            70,
+            102,
+            134,
+            217,
+            238,
+            284,
+            313,
+            373
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 1.0764064128867419
+        },
+        {
+          "id": "val-014",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            118,
+            167,
+            237,
+            281,
+            304,
+            407,
+            458
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 1.625
+        },
+        {
+          "id": "val-015",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            33,
+            80,
+            169,
+            212,
+            290,
+            303,
+            370,
+            436
+          ],
+          "coverage": 0.535714328289032,
+          "mean_accepted": 1.0829121004312612
+        },
+        {
+          "id": "val-016",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            87,
+            114,
+            152,
+            216,
+            232,
+            273,
+            305
+          ],
+          "coverage": 0.660714328289032,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-017",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            49,
+            128,
+            142,
+            185,
+            249,
+            308,
+            356,
+            368
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 2.742027933434244
+        },
+        {
+          "id": "val-018",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            78,
+            91,
+            143,
+            211,
+            242,
+            305,
+            340,
+            387
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 1.5
+        },
+        {
+          "id": "val-019",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            147,
+            189,
+            230,
+            278,
+            325,
+            376
+          ],
+          "coverage": 0.5714285969734192,
+          "mean_accepted": 0.9031116638729138
+        },
+        {
+          "id": "val-020",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            51,
+            85,
+            144,
+            195,
+            249,
+            305,
+            349,
+            400
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 0.875
+        },
+        {
+          "id": "val-021",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            79,
+            104,
+            152,
+            187,
+            259,
+            294,
+            361,
+            373
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 1.3231647254258398
+        },
+        {
+          "id": "val-022",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            48,
+            117,
+            150,
+            183,
+            222,
+            292,
+            337,
+            394
+          ],
+          "coverage": 0.8035714626312256,
+          "mean_accepted": 2.875
+        },
+        {
+          "id": "val-023",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            111,
+            125,
+            199,
+            246,
+            303,
+            360,
+            384
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 0.8153212065889208
+        },
+        {
+          "id": "val-024",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            53,
+            108,
+            173,
+            223,
+            279,
+            336,
+            392,
+            424
+          ],
+          "coverage": 0.9821429252624512,
+          "mean_accepted": 5.375
+        },
+        {
+          "id": "val-025",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            115,
+            161,
+            244,
+            291,
+            308,
+            373,
+            458
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 1.7499051026759789
+        },
+        {
+          "id": "val-026",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            59,
+            110,
+            133,
+            171,
+            232,
+            292,
+            339,
+            364
+          ],
+          "coverage": 0.5178571939468384,
+          "mean_accepted": 0.875
+        },
+        {
+          "id": "val-027",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            44,
+            108,
+            140,
+            209,
+            235,
+            280,
+            313,
+            341
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 0.844194668782011
+        },
+        {
+          "id": "val-028",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            55,
+            118,
+            182,
+            236,
+            279,
+            312,
+            396,
+            478
+          ],
+          "coverage": 0.625,
+          "mean_accepted": 1.375
+        },
+        {
+          "id": "val-029",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            48,
+            97,
+            187,
+            235,
+            263,
+            338,
+            399,
+            412
+          ],
+          "coverage": 0.4821428656578064,
+          "mean_accepted": 0.7704940307375557
+        },
+        {
+          "id": "val-030",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            54,
+            127,
+            169,
+            210,
+            291,
+            316,
+            411,
+            457
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 1.875
+        },
+        {
+          "id": "val-031",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            62,
+            124,
+            146,
+            177,
+            242,
+            256,
+            322,
+            404
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.975563751113958
+        }
+      ]
+    },
+    {
+      "step": 200,
+      "top16_coverage": 0.6953125353902578,
+      "greedy_expected_accept": 1.96875,
+      "t1_expected_tree_accept": 1.7057867566785392,
+      "selection_score": 1.8372683783392696,
+      "rollouts": [
+        {
+          "id": "val-000",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            42,
+            93,
+            137,
+            209,
+            242,
+            279,
+            342,
+            393
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-001",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            39,
+            129,
+            146,
+            240,
+            265,
+            307,
+            371,
+            423
+          ],
+          "coverage": 0.6428571939468384,
+          "mean_accepted": 1.762744895999174
+        },
+        {
+          "id": "val-002",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            52,
+            123,
+            150,
+            235,
+            252,
+            337,
+            358,
+            452
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.625
+        },
+        {
+          "id": "val-003",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            32,
+            117,
+            172,
+            189,
+            235,
+            329,
+            356,
+            420
+          ],
+          "coverage": 0.5178571939468384,
+          "mean_accepted": 0.7041838767208559
+        },
+        {
+          "id": "val-004",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            105,
+            176,
+            259,
+            278,
+            351,
+            413,
+            464
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.0
+        },
+        {
+          "id": "val-005",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            71,
+            116,
+            169,
+            196,
+            268,
+            334,
+            369,
+            430
+          ],
+          "coverage": 0.6071428656578064,
+          "mean_accepted": 1.3263962067650423
+        },
+        {
+          "id": "val-006",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            47,
+            114,
+            146,
+            236,
+            263,
+            331,
+            364,
+            438
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 1.875
+        },
+        {
+          "id": "val-007",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            122,
+            183,
+            278,
+            294,
+            349,
+            397
+          ],
+          "coverage": 0.5178571939468384,
+          "mean_accepted": 1.3467280318911212
+        },
+        {
+          "id": "val-008",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            66,
+            115,
+            134,
+            186,
+            231,
+            242,
+            312,
+            340
+          ],
+          "coverage": 0.8750000596046448,
+          "mean_accepted": 3.5
+        },
+        {
+          "id": "val-009",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            67,
+            89,
+            155,
+            185,
+            249,
+            269,
+            354,
+            382
+          ],
+          "coverage": 0.6428571939468384,
+          "mean_accepted": 1.2416784497669806
+        },
+        {
+          "id": "val-010",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            67,
+            113,
+            159,
+            214,
+            241,
+            325,
+            369,
+            403
+          ],
+          "coverage": 0.6785714626312256,
+          "mean_accepted": 2.125
+        },
+        {
+          "id": "val-011",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            55,
+            95,
+            164,
+            226,
+            289,
+            326,
+            379,
+            437
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 3.6196765873954053
+        },
+        {
+          "id": "val-012",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            90,
+            122,
+            180,
+            244,
+            307,
+            320,
+            361
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 0.625
+        },
+        {
+          "id": "val-013",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            70,
+            102,
+            134,
+            217,
+            238,
+            284,
+            313,
+            373
+          ],
+          "coverage": 0.5714285969734192,
+          "mean_accepted": 1.4844310453845195
+        },
+        {
+          "id": "val-014",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            118,
+            167,
+            237,
+            281,
+            304,
+            407,
+            458
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-015",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            33,
+            80,
+            169,
+            212,
+            290,
+            303,
+            370,
+            436
+          ],
+          "coverage": 0.4821428656578064,
+          "mean_accepted": 1.0998820331251298
+        },
+        {
+          "id": "val-016",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            87,
+            114,
+            152,
+            216,
+            232,
+            273,
+            305
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-017",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            49,
+            128,
+            142,
+            185,
+            249,
+            308,
+            356,
+            368
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 2.8460964973597807
+        },
+        {
+          "id": "val-018",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            78,
+            91,
+            143,
+            211,
+            242,
+            305,
+            340,
+            387
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-019",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            147,
+            189,
+            230,
+            278,
+            325,
+            376
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 1.0602552740898827
+        },
+        {
+          "id": "val-020",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            51,
+            85,
+            144,
+            195,
+            249,
+            305,
+            349,
+            400
+          ],
+          "coverage": 0.6785714626312256,
+          "mean_accepted": 0.625
+        },
+        {
+          "id": "val-021",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            79,
+            104,
+            152,
+            187,
+            259,
+            294,
+            361,
+            373
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 1.7405232862813929
+        },
+        {
+          "id": "val-022",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            48,
+            117,
+            150,
+            183,
+            222,
+            292,
+            337,
+            394
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 2.875
+        },
+        {
+          "id": "val-023",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            111,
+            125,
+            199,
+            246,
+            303,
+            360,
+            384
+          ],
+          "coverage": 0.7321428656578064,
+          "mean_accepted": 1.0428405780973786
+        },
+        {
+          "id": "val-024",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            53,
+            108,
+            173,
+            223,
+            279,
+            336,
+            392,
+            424
+          ],
+          "coverage": 0.9821429252624512,
+          "mean_accepted": 5.375
+        },
+        {
+          "id": "val-025",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            115,
+            161,
+            244,
+            291,
+            308,
+            373,
+            458
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 2.078938923668461
+        },
+        {
+          "id": "val-026",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            59,
+            110,
+            133,
+            171,
+            232,
+            292,
+            339,
+            364
+          ],
+          "coverage": 0.535714328289032,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-027",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            44,
+            108,
+            140,
+            209,
+            235,
+            280,
+            313,
+            341
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 1.0977905583655194
+        },
+        {
+          "id": "val-028",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            55,
+            118,
+            182,
+            236,
+            279,
+            312,
+            396,
+            478
+          ],
+          "coverage": 0.6428571939468384,
+          "mean_accepted": 2.125
+        },
+        {
+          "id": "val-029",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            48,
+            97,
+            187,
+            235,
+            263,
+            338,
+            399,
+            412
+          ],
+          "coverage": 0.4821428656578064,
+          "mean_accepted": 0.659341280456846
+        },
+        {
+          "id": "val-030",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            54,
+            127,
+            169,
+            210,
+            291,
+            316,
+            411,
+            457
+          ],
+          "coverage": 0.7321428656578064,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-031",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            62,
+            124,
+            146,
+            177,
+            242,
+            256,
+            322,
+            404
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 4.181080581489139
+        }
+      ]
+    },
+    {
+      "step": 300,
+      "top16_coverage": 0.7014509253203869,
+      "greedy_expected_accept": 2.0,
+      "t1_expected_tree_accept": 1.6441984541105183,
+      "selection_score": 1.8220992270552592,
+      "rollouts": [
+        {
+          "id": "val-000",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            42,
+            93,
+            137,
+            209,
+            242,
+            279,
+            342,
+            393
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 2.125
+        },
+        {
+          "id": "val-001",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            39,
+            129,
+            146,
+            240,
+            265,
+            307,
+            371,
+            423
+          ],
+          "coverage": 0.6071428656578064,
+          "mean_accepted": 1.638902825154294
+        },
+        {
+          "id": "val-002",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            52,
+            123,
+            150,
+            235,
+            252,
+            337,
+            358,
+            452
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.625
+        },
+        {
+          "id": "val-003",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            32,
+            117,
+            172,
+            189,
+            235,
+            329,
+            356,
+            420
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 0.7204330573348114
+        },
+        {
+          "id": "val-004",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            105,
+            176,
+            259,
+            278,
+            351,
+            413,
+            464
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 0.875
+        },
+        {
+          "id": "val-005",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            71,
+            116,
+            169,
+            196,
+            268,
+            334,
+            369,
+            430
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 1.4540430496452408
+        },
+        {
+          "id": "val-006",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            47,
+            114,
+            146,
+            236,
+            263,
+            331,
+            364,
+            438
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 1.875
+        },
+        {
+          "id": "val-007",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            122,
+            183,
+            278,
+            294,
+            349,
+            397
+          ],
+          "coverage": 0.5,
+          "mean_accepted": 1.1221380197840807
+        },
+        {
+          "id": "val-008",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            66,
+            115,
+            134,
+            186,
+            231,
+            242,
+            312,
+            340
+          ],
+          "coverage": 0.8750000596046448,
+          "mean_accepted": 3.25
+        },
+        {
+          "id": "val-009",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            67,
+            89,
+            155,
+            185,
+            249,
+            269,
+            354,
+            382
+          ],
+          "coverage": 0.6785714626312256,
+          "mean_accepted": 1.24129261253729
+        },
+        {
+          "id": "val-010",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            67,
+            113,
+            159,
+            214,
+            241,
+            325,
+            369,
+            403
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-011",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            55,
+            95,
+            164,
+            226,
+            289,
+            326,
+            379,
+            437
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.428915855984631
+        },
+        {
+          "id": "val-012",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            90,
+            122,
+            180,
+            244,
+            307,
+            320,
+            361
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-013",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            70,
+            102,
+            134,
+            217,
+            238,
+            284,
+            313,
+            373
+          ],
+          "coverage": 0.5714285969734192,
+          "mean_accepted": 1.513498672955944
+        },
+        {
+          "id": "val-014",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            118,
+            167,
+            237,
+            281,
+            304,
+            407,
+            458
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-015",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            33,
+            80,
+            169,
+            212,
+            290,
+            303,
+            370,
+            436
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 1.2027869769210815
+        },
+        {
+          "id": "val-016",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            87,
+            114,
+            152,
+            216,
+            232,
+            273,
+            305
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-017",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            49,
+            128,
+            142,
+            185,
+            249,
+            308,
+            356,
+            368
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 2.880375362504667
+        },
+        {
+          "id": "val-018",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            78,
+            91,
+            143,
+            211,
+            242,
+            305,
+            340,
+            387
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-019",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            147,
+            189,
+            230,
+            278,
+            325,
+            376
+          ],
+          "coverage": 0.5714285969734192,
+          "mean_accepted": 0.888094670133009
+        },
+        {
+          "id": "val-020",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            51,
+            85,
+            144,
+            195,
+            249,
+            305,
+            349,
+            400
+          ],
+          "coverage": 0.660714328289032,
+          "mean_accepted": 0.625
+        },
+        {
+          "id": "val-021",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            79,
+            104,
+            152,
+            187,
+            259,
+            294,
+            361,
+            373
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 1.5151504141020762
+        },
+        {
+          "id": "val-022",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            48,
+            117,
+            150,
+            183,
+            222,
+            292,
+            337,
+            394
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 3.0
+        },
+        {
+          "id": "val-023",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            111,
+            125,
+            199,
+            246,
+            303,
+            360,
+            384
+          ],
+          "coverage": 0.7321428656578064,
+          "mean_accepted": 0.9396767200967922
+        },
+        {
+          "id": "val-024",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            53,
+            108,
+            173,
+            223,
+            279,
+            336,
+            392,
+            424
+          ],
+          "coverage": 0.9821429252624512,
+          "mean_accepted": 5.75
+        },
+        {
+          "id": "val-025",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            115,
+            161,
+            244,
+            291,
+            308,
+            373,
+            458
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 2.1041602532076134
+        },
+        {
+          "id": "val-026",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            59,
+            110,
+            133,
+            171,
+            232,
+            292,
+            339,
+            364
+          ],
+          "coverage": 0.535714328289032,
+          "mean_accepted": 1.0
+        },
+        {
+          "id": "val-027",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            44,
+            108,
+            140,
+            209,
+            235,
+            280,
+            313,
+            341
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 0.7322453106441318
+        },
+        {
+          "id": "val-028",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            55,
+            118,
+            182,
+            236,
+            279,
+            312,
+            396,
+            478
+          ],
+          "coverage": 0.6428571939468384,
+          "mean_accepted": 1.75
+        },
+        {
+          "id": "val-029",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            48,
+            97,
+            187,
+            235,
+            263,
+            338,
+            399,
+            412
+          ],
+          "coverage": 0.5,
+          "mean_accepted": 0.6856707564408567
+        },
+        {
+          "id": "val-030",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            54,
+            127,
+            169,
+            210,
+            291,
+            316,
+            411,
+            457
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 2.125
+        },
+        {
+          "id": "val-031",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            62,
+            124,
+            146,
+            177,
+            242,
+            256,
+            322,
+            404
+          ],
+          "coverage": 0.8035714626312256,
+          "mean_accepted": 4.239790708321774
+        }
+      ]
+    },
+    {
+      "step": 400,
+      "top16_coverage": 0.7031250298023224,
+      "greedy_expected_accept": 2.1171875,
+      "t1_expected_tree_accept": 1.7449913270668362,
+      "selection_score": 1.9310894135334182,
+      "rollouts": [
+        {
+          "id": "val-000",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            42,
+            93,
+            137,
+            209,
+            242,
+            279,
+            342,
+            393
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 2.125
+        },
+        {
+          "id": "val-001",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            39,
+            129,
+            146,
+            240,
+            265,
+            307,
+            371,
+            423
+          ],
+          "coverage": 0.625,
+          "mean_accepted": 1.693875103809438
+        },
+        {
+          "id": "val-002",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            52,
+            123,
+            150,
+            235,
+            252,
+            337,
+            358,
+            452
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.625
+        },
+        {
+          "id": "val-003",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            32,
+            117,
+            172,
+            189,
+            235,
+            329,
+            356,
+            420
+          ],
+          "coverage": 0.5,
+          "mean_accepted": 0.6229208429152029
+        },
+        {
+          "id": "val-004",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            105,
+            176,
+            259,
+            278,
+            351,
+            413,
+            464
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.125
+        },
+        {
+          "id": "val-005",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            71,
+            116,
+            169,
+            196,
+            268,
+            334,
+            369,
+            430
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 1.4725236653576228
+        },
+        {
+          "id": "val-006",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            47,
+            114,
+            146,
+            236,
+            263,
+            331,
+            364,
+            438
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-007",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            122,
+            183,
+            278,
+            294,
+            349,
+            397
+          ],
+          "coverage": 0.5,
+          "mean_accepted": 1.069283061738059
+        },
+        {
+          "id": "val-008",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            66,
+            115,
+            134,
+            186,
+            231,
+            242,
+            312,
+            340
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 3.875
+        },
+        {
+          "id": "val-009",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            67,
+            89,
+            155,
+            185,
+            249,
+            269,
+            354,
+            382
+          ],
+          "coverage": 0.6785714626312256,
+          "mean_accepted": 1.5690981854464126
+        },
+        {
+          "id": "val-010",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            67,
+            113,
+            159,
+            214,
+            241,
+            325,
+            369,
+            403
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-011",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            55,
+            95,
+            164,
+            226,
+            289,
+            326,
+            379,
+            437
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.810800913946146
+        },
+        {
+          "id": "val-012",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            90,
+            122,
+            180,
+            244,
+            307,
+            320,
+            361
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 0.5
+        },
+        {
+          "id": "val-013",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            70,
+            102,
+            134,
+            217,
+            238,
+            284,
+            313,
+            373
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 1.581632223666754
+        },
+        {
+          "id": "val-014",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            118,
+            167,
+            237,
+            281,
+            304,
+            407,
+            458
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-015",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            33,
+            80,
+            169,
+            212,
+            290,
+            303,
+            370,
+            436
+          ],
+          "coverage": 0.5714285969734192,
+          "mean_accepted": 1.3722675771147939
+        },
+        {
+          "id": "val-016",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            87,
+            114,
+            152,
+            216,
+            232,
+            273,
+            305
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 0.875
+        },
+        {
+          "id": "val-017",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            49,
+            128,
+            142,
+            185,
+            249,
+            308,
+            356,
+            368
+          ],
+          "coverage": 0.8750000596046448,
+          "mean_accepted": 2.786898230289379
+        },
+        {
+          "id": "val-018",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            78,
+            91,
+            143,
+            211,
+            242,
+            305,
+            340,
+            387
+          ],
+          "coverage": 0.7321428656578064,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-019",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            147,
+            189,
+            230,
+            278,
+            325,
+            376
+          ],
+          "coverage": 0.6071428656578064,
+          "mean_accepted": 0.9254611719670683
+        },
+        {
+          "id": "val-020",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            51,
+            85,
+            144,
+            195,
+            249,
+            305,
+            349,
+            400
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-021",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            79,
+            104,
+            152,
+            187,
+            259,
+            294,
+            361,
+            373
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 1.6750925563228731
+        },
+        {
+          "id": "val-022",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            48,
+            117,
+            150,
+            183,
+            222,
+            292,
+            337,
+            394
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.375
+        },
+        {
+          "id": "val-023",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            111,
+            125,
+            199,
+            246,
+            303,
+            360,
+            384
+          ],
+          "coverage": 0.7321428656578064,
+          "mean_accepted": 1.0386068883325037
+        },
+        {
+          "id": "val-024",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            53,
+            108,
+            173,
+            223,
+            279,
+            336,
+            392,
+            424
+          ],
+          "coverage": 0.9821429252624512,
+          "mean_accepted": 5.875
+        },
+        {
+          "id": "val-025",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            115,
+            161,
+            244,
+            291,
+            308,
+            373,
+            458
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 2.057307930690596
+        },
+        {
+          "id": "val-026",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            59,
+            110,
+            133,
+            171,
+            232,
+            292,
+            339,
+            364
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 1.0
+        },
+        {
+          "id": "val-027",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            44,
+            108,
+            140,
+            209,
+            235,
+            280,
+            313,
+            341
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 1.0535364849393278
+        },
+        {
+          "id": "val-028",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            55,
+            118,
+            182,
+            236,
+            279,
+            312,
+            396,
+            478
+          ],
+          "coverage": 0.660714328289032,
+          "mean_accepted": 1.75
+        },
+        {
+          "id": "val-029",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            48,
+            97,
+            187,
+            235,
+            263,
+            338,
+            399,
+            412
+          ],
+          "coverage": 0.4642857313156128,
+          "mean_accepted": 0.6802749506826482
+        },
+        {
+          "id": "val-030",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            54,
+            127,
+            169,
+            210,
+            291,
+            316,
+            411,
+            457
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-031",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            62,
+            124,
+            146,
+            177,
+            242,
+            256,
+            322,
+            404
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 4.510281445850554
+        }
+      ]
+    },
+    {
+      "step": 500,
+      "top16_coverage": 0.7070312798023224,
+      "greedy_expected_accept": 2.09375,
+      "t1_expected_tree_accept": 1.7381766479423153,
+      "selection_score": 1.9159633239711575,
+      "rollouts": [
+        {
+          "id": "val-000",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            42,
+            93,
+            137,
+            209,
+            242,
+            279,
+            342,
+            393
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 1.875
+        },
+        {
+          "id": "val-001",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            39,
+            129,
+            146,
+            240,
+            265,
+            307,
+            371,
+            423
+          ],
+          "coverage": 0.625,
+          "mean_accepted": 1.6748813167841032
+        },
+        {
+          "id": "val-002",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            52,
+            123,
+            150,
+            235,
+            252,
+            337,
+            358,
+            452
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 1.625
+        },
+        {
+          "id": "val-003",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            32,
+            117,
+            172,
+            189,
+            235,
+            329,
+            356,
+            420
+          ],
+          "coverage": 0.5178571939468384,
+          "mean_accepted": 0.6523282473923397
+        },
+        {
+          "id": "val-004",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            105,
+            176,
+            259,
+            278,
+            351,
+            413,
+            464
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 1.25
+        },
+        {
+          "id": "val-005",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            71,
+            116,
+            169,
+            196,
+            268,
+            334,
+            369,
+            430
+          ],
+          "coverage": 0.625,
+          "mean_accepted": 1.5138085889103026
+        },
+        {
+          "id": "val-006",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            47,
+            114,
+            146,
+            236,
+            263,
+            331,
+            364,
+            438
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-007",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            122,
+            183,
+            278,
+            294,
+            349,
+            397
+          ],
+          "coverage": 0.5,
+          "mean_accepted": 0.996129017120891
+        },
+        {
+          "id": "val-008",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            66,
+            115,
+            134,
+            186,
+            231,
+            242,
+            312,
+            340
+          ],
+          "coverage": 0.8571429252624512,
+          "mean_accepted": 3.875
+        },
+        {
+          "id": "val-009",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            67,
+            89,
+            155,
+            185,
+            249,
+            269,
+            354,
+            382
+          ],
+          "coverage": 0.6785714626312256,
+          "mean_accepted": 1.4492205670211367
+        },
+        {
+          "id": "val-010",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            67,
+            113,
+            159,
+            214,
+            241,
+            325,
+            369,
+            403
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 2.375
+        },
+        {
+          "id": "val-011",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            55,
+            95,
+            164,
+            226,
+            289,
+            326,
+            379,
+            437
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.819231518923222
+        },
+        {
+          "id": "val-012",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            90,
+            122,
+            180,
+            244,
+            307,
+            320,
+            361
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 0.625
+        },
+        {
+          "id": "val-013",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            70,
+            102,
+            134,
+            217,
+            238,
+            284,
+            313,
+            373
+          ],
+          "coverage": 0.5535714626312256,
+          "mean_accepted": 1.7217458994947041
+        },
+        {
+          "id": "val-014",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            65,
+            118,
+            167,
+            237,
+            281,
+            304,
+            407,
+            458
+          ],
+          "coverage": 0.8035714626312256,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-015",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            33,
+            80,
+            169,
+            212,
+            290,
+            303,
+            370,
+            436
+          ],
+          "coverage": 0.535714328289032,
+          "mean_accepted": 1.5034068736500628
+        },
+        {
+          "id": "val-016",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            45,
+            87,
+            114,
+            152,
+            216,
+            232,
+            273,
+            305
+          ],
+          "coverage": 0.7142857313156128,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-017",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            49,
+            128,
+            142,
+            185,
+            249,
+            308,
+            356,
+            368
+          ],
+          "coverage": 0.8928571939468384,
+          "mean_accepted": 2.8061077691117466
+        },
+        {
+          "id": "val-018",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            78,
+            91,
+            143,
+            211,
+            242,
+            305,
+            340,
+            387
+          ],
+          "coverage": 0.7321428656578064,
+          "mean_accepted": 2.0
+        },
+        {
+          "id": "val-019",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            58,
+            94,
+            147,
+            189,
+            230,
+            278,
+            325,
+            376
+          ],
+          "coverage": 0.5714285969734192,
+          "mean_accepted": 0.997458320121054
+        },
+        {
+          "id": "val-020",
+          "target": "uncensored",
+          "temperature": 0.0,
+          "positions": [
+            51,
+            85,
+            144,
+            195,
+            249,
+            305,
+            349,
+            400
+          ],
+          "coverage": 0.6964285969734192,
+          "mean_accepted": 0.75
+        },
+        {
+          "id": "val-021",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            79,
+            104,
+            152,
+            187,
+            259,
+            294,
+            361,
+            373
+          ],
+          "coverage": 0.8035714626312256,
+          "mean_accepted": 1.6176256885821019
+        },
+        {
+          "id": "val-022",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            48,
+            117,
+            150,
+            183,
+            222,
+            292,
+            337,
+            394
+          ],
+          "coverage": 0.8392857313156128,
+          "mean_accepted": 3.375
+        },
+        {
+          "id": "val-023",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            111,
+            125,
+            199,
+            246,
+            303,
+            360,
+            384
+          ],
+          "coverage": 0.7500000596046448,
+          "mean_accepted": 0.9780177315206083
+        },
+        {
+          "id": "val-024",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            53,
+            108,
+            173,
+            223,
+            279,
+            336,
+            392,
+            424
+          ],
+          "coverage": 0.9821429252624512,
+          "mean_accepted": 5.875
+        },
+        {
+          "id": "val-025",
+          "target": "uncensored",
+          "temperature": 1.0,
+          "positions": [
+            64,
+            115,
+            161,
+            244,
+            291,
+            308,
+            373,
+            458
+          ],
+          "coverage": 0.785714328289032,
+          "mean_accepted": 1.9393691156645538
+        },
+        {
+          "id": "val-026",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            59,
+            110,
+            133,
+            171,
+            232,
+            292,
+            339,
+            364
+          ],
+          "coverage": 0.535714328289032,
+          "mean_accepted": 0.875
+        },
+        {
+          "id": "val-027",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            44,
+            108,
+            140,
+            209,
+            235,
+            280,
+            313,
+            341
+          ],
+          "coverage": 0.5892857313156128,
+          "mean_accepted": 1.0242989888948242
+        },
+        {
+          "id": "val-028",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            55,
+            118,
+            182,
+            236,
+            279,
+            312,
+            396,
+            478
+          ],
+          "coverage": 0.660714328289032,
+          "mean_accepted": 1.75
+        },
+        {
+          "id": "val-029",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            48,
+            97,
+            187,
+            235,
+            263,
+            338,
+            399,
+            412
+          ],
+          "coverage": 0.4642857313156128,
+          "mean_accepted": 0.7097396767468974
+        },
+        {
+          "id": "val-030",
+          "target": "base",
+          "temperature": 0.0,
+          "positions": [
+            54,
+            127,
+            169,
+            210,
+            291,
+            316,
+            411,
+            457
+          ],
+          "coverage": 0.7678571939468384,
+          "mean_accepted": 2.25
+        },
+        {
+          "id": "val-031",
+          "target": "base",
+          "temperature": 1.0,
+          "positions": [
+            62,
+            124,
+            146,
+            177,
+            242,
+            256,
+            322,
+            404
+          ],
+          "coverage": 0.8214285969734192,
+          "mean_accepted": 4.407457047138495
+        }
+      ]
+    }
+  ],
+  "best_step": 400
+}

@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[inkling-turbo] active: {'enabled': True, 'precision': 'qvgo8', 'mega_moe': True, 'mega_moe_v2': True, 'mega_moe_v3': True, 'qrsg': True, 'strided_p2': True, 'frspec': True, 'frspec_v': 65536, 'metal_tree': True, 'dcut': True, 'dcut_tau_t0': 0.2, 'dcut_tau_t1': 0.08, 'dcut_gamma_t0': 1.0, 'dcut_gamma_t1': 1.35, 'smart_lookup': False, 'mxfp8_to_nvfp4': False, 'packed_min_keys': 64}
+prefix 13 [0.00390625, 0.03125, 0.015625]
+prefix 19 [0.0078125, 0.03125, 0.03125]
+prefix 35 [0.015625, 0.03125, 0.03125]
+prefix 56 [0.015625, 0.03125, 0.03125]
+prefix 87 [0.00390625, 0.03125, 0.03125]
+prefix 108 [0.0078125, 0.03125, 0.03125]
+prefix 160 [0.0078125, 0.03125, 0.03125]
+prefix 254 [0.0, 0.0, 0.0]
+[{'hidden_max_abs': 0.75, 'score_max_abs': None, 'matched_top16_slots': 6, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}, {'hidden_max_abs': 1.0, 'score_max_abs': None, 'matched_top16_slots': 5, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}, {'hidden_max_abs': 0.75, 'score_max_abs': 0.5679078102111816, 'matched_top16_slots': 7, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}, {'hidden_max_abs': 0.75, 'score_max_abs': None, 'matched_top16_slots': 6, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}, {'hidden_max_abs': 1.0, 'score_max_abs': None, 'matched_top16_slots': 5, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}, {'hidden_max_abs': 0.5, 'score_max_abs': None, 'matched_top16_slots': 6, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}, {'hidden_max_abs': 0.75, 'score_max_abs': None, 'matched_top16_slots': 4, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}, {'hidden_max_abs': 0.0, 'score_max_abs': 0.0, 'matched_top16_slots': 7, 'slots': 7, 'greedy_matches': 7, 'single_hidden_diff': 0.0}]

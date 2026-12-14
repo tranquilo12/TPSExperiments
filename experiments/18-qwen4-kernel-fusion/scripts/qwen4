@@ -1,0 +1,8 @@
+#!/bin/sh
+# Default to the read-only host check. Only explicit stages can request the GPU.
+set -eu
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$dir/../../.."
+export PYTHONPATH="$PWD/bench/tps-suite"
+export HF_HUB_OFFLINE=1
+exec "$HOME/.local/share/tps-suite/venv/bin/python" "$dir/run_exp18.py" "$@"

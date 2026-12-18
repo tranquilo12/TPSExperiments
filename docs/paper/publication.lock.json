@@ -1,0 +1,1295 @@
+{
+  "inputs": {
+    "experiments/10-unified-single-stream-baseline/runs/unified_m3max.json": {
+      "sha256": "4ffa79978e86e59aff02797a543be426aed8406f46f562450c59f41e8eb62e78",
+      "fields": "I · protocol, arms.*.t{0,1}.{prompt}.runs, mean_tps, mean_ms_per_round, kl_visual.spotlights[0]"
+    },
+    "bench/inkling-bench/inkling_bench/cli.py": {
+      "sha256": "de145207cb6eb4eb035340ec22659049fe3312f2dd7117003a2f6ae40acf29b2",
+      "fields": "I · name of the default MLX target"
+    },
+    "bench/inkling-bench/inkling_bench/quality.py": {
+      "sha256": "b58306dae5fc2b62b7f75fd42c467715e113aa47b01cca7ab714e053132856f1",
+      "fields": "I · definition of large disagreements"
+    },
+    "experiments/11-m3max-turbo-v2-v3/scripts/bench_m3max_turbo2.py": {
+      "sha256": "a0e0fedd7b9a88d7dbdf9eb0fc091d9766cbd331ac86b7c3ce37739ab3f1de93",
+      "fields": "II · format_prompt, also used by the v3 benchmark"
+    },
+    "experiments/10-unified-single-stream-baseline/run_unified_bench.py": {
+      "sha256": "29ddde8833dee1137a5cdd56975cd354854a01db34fabc9f3b1018f8ff7a576b",
+      "fields": "I · reference build, drafter and precision settings"
+    },
+    "experiments/10-unified-single-stream-baseline/README.md": {
+      "sha256": "6eda19245aa022f8f625eff11d64efee38e87350463bcacdb2248aae697f0852",
+      "fields": "I · b12629 and b12649 source distinction"
+    },
+    "experiments/06-turbo-megamoe-qvgo8/runs/turbo_quality_gates.json": {
+      "sha256": "5cdc89c6ed35923a72a4f056b7e19c3bca1d537af51149fa23b27dd25b3d8cf6",
+      "fields": "I · candidates.C_head_qvgo8_gs32_turbo.tier2.by_width.M=8"
+    },
+    "experiments/06-turbo-megamoe-qvgo8/runs/turbo_tier4_results.json": {
+      "sha256": "4343ac1861c7e2cc5e5e0148e7588c15bf4f71d09f8579b59a78d2c7995396ea",
+      "fields": "I · arms.C.capability.tasks"
+    },
+    "experiments/06-turbo-megamoe-qvgo8/README.md": {
+      "sha256": "26a51458fc9e57c2b922bf733c9abac44c088ff5f681d057f57a0a01aa2452e0",
+      "fields": "I · A/B/C configurations and quality limits"
+    },
+    "experiments/02-council-adaptive-cap-and-tiles/runs/council_stock_oracle.json": {
+      "sha256": "35806ca6b7b9bbbd0836cf414f48c506217086edb61e3ba670ec5db43872db68",
+      "fields": "I · long_code_divergence_replay"
+    },
+    "experiments/03-fixed-grid-metal-verifier/runs/fixed_grid_m3max_confirm.json": {
+      "sha256": "2157c0c5290e425ed9e1f1a04c280bb1c0d958c645576b8e4e0c6917f0456a63",
+      "fields": "I · start, end, median_ms.chat_prose/w8 and verify_speed_gate"
+    },
+    "bench/inkling-bench/native/fixed_grid/planner.rs": {
+      "sha256": "5d9ca633aca8c012c1538e69619cc97f76ace6a7d85318e1c0939ba9d8962c37",
+      "fields": "I · scheduling slots and expert groups per slot"
+    },
+    "bench/inkling-bench/native/fixed_grid/shaders.py": {
+      "sha256": "72d6f0002f1170689ab4864ca7a49609cb4b2aa3cc6520378e4fd44431b23fce",
+      "fields": "I · scheduling slots and expert groups per slot"
+    },
+    "experiments/05-fused-gate-up-projections/runs/fused_projections_m3max.json": {
+      "sha256": "03c66b02f63e52eb732e751657339e61798dd992cd2cec00e4c2cd84baaaaac4",
+      "fields": "I · Experiment 05 first session, one control and 12 blocks per prompt"
+    },
+    "experiments/05-fused-gate-up-projections/runs/fused_projections_m3max_confirm.json": {
+      "sha256": "c2dd1af7551b3cad0498b634922e42fdda707460f0f710fca58b71c024b7ab7b",
+      "fields": "I · start, end, passes_speed, verification samples by block and median_ms at width 8"
+    },
+    "bench/inkling-bench/inkling_bench/bench_projections.py": {
+      "sha256": "ef81b7c414ee6a1cc441d4e38f6306e1ffc7e637620726c7e63919e45171aa71",
+      "fields": "I · repeated installed control in Test 05"
+    },
+    "experiments/05-fused-gate-up-projections/runs/fused_projections_m3max_ac.json": {
+      "sha256": "a81002aa51ecaf84f23b3c948f7846c1bebf4a9c19891867612d7cdc260e9865",
+      "fields": "I · Test 05 on AC power, controls, sample medians and shared input at width 8"
+    },
+    "experiments/03-fixed-grid-metal-verifier/README.md": {
+      "sha256": "c7aeb78d45c9762a7b527ec700bf95d92b1e8069f4a1e3282c49706781c64f22",
+      "fields": "I · width, route slots per tile and speed rule"
+    },
+    "experiments/05-fused-gate-up-projections/README.md": {
+      "sha256": "b8f166421946327dd779f7390d42d91c89e7b58a8f23200bcd0a2a2f51aa5db2",
+      "fields": "I · projection tests and AC session"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/m3max_turbo2_final.json": {
+      "sha256": "8f5972496fade8b12233a285b2fe616290b2142e504cd6e22e54d2c5d9aba864",
+      "fields": "II · t0.turbo2_mean_tps"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/m3max_turbo3_final.json": {
+      "sha256": "0087aa0bfb0c8fe8a0ccb1dcafd51f6d2212964a5e4dfa001428e12e48c94dd6",
+      "fields": "II · timestamp, parity, t0_summary and t1_summary including per_workload and match_stats"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1740Z-code-replay.json.gz": {
+      "sha256": "3acc774c9f668376532cb74ea55bcb2d5bda172778239a866f046d13eb2035dd",
+      "fields": "II · splits and token IDs on 30 November"
+    },
+    "experiments/14-dflash2-drafter-alignment/runs/20261207T105929Z-exp14/stock-base.json": {
+      "sha256": "614f1ec58899a8f34556fc226f88afe46cebbeba2d504ae686507d64a3288bdd",
+      "fields": "II and III · saved input IDs and the external chat example"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1740Z-code-stock-scores.json": {
+      "sha256": "f35611172464c978869d0bef9e54b8afd46491c05c563a04cd136557bf64e5c0",
+      "fields": "II · prefill_chunk and scores.*.disagreements on each recorded prefix"
+    },
+    "experiments/11-m3max-turbo-v2-v3/scripts/bench_m3max_turbo3.py": {
+      "sha256": "642f3e0556f494d2c34e3a2c8708f7926d097c13634fc23ae1a4f4ee2d8e2e56",
+      "fields": "II · version switches, schedule, round means, first-run ratios and token comparisons"
+    },
+    "experiments/11-m3max-turbo-v2-v3/scripts/replay_code.py": {
+      "sha256": "72b74e07034d95053fac54e6fda756b0e2ccac0b2a44c41d2a79a256a8736886",
+      "fields": "II · token text from the first split in the replay"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T184456Z-chat-diagnosis/runtime.json": {
+      "sha256": "da34ded59f3288116981c5ee5e5114fee063fea1ea89ed4cd7e742d2ea494ff5",
+      "fields": "II · archive_reproduction and source_manifest for the two runs and scripts"
+    },
+    "experiments/11-m3max-turbo-v2-v3/README.md": {
+      "sha256": "311644d80d78b4d3f58d809338026c97d59e2f8dfae76e9007fc0ded70efe031",
+      "fields": "II · November 30 code replay, stock next-token choices and visible answers"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier4-visible.json": {
+      "sha256": "df9bb5164986395e7502909ad7eecf6eb0e7e3699152b18af7a152e07a8c1015",
+      "fields": "II and III · visible answers by task"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/dcut_telemetry_0325.json": {
+      "sha256": "092c79c1ba2a8396b4c677d737febb8093e7d53f212327bddd9492aaad1710ec",
+      "fields": "II · ladder_ctx128.chain_ms and components_m8_ms"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T184456Z-chat-diagnosis/summary.json": {
+      "sha256": "7ddf0dcdf6ebb544d21bda0632010c616218664f96176b4921db4b02cdb63958",
+      "fields": "II · ladder_medians_ms.masked and component_medians_ms"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T193653Z-chat-followup/summary.json": {
+      "sha256": "b0ae80c549fd4c991dd3997267ce5eaabf54c24cdce338a35ff28d3023b8d15e",
+      "fields": "II · funnel.greedy_archive.chat_prose"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T184456Z-chat-diagnosis/denominator_audit.json": {
+      "sha256": "05188de44f0b83e85294abf8f4fcd74d118a2bd0bc7e8518881fd0fb45b99bc3",
+      "fields": "II · context_tokens, prefix, methodology, fixed-width target and expert samples"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T184456Z-chat-diagnosis/funnel_and_stages.json": {
+      "sha256": "edb2668438791380e392f6382222e879e4699884d9213f6c143a94523ca78ffd",
+      "fields": "II · greedy chat output IDs, terminal events and uncut replays"
+    },
+    "experiments/11-m3max-turbo-v2-v3/scripts/diagnose_chat_throughput.py": {
+      "sha256": "55988ee74ed39cbf1e3782038da1455765df41b4ce19449f671e489434f5f17f",
+      "fields": "II · sample_times and components for the expert replay"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/m3max_optimization_roadmap_graph.html": {
+      "sha256": "aacf0f1c3e25c1217f341c5e4d285b1bdb43943a5e999deea9877cd2ff102d27",
+      "fields": "II · archived report only, section 3, M=8 context table"
+    },
+    "experiments/12-nvfp4-and-chat-probes/runs/20261201T051059Z-exp12a-nvfp4/summary.json": {
+      "sha256": "2f23dffb71f93a56e793d8564cd4317af41a1b30c17c97021a586756ba3a90e6",
+      "fields": "III · comparisons (tokens/seconds), memory, tier2_by_width and tier4_visible"
+    },
+    "experiments/12-nvfp4-and-chat-probes/scripts/bench_nvfp4_paired.py": {
+      "sha256": "7e39e44d0804bfbdf71d2e7fb0842d8d4d8849f892698593a5549323adc3db53",
+      "fields": "III · total output tokens over rounds in Table 2"
+    },
+    "experiments/12-nvfp4-and-chat-probes/runs/20261201T051059Z-exp12a-nvfp4/tier2.json": {
+      "sha256": "74f6a31743285312b7a21efaa5db14db68b19458f8fbfd3f004c33f1f9bedb9f",
+      "fields": "III · reference, gates, baseline_source, M=1 losses and comparison"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T1745Z-v3-quality/tier2.json": {
+      "sha256": "fd2559af1c9e6deebefdfe1f3c0710717e00d9d013f353cd022c08529e05ef02",
+      "fields": "III · reference and M=1 losses for the original eight-bit format"
+    },
+    "experiments/12-nvfp4-and-chat-probes/runs/20261201T051059Z-exp12a-nvfp4/tier4-visible.json": {
+      "sha256": "0650262094d838c2fc3819b1982eac274b8cb9696c9004d29c78552a9a02ed43",
+      "fields": "III · visible answers, task IDs, results and syntax error"
+    },
+    "experiments/12-nvfp4-and-chat-probes/README.md": {
+      "sha256": "f71621cfa4e6378dde9123111f6a6dbe857fccbaf8853d981040b2ac1083fde6",
+      "fields": "III · layers, prompt formats and perplexity limit"
+    },
+    "experiments/13-turbo-v3-batched-spec/runs/20261201T120659Z-exp13a-probe/summary.json": {
+      "sha256": "16e669601c709d2cfce5172aa74073afa19ade7c62ea6d84915007f55103fc9a",
+      "fields": "III · strict_gate.T0/chat/locked_tree_batched.closest_or_winning, forecast"
+    },
+    "experiments/13-turbo-v3-batched-spec/runs/20261201T120659Z-exp13a-probe/short_width_acceptance.json": {
+      "sha256": "a4a219c82a837fe1247332b7a7a8919cc534ab163aad33591bb926f8ed575042",
+      "fields": "III · greedy chat, width 4, tree with D-Cut, committed tokens and prefix hash"
+    },
+    "experiments/13-turbo-v3-batched-spec/scripts/probe_batched_spec.py": {
+      "sha256": "fd15fa59cbe8d658db656574ad9faa92b5dbc16b5b9d3b505df0dfc51fbad248",
+      "fields": "III · 200-token snapshots, prefix encoding and batched versus serial drafts"
+    },
+    "experiments/11-m3max-turbo-v2-v3/runs/20261130T184456Z-chat-diagnosis/sweeps_and_generalization.json": {
+      "sha256": "ee985080a061fc125d8a8fa6268dae483e49aec7828aec2b2941ab0027e9d699",
+      "fields": "III · width sweep, greedy chat, cap 3 with D-Cut, token IDs and rounds"
+    },
+    "experiments/13-turbo-v3-batched-spec/README.md": {
+      "sha256": "a48b6b41a25379389b51c36fa01c227da2df05e8a2525daef9bba782d2795cd9",
+      "fields": "III · historical follow-up rate only. The saved IDs contradict the prefix description."
+    },
+    "experiments/13-turbo-v3-batched-spec/runs/20261201T120659Z-exp13a-probe/expert_union_and_latency.json": {
+      "sha256": "ac249154c29b5e91140dba40e8484ad3ad3e8f98a2371b52aabd06b0ddc386f5",
+      "fields": "III · cases where B × W = 8, exact_union_by_visit"
+    },
+    "experiments/14-dflash2-drafter-alignment/runs/20261207T130841Z-exp14-run3/summary.json": {
+      "sha256": "4bf632942e0e2624c93834a262da97685bdcd026bb2d065f1e4e11ac1a9c594e",
+      "fields": "III · evaluations excluding step 0, gate, stage_5, paired_delta_against_stock"
+    },
+    "experiments/14-dflash2-drafter-alignment/README.md": {
+      "sha256": "11c857e6618b8dbcefa366144885859e5e5c19555ae3b17516adb6eb9c8c054d",
+      "fields": "III · selection score definition and test design"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f1_f2_f3_amendment.json": {
+      "sha256": "67782b79394e06c6389ad0fe896e9ba7d08b1fbdbda660c19e6dd87b40259ffb",
+      "fields": "III · written_utc, status, original verdicts, fallback, code, timing rules and size_status"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/shortlist_offline_eval.json": {
+      "sha256": "46e14b617cd55b1074cf32c8298d379aae837fe3f9cd0e1e0fac3c30020d228c",
+      "fields": "III · preregistration, sets.S1/S2/S3 static and merged counts, native prompts, F1, F1_amended, F2.groups, F2.metric, F2.table, F2.verdict"
+    },
+    "experiments/14-dflash2-drafter-alignment/runs/20261207T112711Z-exp14-run2/corpus_manifest.json": {
+      "sha256": "0b02717ff5687daa3fb47497acc6a5f8a5071d16ccbc7d63889ccd7d70359cb4",
+      "fields": "III · prompt categories in the chat mix"
+    },
+    "experiments/15-upstream-and-drafter-audit/scripts/f2_worker.py": {
+      "sha256": "b3c3e9d420643d1c7b903973d99e9de3d909f848cdfa8f10ed73981975501185",
+      "fields": "III · switch threshold and automatic matches in the scoring loop"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f1_f2_preregistration.json": {
+      "sha256": "0d1ada2e15f4e5bbd601ddf97e2cac2b61b51ae84a179ddc0c894698539cfe81",
+      "fields": "III · original coverage and candidate rules and reference list"
+    },
+    "experiments/15-upstream-and-drafter-audit/scripts/shortlist_eval.py": {
+      "sha256": "6fdfa565512f32c7fa3181750b1585ec2c301c11dc1b027018a9bc83d0580049",
+      "fields": "III · original draft list selection and vector lengths"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-analysis.json": {
+      "sha256": "a741b076a70e73529d6614cc07f142fc5fbb0dcf174bc8a183b0c6bd51d6ea61",
+      "fields": "III · first base block and Uncensored pair, output agreement and sample intervals"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1_confirmation_rule.json": {
+      "sha256": "80a3fc47f6b1c3cac27c088aa2a574eb784f576d8f943af86814f107e3bd4d85",
+      "fields": "III · written_utc and block1 sample intervals on the four original prompts"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1b2-B4.json": {
+      "sha256": "52f5d86b7d1db600aefa3b063a3af1305bd53021adaa99575db8e1cbebb35e13",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1b2-A4.json": {
+      "sha256": "6fc62b3542a854075092bf8c0e5ad3ec1f888db18ec47bbd44040ab44e23dafa",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/shortlist_paired_eval.json": {
+      "sha256": "ec11b465f9c91a31538e3d83b2e3c4df7d36f935aaeed75c34bfd440ad8975c9",
+      "fields": "III · decision, greedy_tie_audit, g1_null_calibration, per_block, branch_abba.blocks and across_blocks"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-8pass-analysis.json": {
+      "sha256": "de0cb9345e5d6b5c89b43ba068e3eadb0bc50cdd2056abe7253af29f837c1574",
+      "fields": "III · targets.base.greedy and suites.exp14_heldout_t0.ci95_gain_pct"
+    },
+    "experiments/15-upstream-and-drafter-audit/scripts/f3_analysis.py": {
+      "sha256": "0450d8c6e73e0690848e3dc30c0af298350af97d795c1dacb4e75d2498b2f737",
+      "fields": "III · T95 and null_calibration"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-A1.json": {
+      "sha256": "55e57f59e7982b640a233de438ce9c3460ade719e5986dfc134f028415548ab8",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-A2.json": {
+      "sha256": "7786c52044ef2fc5185cbb799ef3a0e55e544dae4060b7aa44aa62fd367787e3",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-B1.json": {
+      "sha256": "f1f4b907662135952b04744416321b769a22529723f18672985b51dc2d1d55a1",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s, stock greedy sequences for the full-vocabulary control"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-B2.json": {
+      "sha256": "a21061a52ff15a799b5964f9c8fb656d11732916b4ea8a1997857771ace8db05",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1b2-A3.json": {
+      "sha256": "24c2e045afa12733a6b20dab885a58470fd9e1b37a4134f42005012210f6bdc9",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1b2-B3.json": {
+      "sha256": "1ddd526d520ba6a5a8f61faace898e768aa677fe54dd135e52e60a6828a2857c",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-Au.json": {
+      "sha256": "a893479c78702fe010de06747921fea71eef218cb9b25209ca604f291094bbc2",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/g1-Bu.json": {
+      "sha256": "61c11c89cac96305fc809faca7d8e65118c29e55c9e347ab9e6b66cdc72c4e49",
+      "fields": "III · timing control, list size and hash, model, tokens and decode_s, stock greedy sequences for the full-vocabulary control"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-inproc-base.json": {
+      "sha256": "0db8bf32da41da9cbf7f6ae8123ee7640165d4a31150fdd10700606000a1088b",
+      "fields": "III · rows by block and arm, tokens/decode_s"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-A1.json": {
+      "sha256": "229941025c6cc319028e9f8cb3332a11b766973e1ff9079428235cb91a7f569f",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-A2.json": {
+      "sha256": "58cdfe46601352da3aa99739c70eda16add121ba41ea2e6fdcf80f27429262f9",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-B1.json": {
+      "sha256": "b04655295885c0f6924a710b565d37987ee8eb7eb39b51d1a5ab4b152ddd93c4",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-B2.json": {
+      "sha256": "292f91f2d05006621d7df83886e798522328117ad5257a3b7d246853b72f805d",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-A3.json": {
+      "sha256": "4f9a42df01a8c41f26cef769dce12ab691ccb0f7ef0f0bc3cb8fa9e41212dfd7",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-A4.json": {
+      "sha256": "e430aaff808d177feb8b9a297258427651cc2ea9b90d5febd60e5ea159800a47",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-B3.json": {
+      "sha256": "29d5ad16db36e187e59248f758992b6c0c068cb12c095d88e39f1615e7b249b4",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-B4.json": {
+      "sha256": "1a0f5af1ff805ebd11ebf040d36da0f031495ceeccab2ac67296bbda3d5d1fad",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-Au1.json": {
+      "sha256": "b7aab9a2dbbe449d9dbf1ec3bfdf86fed531276723aadbf7967280fcad5ad4aa",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-Au2.json": {
+      "sha256": "8c4c98f7c0fcd2f9b8f5dfd6b13087f25d9a2f865766acd9871d1835649bc46a",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-Bu1.json": {
+      "sha256": "36ae4769a98c6ea8e62fd85d54128cd9c3a1679390434e6418124f422d2235d4",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/f3-Bu2.json": {
+      "sha256": "76c96c49db09f82e68fc8596cc57ad63bd88689f3a95b7e963d1da5eb0eb1a0f",
+      "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/fullhead-control-base.json": {
+      "sha256": "6f881feb8e4bce9a3f80deaf5a2776ba283bbd915d9e50b5a8a68762942839d5",
+      "fields": "III · full-vocabulary disagreements by prompt"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/fullhead-control-uncensored.json": {
+      "sha256": "08a3415aba6f2cb20b56589f503cf509f8409913dcdc4dc85da25a3fddf69272",
+      "fields": "III · full-vocabulary disagreements by prompt"
+    },
+    "experiments/15-upstream-and-drafter-audit/README.md": {
+      "sha256": "ed5c651e189cb07f97cfa76709dac6c7fb546d3a99a574d012f2e77ac401889a",
+      "fields": "III · original F3 decision, later override and future checks"
+    },
+    "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/STAGE_REPORT.md": {
+      "sha256": "cc1f53f3977029e344e915ed8580f8b9e64df218eeff1e2a2830d047189f4a5f",
+      "fields": "II and III · prompt ID limit, pinned IDs, source weights, protocol and original verdict"
+    }
+  },
+  "reviewed": {
+    "evidence.py": "40cdfb51a198c8e3c8a6f192f9af754bbe9cb31e38d6dbf92ca0fd3476adf743",
+    "publish.py": "2c14b32182bd60800ee538202cdc6bb2105da3f226211c641c8e252b5cc4cc9d",
+    "pdf_navigation.py": "53e5f828621ee454839961ed022659c509f7b3f933869ad9799917f6daf96c51",
+    "chasing-100-tps-on-metal.md.in": "bc041cbf0008f73f4872423d68aec7ea45a2a56f854a7d8fdc2c971ec66a9753",
+    "m3max-turbo-v2-v3.md.in": "0e90b7f8c093d8591e498897ca9b318905eb475e1bc607e61c2bbe13af773d28",
+    "m3max-ceilings-and-shortlists.md.in": "132da07a0da5268bba54d58b0fa900db7825e6f8a6115135fb6aceb7b592635b"
+  },
+  "outputs": {
+    "chasing-100-tps-on-metal.pdf": "a64e39d565846273ee1708830cfe56a4858177143259daaf814ef75652e38bac",
+    "m3max-turbo-v2-v3.pdf": "2b9996179506abbd59d6cb7d8d33222ea8ae9b04c3f560e55ece9470bf826b21",
+    "m3max-ceilings-and-shortlists.pdf": "883d348a184604f5b0a9e6a68fb09dba80b2b4275c9d46fe3d4c2be6569e4a84",
+    "figures/part1-fig1-spine.pdf": "69fd4fd3c05cd651763937d4798063dc380af1faa6ad0f004724ddac3e7c1da8",
+    "figures/part1-fig2-ablation.pdf": "bd363ce2353781666d625928e3b829e83a2aa6060d684d2f3cb857ed8ada1fba",
+    "figures/part1-fig3-kl.pdf": "ecc250ea20e0e105c93c975359c41c94e633e48146f859d45f65227e604d56dc",
+    "figures/part1-fig4-roofline.pdf": "4c7ef85ac3a32bde5f8ad586ef5d812b9e5f405d4e5e93ae5811b402d32fd09d",
+    "figures/part2-fig1-roadmap-spine.pdf": "8dfdb0bfcda8d575fd4b4f2d56719119079ad6d86da2bc0b062f97669f362212",
+    "figures/part2-fig2-dcut-ladder.pdf": "ff88d8ea3a1231c5e69077fbf84695fa38171a1fd542514d61acbd1caa33289f",
+    "figures/part2-fig3-context-scaling.pdf": "6da2dc2d6c7a13df70383343e8d14ae6120029cbf80dcd06f39259448dda0f04",
+    "figures/part3-fig1-exp12-15-spine.pdf": "a6efb35b751121a60b0b92e8c651bf8e689a9d03db186d8c202537ca73d885cd",
+    "figures/part3-fig2-verify-and-union.pdf": "3522a0b1727ecdde345455cb68eb12091a988699cb287352bce045632208b482",
+    "figures/part3-fig3-distill-vs-shortlist.pdf": "ee077ec5f0b65d1a4afe075d56ebda8da173a4fe9ea098c8f3855929699ac5c5",
+    "figures/part3-fig4-shortlist-paired-tps.pdf": "71c8506bb87fc351aec37d1bf3241f47f798e6ddef3d9dce1d981be23839d736"
+  },
+  "values": {
+    "keysBefore": "1,024",
+    "keysAfter": 64,
+    "l0": "29.82",
+    "l1": "26.48",
+    "s0": "30.20",
+    "sms0": "33.13",
+    "s1": "30.21",
+    "sms1": "33.12",
+    "d0": "35.79",
+    "dms0": "84.02",
+    "d1": "33.73",
+    "dms1": "85.15",
+    "f0": "46.94",
+    "fms0": "21.32",
+    "f1": "46.77",
+    "fms1": "21.39",
+    "x0": "74.41",
+    "xms0": "41.06",
+    "x1": "67.70",
+    "xms1": "42.04",
+    "c0": "96.52",
+    "cms0": "45.92",
+    "c1": "80.69",
+    "cms1": "46.32",
+    "A0": "99.08",
+    "Ams0": "44.08",
+    "A1": "87.25",
+    "Ams1": "44.61",
+    "B_short_code": "96.59",
+    "B_long_code": "98.38",
+    "B_math_reasoning": "130.58",
+    "B_chat_prose": "74.89",
+    "B0": "100.11",
+    "Bms0": "43.11",
+    "B1": "88.16",
+    "Bms1": "43.54",
+    "C_short_code": "100.09",
+    "C_long_code": "105.22",
+    "C_math_reasoning": "134.00",
+    "C_chat_prose": "84.63",
+    "C0": "105.98",
+    "Cms0": "40.39",
+    "C1": "92.48",
+    "Cms1": "41.01",
+    "n0": "95.59",
+    "nms0": "32.62",
+    "n1": "87.92",
+    "nms1": "32.76",
+    "stockGain": "5.59",
+    "fusedGain": "27.47",
+    "dsCap": 5,
+    "rounds": 486,
+    "branches": 304,
+    "cap": 7,
+    "cap8": 3,
+    "e2e": "81.57",
+    "long1": "29.54",
+    "long2": "29.66",
+    "e2eLong": "29.60",
+    "longDecode": "105.22",
+    "shortMean": "100.09",
+    "short1": "98.97",
+    "short2": "101.21",
+    "longPartI": "4,528",
+    "promptLengths": "short code 108, long code 4,528, math 57, and chat 71",
+    "chainA": "87.18",
+    "stockCost": "50.89",
+    "fusedCost": "19.74",
+    "BRoundOnly": "99.72",
+    "CRoundOnly": "105.57",
+    "shortRoundOnly": "99.70",
+    "chat": "84.63",
+    "cPerRound": "4.27",
+    "cPerRoundOnly": "4.25",
+    "positions": 622,
+    "flips": 6,
+    "large": 0,
+    "kl": "0.002388",
+    "klMax": "0.138711",
+    "largest": "0.27",
+    "tasks": "22/22",
+    "rank1": 3,
+    "rank2": 1,
+    "pos": 9,
+    "inst": "42.48",
+    "compact": "41.55",
+    "controlBlocks": 15,
+    "controlCalls": 3,
+    "acBlocks": 10,
+    "packSaving": "2.2%",
+    "initialBlocks": 12,
+    "initialChat": "+22.85%",
+    "initialChatBase": "91.65",
+    "initialCode": "−4.35%",
+    "initialCodeBase": "110.22",
+    "initialGlass": "−41.03%",
+    "initialGlassBase": "119.05",
+    "initialRows": [
+      [
+        "Chat",
+        "91.65",
+        "—",
+        "112.60",
+        "+22.85%"
+      ],
+      [
+        "Short code",
+        "110.22",
+        "—",
+        "105.43",
+        "−4.35%"
+      ],
+      [
+        "Cold glass",
+        "119.05",
+        "—",
+        "70.20",
+        "−41.03%"
+      ]
+    ],
+    "joinChat": "−11.46%",
+    "joinChatBase": "111.48",
+    "joinChatControl": "−5.28%",
+    "joinChatTwin": "105.59",
+    "joinCode": "+11.03%",
+    "joinCodeBase": "104.91",
+    "joinCodeControl": "−7.87%",
+    "joinCodeTwin": "96.66",
+    "joinGlass": "+16.97%",
+    "joinGlassBase": "95.63",
+    "joinGlassControl": "+0.49%",
+    "joinGlassTwin": "96.10",
+    "joinRows": [
+      [
+        "Chat",
+        "111.48",
+        "105.59",
+        "98.70",
+        "−11.46%"
+      ],
+      [
+        "Short code",
+        "104.91",
+        "96.66",
+        "116.49",
+        "+11.03%"
+      ],
+      [
+        "Cold glass",
+        "95.63",
+        "96.10",
+        "111.86",
+        "+16.97%"
+      ]
+    ],
+    "acChat": "+8.09%",
+    "acChatBase": "43.79",
+    "acChatControl": "−0.73%",
+    "acChatTwin": "43.47",
+    "acCode": "+9.98%",
+    "acCodeBase": "42.57",
+    "acCodeControl": "+2.03%",
+    "acCodeTwin": "43.43",
+    "acGlass": "+14.75%",
+    "acGlassBase": "40.73",
+    "acGlassControl": "−0.29%",
+    "acGlassTwin": "40.62",
+    "acRows": [
+      [
+        "Chat",
+        "43.79",
+        "43.47",
+        "47.33",
+        "+8.09%"
+      ],
+      [
+        "Short code",
+        "42.57",
+        "43.43",
+        "46.81",
+        "+9.98%"
+      ],
+      [
+        "Cold glass",
+        "40.73",
+        "40.62",
+        "46.74",
+        "+14.75%"
+      ]
+    ],
+    "joinGlassSpread": "0.49%",
+    "acGlassSpread": "0.29%",
+    "joinChatSpread": "5.28%",
+    "joinCodeSpread": "7.87%",
+    "joinChatCut": "11.46%",
+    "acChatSpread": "0.73%",
+    "acCodeSpread": "2.03%",
+    "earlier": "112.17",
+    "turbo2_tps0": "107.84",
+    "turbo3_tps0": "113.05",
+    "turbo2_ms_rd0": "35.80",
+    "turbo3_ms_rd0": "35.48",
+    "gain0": "+4.83%",
+    "turbo2_tps1": "101.38",
+    "turbo3_tps1": "105.60",
+    "turbo2_ms_rd1": "36.77",
+    "turbo3_ms_rd1": "34.75",
+    "gain1": "+4.16%",
+    "sampledChat": "+7.04%",
+    "sampledCode": "+11.11%",
+    "longMs2": "38.52",
+    "longMs3": "37.85",
+    "longTokens": "3.94",
+    "chatMs3": "33.27",
+    "v2_short_code": "104.93",
+    "v3_short_code": "109.31",
+    "short_code": "34.85 | 35.49 | 3.66 | 3.88",
+    "prefixshort_code": 182,
+    "v2_long_code": "102.23",
+    "v3_long_code": "104.06",
+    "long_code": "38.52 | 37.85 | 3.94 | 3.94",
+    "prefixlong_code": 126,
+    "v2_math_reasoning": "138.62",
+    "v3_math_reasoning": "145.01",
+    "math_reasoning": "36.22 | 35.30 | 5.02 | 5.12",
+    "prefixmath_reasoning": 256,
+    "v2_chat_prose": "85.57",
+    "v3_chat_prose": "93.82",
+    "chat_prose": "33.61 | 33.27 | 2.88 | 3.12",
+    "prefixchat_prose": 256,
+    "longPartII": "6,214",
+    "referenceChunk": 512,
+    "firstshort_code": 183,
+    "v2short_code": "mapping",
+    "v3short_code": "key",
+    "firstlong_code": 127,
+    "v2long_code": "They",
+    "v3long_code": "And",
+    "v2Tau0": "0.25",
+    "v3Tau0": "0.20",
+    "v2Tau1": "0.12",
+    "v3Tau1": "0.08",
+    "gamma": 1.35,
+    "vocab": "65,536",
+    "shortRounds": 66,
+    "shortRatioOnly": "3.86",
+    "tokens2": "3.66",
+    "tokens3": "3.88",
+    "visible": "22/22",
+    "expert1": "7.506",
+    "head1": "1.605",
+    "expert8": "21.334",
+    "head8": "1.631",
+    "mask4": "28.49",
+    "moe4": "15.19",
+    "mask8": "33.41",
+    "moe8": "19.89",
+    "chatPrefix": 198,
+    "chatPrompt": 71,
+    "chatOutput": 127,
+    "chatRounds": 82,
+    "masked": 19,
+    "early": 75,
+    "context0": "256 | 37.27 | 36.46",
+    "context1": "1,024 | 37.41 | 37.73",
+    "context2": "4,096 | 37.65 | 37.66",
+    "context3": "8,192 | 38.73 | 38.86",
+    "context4": "16,384 | 39.98 | 40.63",
+    "contextRows": [
+      "256 | 37.27 | 36.46",
+      "1,024 | 37.41 | 37.73",
+      "4,096 | 37.65 | 37.66",
+      "8,192 | 38.73 | 38.86",
+      "16,384 | 39.98 | 40.63"
+    ],
+    "shortest": "256",
+    "shortKV": "36.46",
+    "ctx0": "37.27",
+    "ctx1": "39.98",
+    "ctx8": "40.63",
+    "cachepct": "31%",
+    "roundSaving": "1.21",
+    "arith": "111.81",
+    "eight": "35.74 | 3.89 | 108.94",
+    "four": "34.53 | 3.53 | 102.26",
+    "ppl8": "0.262%",
+    "ppl": "0.532%",
+    "saving": "1.911",
+    "grade": "21/22",
+    "raw": "50.76",
+    "revised": "43.70",
+    "revisedOutput": "2.6667",
+    "original": "3.09756",
+    "forecastMs": "61.0279",
+    "forecastRounded": "61.03",
+    "shortRatio": "127/41",
+    "longRatio": "255/96",
+    "committedRatio": "256/96",
+    "deliveredOutput": "2.65625",
+    "deliveredRate": "43.53",
+    "joint_calibrated": "8 | 100 | 2.3171",
+    "lora_only_control": "4 | 75 | 2.3067",
+    "steps": 12,
+    "best": "2.3171",
+    "threshold": "2.3200",
+    "low": "−0.0792",
+    "high": "+0.0748",
+    "formatSamples": 4,
+    "coverageTokens": "206,451",
+    "oldCoverage": "98.36%",
+    "newCoverage": "99.32%",
+    "coverageRows": [
+      [
+        "Chat",
+        "143,809",
+        "141,055",
+        "142,665"
+      ],
+      [
+        "Structured tasks",
+        "62,642",
+        "62,019",
+        "62,383"
+      ],
+      [
+        "Both",
+        "206,451",
+        "203,074",
+        "205,048"
+      ]
+    ],
+    "nativeRows": "8,993",
+    "asciiRows": "964",
+    "asciiPrompts": 6,
+    "multiRows": "9,957",
+    "multiFallback": "4,970",
+    "multiScored": "4,987",
+    "multiOld": "39.06%",
+    "multiNew": "45.86%",
+    "codeSequences": 28,
+    "codeRows": "17,906",
+    "oldMatches": "12,570",
+    "newMatches": "15,886",
+    "mixedTokens": "19,648",
+    "mixedOldHits": "19,427",
+    "mixed32Hits": "19,400",
+    "codeTokenTotal": "12,100",
+    "codeOldBefore": "99.174%",
+    "codeNewBefore": "99.413%",
+    "codeOldAfter": "99.372%",
+    "codeNewAfter": "99.711%",
+    "coverageTests": [
+      [
+        "Chat mix · Before",
+        "206,451",
+        "98.364%",
+        "99.320%"
+      ],
+      [
+        "Chat mix · After",
+        "206,451",
+        "98.581%",
+        "99.394%"
+      ],
+      [
+        "Mixed set · Before",
+        "19,648",
+        "98.875%",
+        "99.343%"
+      ],
+      [
+        "Mixed set · After",
+        "19,648",
+        "99.114%",
+        "99.695%"
+      ],
+      [
+        "Code alone · Before",
+        "12,100",
+        "99.174%",
+        "99.413%"
+      ],
+      [
+        "Code alone · After",
+        "12,100",
+        "99.372%",
+        "99.711%"
+      ],
+      [
+        "Multilingual · After",
+        "3,569",
+        "91.762%",
+        "95.909%"
+      ]
+    ],
+    "coverageHits": [
+      [
+        "Chat mix · Before",
+        "206,451",
+        "203,074",
+        "205,048"
+      ],
+      [
+        "Chat mix · After",
+        "206,451",
+        "203,521",
+        "205,199"
+      ],
+      [
+        "Mixed set · Before",
+        "19,648",
+        "19,427",
+        "19,519"
+      ],
+      [
+        "Mixed set · After",
+        "19,648",
+        "19,474",
+        "19,588"
+      ],
+      [
+        "Code alone · Before",
+        "12,100",
+        "12,000",
+        "12,029"
+      ],
+      [
+        "Code alone · After",
+        "12,100",
+        "12,024",
+        "12,065"
+      ],
+      [
+        "Multilingual · After",
+        "3,569",
+        "3,275",
+        "3,423"
+      ]
+    ],
+    "formatSize": 698,
+    "formatOldMiss": 2,
+    "formatNewMiss": 3,
+    "native": 24,
+    "fallback": 14,
+    "oldCode": "83.46%",
+    "sameSize": "70.20%",
+    "newCode": "88.72%",
+    "candidateRows": [
+      [
+        "Old 65,536",
+        "76.59%",
+        "83.46%",
+        "82.30%"
+      ],
+      [
+        "Old 49,152",
+        "62.47%",
+        "70.20%",
+        "70.11%"
+      ],
+      [
+        "Frequency 49,152",
+        "92.68%",
+        "88.72%",
+        "88.29%"
+      ],
+      [
+        "Old 32,768",
+        "44.93%",
+        "53.90%",
+        "54.06%"
+      ],
+      [
+        "Frequency 32,768",
+        "87.73%",
+        "81.63%",
+        "81.85%"
+      ]
+    ],
+    "oldCode32": "53.90%",
+    "code32": "81.63%",
+    "mixed32": "81.85%",
+    "mixedStock": "82.30%",
+    "amendmentTime": "18:26:37",
+    "controlEnd": "18:30:00",
+    "firstGreedy": "−0.68% to −0.36%",
+    "firstSampled": "+0.69% to +1.33%",
+    "uncensoredSampled": "+0.38% to +0.69%",
+    "controlSamples": "−0.68% to −0.36%",
+    "controlBaseCI": "−4.12% to +4.00%",
+    "controlBlocksCI": "−0.92% to +1.09%",
+    "proc": "+1.74%",
+    "procCI": "+1.37% to +2.11%",
+    "procBlocks": [
+      1.8862886673462143,
+      1.5866126480298393,
+      1.7463424907199432
+    ],
+    "branch": "+1.73%",
+    "branchCI": "+1.17% to +2.30%",
+    "branchBlocks": [
+      1.9593252264532346,
+      1.739448604143412,
+      1.5048958275111657
+    ],
+    "exp11_anchor_t0": "−0.55% | +1.63%",
+    "exp11_anchor_t1": "−0.60% | +0.43%",
+    "exp14_direct_external_t0": "+2.97% | −0.17%",
+    "exp14_direct_external_t1": "+5.37% | +3.85%",
+    "exp14_heldout_t0": "+1.93% | +0.35%",
+    "exp14_heldout_t1": "+1.81% | +2.65%",
+    "originalRanges": [
+      [
+        "Greedy A",
+        "109.31",
+        "109.98",
+        "109.70"
+      ],
+      [
+        "Greedy B",
+        "108.71",
+        "109.49",
+        "109.09"
+      ],
+      [
+        "Sampled A",
+        "99.27",
+        "101.20",
+        "100.27"
+      ],
+      [
+        "Sampled B",
+        "99.21",
+        "99.86",
+        "99.68"
+      ]
+    ],
+    "exp11_anchor_t0_base": "−0.55%",
+    "exp11_anchor_t1_base": "−0.60%",
+    "lossGreedy": "0.55%",
+    "lossSampled": "0.60%",
+    "pooled0": "88.01",
+    "pooled1": "89.54",
+    "base": "12 | 4 | 4 | 0",
+    "uncensored": "12 | 5 | 3 | 2",
+    "memoOther": "0.013",
+    "tcpOld": "0.246",
+    "tcpNew": "0.215",
+    "fullCount": 7,
+    "gap": "0.235",
+    "step": 0.125,
+    "leftToken": "Higher",
+    "rightToken": "Add",
+    "total": 24,
+    "diffs": 9,
+    "ties": 7,
+    "other": 2,
+    "stockWins": 2,
+    "promptExtra": "2,048"
+  },
+  "charts": {
+    "11": {
+      "title": "Candidate C · output tokens per second",
+      "labels": [
+        "Short code",
+        "Long code",
+        "Math",
+        "Chat"
+      ],
+      "data": [
+        [
+          100.09,
+          82.34
+        ],
+        [
+          105.22,
+          93.93
+        ],
+        [
+          134.0,
+          129.53
+        ],
+        [
+          84.63,
+          64.14
+        ]
+      ],
+      "fmt": ".2f",
+      "first": [
+        "Greedy",
+        "Sampled"
+      ],
+      "ref": 100,
+      "mark": null
+    },
+    "12": {
+      "title": "Time per greedy round · ms",
+      "labels": [
+        "Stock MLX",
+        "Fused Metal"
+      ],
+      "data": [
+        [
+          33.13,
+          84.02
+        ],
+        [
+          21.32,
+          41.06
+        ]
+      ],
+      "fmt": ".2f",
+      "first": [
+        "Alone",
+        "DSpark"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "13": {
+      "title": "Next token · probability (%)",
+      "labels": [
+        "Stock bf16",
+        "Broad 8-bit",
+        "Candidate C"
+      ],
+      "data": [
+        [
+          22.1277,
+          11.793800000000001
+        ],
+        [
+          12.670100000000001,
+          15.074499999999999
+        ],
+        [
+          21.3245,
+          13.2128
+        ]
+      ],
+      "fmt": ".2f",
+      "first": [
+        "compose",
+        "coding"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "14": {
+      "title": "Greedy output · tokens per round",
+      "labels": [
+        "DFlash 2",
+        "A · Turbo",
+        "B · Output layer",
+        "C · Attention"
+      ],
+      "data": [
+        [
+          4.433
+        ],
+        [
+          4.354
+        ],
+        [
+          4.306
+        ],
+        [
+          4.266
+        ]
+      ],
+      "fmt": ".2f",
+      "first": [
+        "Tokens"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "21": {
+      "title": "Change in decode speed · v3 vs v2 (%)",
+      "labels": [
+        "Short code",
+        "Long code",
+        "Math",
+        "Chat"
+      ],
+      "data": [
+        [
+          4.17,
+          2.09
+        ],
+        [
+          1.79,
+          11.11
+        ],
+        [
+          4.62,
+          -0.62
+        ],
+        [
+          9.63,
+          7.04
+        ]
+      ],
+      "fmt": "+.2f",
+      "first": [
+        "Greedy",
+        "Sampled"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "22": {
+      "title": "Target time at 128 context tokens · ms",
+      "labels": [
+        "2 rows",
+        "4 rows",
+        "6 rows",
+        "8 rows"
+      ],
+      "data": [
+        [
+          19.985,
+          20.285
+        ],
+        [
+          23.33,
+          24.376
+        ],
+        [
+          26.469,
+          26.507
+        ],
+        [
+          28.754,
+          29.625
+        ]
+      ],
+      "fmt": ".2f",
+      "first": [
+        "Chain",
+        "Tree"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "23": {
+      "title": "Cache size · MB at each context length",
+      "labels": [
+        "256 tokens",
+        "1,024 tokens",
+        "4,096 tokens",
+        "8,192 tokens",
+        "16,384 tokens"
+      ],
+      "data": [
+        [
+          96,
+          84
+        ],
+        [
+          240,
+          217
+        ],
+        [
+          416,
+          348
+        ],
+        [
+          544,
+          416
+        ],
+        [
+          800,
+          552
+        ]
+      ],
+      "fmt": ".0f",
+      "first": [
+        "bf16",
+        "KV8"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "31": {
+      "title": "4-bit vs 8-bit experts · speed change (%)",
+      "labels": [
+        "Original · greedy",
+        "Original · sampled",
+        "Direct · greedy",
+        "One chat · sampled"
+      ],
+      "data": [
+        [
+          -6.128350646015068
+        ],
+        [
+          -3.29154785079786
+        ],
+        [
+          -3.1973789605339697
+        ],
+        [
+          6.779755685057975
+        ]
+      ],
+      "fmt": "+.2f",
+      "first": [
+        "Change"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "32": {
+      "title": "Distinct experts per layer visit · eight rows",
+      "labels": [
+        "One chat",
+        "Two chats",
+        "Chat and short code"
+      ],
+      "data": [
+        [
+          25.3125
+        ],
+        [
+          28.104166666666668
+        ],
+        [
+          31.854166666666668
+        ]
+      ],
+      "fmt": ".2f",
+      "first": [
+        "Mean"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "33": {
+      "title": "Draft positions with the same top 16 (%)",
+      "labels": [
+        "Chat mix",
+        "Mixed set",
+        "Code",
+        "Math",
+        "Multilingual"
+      ],
+      "data": [
+        [
+          76.5945777920332,
+          92.67805912436073
+        ],
+        [
+          82.29547795815424,
+          88.2881602784981
+        ],
+        [
+          83.46364347146208,
+          88.71886518485424
+        ],
+        [
+          80.9624761500954,
+          88.49904600381599
+        ],
+        [
+          69.47875866224766,
+          72.88339861404037
+        ]
+      ],
+      "fmt": ".2f",
+      "first": [
+        "Old",
+        "Frequency"
+      ],
+      "ref": 0,
+      "mark": null
+    },
+    "34": {
+      "title": "Speed change by timed block (%)",
+      "labels": [
+        "Block 1",
+        "Block 2",
+        "Block 3"
+      ],
+      "data": [
+        [
+          1.8862886673462143,
+          1.9593252264532346
+        ],
+        [
+          1.5866126480298393,
+          1.739448604143412
+        ],
+        [
+          1.7463424907199432,
+          1.5048958275111657
+        ]
+      ],
+      "fmt": "+.2f",
+      "first": [
+        "Lists",
+        "Versions"
+      ],
+      "ref": 0,
+      "mark": null
+    }
+  },
+  "website": {
+    "chasing-100-tps-on-metal.astro": "0e999c26f14ceddec004dc8951f8d68033bcaf6caddaaf1678aa5f35600da0e6",
+    "m3max-turbo-v2-v3.astro": "6ac6ad6fe1d9c31365a28993117ffbe24891686e53a30995715cffd74be55c3c",
+    "m3max-ceilings-and-shortlists.astro": "f33f10ff86362aa76a41e9c8b6851f8bf776320296774727fe28890d3e5e5956",
+    "metal-evidence.html": "ac61dc00a7d61f807ab29f19fc19e97c65fd0019f13a7c2181962421a78b02b9",
+    "glossary.astro": "a01493335d9e65247e0157ea7b1036fd95eb7cb43e8397818c306d0a6663cbb8"
+  }
+}

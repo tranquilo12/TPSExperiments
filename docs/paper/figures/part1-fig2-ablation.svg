@@ -1,28 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 212" width="704" height="212" role="img" aria-label="2x2 factorial ablation separating Metal kernel fusion from speculative drafting">
-  <title>2x2 factorial ablation separating Metal kernel fusion from speculative drafting</title>
-  <desc>Horizontal comparison showing unfused drafting (35.8 tok/s, 84.0 ms verify) versus Metal fusion alone (46.9 tok/s, 21.3 ms) and combined (74.4 tok/s, 41.1 ms), with 63% (T=0) to 67% (T=1) attributed to fused kernels.</desc>
-  <text x="0" y="16" font-family="'Newsreader', Georgia, serif" font-size="13.5" font-weight="600" fill="var(--fig-ink, #352541)">2×2 Factorial Ablation on Identical bf16 Weights (Metal Kernels vs. DSpark Drafter)</text>
-  <line x1="0" y1="26" x2="704" y2="26" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.9"/>
-  <text x="195.0" y="51" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #352541)">Stock mlx-vlm (unfused)</text>
-  <text x="195.0" y="62" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.4" fill="var(--fig-muted, #544562)">no drafter</text>
-  <rect x="205.0" y="44" width="106.8" height="15" rx="1.5" fill="var(--fig-rule, #D6CEBE)" fill-opacity="0.78"/>
-  <text x="319.8" y="55" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.2" font-weight="400" fill="var(--fig-muted, #544562)">30.2 T=0 · 30.2 T=1 (33.1 ms/rd)</text>
-  <text x="195.0" y="82" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #352541)">Stock mlx-vlm + DSpark</text>
-  <text x="195.0" y="93" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.4" fill="var(--fig-muted, #544562)">drafter only · 3.01 acc/rd</text>
-  <rect x="205.0" y="75" width="126.6" height="15" rx="1.5" fill="var(--fig-muted, #544562)" fill-opacity="0.78"/>
-  <text x="339.6" y="86" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.2" font-weight="400" fill="var(--fig-muted, #544562)">35.8 T=0 · 33.7 T=1 (84.0 ms/rd)</text>
-  <text x="195.0" y="113" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="10.2" font-weight="400" fill="var(--fig-ink, #352541)">Fused Metal only</text>
-  <text x="195.0" y="124" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.4" fill="var(--fig-muted, #544562)">kernels only · 0.0 max_abs</text>
-  <rect x="205.0" y="106" width="166.0" height="15" rx="1.5" fill="var(--fig-ink, #352541)" fill-opacity="0.78"/>
-  <text x="379.0" y="117" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.2" font-weight="400" fill="var(--fig-ink, #352541)">46.9 T=0 · 46.8 T=1 (21.3 ms/rd)</text>
-  <text x="195.0" y="144" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="10.2" font-weight="600" fill="var(--fig-ink, #352541)">Fused Metal + DSpark</text>
-  <text x="195.0" y="155" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.4" fill="var(--fig-muted, #544562)">kernels + drafter · 3.05 acc/rd</text>
-  <rect x="205.0" y="137" width="263.2" height="15" rx="1.5" fill="var(--fig-teal, #245A48)" fill-opacity="0.95"/>
-  <text x="476.2" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.2" font-weight="600" fill="var(--fig-teal, #245A48)">74.4 T=0 · 67.7 T=1 (41.1 ms/rd)</text>
-  <line x1="0" y1="170" x2="704" y2="170" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.6"/>
-  <text x="195.0" y="192.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.6" font-weight="600" fill="var(--fig-ink, #352541)">SHAPLEY ATTRIBUTION</text>
-  <rect x="205.0" y="182.0" width="306.8" height="15" rx="1.5" fill="var(--fig-teal, #245A48)"/>
-  <rect x="513.8" y="182.0" width="181.2" height="15" rx="1.5" fill="var(--fig-tint, #EFE9D8)" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.8"/>
-  <text x="358.4" y="192.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.6" font-weight="600" fill="var(--fig-paper, #F8F4E9)">Fused Metal Kernels: 63% (T=0) · 67% (T=1)</text>
-  <text x="603.4" y="192.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.6" fill="var(--fig-ink, #352541)">Drafting: 37%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 109" width="496" height="109" role="img" aria-label="Time per greedy round · ms. Stock MLX — Alone 33.13, DSpark 84.02. Fused Metal — Alone 21.32, DSpark 41.06.">
+  <title>Time per greedy round · ms. Stock MLX — Alone 33.13, DSpark 84.02. Fused Metal — Alone 21.32, DSpark 41.06.</title>
+  <desc>Stock MLX — Alone 33.13, DSpark 84.02. Fused Metal — Alone 21.32, DSpark 41.06.</desc>
+<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Time per greedy round · ms</text>
+<text x="408" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Alone</text>
+<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">DSpark</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<path d="M151.0 46 L151.0 107" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
+<text x="151.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="322.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">84.02</text>
+<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Stock MLX</text>
+<path d="M151.0 59 L218.43 59" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="218.43" cy="59" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">33.13</text>
+<path d="M151.0 65 L322.0 65" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="322.0" cy="65" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">84.02</text>
+<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Fused Metal</text>
+<path d="M151.0 89 L194.39 89" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="194.39" cy="89" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">21.32</text>
+<path d="M151.0 95 L234.57 95" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="234.57" cy="95" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">41.06</text>
+<path d="M3 107 L493 107" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
 </svg>

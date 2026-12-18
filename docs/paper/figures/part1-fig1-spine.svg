@@ -1,119 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 636" width="704" height="636" role="img" aria-label="Part I directed optimization spine and shared throughput scale">
-  <title>Part I directed optimization spine and shared throughput scale</title>
-  <desc>Directed optimization spine from Unsloth b12629 (29.8 tok/s) through Stock mlx-vlm, Fused Metal, DFlash 2, and Candidates A/B/C (106.0/92.5 tok/s), alongside seven silicon-rejected branches and a shared 0-120 tok/s scale.</desc>
-  <text x="0" y="16" font-family="'Newsreader', Georgia, serif" font-size="12.5" font-weight="600" fill="var(--fig-ink, #352541)">1 · Directed Optimization Spine (b12629 → Cand C)</text>
-  <text x="704" y="16" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" fill="var(--fig-muted, #544562)">● shipped  ·  ◉ Cand C  ·  × rejected</text>
-  <line x1="0" y1="26" x2="704" y2="26" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.9"/>
-  <text x="128" y="42" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #544562)">T=0 / T=1 tok/s</text>
-  <text x="164" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #544562)">Milestone / Hypothesis</text>
-  <text x="418" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.5" fill="var(--fig-muted, #544562)">Measured Effect &amp; Mechanism (M3 Max)</text>
-  <line x1="0" y1="49" x2="704" y2="49" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.7"/>
-  <line x1="146" y1="70" x2="146" y2="325" stroke="var(--fig-ink, #352541)" stroke-width="1.35"/>
-  <circle cx="146" cy="70" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="73.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">29.8 / 26.5</text>
-  <text x="164" y="73.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Unsloth Desktop b12629</text>
-  <text x="418" y="73.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">AD-Q4_K GGUF + ngram-mod · Metal multi-row stall</text>
-  <circle cx="146" cy="102" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="105.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">30.2 / 30.2</text>
-  <text x="164" y="105.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Stock mlx-vlm (bf16, M=1)</text>
-  <text x="418" y="105.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">Unfused baseline · 33.1 ms/step · reference oracle</text>
-  <circle cx="146" cy="134" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="137.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">35.8 / 33.7</text>
-  <text x="164" y="137.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Stock mlx-vlm + DSpark</text>
-  <text x="418" y="137.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">Drafter without kernel fusion stalls (84.0 ms verify)</text>
-  <circle cx="146" cy="166" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="169.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">46.9 / 46.8</text>
-  <text x="164" y="169.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Fused Metal Kernels Only</text>
-  <text x="418" y="169.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">Cut step 33.1 → 21.3 ms · 63% of 2×2 speedup (T=0)</text>
-  <circle cx="146" cy="198" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="201.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">74.4 / 67.7</text>
-  <text x="164" y="201.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Fused Metal + DSpark (cap=5)</text>
-  <text x="418" y="201.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">Verify halved (41.1 ms) · 3.05 accepted tokens/round</text>
-  <circle cx="146" cy="230" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="233.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">96.5 / 80.7</text>
-  <text x="164" y="233.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Fused Metal + DFlash 2 (chain)</text>
-  <text x="418" y="233.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">Block-diffusion drafter (4.43 acc/rd) · 45.9 ms/round</text>
-  <circle cx="146" cy="262" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="265.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">99.1 / 87.2</text>
-  <text x="164" y="265.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Cand A: Turbo bf16</text>
-  <text x="418" y="265.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">L2 MegaMoESConvOp + GPU sampled tree (T=1 +6.6 tok/s)</text>
-  <circle cx="146" cy="294" r="3.5" fill="var(--fig-ink, #352541)"/>
-  <text x="128" y="297.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="400" fill="var(--fig-ink, #352541)">100.1 / 88.2</text>
-  <text x="164" y="297.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="400" fill="var(--fig-ink, #352541)">Cand B: Turbo + head8</text>
-  <text x="418" y="297.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">8b gs64 shared lm_head (−521 MB DRAM, 96% → halved)</text>
-  <circle cx="146" cy="332" r="6.8" fill="none" stroke="var(--fig-teal, #245A48)" stroke-width="1.5"/>
-  <circle cx="146" cy="332" r="3.6" fill="var(--fig-teal, #245A48)"/>
-  <text x="128" y="335.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="600" fill="var(--fig-teal, #245A48)">106.0 / 92.5</text>
-  <text x="164" y="335.5" font-family="'Newsreader', Georgia, serif" font-size="10.5" font-weight="600" fill="var(--fig-teal, #245A48)">Cand C: Turbo + qvgo8 (Shipped)</text>
-  <text x="418" y="335.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">40.4 ms/rd · k_proj kept bf16 · KL 0.0024 · 22/22 Tier 4</text>
-  <line x1="0" y1="350" x2="704" y2="350" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.6"/>
-  <line x1="146" y1="339" x2="146" y2="372" stroke="var(--fig-muted, #544562)" stroke-width="1.0" stroke-dasharray="3,2"/>
-  <circle cx="146" cy="372" r="3.5" fill="var(--fig-paper, #F8F4E9)" stroke="var(--fig-ink, #352541)" stroke-width="1.3"/>
-  <text x="0" y="366" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">CONTROL</text>
-  <text x="128" y="375.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.5" fill="var(--fig-muted, #544562)">38.4 / 34.4</text>
-  <text x="164" y="375.5" font-family="'Newsreader', Georgia, serif" font-size="10.2" fill="var(--fig-ink, #352541)">Unsloth b12649 + DSpark (Exp 07)</text>
-  <text x="418" y="375.5" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="9.2" fill="var(--fig-muted, #544562)">Prefill −16% (12.2 s); fusion PRs CUDA-only (#400–418)</text>
-  <line x1="0" y1="392" x2="704" y2="392" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.6"/>
-  <text x="0" y="408" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-crimson, #9C4723)">REJECTED</text>
-  <line x1="146" y1="376" x2="146" y2="534" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <line x1="146" y1="414" x2="159" y2="414" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <text x="128" y="417" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.8" fill="var(--fig-crimson, #9C4723)">95.6 / 87.9</text>
-  <text x="164" y="417" font-family="'Newsreader', Georgia, serif" font-size="9.8" fill="var(--fig-crimson, #9C4723)">× Naive all-8b (target_bits=8)</text>
-  <text x="418" y="417" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.9" fill="var(--fig-muted, #544562)">Forced cap=3 · 0.629-nat flip &amp; 0.193 peak KL (Fail T2)</text>
-  <line x1="146" y1="434" x2="159" y2="434" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <text x="128" y="437" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.8" fill="var(--fig-crimson, #9C4723)">−17% to −19%</text>
-  <text x="164" y="437" font-family="'Newsreader', Georgia, serif" font-size="9.8" fill="var(--fig-crimson, #9C4723)">× Wider MoE expert tile (5–8 routes)</text>
-  <text x="418" y="437" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.9" fill="var(--fig-muted, #544562)">Register spill cut GPU occupancy across all workloads</text>
-  <line x1="146" y1="454" x2="159" y2="454" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <text x="128" y="457" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.8" fill="var(--fig-crimson, #9C4723)">+1.6% (NS)</text>
-  <text x="164" y="457" font-family="'Newsreader', Georgia, serif" font-size="9.8" fill="var(--fig-crimson, #9C4723)">× Adaptive draft cap (5 vs. 7)</text>
-  <text x="418" y="457" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.9" fill="var(--fig-muted, #544562)">95% CI [−1.7%, +6.4%] crossed zero · missed +3% gate</text>
-  <line x1="146" y1="474" x2="159" y2="474" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <text x="128" y="477" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.8" fill="var(--fig-crimson, #9C4723)">−3.0% math</text>
-  <text x="164" y="477" font-family="'Newsreader', Georgia, serif" font-size="9.8" fill="var(--fig-crimson, #9C4723)">× Intuit DSpark &amp; 8-bit DFlash 2</text>
-  <text x="418" y="477" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.9" fill="var(--fig-muted, #544562)">Added draft latency outweighed minor acceptance bumps</text>
-  <line x1="146" y1="494" x2="159" y2="494" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <text x="128" y="497" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.8" fill="var(--fig-crimson, #9C4723)">FAIL NLL</text>
-  <text x="164" y="497" font-family="'Newsreader', Georgia, serif" font-size="9.8" fill="var(--fig-crimson, #9C4723)">× Candidate lattice K=32</text>
-  <text x="418" y="497" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.9" fill="var(--fig-muted, #544562)">Overlap +0.2% (71.2%); breached T=1 stock-NLL gate (+0.058)</text>
-  <line x1="146" y1="514" x2="159" y2="514" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <text x="128" y="517" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.8" fill="var(--fig-crimson, #9C4723)">−0.3%..+2%</text>
-  <text x="164" y="517" font-family="'Newsreader', Georgia, serif" font-size="9.8" fill="var(--fig-crimson, #9C4723)">× Fused gate + up MoE projections</text>
-  <text x="418" y="517" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.9" fill="var(--fig-muted, #544562)">Split-SIMD &amp; register pressure erased 0.29 ms savings</text>
-  <line x1="146" y1="534" x2="159" y2="534" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="2,2"/>
-  <text x="128" y="537" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.8" fill="var(--fig-crimson, #9C4723)">−1.6%..−2.5%</text>
-  <text x="164" y="537" font-family="'Newsreader', Georgia, serif" font-size="9.8" fill="var(--fig-crimson, #9C4723)">× 32-slot fixed-grid (standalone)</text>
-  <text x="418" y="537" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.9" fill="var(--fig-muted, #544562)">Bit-exact Rust/C++ dispatch (&lt;3% solo; reused in MegaMoE)</text>
-  <line x1="0" y1="552" x2="704" y2="552" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.9"/>
-  <text x="0" y="568" font-family="'Newsreader', Georgia, serif" font-size="11.5" font-weight="600" fill="var(--fig-ink, #352541)">2 · Progress on One Shared Scale (T = 0.0, tok/s)</text>
-  <text x="704" y="568" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">100 tok/s gate cleared · 3.55× vs b12629</text>
-  <line x1="18.0" y1="598.0" x2="676.0" y2="598.0" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
-  <line x1="18.0" y1="598.0" x2="599.1" y2="598.0" stroke="var(--fig-ink, #352541)" stroke-width="2.0"/>
-  <line x1="566.3" y1="586.0" x2="566.3" y2="606.0" stroke="var(--fig-gold, #D98758)" stroke-width="1.2" stroke-dasharray="3,2"/>
-  <line x1="18.0" y1="598.0" x2="18.0" y2="602.5" stroke="var(--fig-muted, #544562)" stroke-width="0.8"/>
-  <text x="18.0" y="612.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">0</text>
-  <line x1="127.7" y1="598.0" x2="127.7" y2="602.5" stroke="var(--fig-muted, #544562)" stroke-width="0.8"/>
-  <text x="127.7" y="612.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">20</text>
-  <line x1="237.3" y1="598.0" x2="237.3" y2="602.5" stroke="var(--fig-muted, #544562)" stroke-width="0.8"/>
-  <text x="237.3" y="612.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">40</text>
-  <line x1="347.0" y1="598.0" x2="347.0" y2="602.5" stroke="var(--fig-muted, #544562)" stroke-width="0.8"/>
-  <text x="347.0" y="612.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">60</text>
-  <line x1="456.7" y1="598.0" x2="456.7" y2="602.5" stroke="var(--fig-muted, #544562)" stroke-width="0.8"/>
-  <text x="456.7" y="612.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">80</text>
-  <line x1="566.3" y1="598.0" x2="566.3" y2="602.5" stroke="var(--fig-muted, #544562)" stroke-width="0.8"/>
-  <text x="566.3" y="612.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">100</text>
-  <line x1="676.0" y1="598.0" x2="676.0" y2="602.5" stroke="var(--fig-muted, #544562)" stroke-width="0.8"/>
-  <text x="676.0" y="612.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" fill="var(--fig-muted, #544562)">120</text>
-  <circle cx="181.5" cy="598.0" r="3.0" fill="var(--fig-ink, #352541)"/>
-  <text x="181.5" y="587.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.1" fill="var(--fig-muted, #544562)">b12629 29.8</text>
-  <circle cx="228.6" cy="598.0" r="3.0" fill="var(--fig-ink, #352541)"/>
-  <text x="228.6" y="626.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.1" fill="var(--fig-muted, #544562)">b12649 38.4</text>
-  <circle cx="275.4" cy="598.0" r="3.0" fill="var(--fig-ink, #352541)"/>
-  <text x="275.4" y="587.0" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.1" fill="var(--fig-muted, #544562)">Fused 46.9</text>
-  <circle cx="426.0" cy="598.0" r="3.0" fill="var(--fig-ink, #352541)"/>
-  <text x="426.0" y="587.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.1" fill="var(--fig-muted, #544562)">+DSpark 74.4</text>
-  <circle cx="547.3" cy="598.0" r="3.0" fill="var(--fig-ink, #352541)"/>
-  <text x="547.3" y="587.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.1" fill="var(--fig-muted, #544562)">+DFlash2 96.5</text>
-  <circle cx="599.1" cy="598.0" r="4.4" fill="var(--fig-teal, #245A48)"/>
-  <text x="601.1" y="587.0" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="9.0" font-weight="600" fill="var(--fig-teal, #245A48)">Cand C 106.0</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 169" width="496" height="169" role="img" aria-label="Candidate C · output tokens per second. Short code — Greedy 100.09, Sampled 82.34. Long code — Greedy 105.22, Sampled 93.93. Math — Greedy 134.00, Sampled 129.53. Chat — Greedy 84.63, Sampled 64.14.">
+  <title>Candidate C · output tokens per second. Short code — Greedy 100.09, Sampled 82.34. Long code — Greedy 105.22, Sampled 93.93. Math — Greedy 134.00, Sampled 129.53. Chat — Greedy 84.63, Sampled 64.14.</title>
+  <desc>Short code — Greedy 100.09, Sampled 82.34. Long code — Greedy 105.22, Sampled 93.93. Math — Greedy 134.00, Sampled 129.53. Chat — Greedy 84.63, Sampled 64.14.</desc>
+<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Candidate C · output tokens per second</text>
+<text x="408" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Greedy</text>
+<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Sampled</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<path d="M278.61 46 L278.61 167" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
+<text x="278.61" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">100</text>
+<text x="151.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Short code</text>
+<path d="M278.61 59 L278.73 59" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="278.73" cy="59" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">100.09</text>
+<path d="M278.61 65 L256.08 65" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="256.08" cy="65" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">82.34</text>
+<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Long code</text>
+<path d="M278.61 89 L285.27 89" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="285.27" cy="89" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">105.22</text>
+<path d="M278.61 95 L270.87 95" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="270.87" cy="95" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">93.93</text>
+<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Math</text>
+<path d="M278.61 119 L322.0 119" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="322.0" cy="119" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">134.00</text>
+<path d="M278.61 125 L316.3 125" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="316.3" cy="125" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">129.53</text>
+<text x="3" y="156" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Chat</text>
+<path d="M278.61 149 L259.0 149" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="259.0" cy="149" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">84.63</text>
+<path d="M278.61 155 L232.85 155" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="232.85" cy="155" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">64.14</text>
+<path d="M3 167 L493 167" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
 </svg>

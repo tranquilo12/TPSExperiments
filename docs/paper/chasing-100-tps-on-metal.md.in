@@ -1,0 +1,154 @@
+---
+title: "Chasing 100 TPS on Metal"
+subtitle: "What took us past 100 tokens per second?"
+eyebrow: "Part I · Apple Silicon Inference"
+author: "Shriram Sunder"
+date: "November 2026"
+contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
+footer: "Apple Silicon Inference — Part I"
+palette: riso
+paper: letter
+contents: false
+tables: flow
+---
+
+[**Test conditions.** Apple M3 Max, 128 GB, one request at a time. A token can be part of a word. A drafter proposes tokens.]{.aside}Candidate C, our fastest Inkling-2-Mini setup, averaged **@{C0} tokens per second** on four greedy tests. With prompt processing, it averaged **@{e2e} tok/s**.
+
+## Which prompts passed 100? {#unified-baseline}
+
+With llama.cpp, the modified Uncensored model ran at @{l0} tok/s. Its drafter, ngram-mod, proposes tokens from repeated text. Apple’s MLX library ran the base model without a drafter at @{s0} tok/s.
+
+[**Temperature.** Greedy decoding (@T0) takes the most likely token. Sampling (@T1) draws from the token probabilities.]{.aside}With C, math and long code cleared 100 tok/s, while chat reached **@{chat} tok/s**. Short code averaged @{shortMean} (@{short1} and @{short2}). Sampling averaged @{C1} tok/s across all four prompts.
+
+@figure Candidate C. The benchmark divides all 256 tokens by decode time. Prompt processing supplies the first token. Counting only the other 255 gives @{shortRoundOnly} tok/s on short code and @{CRoundOnly} across all four greedy tests.
+
+@break
+
+## What changed when we added a drafter? {#mechanism}
+
+[**One round.** A small model, the drafter, proposes tokens. The main model, the target, checks those proposals together.]{.aside}Suppose the target accepts two proposed tokens and supplies a third. We get three tokens in one round. Whether that saves time depends on the cost of the check.
+
+We kept the same model in memory and changed the programs that MLX ran on the graphics processor. We combined operations that normally run separately into one Metal program. Engineers call this [kernel fusion](#gloss-kernel-fusion). We timed each setup with and without a drafter called DSpark.
+
+| MLX kernels | Alone | With DSpark | Gain |
+| :--- | ---: | ---: | ---: |
+| Stock | @{s0} | @{d0} | +@{stockGain} |
+| Fused Metal | @{f0} | @{x0} | +@{fusedGain} |
+
+: Table 1. Greedy speed in tok/s. The last column gives the gain from adding DSpark. {#tbl-ablation layout="full"}
+
+DSpark returned about three tokens per round in both cases. It added @{stockCost} ms to a stock round and only @{fusedCost} ms after fusion.
+
+@figure Mean time per round, including the work of the drafter where present.
+
+[**So far.** With DSpark, mean round time fell from @{dms0} to @{xms0} ms. The clock includes both models.]{.aside}We then replaced DSpark with DFlash 2 and raised the draft limit from @{dsCap} tokens to @{cap}. Speed rose to **@{c0} tok/s**. The log calls this a “chain”, a single path, yet @{branches} of @{rounds} greedy rounds offered alternatives.
+
+@break
+
+## Which shortcuts failed? {#dead-ends}
+
+[**A row** holds one token. An **expert** is a small network. A **tile** is a block of outputs. A **slot** is a place in the GPU schedule for work on a tile.]{.aside}We needed a 3% saving on eight-row checks. Experiment 03 let one slot handle several tokens and experts. Halving the slots per tile from 64 to 32 cut median chat time from @{inst} to @{compact} ms, a @{packSaving} saving.
+
+In Experiment 05 two calculations shared one input. At eight rows, each prompt had to save at least 3% of median time in the same session. No session passed. On AC power, sharing was slower on all three prompts.
+
+| Session | Chat | Short code | Water on a cold glass |
+| :--- | ---: | ---: | ---: |
+| Initial | @{initialChat} | @{initialCode} | @{initialGlass} |
+| Repeat | @{joinChat} | @{joinCode} | @{joinGlass} |
+| AC power | @{acChat} | @{acCode} | @{acGlass} |
+| Control 2, repeat | @{joinChatControl} | @{joinCodeControl} | @{joinGlassControl} |
+| Control 2, AC power | @{acChatControl} | @{acCodeControl} | @{acGlassControl} |
+
+: Table 2. Change in median time relative to Control 1 in each session. The first three rows show input sharing. Lower is better. {#tbl-shortcuts layout="full"}
+
+We gave the unchanged program one control label, then two. We favor the AC run because its controls agreed more closely on each prompt.
+
+### Could we use fewer bits?
+
+[**Precision.** Attention selects information from earlier tokens. The reference model uses [bf16](#gloss-bf16), a 16-bit format, for this step.]{.aside}We switched to eight bits and cut the DFlash 2 limit from @{cap} to @{cap8} tokens. Speed fell from @{c0} to @{n0} tok/s. We cannot separate the two effects.
+
+We tested what follows “Looped transformers de” in a fixed passage.
+
+@figure The endings “compose” and “coding” give “decompose” and “decoding”. C used eight bits for selected weights in each layer and for the output layer.
+
+Stock bf16 and C chose “compose”, while the broad conversion chose “coding”. All three missed the next token, “couple”.
+
+@break
+
+## Which weights could we compress? {#scrape-through}
+
+[**Draft limit.** A, B and C each allowed seven draft tokens. The output layer in B scores possible next tokens.]{.aside}Turbo combines specialized graphics programs with settings for the drafter. In setup A we used Turbo for the expert calculations and changed how the target checked a tree of sampled continuations. We lowered the threshold for packed attention from @{keysBefore} to @{keysAfter} keys. In packed attention, several rows share one pass over earlier tokens.
+
+| Setup | Change from previous row | @T0 | @T1 | ms/round @T0 |
+| :--- | :--- | ---: | ---: | ---: |
+| DFlash 2 | Fused baseline | @{c0} | @{c1} | @{cms0} |
+| A | Turbo, earlier packing and sampled tree | @{A0} | @{A1} | @{Ams0} |
+| B | 8-bit output layer | @{B0} | @{B1} | @{Bms0} |
+| C | Selected 8-bit attention weights | **@{C0}** | **@{C1}** | **@{Cms0}** |
+
+: Table 3. Greedy and sampled speed in tok/s, followed by the mean time per greedy round. {#tbl-finalists layout="full"}
+
+With the 8-bit output layer, B averaged @{B0} tok/s. Counting only the 255 tokens from rounds gives @{BRoundOnly} for B and @{CRoundOnly} for C. In C, the weights that produce attention keys stayed in bf16. We used eight bits for the query, value, gate and output weights. These help select, filter and combine information from earlier tokens.
+
+@figure Each prompt has equal weight. We counted all 256 tokens per run. C averaged @{cPerRound} tokens per round, or @{cPerRoundOnly} without the first token. At each step, shorter rounds more than offset the loss in output per round.
+
+On A alone, switching from standard sampling to the sampled tree barely changed speed, from @{chainA} to @{A1} tok/s.
+
+@break
+
+## What we checked {#quality-contract}
+
+[**So far.** C cleared the speed target on average. We still needed to check whether it chose the same tokens and could complete the tasks.]{.aside}We gave C and the unmodified base model the same text before each prediction. With eight rows per check, their first choices differed at **@{flips} of @{positions} positions**.
+
+How close were those choices? The base model supplied the scores for both choices. These scores are called logits before conversion to probabilities. To measure the gap, we subtracted the score for C’s choice from the score for the base model’s choice. The largest gap was @{largest}, below our limit of 0.5.
+
+| Check on C | Result | What it measures |
+| :--- | ---: | :--- |
+| Mean KL divergence (nats) | @{kl} | Average difference between token distributions |
+| Maximum KL divergence (nats) | @{klMax} | Largest difference at one position |
+| Disagreements above 0.5 | @{large} | Changes despite a clear lead in the reference scores |
+| Task score | @{tasks} | Code, math, structured answers and long inputs |
+
+: Table 4. Experiment 06 tested output separately from speed. KL divergence compares the two probability distributions. Natural logarithms give the result in nats. {#tbl-tiers layout="full"}
+
+### Limits
+
+Long code shows why the clock matters. Candidate C wrote @{longDecode} tok/s after it read the prompt, but only @{e2eLong} tok/s with that wait included.
+
+In Experiment 02, we replayed long code on the reference model with input blocks of 256 and 512 tokens. At position @{pos}, the same output token moved from rank @{rank1} to rank @{rank2}.
+
+We therefore need the block size when we reproduce a result. We would need to replay the six disagreements to learn whether it mattered here.
+
+@break
+
+## Methods and evidence {#pareto-unsloth}
+
+### Speed
+
+Experiment 10 records the rates in `unified_m3max.json`. We timed decoding after input processing, with a limit of 256 tokens. We set reasoning effort to `none` to request no extra reasoning. Input lengths in tokens were @{promptLengths}.
+
+For each prompt, we averaged two greedy runs or three sampled runs with seeds 42, 137 and 999. We then averaged the four rates. With prompt time included (`e2e_tps`), Candidate C averaged @{e2e} tok/s across the four greedy tests. Long code alone averaged @{e2eLong} tok/s from two runs at @{long1} and @{long2} tok/s.
+
+We used llama.cpp b12629 with ngram-mod and the AD-Q4_K GGUF file. We excluded the earlier b12649 run.
+
+### Quality and control tests
+
+Experiment 06 records the eight-row test in `turbo_quality_gates.json` and task grades in `turbo_tier4_results.json`. See `council_stock_oracle.json` for the Experiment 02 replay and `fixed_grid_m3max_confirm.json` for Experiment 03.
+
+The [evidence index](https://shriramsunder.com/papers/metal-evidence.html#part-i) lists all three runs for Experiment 05. The first used @{initialBlocks} blocks per prompt (`fused_projections_m3max.json`). The repeat used @{controlBlocks} blocks (`fused_projections_m3max_confirm.json`). We used @{acBlocks} blocks on AC power (`fused_projections_m3max_ac.json`).
+
+[Part II](https://shriramsunder.com/writing/m3max-turbo-v2-v3/) compares two later Turbo configurations. [Part III](https://shriramsunder.com/writing/m3max-ceilings-and-shortlists/) tests a smaller draft vocabulary.
+
+## Technical glossary {#glossary .unnumbered}
+
+### GGUF weights
+
+GGUF stores weights. AD-Q4_K identifies the file we used.
+
+### Kernel fusion {#gloss-kernel-fusion}
+
+One graphics program replaces several separate operations.
+
+### bf16 {#gloss-bf16}
+
+This format uses 16 bits per number. Two nearby scores can round to the same value.

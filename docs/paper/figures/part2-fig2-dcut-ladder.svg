@@ -1,74 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 248" width="704" height="248" role="img" aria-label="Target width-latency ladder and D-Cut GPU masking vs. host truncation">
-  <title>Target width-latency ladder and D-Cut GPU masking vs. host truncation</title>
-  <desc>Two-panel plot from dcut_telemetry_0325.json showing MoE48 linear scaling from 7.51 to 21.33 ms across M=1..8 alongside zero-sync GPU row masking outperforming host truncation.</desc>
-  <text x="0" y="16" font-family="'Newsreader', Georgia, serif" font-size="13.0" font-weight="600" fill="var(--fig-ink, #352541)">Why Pruning Tail Draft Rows Works: Width-Latency Ladder &amp; Zero-Sync D-Cut</text>
-  <line x1="0" y1="26" x2="704" y2="26" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.9"/>
-  <text x="0" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" font-weight="600" fill="var(--fig-ink, #352541)">A · TARGET LATENCY VS. VERIFY WIDTH (M=1..8, CTX=128)</text>
-  <line x1="44.0" y1="198.0" x2="326.0" y2="198.0" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="38.0" y="201.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">0</text>
-  <line x1="44.0" y1="154.9" x2="326.0" y2="154.9" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="38.0" y="157.9" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">10</text>
-  <line x1="44.0" y1="111.8" x2="326.0" y2="111.8" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="38.0" y="114.8" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">20</text>
-  <line x1="44.0" y1="68.6" x2="326.0" y2="68.6" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="38.0" y="71.6" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">30</text>
-  <line x1="44.0" y1="198.0" x2="326.0" y2="198.0" stroke="var(--fig-ink, #352541)" stroke-width="0.8"/>
-  <text x="44.0" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=1</text>
-  <text x="84.3" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=2</text>
-  <text x="124.6" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=3</text>
-  <text x="164.9" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=4</text>
-  <text x="205.1" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=5</text>
-  <text x="245.4" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=6</text>
-  <text x="285.7" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=7</text>
-  <text x="326.0" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">M=8</text>
-  <polyline fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.6" points="44.0,121.3 84.3,111.8 124.6,103.8 164.9,97.4 205.1,88.6 245.4,83.9 285.7,81.8 326.0,74.0"/>
-  <polyline fill="none" stroke="var(--fig-teal, #245A48)" stroke-width="1.6" points="44.0,165.6 84.3,161.7 124.6,158.3 164.9,146.3 205.1,134.1 245.4,126.6 285.7,114.8 326.0,106.0"/>
-  <polyline fill="none" stroke="var(--fig-muted, #544562)" stroke-width="1.2" stroke-dasharray="3,2" points="44.0,191.1 164.9,190.9 245.4,190.9 326.0,191.0"/>
-  <circle cx="44.0" cy="121.3" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="44.0" cy="165.6" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="84.3" cy="111.8" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="84.3" cy="161.7" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="124.6" cy="103.8" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="124.6" cy="158.3" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="164.9" cy="97.4" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="164.9" cy="146.3" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="205.1" cy="88.6" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="205.1" cy="134.1" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="245.4" cy="83.9" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="245.4" cy="126.6" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="285.7" cy="81.8" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="285.7" cy="114.8" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="326.0" cy="74.0" r="2.4" fill="var(--fig-ink, #352541)"/>
-  <circle cx="326.0" cy="106.0" r="2.4" fill="var(--fig-teal, #245A48)"/>
-  <text x="46.0" y="134.3" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-ink, #352541)">17.8 ms</text>
-  <text x="324.0" y="66.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-ink, #352541)">Total 28.75 ms</text>
-  <text x="209.1" y="153.1" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-teal, #245A48)">MoE48 7.5→21.3 ms</text>
-  <text x="324.0" y="185.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.8" fill="var(--fig-muted, #544562)">lm_head flat (1.60→1.63 ms)</text>
-  <line x1="354" y1="36" x2="354" y2="240" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.7"/>
-  <text x="370" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" font-weight="600" fill="var(--fig-ink, #352541)">B · D-CUT SIMULATED TOK/S (GPU MASK VS. HOST SYNC)</text>
-  <line x1="398.0" y1="186.1" x2="692.0" y2="186.1" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="392.0" y="189.1" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">100</text>
-  <line x1="398.0" y1="150.4" x2="692.0" y2="150.4" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="392.0" y="153.4" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">115</text>
-  <line x1="398.0" y1="114.7" x2="692.0" y2="114.7" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="392.0" y="117.7" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">130</text>
-  <line x1="398.0" y1="79.0" x2="692.0" y2="79.0" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.5"/>
-  <text x="392.0" y="82.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">145</text>
-  <line x1="398.0" y1="198.0" x2="692.0" y2="198.0" stroke="var(--fig-ink, #352541)" stroke-width="0.8"/>
-  <text x="398.0" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">τ=0.0</text>
-  <text x="471.5" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">τ=0.1</text>
-  <text x="545.0" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">τ=0.2</text>
-  <text x="618.5" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">τ=0.3</text>
-  <text x="692.0" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" fill="var(--fig-muted, #544562)">τ=0.4</text>
-  <polyline fill="none" stroke="var(--fig-teal, #245A48)" stroke-width="1.8" points="398.0,112.6 401.7,112.6 405.4,112.6 412.7,112.6 420.1,112.6 434.8,112.6 456.8,111.9 471.5,109.9 508.2,101.0 545.0,88.4 581.8,82.1 618.5,79.8 692.0,72.8"/>
-  <polyline fill="none" stroke="var(--fig-crimson, #9C4723)" stroke-width="1.2" stroke-dasharray="3,2" points="398.0,112.6 401.7,117.0 405.4,117.0 412.7,117.0 420.1,117.0 434.8,117.0 456.8,116.5 471.5,115.8 508.2,112.3 545.0,107.3 581.8,107.0 618.5,107.5 692.0,106.7"/>
-  <polyline fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.5" points="398.0,184.2 401.7,173.2 405.4,168.1 412.7,162.4 420.1,158.6 434.8,153.6 456.8,147.4 471.5,144.0 508.2,139.7 545.0,139.5 581.8,139.3 618.5,139.3 692.0,139.0"/>
-  <polyline fill="none" stroke="var(--fig-muted, #544562)" stroke-width="1.1" stroke-dasharray="3,2" points="398.0,184.2 401.7,181.8 405.4,179.1 412.7,176.1 420.1,174.7 434.8,173.2 456.8,171.5 471.5,170.5 508.2,169.7 545.0,172.1 581.8,174.1 618.5,175.3 692.0,176.9"/>
-  <circle cx="545.0" cy="88.4" r="3.2" fill="var(--fig-teal, #245A48)"/>
-  <circle cx="456.8" cy="147.4" r="3.2" fill="var(--fig-ink, #352541)"/>
-  <text x="534.0" y="73.8" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.9" font-weight="600" fill="var(--fig-teal, #245A48)">T=0 GPU mask (τ=0.20)</text>
-  <text x="692.0" y="118.7" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.7" fill="var(--fig-crimson, #9C4723)">T=0 host trunc (sync stall)</text>
-  <text x="692.0" y="151.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.8" fill="var(--fig-ink, #352541)">T=1 GPU mask (τ=0.08)</text>
-  <text x="692.0" y="188.9" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="7.6" fill="var(--fig-muted, #544562)">T=1 host trunc</text>
-  <text x="370" y="240" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.3" fill="var(--fig-muted, #544562)">Node acceptance AUC: 0.9055 (T=0) · 0.8863 (T=1) · GPU mask avoids sync</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 169" width="496" height="169" role="img" aria-label="Target time at 128 context tokens · ms. 2 rows — Chain 19.98, Tree 20.29. 4 rows — Chain 23.33, Tree 24.38. 6 rows — Chain 26.47, Tree 26.51. 8 rows — Chain 28.75, Tree 29.62.">
+  <title>Target time at 128 context tokens · ms. 2 rows — Chain 19.98, Tree 20.29. 4 rows — Chain 23.33, Tree 24.38. 6 rows — Chain 26.47, Tree 26.51. 8 rows — Chain 28.75, Tree 29.62.</title>
+  <desc>2 rows — Chain 19.98, Tree 20.29. 4 rows — Chain 23.33, Tree 24.38. 6 rows — Chain 26.47, Tree 26.51. 8 rows — Chain 28.75, Tree 29.62.</desc>
+<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Target time at 128 context tokens · ms</text>
+<text x="408" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Chain</text>
+<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Tree</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<path d="M151.0 46 L151.0 167" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
+<text x="151.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="322.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">29.62</text>
+<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">2 rows</text>
+<path d="M151.0 59 L266.36 59" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="266.36" cy="59" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">19.98</text>
+<path d="M151.0 65 L268.09 65" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="268.09" cy="65" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">20.29</text>
+<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">4 rows</text>
+<path d="M151.0 89 L285.66 89" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="285.66" cy="89" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">23.33</text>
+<path d="M151.0 95 L291.7 95" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="291.7" cy="95" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">24.38</text>
+<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">6 rows</text>
+<path d="M151.0 119 L303.78 119" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="303.78" cy="119" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">26.47</text>
+<path d="M151.0 125 L304.0 125" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="304.0" cy="125" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">26.51</text>
+<text x="3" y="156" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">8 rows</text>
+<path d="M151.0 149 L316.97 149" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="316.97" cy="149" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">28.75</text>
+<path d="M151.0 155 L322.0 155" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="322.0" cy="155" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">29.62</text>
+<path d="M3 167 L493 167" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
 </svg>

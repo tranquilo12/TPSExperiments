@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -49,10 +50,17 @@ CSS_VARS = {
     "slate": "var(--fig-slate, #44358A)",
 }
 
+# Web SVGs keep the site stack. PDF builds name only the bundled faces that rsvg-convert finds through
+# SPICE_FONT_DIR (see _rsvg_env), so no system face such as Georgia, Times or Menlo gets embedded.
 FONT_SERIF_WEB = "'Newsreader', Georgia, serif"
-FONT_SERIF_PDF = "'Newsreader 16pt', Charter, serif"
+# Newsreader and JetBrains Mono lack arrows, Greek letters, "<=" and the shape glyphs, so the PDF stacks name the
+# bundled Libertinus Serif as the second face. Without it, the system fallback embeds Times New Roman or DejaVu.
+FONT_SERIF_PDF = "'Newsreader 16pt', 'Libertinus Serif', serif"
+FONT_MONO_WEB = "'JetBrains Mono', 'SFMono-Regular', Menlo, monospace"
+FONT_MONO_PDF = "'JetBrains Mono', 'Libertinus Serif', monospace"
+# Builders read these module globals at call time; save_pair switches them for the PDF pass.
 FONT_SERIF = FONT_SERIF_WEB
-FONT_MONO = "'JetBrains Mono', 'SFMono-Regular', Menlo, monospace"
+FONT_MONO = FONT_MONO_WEB
 
 
 def _rsvg_env() -> dict[str, str]:
@@ -71,6 +79,18 @@ def _rsvg_env() -> dict[str, str]:
         env["FONTCONFIG_FILE"] = str(fc_path)
         env["PANGOCAIRO_BACKEND"] = "fc"
     return env
+
+
+def pin_mono_weight(svg: str) -> str:
+    """PDF only: JetBrainsMono-Regular is the one bundled mono face, so a bold request falls back to another font."""
+
+    def fix(m: "re.Match[str]") -> str:
+        tag = m.group(0)
+        if "JetBrains Mono" in tag:
+            tag = re.sub(r'font-weight="(?:[5-9]00|bold)"', 'font-weight="400"', tag)
+        return tag
+
+    return re.sub(r"<(?:text|tspan)\b[^>]*>", fix, svg)
 
 
 def esc(s: Any) -> str:
@@ -93,12 +113,15 @@ def svg_wrap(width: float, height: float, body: str, *, title: str, desc: str) -
 
 
 def save_pair(name: str, builder, *args, **kwargs) -> None:
-    global FONT_SERIF
-    FONT_SERIF = FONT_SERIF_WEB
+    global FONT_SERIF, FONT_MONO
+    FONT_SERIF, FONT_MONO = FONT_SERIF_WEB, FONT_MONO_WEB
     web_svg = builder(*args, themed=True, **kwargs)
-    FONT_SERIF = FONT_SERIF_PDF
-    pdf_svg = builder(*args, themed=False, **kwargs)
-    FONT_SERIF = FONT_SERIF_WEB
+    FONT_SERIF, FONT_MONO = FONT_SERIF_PDF, FONT_MONO_PDF
+    try:
+        pdf_svg = builder(*args, themed=False, **kwargs)
+    finally:
+        FONT_SERIF, FONT_MONO = FONT_SERIF_WEB, FONT_MONO_WEB
+    pdf_svg = pin_mono_weight(pdf_svg)
 
     web_path = OUT_DIR / f"{name}.svg"
     tmp_svg = OUT_DIR / f".{name}-pdf.svg"
@@ -516,4 +539,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # The original layouts remain available to import for historical comparisons.
+    # Route direct invocation through the same evidence checks as the manuscripts.
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "publish.py"), "figures"], check=True)

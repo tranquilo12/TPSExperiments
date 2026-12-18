@@ -1,52 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 240" width="704" height="240" role="img" aria-label="M3 Max 329.1 GB/s roofline and 41.25 ms verify budget">
-  <title>M3 Max 329.1 GB/s roofline and 41.25 ms verify budget</title>
-  <desc>Left panel shows DRAM bandwidth utilization across lm_head, fused qkvg, and isolated projections; right panel shows the 41.25 ms verification latency breakdown plus DFlash 2 drafter.</desc>
-  <text x="0" y="16" font-family="'Newsreader', Georgia, serif" font-size="13.5" font-weight="600" fill="var(--fig-ink, #352541)">M3 Max Measured Roofline (329.1 GB/s) &amp; Width-8 Verification Breakdown (41.25 ms)</text>
-  <line x1="0" y1="26" x2="704" y2="26" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.9"/>
-  <text x="0" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" font-weight="600" fill="var(--fig-ink, #352541)">A · DRAM BANDWIDTH VS. 329.1 GB/s CEILING</text>
-  <line x1="313.2" y1="54" x2="313.2" y2="210" stroke="var(--fig-crimson, #9C4723)" stroke-width="1.1" stroke-dasharray="3,2"/>
-  <text x="313.2" y="222" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.0" font-weight="600" fill="var(--fig-crimson, #9C4723)">329.1 GB/s</text>
-  <text x="104.0" y="68" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.6" fill="var(--fig-ink, #352541)">lm_head (bf16)</text>
-  <rect x="112.0" y="58" width="193.2" height="13" rx="1.5" fill="var(--fig-teal, #245A48)" fill-opacity="0.88"/>
-  <text x="300.2" y="67.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-paper, #F8F4E9)">316</text>
-  <text x="112.0" y="81" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">96% — saturated (quantize 8b gs64)</text>
-  <text x="104.0" y="99" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.6" fill="var(--fig-ink, #352541)">Fused qkvg (bf16)</text>
-  <rect x="112.0" y="89" width="166.3" height="13" rx="1.5" fill="var(--fig-ink, #352541)" fill-opacity="0.88"/>
-  <text x="283.3" y="98.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-ink, #352541)">272</text>
-  <text x="112.0" y="112" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">83% — merged projection</text>
-  <text x="104.0" y="130" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.6" fill="var(--fig-ink, #352541)">Isolated q_proj</text>
-  <rect x="112.0" y="120" width="108.2" height="13" rx="1.5" fill="var(--fig-muted, #544562)" fill-opacity="0.88"/>
-  <text x="225.2" y="129.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-muted, #544562)">177</text>
-  <text x="112.0" y="143" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">54% — launch/row stalled</text>
-  <text x="104.0" y="161" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.6" fill="var(--fig-ink, #352541)">Isolated o_proj</text>
-  <rect x="112.0" y="151" width="102.7" height="13" rx="1.5" fill="var(--fig-muted, #544562)" fill-opacity="0.88"/>
-  <text x="219.7" y="160.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-muted, #544562)">168</text>
-  <text x="112.0" y="174" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">51% — launch/row stalled</text>
-  <text x="104.0" y="192" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.6" fill="var(--fig-ink, #352541)">Isolated k_proj</text>
-  <rect x="112.0" y="182" width="95.4" height="13" rx="1.5" fill="var(--fig-muted, #544562)" fill-opacity="0.88"/>
-  <text x="212.4" y="191.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-muted, #544562)">156</text>
-  <text x="112.0" y="205" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">47% — keep bf16 for KL gate</text>
-  <line x1="354" y1="36" x2="354" y2="232" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.7"/>
-  <text x="370.0" y="42" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.4" font-weight="600" fill="var(--fig-ink, #352541)">B · WIDTH-8 VERIFY BUDGET (41.25 ms)</text>
-  <text x="512.0" y="68" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.4" fill="var(--fig-ink, #352541)">Routed MoE (48 visits, 7.05 GB)</text>
-  <rect x="520.0" y="58" width="116.3" height="13" rx="1.5" fill="var(--fig-teal, #245A48)" fill-opacity="0.88"/>
-  <text x="641.3" y="67.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-teal, #245A48)">21.47</text>
-  <text x="520.0" y="81" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">→ L2 MegaMoESConvOp (−1.01 ms)</text>
-  <text x="512.0" y="99" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.4" fill="var(--fig-ink, #352541)">Attention projections</text>
-  <rect x="520.0" y="89" width="40.8" height="13" rx="1.5" fill="var(--fig-ink, #352541)" fill-opacity="0.88"/>
-  <text x="565.8" y="98.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-ink, #352541)">7.54</text>
-  <text x="520.0" y="112" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">→ fuse_qrsg + qvgo8</text>
-  <text x="512.0" y="130" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.4" fill="var(--fig-ink, #352541)">Non-weight glue &amp; sconv</text>
-  <rect x="520.0" y="120" width="51.4" height="13" rx="1.5" fill="var(--fig-muted, #544562)" fill-opacity="0.88"/>
-  <text x="576.4" y="129.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-muted, #544562)">9.49</text>
-  <text x="520.0" y="143" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">→ 6 lossless Metal fusions</text>
-  <text x="512.0" y="161" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.4" fill="var(--fig-ink, #352541)">lm_head (200k vocab)</text>
-  <rect x="520.0" y="151" width="14.9" height="13" rx="1.5" fill="var(--fig-ink, #352541)" fill-opacity="0.88"/>
-  <text x="539.9" y="160.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-ink, #352541)">2.75</text>
-  <text x="520.0" y="174" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">→ 8b gs64 shared head (−521 MB)</text>
-  <line x1="370.0" y1="182" x2="704" y2="182" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.6" stroke-dasharray="2,2"/>
-  <text x="512.0" y="198" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-size="9.4" fill="var(--fig-ink, #352541)">DFlash 2 drafter (separate)</text>
-  <rect x="520.0" y="188" width="23.9" height="13" rx="1.5" fill="var(--fig-gold-deep, #8C4A27)" fill-opacity="0.88"/>
-  <text x="548.9" y="197.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="8.2" font-weight="600" fill="var(--fig-gold-deep, #8C4A27)">4.41</text>
-  <text x="520.0" y="211" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="8.0" fill="var(--fig-muted, #544562)">→ grouped-conv → 3.98 ms</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 169" width="496" height="169" role="img" aria-label="Greedy output · tokens per round. DFlash 2 — Tokens 4.43. A · Turbo — Tokens 4.35. B · Output layer — Tokens 4.31. C · Attention — Tokens 4.27.">
+  <title>Greedy output · tokens per round. DFlash 2 — Tokens 4.43. A · Turbo — Tokens 4.35. B · Output layer — Tokens 4.31. C · Attention — Tokens 4.27.</title>
+  <desc>DFlash 2 — Tokens 4.43. A · Turbo — Tokens 4.35. B · Output layer — Tokens 4.31. C · Attention — Tokens 4.27.</desc>
+<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Greedy output · tokens per round</text>
+<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Tokens</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<path d="M151.0 46 L151.0 167" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
+<text x="151.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="405.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">4.43</text>
+<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">DFlash 2</text>
+<path d="M151.0 62 L405.0 62" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="405.0" cy="62" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">4.43</text>
+<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">A · Turbo</text>
+<path d="M151.0 92 L400.47 92" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="400.47" cy="92" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">4.35</text>
+<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">B · Output layer</text>
+<path d="M151.0 122 L397.72 122" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="397.72" cy="122" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">4.31</text>
+<text x="3" y="156" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">C · Attention</text>
+<path d="M151.0 152 L395.43 152" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="395.43" cy="152" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">4.27</text>
+<path d="M3 167 L493 167" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
 </svg>

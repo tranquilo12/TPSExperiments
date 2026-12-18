@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 139" width="496" height="139" role="img" aria-label="Speed change by timed block (%). Block 1 — Lists +1.89, Versions +1.96. Block 2 — Lists +1.59, Versions +1.74. Block 3 — Lists +1.75, Versions +1.50.">
+  <title>Speed change by timed block (%). Block 1 — Lists +1.89, Versions +1.96. Block 2 — Lists +1.59, Versions +1.74. Block 3 — Lists +1.75, Versions +1.50.</title>
+  <desc>Block 1 — Lists +1.89, Versions +1.96. Block 2 — Lists +1.59, Versions +1.74. Block 3 — Lists +1.75, Versions +1.50.</desc>
+<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Speed change by timed block (%)</text>
+<text x="408" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Lists</text>
+<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Versions</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<path d="M151.0 46 L151.0 137" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
+<text x="151.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="322.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">+1.96</text>
+<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Block 1</text>
+<path d="M151.0 59 L315.63 59" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="315.63" cy="59" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">+1.89</text>
+<path d="M151.0 65 L322.0 65" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="322.0" cy="65" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+1.96</text>
+<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Block 2</text>
+<path d="M151.0 89 L289.47 89" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="289.47" cy="89" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">+1.59</text>
+<path d="M151.0 95 L302.81 95" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="302.81" cy="95" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+1.74</text>
+<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Block 3</text>
+<path d="M151.0 119 L303.41 119" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
+<circle cx="303.41" cy="119" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<text x="408" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">+1.75</text>
+<path d="M151.0 125 L282.34 125" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
+<circle cx="282.34" cy="125" r="2.8" fill="var(--fig-teal, #245A48)"/>
+<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+1.50</text>
+<path d="M3 137 L493 137" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+</svg>

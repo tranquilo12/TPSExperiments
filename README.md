@@ -62,89 +62,46 @@ Go from a fresh Apple Silicon MacBook to a running `113 tok/s` local OpenAI/Anth
 | **macOS** | macOS 15+ (server + router) | **macOS 26+** (includes `MLXMonitor.app`) | Older macOS skips the Swift 6.2 Liquid Glass HUD cleanly |
 | **CLI Tools** | `git`, `uv`, Xcode Command Line Tools | + `cmake` (`brew install uv cmake`) | `cmake` compiles native C++/Metal `_inkling_turbo_moe`; Python fused fallback runs if absent |
 
-> [!NOTE]
-> **How `TPSExperiments` and `mlx-dspark` fit together:** `mlx-dspark/` is a standalone Git repository ([`tranquilo12/mlx-dspark`](https://github.com/tranquilo12/mlx-dspark), gitignored inside `TPSExperiments`) so the daily selective upstream upgrader always operates on a clean runtime working tree. Clone both below for the full research + runtime workspace, or clone `mlx-dspark` alone if you only want the local server and menu bar UI.
+> [!TIP]
+> **Just want to run the model & menu bar UI on your MacBook?** Start with the single **`35 MB`** runtime repo ([`tranquilo12/mlx-dspark`](https://github.com/tranquilo12/mlx-dspark)) using the one-liner below — you do not need to clone this `895 MB` research archive unless you want the papers, benchmark harnesses, or 3D Metal kernel explorer.
 
-### Step 1 · Clone & Install the Server, Metal Kernels, and Menu Bar UI
+### One-Command MacBook Setup (Recommended)
+
+Checks Apple Silicon RAM & Xcode CLT, installs `uv`/`cmake` if needed, lets you pick a RAM-safe model, installs the `:18129` Turbo v3 worker + `:18128` Pool Router + `MLXMonitor.app` + `mlx-dspark-doctor`, streams download progress, and validates live token streaming:
 
 ```bash
-# Option A — Full workspace (runtime + UI + benchmarks + 3D explorer + papers)
+curl -fsSL https://raw.githubusercontent.com/tranquilo12/mlx-dspark/main/scripts/quickstart.sh | bash
+```
+
+### Full Research Workspace Setup (Papers + Benchmarks + 3D Explorer + Runtime)
+
+```bash
 git clone https://github.com/tranquilo12/TPSExperiments.git
 cd TPSExperiments
-git clone https://github.com/tranquilo12/mlx-dspark.git mlx-dspark
-
-# Install isolated Python 3.13 venv, build native Metal MegaMoE, start :18129 LaunchAgent, and launch MLXMonitor.app
-./mlx-dspark/scripts/install.sh
+./scripts/bootstrap.sh --install
 ```
+
+*(Both repositories ship portable [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md) guides so Claude Code, T3 Code, Cursor, or Codex can run setup and verification cleanly.)*
 
 <details>
-<summary><strong>Option B — Runtime &amp; Menu Bar UI only</strong> (no research archive) &amp; installer flags</summary>
-
-```bash
-git clone https://github.com/tranquilo12/mlx-dspark.git ~/.local/share/inkling-mlx/src/mlx-dspark
-cd ~/.local/share/inkling-mlx/src/mlx-dspark
-./scripts/install.sh
-```
-
-**Useful `install.sh` flags:**
+<summary><strong>All <code>install.sh</code> flags &amp; manual verification commands</strong></summary>
 
 | Flag | Default | Purpose |
 | :--- | :--- | :--- |
 | `--model <REPO>` | `thinkingmachines/Inkling-2-Mini` | Hugging Face repo or local MLX checkpoint (e.g. `OpenUncensored/Inkling-2-Mini-Uncensored`) |
 | `--precision <MODE>` | `qvgo8` | `qvgo8` (Turbo v3 default), `head8` (only `lm_head` 8-bit), or `bf16` (strict released weights) |
+| `--verify` / `--wait` | off | Stream download/warmup progress until ready and run `mlx-dspark-doctor` |
 | `--port <PORT>` | `18129` | Primary server port |
 | `--context-window <N>` | `65536` | Maximum context window tokens |
 | `--reasoning-effort <LVL>` | `high` | Reasoning effort (`low`, `medium`, `high`) |
 | `--offline` | off | Sets `HF_HUB_OFFLINE=1` & `TRANSFORMERS_OFFLINE=1` when weights are already cached |
+| `--no-router` | off | Skip installing the `:18128` Pool Router |
 | `--no-ui` | off | Installs the server only without building `MLXMonitor.app` |
 | `--no-auto-upgrade` | off | Skips installing the daily `04:15` selective upstream upgrade LaunchAgent |
 
-</details>
-
-### Step 2 · Start the Pool Router (`:18128`)
-
-The pool router auto-discovers every running `mlx-dspark serve` process (`:18129`, `:18130`, …), keeps multi-turn conversations sticky to warm prefix caches, balances parallel requests, and syncs T3 Code's `Inkling Local` provider automatically.
-
 ```bash
-./mlx-dspark/apps/MLXMonitor/router/install_router.sh
-```
-
-### Step 3 · Verify Everything Is Healthy
-
-Wait for the initial model download/load (you can watch live download & warmup progress directly in the `MLXMonitor` menu bar item `● MLX 64%`), then verify:
-
-```bash
-# 1. Primary Metal worker (:18129) — confirm status="ok", mode="dflash", precision="qvgo8"
-curl -s http://127.0.0.1:18129/health | python3 -m json.tool
-
-# 2. Pool router (:18128) — confirm ready_backends >= 1 and active model ID
-curl -s http://127.0.0.1:18128/health | python3 -m json.tool
-```
-
-<details>
-<summary>Expected healthy response from <code>http://127.0.0.1:18129/health</code></summary>
-
-```json
-{
-  "status": "ok",
-  "model": "Inkling-2-Mini",
-  "mode": "dflash",
-  "drafter": "incoai/Inkling-2-Mini-DFlash2",
-  "max_draft": "6",
-  "context_window": 65536,
-  "turbo": {
-    "enabled": true,
-    "precision": "qvgo8",
-    "mega_moe_v3": true,
-    "qrsg": true,
-    "strided_p2": true,
-    "frspec": true,
-    "frspec_v": 49152,
-    "frspec_table": "exp15f-empirical-v1",
-    "dcut": true,
-    "drafter_turbo": true
-  }
-}
+# Fast 15-second end-to-end live check anytime after install:
+mlx-dspark-doctor
 ```
 
 </details>
@@ -186,6 +143,8 @@ curl -s http://127.0.0.1:18128/health | python3 -m json.tool
 | :--- | :--- |
 | **Menu Bar Readout** | `● MLX 21G` (ready idle) · `● 113 t/s` (live decode) · `● pf 78%` (prefilling) · `● 2× 214 t/s` (parallel pool) · `● MLX 64%` (downloading / loading) · `○ MLX` (stopped) |
 | **Live Telemetry & Pips** | Real-time scrubbable `t/s` curve, per-round speculative `DRAFT` acceptance pips (`4.1 / 6`), and Apple Silicon GPU utilization (`%`) or power (`W`) trace |
+| **One-Click Live Verify** | Click the shield icon (`checkmark.shield`) to run a live streaming smoke prompt and show verified `tok/s`, TTFT, and Turbo v3 status in the HUD banner |
+| **Inline Model Switcher** | Click the switch icon (`arrow.left.arrow.right`) to hot-swap between curated/cached MLX models (with RAM-fit indicators) or load any custom `org/repo` via `/admin/load` |
 | **One-Click Query Snippets** | Click the copy icon on any instance to reveal and copy ready-to-run **`curl`**, **`Python`**, **`URL`**, or **`Claude`** (`ANTHROPIC_BASE_URL`) commands |
 | **`+ Parallel` Spawning** | Launches an independent replica on `:18130+` (gated on `≥ 26 GB` free RAM & normal memory pressure); automatically joins the `:18128` router pool and arms thermal fan policy |
 | **Instance & HUD Controls** | `Compact / Detailed` density toggle (reveals 2×2 drafter/context/kernel/cache grid), `Pin` floating HUD window, `Eject` (unload weights, free RAM), `Restart`, open server log, and `Quit` |
@@ -212,15 +171,12 @@ Always point clients at the **Pool Router (`http://127.0.0.1:18128`)** so reques
 
 ### Switching Models Cleanly
 
-When swapping models on `:18129`, cleanly unload the existing GPU process first so macOS `launchctl` never hits bootstrap error 5 during teardown:
+- **Live hot-swap (keeps `:18129` alive):** Use the **Switch Model** drawer in `MLXMonitor.app` (`arrow.left.arrow.right`).
+- **Persistent LaunchAgent switch:** `install.sh` now automatically waits for the old GPU process to unload before starting the new checkpoint:
 
 ```bash
-UID_NUM="$(id -u)"
-launchctl bootout "gui/$UID_NUM/local.inkling-mlx" 2>/dev/null || true
-while launchctl print "gui/$UID_NUM/local.inkling-mlx" >/dev/null 2>&1; do sleep 0.5; done
-
 # Example: switch to the abliterated Inkling-2-Mini checkpoint (add --offline once cached)
-./mlx-dspark/scripts/install.sh --model OpenUncensored/Inkling-2-Mini-Uncensored
+./mlx-dspark/scripts/install.sh --model OpenUncensored/Inkling-2-Mini-Uncensored --verify
 ```
 
 ### Connect Your Client
@@ -425,6 +381,8 @@ rustc --edition=2021 --test bench/inkling-bench/native/fixed_grid/planner.rs -o 
 ```text
 TPSExperiments/
 ├── README.md                              # Onboarding guide, benchmarks & master ledger
+├── AGENTS.md / CLAUDE.md                  # Portable agent onboarding & research guardrails
+├── scripts/bootstrap.sh                   # One-command nested mlx-dspark checkout + quickstart
 ├── docs/
 │   ├── assets/                            # Dark/Light charts, MLXMonitor screenshots & GIFs
 │   ├── paper/                             # 3-part monograph (MD + PDF), figures & SHA-256 lock

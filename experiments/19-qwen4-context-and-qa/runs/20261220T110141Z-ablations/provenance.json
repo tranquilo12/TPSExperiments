@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-20T11:01:41Z",
+  "experiment": "exp19",
+  "extra": {
+    "stage": "ablations"
+  },
+  "host": {
+    "executable": "/Users/shriramsunder/.local/share/tps-suite/venv/bin/python",
+    "machine": "arm64",
+    "node": "Mac",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.15"
+  },
+  "inputs": {
+    "model_digests": {},
+    "prompt_manifest_sha256": "f93e7066b6c8d27f7c6ad085594e7cce058562b40f589de968c83455b631ce53"
+  },
+  "repos": {
+    "mlx_dspark": {
+      "clean": true,
+      "dirty_count": 0,
+      "exists": true,
+      "head": "2d35faeb607a22adb4bedada5f07b9528a9287de",
+      "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/mlx-dspark"
+    },
+    "tps_experiments": {
+      "clean": false,
+      "dirty_count": 69,
+      "exists": true,
+      "head": "9fbb05a73773e0bd6c72f5bfb6a48af5cd78e34f",
+      "path": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments"
+    }
+  },
+  "schema_version": 1
+}

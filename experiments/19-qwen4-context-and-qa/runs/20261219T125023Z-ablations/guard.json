@@ -1,0 +1,20 @@
+{
+  "cancelled": false,
+  "child_returncode": null,
+  "exit_code": 1,
+  "idle_gpu_gb": 1.1375885009765625,
+  "mode": "run",
+  "ok": false,
+  "server_restored": true,
+  "server_unloaded": true,
+  "service_before": {
+    "loaded": true,
+    "lstart": "Sat Dec 19 16:28:19 2026",
+    "pid": 3672,
+    "state": "running"
+  },
+  "violations": [
+    "GPU utilization is 19%, above 5%",
+    "GPU memory 2.15 GB is above idle 1.14 + 0.5 GB"
+  ]
+}

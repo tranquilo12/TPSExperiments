@@ -1,0 +1,276 @@
+{
+  "arm_a": {
+    "drafter": "bf16",
+    "frspec": false,
+    "label": "bf16-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A"
+  },
+  "arm_b": {
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A"
+  },
+  "block_ids": [
+    [
+      "short_code-512",
+      "greedy",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      137
+    ],
+    [
+      "short_code-512",
+      "primary",
+      999
+    ],
+    [
+      "short_code-512",
+      "primary",
+      2025
+    ],
+    [
+      "short_code-512",
+      "primary",
+      7777
+    ],
+    [
+      "short_code-512",
+      "raw",
+      42
+    ],
+    [
+      "long_code-4096",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      137
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      999
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-4096",
+      "raw",
+      42
+    ],
+    [
+      "long_code-16384",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      137
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      999
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-16384",
+      "raw",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "greedy",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      137
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      999
+    ]
+  ],
+  "blocks": 25,
+  "legacy": true,
+  "max_drift_a": 1.0274226833677191,
+  "max_drift_b": 2.4274919301430886,
+  "min_coverage": 0.9984225589697404,
+  "retries": null,
+  "source": "Experiment 17 \u00b7 ab_frspec_rows \u00b7 73c3526aec5e",
+  "statistics": null,
+  "total": 35,
+  "workloads": {
+    "long_code-16384": {
+      "A": {
+        "accepted_per_round": 1.8333333333333333,
+        "decode": 59.50656756411678,
+        "draft_ms": 5.833988297777778,
+        "emitted_per_round": 2.8333333333333335,
+        "prefill_ms": 18327.465417,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 41.893810636666664,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 11.316665962622768
+      },
+      "B": {
+        "accepted_per_round": 1.7597402597402598,
+        "decode": 59.17801732689507,
+        "draft_ms": 4.759364859307359,
+        "emitted_per_round": 2.75974025974026,
+        "prefill_ms": 18327.465417,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 41.982318943722944,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 11.304927883844613
+      }
+    },
+    "long_code-4096": {
+      "A": {
+        "accepted_per_round": 1.7243589743589745,
+        "decode": 57.6406302021062,
+        "draft_ms": 5.846528753205128,
+        "emitted_per_round": 2.7243589743589745,
+        "prefill_ms": 4124.172333,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 41.52135411538462,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 29.930863509623197
+      },
+      "B": {
+        "accepted_per_round": 1.7537796976241902,
+        "decode": 60.03883759004313,
+        "draft_ms": 4.720538205183585,
+        "emitted_per_round": 2.75377969762419,
+        "prefill_ms": 4124.172333,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 41.362966384449244,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 30.543717587359996
+      }
+    },
+    "math_reasoning-512": {
+      "A": {
+        "accepted_per_round": 3.422190201729107,
+        "decode": 101.57671400535133,
+        "draft_ms": 5.248893885446686,
+        "emitted_per_round": 4.422190201729107,
+        "prefill_ms": 251.33625,
+        "reasoning_tokens": 6144,
+        "trial_mhz": null,
+        "trials": 6,
+        "verify_ms": 38.36330107925072,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 99.19585080097332
+      },
+      "B": {
+        "accepted_per_round": 3.65,
+        "decode": 110.04058732123103,
+        "draft_ms": 4.115821532575757,
+        "emitted_per_round": 4.65,
+        "prefill_ms": 251.33625,
+        "reasoning_tokens": 6144,
+        "trial_mhz": null,
+        "trials": 6,
+        "verify_ms": 38.29769688257576,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 107.23849360932311
+      }
+    },
+    "short_code-512": {
+      "A": {
+        "accepted_per_round": 2.132394366197183,
+        "decode": 72.31754996680344,
+        "draft_ms": 5.117706761971831,
+        "emitted_per_round": 3.1267605633802815,
+        "prefill_ms": 706.363083,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 38.425029402816904,
+        "visible_completions": 4,
+        "visible_tokens": 2226,
+        "with_prefill": 58.70521599312349
+      },
+      "B": {
+        "accepted_per_round": 2.2419354838709675,
+        "decode": 76.27159554625226,
+        "draft_ms": 4.013738349462366,
+        "emitted_per_round": 3.239247311827957,
+        "prefill_ms": 706.363083,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 38.346077559139786,
+        "visible_completions": 2,
+        "visible_tokens": 2418,
+        "with_prefill": 62.509241915159194
+      }
+    }
+  }
+}

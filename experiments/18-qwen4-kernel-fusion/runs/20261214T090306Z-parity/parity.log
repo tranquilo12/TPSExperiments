@@ -1,0 +1,188 @@
+.......F...............................FFF                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_worker_p0_p1_smoke ____________________________
+
+    def test_worker_p0_p1_smoke():
+        corpus = json.loads(
+            (Path(__file__).resolve().parents[2] / "manifests/kl_corpus_qwen4.json").read_text()
+        )
+        seq = corpus["sequences"][1]["token_ids"]
+        worker = Qwen4Worker()
+        worker.target = real_target()
+        worker.model_dir = TARGET
+        worker.draft = load_drafter(DRAFTS["bf16"], worker.target)
+        worker.precision = "bf16"
+        worker.reset()
+        try:
+            prof_512_m1 = worker.profile_components(
+                tokens=seq[512:513], prefix=seq[:512], repeats=3
+            )
+            print("prof_512_m1:", prof_512_m1)
+            prof_512 = worker.profile_components(
+                tokens=seq[512:520], prefix=seq[:512], repeats=3
+            )
+            print("prof_512:", prof_512)
+            prof_4k = worker.profile_components(
+                tokens=seq[4080:4088], prefix=seq[:4080], repeats=3
+            )
+            print("prof_4k:", prof_4k)
+            assert "routed_moe" in prof_512["component_ms"]
+            assert prof_512_m1["step_ms"] > 0 and prof_512["step_ms"] > 0 and prof_4k["step_ms"] > 0
+            assert prof_512_m1["reconciled"] is True
+            assert prof_512["reconciled"] is True
+>           assert prof_4k["reconciled"] is True
+E           assert False is True
+
+bench/tps-suite/tests/qwen4_gpu/test_compat_loader.py:114: AssertionError
+----------------------------- Captured stdout call -----------------------------
+prof_512_m1: {'component_ms': {'embedding': 0.530263999999999, 'hc': 5.512972333333334, 'ple': 0.9064306666666669, 'gdn': 5.985541666666667, 'qsa': 1.4372776666666665, 'router': 1.2637916666666662, 'routed_moe': 3.199916333333333, 'shared_moe': 1.0888620000000004, 'moe_other': 1.7927083333333336, 'lm_head': 0.7533470000000005, 'dispatch_glue': 0.8886386666666667}, 'step_ms': 23.644917000000003, 'samples_ms': [22.918042, 23.28525, 24.731459], 'unaccounted_fraction': 0.012060379263190849, 'reconciled': True}
+prof_512: {'component_ms': {'embedding': 0.8853613333333344, 'hc': 7.825500000000001, 'ple': 1.2859303333333332, 'gdn': 6.659249666666667, 'qsa': 2.2623893333333336, 'router': 1.1808473333333336, 'routed_moe': 14.623389000000001, 'shared_moe': 0.7898049999999991, 'moe_other': 1.7268473333333336, 'lm_head': 0.6574303333333334, 'dispatch_glue': 1.2896946666666667}, 'step_ms': 39.360069333333335, 'samples_ms': [38.589958, 39.949, 39.54125], 'unaccounted_fraction': 0.00441119649789226, 'reconciled': True}
+prof_4k: {'component_ms': {'embedding': 0.5287086666666679, 'hc': 8.169582999999998, 'ple': 0.9035279999999997, 'gdn': 6.204319333333333, 'qsa': 13.521638666666666, 'router': 0.3939860000000011, 'routed_moe': 14.303374666666665, 'shared_moe': 1.7493193333333348, 'moe_other': -6.907915999999999, 'lm_head': 1.199722, 'dispatch_glue': 0.9424446666666667}, 'step_ms': 41.072014, 'samples_ms': [40.576667, 41.813792, 40.825583], 'unaccounted_fraction': 0.0015413333922867634, 'reconciled': False}
+___________________________ test_hc_and_qmm8_parity ____________________________
+
+stack = {'draft': DFlash2DraftModel(
+  (fc): Linear(input_dims=10240, output_dims=2048, bias=False)
+  (hidden_norm): RMSNorm(2...(lm_head): QuantizedLinear(input_dims=2048, output_dims=248320, bias=False, group_size=64, bits=6, mode=affine)
+), ...}
+
+    def test_hc_and_qmm8_parity(stack):
+        target = stack["target"]
+        layer0 = target.layers[0]
+        qsa_layer = target.layers[3]
+        mx.random.seed(22)
+    
+        q_mod = qsa_layer.self_attn.o_proj
+        for s in (1, 4, 6, 8):
+            x4 = mx.random.normal((1, s, 4096)).astype(mx.bfloat16) * 0.25
+            ref_q = q_mod(x4)
+            got_q = skinny_qmm_8bit(x4, q_mod.weight, q_mod.scales, q_mod.biases)
+            max_abs, rel_l2, _ = _err_stats(got_q, ref_q)
+            print(f"[Tier1 qmm8 o_proj S={s}] max_abs={max_abs:.5f} rel_l2={rel_l2:.5f}")
+            assert max_abs <= 2e-2 and rel_l2 <= 3e-3, (s, max_abs, rel_l2)
+    
+            hyper = mx.random.normal((1, s, 8192)).astype(mx.bfloat16) * 0.25
+            hc_mod = layer0.attn_hyper_connection
+            norm_ref = hc_mod.hc_norm(hyper)
+            norm_got = hc_norm_metal(
+                hyper, hc_mod.hc_norm.weight, hc=hc_mod.hc, d=hc_mod.d, eps=float(hc_mod.hc_norm.eps)
+            )
+            m_n, r_n, _ = _err_stats(norm_got, norm_ref)
+>           assert m_n <= 2e-2 and r_n <= 3e-3, (s, m_n, r_n)
+E           AssertionError: (1, 0.0625, 0.00299316164391809)
+E           assert (0.0625 <= 0.02)
+
+bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py:166: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Tier1 qmm8 o_proj S=1] max_abs=0.00000 rel_l2=0.00000
+_______________________ test_gdn_qsa_and_drafter_parity ________________________
+
+stack = {'draft': DFlash2DraftModel(
+  (fc): Linear(input_dims=10240, output_dims=2048, bias=False)
+  (hidden_norm): RMSNorm(2...(lm_head): QuantizedLinear(input_dims=2048, output_dims=248320, bias=False, group_size=64, bits=6, mode=affine)
+), ...}
+
+    def test_gdn_qsa_and_drafter_parity(stack):
+        target = stack["target"]
+        draft = stack["draft"]
+        fast_draft = stack["fast_draft"]
+        shortlist = stack["shortlist"]
+        la = target.layers[0].linear_attn
+        mx.random.seed(33)
+    
+        for s in (1, 6, 8):
+            cstate = mx.random.normal((1, 3, 8192)).astype(mx.bfloat16) * 0.2
+            mqkv = mx.random.normal((1, s, 8192)).astype(mx.bfloat16) * 0.2
+            conv_in = mx.concatenate([cstate, mqkv], axis=1)
+            next_cs_ref = mx.contiguous(conv_in[:, -3:])
+            conv_out_ref = nn.silu(la.conv1d(conv_in))
+            qr, kr, vr = mx.split(conv_out_ref, [la.key_dim, 2 * la.key_dim], axis=-1)
+            from mlx_lm.layers.recurrent import normalize_qk
+    
+            qr, kr = normalize_qk(
+                qr.reshape(1, s, 16, 128),
+                kr.reshape(1, s, 16, 128),
+                inv_scale=la.dk**-0.5,
+                eps=1e-6,
+            )
+            vr = vr.reshape(1, s, 32, 128)
+            next_cs_got, qg, kg, vg = gdn_conv_silu_qknorm_metal(
+                cstate, mqkv, la.conv1d.weight, inv_scale=la.dk**-0.5, eps=1e-6
+            )
+            for name, a, b in (
+                ("cstate", next_cs_got, next_cs_ref),
+                ("q", qg, qr),
+                ("k", kg, kr),
+                ("v", vg, vr),
+            ):
+                ma, rl, _ = _err_stats(a, b)
+>               assert ma <= 2e-2 and rl <= 3e-3, (s, name, ma, rl)
+E               AssertionError: (1, 'q', 0.000244140625, 0.004501172889270239)
+E               assert (0.000244140625 <= 0.02 and 0.004501172889270239 <= 0.003)
+
+bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py:215: AssertionError
+_____________ test_turbo_40layer_parity_rollback_and_neg_controls ______________
+
+stack = {'draft': DFlash2DraftModel(
+  (fc): Linear(input_dims=10240, output_dims=2048, bias=False)
+  (hidden_norm): RMSNorm(2...(lm_head): QuantizedLinear(input_dims=2048, output_dims=248320, bias=False, group_size=64, bits=6, mode=affine)
+), ...}
+
+    def test_turbo_40layer_parity_rollback_and_neg_controls(stack):
+        target = stack["target"]
+        turbo = stack["turbo"]
+    
+        # 1. Bit-exact verify_round equivalence across reject, all-accept, EOS, corrupt_q
+        mx.random.seed(99)
+        vocab = target.args.text.vocab_size
+        cands = mx.array(np.tile(np.arange(16, dtype=np.int32), (5, 1)))
+        q_rows = mx.full((5, 16), 1.0 / 16.0, mx.float32)
+        base_logits = mx.random.normal((6, vocab)).astype(mx.float32) * 2.0
+        mx.eval(cands, q_rows, base_logits)
+    
+        cases = [
+            (mx.array([0, 1, 2, 3, 4], mx.int32), False),
+            (mx.array([50, 51, 52, 53, 54], mx.int32), False),
+            (mx.array([EOS_IDS[0], 1, 2, 3, 4], mx.int32), False),
+            (mx.array([1, 2, 3, 4, 5], mx.int32), True),
+        ]
+        for props, cq in cases:
+            for seed in (42, 137):
+                r_ref = RandomStream(seed)
+                r_got = RandomStream(seed)
+                out_ref = _orig_verify_round(
+                    base_logits, props, cands, q_rows, (1.0, 0.95, 20), r_ref, EOS_IDS, cq
+                )
+                out_got = verify_round(
+                    base_logits, props, cands, q_rows, (1.0, 0.95, 20), r_got, EOS_IDS, cq
+                )
+                assert out_got == out_ref
+                assert mx.array_equal(r_got.key, r_ref.key).item()
+    
+        # 2. Full 40-layer single-step logits parity at S=1, 6, 8 + 64-tok corpus KL <= 0.005 vs stock-6
+        corpus = json.loads((MANIFESTS / "kl_corpus_qwen4.json").read_text())
+        seq = corpus["sequences"][0]["token_ids"][:80]
+        base_cache = target.make_cache()
+        mx.eval(target(mx.array([seq[:64]]), base_cache))
+        flush_state(base_cache)
+    
+        for s in (1, 6, 8):
+            inp = mx.array([seq[64 : 64 + s]])
+            cs = fork_cache(target, base_cache)
+            ct = fork_cache(target, base_cache)
+            l_ref = target(inp, cs)
+            l_got = turbo(inp, ct, tap="A", record_rollback=False)
+            ma, rl, _ = _err_stats(l_got, l_ref)
+            print(f"[Tier1 40L S={s}] max_abs={ma:.5f} rel_l2={rl:.5f}")
+>           assert rl <= 0.015 and ma <= 0.4, (s, ma, rl)
+E           AssertionError: (1, 0.515625, 0.04687634590171743)
+E           assert (0.04687634590171743 <= 0.015)
+
+bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py:344: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Tier1 40L S=1] max_abs=0.51562 rel_l2=0.04688
+=========================== short test summary info ============================
+FAILED bench/tps-suite/tests/qwen4_gpu/test_compat_loader.py::test_worker_p0_p1_smoke
+FAILED bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py::test_hc_and_qmm8_parity
+FAILED bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py::test_gdn_qsa_and_drafter_parity
+FAILED bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py::test_turbo_40layer_parity_rollback_and_neg_controls
+4 failed, 38 passed, 1 deselected in 66.65s (0:01:06)

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="42" time="66.646" timestamp="2026-12-14T13:04:06.133224+04:00" hostname="Shrirams-MacBook-Pro.local"><testcase classname="tests.qwen4_gpu.test_chain_negative_controls" name="test_corrupt_commit_fails_parity[corrupt_gdn_offset-gdn]" time="6.203" /><testcase classname="tests.qwen4_gpu.test_chain_negative_controls" name="test_corrupt_commit_fails_parity[skip_ple_rollback-ple]" time="0.003" /><testcase classname="tests.qwen4_gpu.test_chain_negative_controls" name="test_corrupt_commit_fails_parity[skip_qsa_trim-qsa]" time="0.002" /><testcase classname="tests.qwen4_gpu.test_chain_negative_controls" name="test_corrupt_proposal_q_breaks_support" time="0.007" /><testcase classname="tests.qwen4_gpu.test_chain_negative_controls" name="test_verified_draws_follow_the_target_distribution" time="0.007" /><testcase classname="tests.qwen4_gpu.test_compat_loader" name="test_load_and_draft_real_checkpoints[bf16-81]" time="0.211" /><testcase classname="tests.qwen4_gpu.test_compat_loader" name="test_load_and_draft_real_checkpoints[8bit-175]" time="0.140" /><testcase classname="tests.qwen4_gpu.test_compat_loader" name="test_worker_p0_p1_smoke" time="7.550"><failure message="assert False is True">def test_worker_p0_p1_smoke():
+        corpus = json.loads(
+            (Path(__file__).resolve().parents[2] / "manifests/kl_corpus_qwen4.json").read_text()
+        )
+        seq = corpus["sequences"][1]["token_ids"]
+        worker = Qwen4Worker()
+        worker.target = real_target()
+        worker.model_dir = TARGET
+        worker.draft = load_drafter(DRAFTS["bf16"], worker.target)
+        worker.precision = "bf16"
+        worker.reset()
+        try:
+            prof_512_m1 = worker.profile_components(
+                tokens=seq[512:513], prefix=seq[:512], repeats=3
+            )
+            print("prof_512_m1:", prof_512_m1)
+            prof_512 = worker.profile_components(
+                tokens=seq[512:520], prefix=seq[:512], repeats=3
+            )
+            print("prof_512:", prof_512)
+            prof_4k = worker.profile_components(
+                tokens=seq[4080:4088], prefix=seq[:4080], repeats=3
+            )
+            print("prof_4k:", prof_4k)
+            assert "routed_moe" in prof_512["component_ms"]
+            assert prof_512_m1["step_ms"] &gt; 0 and prof_512["step_ms"] &gt; 0 and prof_4k["step_ms"] &gt; 0
+            assert prof_512_m1["reconciled"] is True
+            assert prof_512["reconciled"] is True
+&gt;           assert prof_4k["reconciled"] is True
+E           assert False is True
+
+bench/tps-suite/tests/qwen4_gpu/test_compat_loader.py:114: AssertionError</failure></testcase><testcase classname="tests.qwen4_gpu.test_exp17_smoke" name="test_dcut_controller" time="0.000" /><testcase classname="tests.qwen4_gpu.test_exp17_smoke" name="test_frspec_shortlist_parity" time="0.356" /><testcase classname="tests.qwen4_gpu.test_exp17_smoke" name="test_generate_spec_and_prefix_reuse_bit_exact" time="7.431" /><testcase classname="tests.qwen4_gpu.test_exp17_smoke" name="test_tier2_512_stock8_and_spec_parity" time="38.548" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[1-2047]" time="0.374" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[1-2048]" time="0.134" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[1-2049]" time="0.130" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[2-2047]" time="0.122" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[2-2048]" time="0.127" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[2-2049]" time="0.127" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[3-2047]" time="0.126" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[3-2048]" time="0.134" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[3-2049]" time="0.129" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[4-2047]" time="0.117" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[4-2048]" time="0.124" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[4-2049]" time="0.134" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[5-2047]" time="0.129" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[5-2048]" time="0.135" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[5-2049]" time="0.138" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[6-2047]" time="0.133" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[6-2048]" time="0.137" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[6-2049]" time="0.141" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[7-2047]" time="0.137" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[7-2048]" time="0.140" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[7-2049]" time="0.141" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[8-2047]" time="0.147" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[8-2048]" time="0.150" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_prefix_and_two_subsequent_rounds[8-2049]" time="0.157" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_sparse_attention_fused_matches_masked_and_s1" time="0.043" /><testcase classname="tests.qwen4_gpu.test_spec_cache_rollback" name="test_real_corpus_rollback_and_cache_parity" time="0.351" /><testcase classname="tests.qwen4_gpu.test_turbo_kernels" name="test_6bit_dequant_and_moe_union_parity" time="0.492" /><testcase classname="tests.qwen4_gpu.test_turbo_kernels" name="test_hc_and_qmm8_parity" time="0.003"><failure message="AssertionError: (1, 0.0625, 0.00299316164391809)&#10;assert (0.0625 &lt;= 0.02)">stack = {'draft': DFlash2DraftModel(
+  (fc): Linear(input_dims=10240, output_dims=2048, bias=False)
+  (hidden_norm): RMSNorm(2...(lm_head): QuantizedLinear(input_dims=2048, output_dims=248320, bias=False, group_size=64, bits=6, mode=affine)
+), ...}
+
+    def test_hc_and_qmm8_parity(stack):
+        target = stack["target"]
+        layer0 = target.layers[0]
+        qsa_layer = target.layers[3]
+        mx.random.seed(22)
+    
+        q_mod = qsa_layer.self_attn.o_proj
+        for s in (1, 4, 6, 8):
+            x4 = mx.random.normal((1, s, 4096)).astype(mx.bfloat16) * 0.25
+            ref_q = q_mod(x4)
+            got_q = skinny_qmm_8bit(x4, q_mod.weight, q_mod.scales, q_mod.biases)
+            max_abs, rel_l2, _ = _err_stats(got_q, ref_q)
+            print(f"[Tier1 qmm8 o_proj S={s}] max_abs={max_abs:.5f} rel_l2={rel_l2:.5f}")
+            assert max_abs &lt;= 2e-2 and rel_l2 &lt;= 3e-3, (s, max_abs, rel_l2)
+    
+            hyper = mx.random.normal((1, s, 8192)).astype(mx.bfloat16) * 0.25
+            hc_mod = layer0.attn_hyper_connection
+            norm_ref = hc_mod.hc_norm(hyper)
+            norm_got = hc_norm_metal(
+                hyper, hc_mod.hc_norm.weight, hc=hc_mod.hc, d=hc_mod.d, eps=float(hc_mod.hc_norm.eps)
+            )
+            m_n, r_n, _ = _err_stats(norm_got, norm_ref)
+&gt;           assert m_n &lt;= 2e-2 and r_n &lt;= 3e-3, (s, m_n, r_n)
+E           AssertionError: (1, 0.0625, 0.00299316164391809)
+E           assert (0.0625 &lt;= 0.02)
+
+bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py:166: AssertionError</failure></testcase><testcase classname="tests.qwen4_gpu.test_turbo_kernels" name="test_gdn_qsa_and_drafter_parity" time="0.003"><failure message="AssertionError: (1, 'q', 0.000244140625, 0.004501172889270239)&#10;assert (0.000244140625 &lt;= 0.02 and 0.004501172889270239 &lt;= 0.003)">stack = {'draft': DFlash2DraftModel(
+  (fc): Linear(input_dims=10240, output_dims=2048, bias=False)
+  (hidden_norm): RMSNorm(2...(lm_head): QuantizedLinear(input_dims=2048, output_dims=248320, bias=False, group_size=64, bits=6, mode=affine)
+), ...}
+
+    def test_gdn_qsa_and_drafter_parity(stack):
+        target = stack["target"]
+        draft = stack["draft"]
+        fast_draft = stack["fast_draft"]
+        shortlist = stack["shortlist"]
+        la = target.layers[0].linear_attn
+        mx.random.seed(33)
+    
+        for s in (1, 6, 8):
+            cstate = mx.random.normal((1, 3, 8192)).astype(mx.bfloat16) * 0.2
+            mqkv = mx.random.normal((1, s, 8192)).astype(mx.bfloat16) * 0.2
+            conv_in = mx.concatenate([cstate, mqkv], axis=1)
+            next_cs_ref = mx.contiguous(conv_in[:, -3:])
+            conv_out_ref = nn.silu(la.conv1d(conv_in))
+            qr, kr, vr = mx.split(conv_out_ref, [la.key_dim, 2 * la.key_dim], axis=-1)
+            from mlx_lm.layers.recurrent import normalize_qk
+    
+            qr, kr = normalize_qk(
+                qr.reshape(1, s, 16, 128),
+                kr.reshape(1, s, 16, 128),
+                inv_scale=la.dk**-0.5,
+                eps=1e-6,
+            )
+            vr = vr.reshape(1, s, 32, 128)
+            next_cs_got, qg, kg, vg = gdn_conv_silu_qknorm_metal(
+                cstate, mqkv, la.conv1d.weight, inv_scale=la.dk**-0.5, eps=1e-6
+            )
+            for name, a, b in (
+                ("cstate", next_cs_got, next_cs_ref),
+                ("q", qg, qr),
+                ("k", kg, kr),
+                ("v", vg, vr),
+            ):
+                ma, rl, _ = _err_stats(a, b)
+&gt;               assert ma &lt;= 2e-2 and rl &lt;= 3e-3, (s, name, ma, rl)
+E               AssertionError: (1, 'q', 0.000244140625, 0.004501172889270239)
+E               assert (0.000244140625 &lt;= 0.02 and 0.004501172889270239 &lt;= 0.003)
+
+bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py:215: AssertionError</failure></testcase><testcase classname="tests.qwen4_gpu.test_turbo_kernels" name="test_turbo_40layer_parity_rollback_and_neg_controls" time="0.592"><failure message="AssertionError: (1, 0.515625, 0.04687634590171743)&#10;assert (0.04687634590171743 &lt;= 0.015)">stack = {'draft': DFlash2DraftModel(
+  (fc): Linear(input_dims=10240, output_dims=2048, bias=False)
+  (hidden_norm): RMSNorm(2...(lm_head): QuantizedLinear(input_dims=2048, output_dims=248320, bias=False, group_size=64, bits=6, mode=affine)
+), ...}
+
+    def test_turbo_40layer_parity_rollback_and_neg_controls(stack):
+        target = stack["target"]
+        turbo = stack["turbo"]
+    
+        # 1. Bit-exact verify_round equivalence across reject, all-accept, EOS, corrupt_q
+        mx.random.seed(99)
+        vocab = target.args.text.vocab_size
+        cands = mx.array(np.tile(np.arange(16, dtype=np.int32), (5, 1)))
+        q_rows = mx.full((5, 16), 1.0 / 16.0, mx.float32)
+        base_logits = mx.random.normal((6, vocab)).astype(mx.float32) * 2.0
+        mx.eval(cands, q_rows, base_logits)
+    
+        cases = [
+            (mx.array([0, 1, 2, 3, 4], mx.int32), False),
+            (mx.array([50, 51, 52, 53, 54], mx.int32), False),
+            (mx.array([EOS_IDS[0], 1, 2, 3, 4], mx.int32), False),
+            (mx.array([1, 2, 3, 4, 5], mx.int32), True),
+        ]
+        for props, cq in cases:
+            for seed in (42, 137):
+                r_ref = RandomStream(seed)
+                r_got = RandomStream(seed)
+                out_ref = _orig_verify_round(
+                    base_logits, props, cands, q_rows, (1.0, 0.95, 20), r_ref, EOS_IDS, cq
+                )
+                out_got = verify_round(
+                    base_logits, props, cands, q_rows, (1.0, 0.95, 20), r_got, EOS_IDS, cq
+                )
+                assert out_got == out_ref
+                assert mx.array_equal(r_got.key, r_ref.key).item()
+    
+        # 2. Full 40-layer single-step logits parity at S=1, 6, 8 + 64-tok corpus KL &lt;= 0.005 vs stock-6
+        corpus = json.loads((MANIFESTS / "kl_corpus_qwen4.json").read_text())
+        seq = corpus["sequences"][0]["token_ids"][:80]
+        base_cache = target.make_cache()
+        mx.eval(target(mx.array([seq[:64]]), base_cache))
+        flush_state(base_cache)
+    
+        for s in (1, 6, 8):
+            inp = mx.array([seq[64 : 64 + s]])
+            cs = fork_cache(target, base_cache)
+            ct = fork_cache(target, base_cache)
+            l_ref = target(inp, cs)
+            l_got = turbo(inp, ct, tap="A", record_rollback=False)
+            ma, rl, _ = _err_stats(l_got, l_ref)
+            print(f"[Tier1 40L S={s}] max_abs={ma:.5f} rel_l2={rl:.5f}")
+&gt;           assert rl &lt;= 0.015 and ma &lt;= 0.4, (s, ma, rl)
+E           AssertionError: (1, 0.515625, 0.04687634590171743)
+E           assert (0.04687634590171743 &lt;= 0.015)
+
+bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py:344: AssertionError</failure></testcase></testsuite></testsuites>

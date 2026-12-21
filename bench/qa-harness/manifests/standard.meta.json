@@ -1,0 +1,80 @@
+{
+  "profile": "standard",
+  "seed": 20261130,
+  "created_at": "2026-11-30T11:41:47.819590+00:00",
+  "total_items": 300,
+  "t1_subset_items": 24,
+  "counts_by_dataset": {
+    "coding_humanevalplus": 32,
+    "coding_mbppplus": 32,
+    "math_math500": 40,
+    "math_gsm8k": 30,
+    "knowledge_mmlu_pro": 70,
+    "instruction_ifeval": 60,
+    "longctx_longbench_v2": 20,
+    "longctx_mrcr": 16
+  },
+  "counts_by_category": {
+    "coding": 64,
+    "math": 70,
+    "knowledge": 70,
+    "instruction": 60,
+    "long_context": 36
+  },
+  "manifest_file": "standard.jsonl",
+  "manifest_sha256": "cae0657e298c7147ea1212d320b4ced93eb82c9ca33636159223f40e633c893b",
+  "kl_corpus_file": "kl_corpus_standard.json",
+  "kl_corpus_sha256": "6340bdf154cc778d5478089bd4c5bbcfa42f7475f941f9f7c10548628d55c2a1",
+  "kl_total_tokens": 8192,
+  "provenance": {
+    "coding_humanevalplus": {
+      "repo": "evalplus/humanevalplus",
+      "split": "test",
+      "category": "coding"
+    },
+    "coding_mbppplus": {
+      "repo": "evalplus/mbppplus",
+      "split": "test",
+      "category": "coding"
+    },
+    "math_math500": {
+      "repo": "HuggingFaceH4/MATH-500",
+      "split": "test",
+      "category": "math"
+    },
+    "math_gsm8k": {
+      "repo": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "category": "math"
+    },
+    "knowledge_mmlu_pro": {
+      "repo": "TIGER-Lab/MMLU-Pro",
+      "split": "test",
+      "category": "knowledge"
+    },
+    "instruction_ifeval": {
+      "repo": "google/IFEval",
+      "split": "train",
+      "category": "instruction"
+    },
+    "longctx_longbench_v2": {
+      "repo": "zai-org/LongBench-v2",
+      "file": "data.json",
+      "category": "long_context"
+    },
+    "longctx_mrcr": {
+      "repo": "openai/mrcr",
+      "files": [
+        "2needle/2needle_0.parquet",
+        "4needle/4needle_0.parquet"
+      ],
+      "category": "long_context"
+    },
+    "kl_wikitext": {
+      "repo": "Salesforce/wikitext",
+      "config": "wikitext-2-raw-v1",
+      "split": "test"
+    }
+  }
+}

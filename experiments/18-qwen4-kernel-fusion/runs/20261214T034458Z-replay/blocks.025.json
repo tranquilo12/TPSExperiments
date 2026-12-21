@@ -1,0 +1,276 @@
+{
+  "arm_a": {
+    "drafter": null,
+    "frspec": false,
+    "label": "stock-m1",
+    "m": 1,
+    "stock": true,
+    "tap": "A"
+  },
+  "arm_b": {
+    "drafter": "bf16",
+    "frspec": false,
+    "label": "bf16-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A"
+  },
+  "block_ids": [
+    [
+      "short_code-512",
+      "greedy",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      137
+    ],
+    [
+      "short_code-512",
+      "primary",
+      999
+    ],
+    [
+      "short_code-512",
+      "primary",
+      2025
+    ],
+    [
+      "short_code-512",
+      "primary",
+      7777
+    ],
+    [
+      "short_code-512",
+      "raw",
+      42
+    ],
+    [
+      "long_code-4096",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      137
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      999
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-4096",
+      "raw",
+      42
+    ],
+    [
+      "long_code-16384",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      137
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      999
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-16384",
+      "raw",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "greedy",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      137
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      999
+    ]
+  ],
+  "blocks": 25,
+  "legacy": true,
+  "max_drift_a": 1.1691418928759578,
+  "max_drift_b": 1.3149930919897024,
+  "min_coverage": 0.9982943290916122,
+  "retries": null,
+  "source": "Experiment 17 \u00b7 blocks \u00b7 73c3526aec5e",
+  "statistics": null,
+  "total": 35,
+  "workloads": {
+    "long_code-16384": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 40.283906597027,
+        "draft_ms": 0.00020907176470588235,
+        "emitted_per_round": 1,
+        "prefill_ms": 16773.697291,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 24.815496299215685,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 11.080408579502357
+      },
+      "B": {
+        "accepted_per_round": 1.8333333333333333,
+        "decode": 59.738445679432026,
+        "draft_ms": 5.817399156666666,
+        "emitted_per_round": 2.8333333333333335,
+        "prefill_ms": 16773.697291,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 41.73661935,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 12.160511408228599
+      }
+    },
+    "long_code-4096": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 40.534074977409894,
+        "draft_ms": 0.00021129843137254902,
+        "emitted_per_round": 1,
+        "prefill_ms": 4095.380709,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 24.662254149411766,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 24.647574304554677
+      },
+      "B": {
+        "accepted_per_round": 1.7243589743589745,
+        "decode": 57.7886820497366,
+        "draft_ms": 5.829584433760684,
+        "emitted_per_round": 2.7243589743589745,
+        "prefill_ms": 4095.380709,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 41.419414226495725,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 30.07162128313411
+      }
+    },
+    "math_reasoning-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 42.866039593995275,
+        "draft_ms": 0.00020902802215705442,
+        "emitted_per_round": 1,
+        "prefill_ms": 246.412333,
+        "reasoning_tokens": 6144,
+        "trial_mhz": null,
+        "trials": 6,
+        "verify_ms": 23.321269781850766,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 42.46942783168447
+      },
+      "B": {
+        "accepted_per_round": 3.422190201729107,
+        "decode": 101.66357154708486,
+        "draft_ms": 5.249057424351585,
+        "emitted_per_round": 4.422190201729107,
+        "prefill_ms": 246.412333,
+        "reasoning_tokens": 6144,
+        "trial_mhz": null,
+        "trials": 6,
+        "verify_ms": 38.320327502881845,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 99.32640726653034
+      }
+    },
+    "short_code-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 43.255374549974476,
+        "draft_ms": 0.00021130354058721934,
+        "emitted_per_round": 1,
+        "prefill_ms": 653.079167,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 23.115609813039725,
+        "visible_completions": 6,
+        "visible_tokens": 2320,
+        "with_prefill": 38.671921527609484
+      },
+      "B": {
+        "accepted_per_round": 2.132394366197183,
+        "decode": 72.39722973903513,
+        "draft_ms": 5.1072551732394365,
+        "emitted_per_round": 3.1267605633802815,
+        "prefill_ms": 653.079167,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 38.387159516901406,
+        "visible_completions": 4,
+        "visible_tokens": 2226,
+        "with_prefill": 59.61461654518081
+      }
+    }
+  }
+}

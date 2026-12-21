@@ -1,0 +1,7 @@
+{"event":"start","experiment":19,"run_id":"8cc5016a546f4c7f9501cfe478e6720f","utc":"2026-12-20T12:31:16Z"}
+{"event":"tier1_done","experiment":19,"passed":true,"run_id":"8cc5016a546f4c7f9501cfe478e6720f","utc":"2026-12-20T12:32:22Z"}
+{"event":"oracle_tier2_ready","experiment":19,"run_id":"8cc5016a546f4c7f9501cfe478e6720f","utc":"2026-12-20T12:35:01Z"}
+{"event":"tier2_done","experiment":19,"passed":true,"run_id":"8cc5016a546f4c7f9501cfe478e6720f","utc":"2026-12-20T12:37:14Z"}
+{"event":"tier4_done","experiment":19,"items":36,"run_id":"8cc5016a546f4c7f9501cfe478e6720f","utc":"2026-12-20T12:44:46Z"}
+{"event":"tier3_done","experiment":19,"passed":false,"run_id":"8cc5016a546f4c7f9501cfe478e6720f","utc":"2026-12-20T12:56:38Z"}
+{"all_tiers_passed":false,"event":"quality_complete","experiment":19,"run_id":"8cc5016a546f4c7f9501cfe478e6720f","utc":"2026-12-20T12:56:38Z"}

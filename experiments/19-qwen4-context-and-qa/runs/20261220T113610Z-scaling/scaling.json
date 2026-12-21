@@ -1,0 +1,424 @@
+{
+  "champion": {
+    "dcut": false,
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "turbo-bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A",
+    "turbo": true
+  },
+  "champion_source": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/19-qwen4-context-and-qa/runs/20261220T110141Z-ablations/champion_config.json",
+  "hygiene_ab": [
+    {
+      "context": 16384,
+      "hygiene_peak_gb": 45.21055603027344,
+      "hygiene_ttft_ms": 14371.597228999999,
+      "legacy_peak_gb": 45.05436706542969,
+      "legacy_ttft_ms": 14351.460854500001,
+      "slots": {
+        "A1": {
+          "gpu_in_use_gb_max": 44.318603515625,
+          "prefill_tps": 1147.187470114962,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 14281.885417
+        },
+        "A2": {
+          "gpu_in_use_gb_max": 45.05436706542969,
+          "prefill_tps": 1136.1180755844116,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 14421.036292
+        },
+        "B1": {
+          "gpu_in_use_gb_max": 44.75843811035156,
+          "prefill_tps": 1139.9253397257467,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 14372.871125
+        },
+        "B2": {
+          "gpu_in_use_gb_max": 45.21055603027344,
+          "prefill_tps": 1140.127443227098,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 14370.323333
+        }
+      },
+      "ttft_speedup": 0.9985988770643137
+    },
+    {
+      "context": 32768,
+      "hygiene_peak_gb": 46.016021728515625,
+      "hygiene_ttft_ms": 29413.6898335,
+      "legacy_peak_gb": 46.21659851074219,
+      "legacy_ttft_ms": 29699.7953335,
+      "slots": {
+        "A1": {
+          "gpu_in_use_gb_max": 46.21659851074219,
+          "prefill_tps": 1102.3279537853177,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 29726.18075
+        },
+        "A2": {
+          "gpu_in_use_gb_max": 45.35408020019531,
+          "prefill_tps": 1104.2883204746583,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 29673.409917
+        },
+        "B1": {
+          "gpu_in_use_gb_max": 46.016021728515625,
+          "prefill_tps": 1113.8587141778874,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 29418.452792
+        },
+        "B2": {
+          "gpu_in_use_gb_max": 45.68400573730469,
+          "prefill_tps": 1114.219506861894,
+          "telemetry_valid": true,
+          "thermal_worst": "nominal",
+          "ttft_ms": 29408.926875
+        }
+      },
+      "ttft_speedup": 1.0097269503288957
+    }
+  ],
+  "run_name": "20261220T113610Z-scaling",
+  "scaling": [
+    {
+      "champion": {
+        "decode_tps": 145.1757913080853,
+        "e2e_tps": 94.42518850919225,
+        "gpu_freq_mhz_mean": 1330.1773305334912,
+        "gpu_in_use_gb_max": 45.364776611328125,
+        "mean_emitted_per_round": 4.535714285714286,
+        "median_draft_ms": 3.8969579999999997,
+        "median_verify_ms": 26.9468125,
+        "prefill_tps": 1064.9605111810454,
+        "rounds": 28,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 480.769
+      },
+      "context": 512,
+      "mode": "greedy",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 44.476980472448616,
+        "e2e_tps": 37.1670378716831,
+        "gpu_freq_mhz_mean": 1327.3430963997575,
+        "gpu_in_use_gb_max": 42.63267517089844,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000208,
+        "median_verify_ms": 22.431875,
+        "prefill_tps": 870.0053546960429,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 588.502125
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 107.36822546358835,
+        "e2e_tps": 78.03860530053302,
+        "gpu_freq_mhz_mean": 1348.7402750772942,
+        "gpu_in_use_gb_max": 45.46806335449219,
+        "mean_emitted_per_round": 3.4324324324324325,
+        "median_draft_ms": 4.357041,
+        "median_verify_ms": 27.58325,
+        "prefill_tps": 1119.4473449378597,
+        "rounds": 37,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 457.368542
+      },
+      "context": 512,
+      "mode": "primary",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 44.28524485514477,
+        "e2e_tps": 38.67642426801831,
+        "gpu_freq_mhz_mean": 1368.7794308422183,
+        "gpu_in_use_gb_max": 42.60700988769531,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000166,
+        "median_verify_ms": 22.546375,
+        "prefill_tps": 1159.0598343201389,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 441.737333
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 72.84658226762598,
+        "e2e_tps": 24.95730448632895,
+        "gpu_freq_mhz_mean": 1360.2265437597887,
+        "gpu_in_use_gb_max": 45.34832763671875,
+        "mean_emitted_per_round": 3.0238095238095237,
+        "median_draft_ms": 4.4263545,
+        "median_verify_ms": 31.075021,
+        "prefill_tps": 1209.91240517169,
+        "rounds": 42,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 3385.369042
+      },
+      "context": 4096,
+      "mode": "greedy",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 37.86345845198594,
+        "e2e_tps": 18.02057319273534,
+        "gpu_freq_mhz_mean": 1351.5553661688941,
+        "gpu_in_use_gb_max": 43.89451599121094,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000208,
+        "median_verify_ms": 23.805,
+        "prefill_tps": 1092.606017858626,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 3748.835292
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 64.13533531011534,
+        "e2e_tps": 23.981400361619134,
+        "gpu_freq_mhz_mean": 1367.5765663034654,
+        "gpu_in_use_gb_max": 45.32666015625,
+        "mean_emitted_per_round": 2.4901960784313726,
+        "median_draft_ms": 4.534291,
+        "median_verify_ms": 29.164833,
+        "prefill_tps": 1220.0344944200958,
+        "rounds": 51,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 3357.282125
+      },
+      "context": 4096,
+      "mode": "primary",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 38.27194291892681,
+        "e2e_tps": 18.56938137049811,
+        "gpu_freq_mhz_mean": 1362.0342315202038,
+        "gpu_in_use_gb_max": 43.85548400878906,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000166,
+        "median_verify_ms": 24.087917,
+        "prefill_tps": 1145.8272940901006,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 3574.70975
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 69.72992737660458,
+        "e2e_tps": 14.702047571118529,
+        "gpu_freq_mhz_mean": 1362.8328571167792,
+        "gpu_in_use_gb_max": 45.31022644042969,
+        "mean_emitted_per_round": 2.953488372093023,
+        "median_draft_ms": 4.433709,
+        "median_verify_ms": 31.088625,
+        "prefill_tps": 1189.840293316257,
+        "rounds": 43,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 6884.957625
+      },
+      "context": 8192,
+      "mode": "greedy",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 37.06091524746833,
+        "e2e_tps": 12.186298128608195,
+        "gpu_freq_mhz_mean": 1368.7072603568297,
+        "gpu_in_use_gb_max": 43.92134094238281,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.00025,
+        "median_verify_ms": 24.055125,
+        "prefill_tps": 1157.583843116659,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 7076.809208
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 67.00943781024951,
+        "e2e_tps": 14.390461237259048,
+        "gpu_freq_mhz_mean": 1371.9201772774984,
+        "gpu_in_use_gb_max": 45.623565673828125,
+        "mean_emitted_per_round": 2.953488372093023,
+        "median_draft_ms": 5.04325,
+        "median_verify_ms": 31.501209,
+        "prefill_tps": 1170.3650483164895,
+        "rounds": 43,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 6999.5255
+      },
+      "context": 8192,
+      "mode": "primary",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 37.63301799506467,
+        "e2e_tps": 12.206681237580522,
+        "gpu_freq_mhz_mean": 1371.3557730663128,
+        "gpu_in_use_gb_max": 43.92350769042969,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000167,
+        "median_verify_ms": 24.294,
+        "prefill_tps": 1151.958945659124,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 7111.364542
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 62.890366976368924,
+        "e2e_tps": 7.891996689582623,
+        "gpu_freq_mhz_mean": 1375.8703292751038,
+        "gpu_in_use_gb_max": 45.81028747558594,
+        "mean_emitted_per_round": 2.760869565217391,
+        "median_draft_ms": 4.5585205,
+        "median_verify_ms": 31.6923125,
+        "prefill_tps": 1153.837306804888,
+        "rounds": 46,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 14199.575541
+      },
+      "context": 16384,
+      "mode": "greedy",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 36.71693546355005,
+        "e2e_tps": 7.178988765766943,
+        "gpu_freq_mhz_mean": 1374.0316088159595,
+        "gpu_in_use_gb_max": 43.72129821777344,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000208,
+        "median_verify_ms": 24.188708,
+        "prefill_tps": 1140.080512793379,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 14370.914875
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 61.656052439686306,
+        "e2e_tps": 7.7610206116913165,
+        "gpu_freq_mhz_mean": 1372.7394921869316,
+        "gpu_in_use_gb_max": 45.70820617675781,
+        "mean_emitted_per_round": 2.702127659574468,
+        "median_draft_ms": 5.014542,
+        "median_verify_ms": 31.581167,
+        "prefill_tps": 1135.1871695818807,
+        "rounds": 47,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 14432.862209
+      },
+      "context": 16384,
+      "mode": "primary",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 37.36834782754986,
+        "e2e_tps": 7.2865208255648675,
+        "gpu_freq_mhz_mean": 1375.3351217674726,
+        "gpu_in_use_gb_max": 43.89044189453125,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000167,
+        "median_verify_ms": 24.310084,
+        "prefill_tps": 1156.4019048600849,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 14168.084583
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 52.405826310254895,
+        "e2e_tps": 4.036606889291188,
+        "gpu_freq_mhz_mean": 1374.0854373679895,
+        "gpu_in_use_gb_max": 45.853424072265625,
+        "mean_emitted_per_round": 2.2280701754385963,
+        "median_draft_ms": 4.536,
+        "median_verify_ms": 31.869416,
+        "prefill_tps": 1118.8808880477516,
+        "rounds": 57,
+        "telemetry_valid": true,
+        "thermal_worst": "fair",
+        "ttft_ms": 29286.406042
+      },
+      "context": 32768,
+      "mode": "greedy",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 36.67679369736735,
+        "e2e_tps": 3.885188795967571,
+        "gpu_freq_mhz_mean": 1373.6624794628685,
+        "gpu_in_use_gb_max": 44.41438293457031,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000209,
+        "median_verify_ms": 24.612583,
+        "prefill_tps": 1111.4219530068774,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "nominal",
+        "ttft_ms": 29482.951917
+      }
+    },
+    {
+      "champion": {
+        "decode_tps": 62.06686194439259,
+        "e2e_tps": 4.012966448509911,
+        "gpu_freq_mhz_mean": 1341.0577746554957,
+        "gpu_in_use_gb_max": 45.786712646484375,
+        "mean_emitted_per_round": 2.702127659574468,
+        "median_draft_ms": 5.019,
+        "median_verify_ms": 32.014958,
+        "prefill_tps": 1097.7398833772813,
+        "rounds": 47,
+        "telemetry_valid": true,
+        "thermal_worst": "fair",
+        "ttft_ms": 29850.423125
+      },
+      "context": 32768,
+      "mode": "primary",
+      "seed": 42,
+      "stock": {
+        "decode_tps": 36.63319893379923,
+        "e2e_tps": 3.90337324060489,
+        "gpu_freq_mhz_mean": 1373.365278631606,
+        "gpu_in_use_gb_max": 44.08448791503906,
+        "mean_emitted_per_round": 1.0,
+        "median_draft_ms": 0.000167,
+        "median_verify_ms": 24.674375,
+        "prefill_tps": 1117.395053205976,
+        "rounds": 127,
+        "telemetry_valid": true,
+        "thermal_worst": "fair",
+        "ttft_ms": 29325.349084
+      }
+    }
+  ]
+}

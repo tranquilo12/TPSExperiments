@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exp 19 raw probe (n=25)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif); color: var(--foreground); font-size: 13px; line-height: 1.45; }
+  .wrap { padding: 4px 0 6px; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sub { font-size: 11px; color: var(--muted-foreground); margin: 0 0 12px; }
+  h2 { font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { font-size: 11px; font-weight: 500; color: var(--muted-foreground); text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+  td:last-child, th:last-child { padding-right: 0; }
+  .accent { color: var(--accent); font-weight: 600; }
+  .muted { color: var(--muted-foreground); }
+  .foot { font-size: 11px; color: var(--muted-foreground); margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border); }
+  .scroll { overflow-x: auto; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Raw full-vocab NLL probe (n=25) · turbo-bf16-frspec-m6</h1><p class="sub">T = 1.0, top_p = 1.0, top_k = 0 · 5 workloads × 5 seeds · PASS · null-consistent · 20261220T155451Z-raw_probe</p><div class="scroll"><table><thead><tr><th>Workload</th><th>n</th><th>Stock NLL</th><th>Champ NLL</th><th>Excess NLL</th><th>95% CI</th><th>A → B tok/s</th></tr></thead><tbody><tr><td>chat_prose-512</td><td>5</td><td>0.5574</td><td>0.5630</td><td class="accent">+0.0055</td><td class="muted">-0.0726 to +0.0600</td><td class="muted">41.9→67.0</td></tr><tr><td>long_code-16384</td><td>5</td><td>0.7556</td><td>0.7834</td><td class="accent">+0.0277</td><td class="muted">-0.3098 to +0.3653</td><td class="muted">40.3→70.8</td></tr><tr><td>long_code-4096</td><td>5</td><td>0.7628</td><td>1.1742</td><td class="accent">+0.4114</td><td class="muted">+0.1878 to +0.7044</td><td class="muted">40.8→71.0</td></tr><tr><td>math_reasoning-512</td><td>5</td><td>0.1686</td><td>0.1707</td><td class="accent">+0.0021</td><td class="muted">-0.0264 to +0.0362</td><td class="muted">39.6→120.7</td></tr><tr><td>short_code-512</td><td>5</td><td>0.6889</td><td>0.6191</td><td class="accent">-0.0698</td><td class="muted">-0.3659 to +0.1425</td><td class="muted">44.6→102.3</td></tr><tr><td><strong>Overall (n=25)</strong></td><td><strong>25</strong></td><td><strong>0.5867</strong></td><td><strong>0.6621</strong></td><td class="accent">+0.0754</td><td class="muted">-0.0436 to +0.1957</td><td class="muted">41.4→86.4</td></tr></tbody></table></div><p class="foot">Null-consistency gate: overall 95% CI lower bound ≤ +0.0500. Non-inferiority gate: overall 95% CI upper bound ≤ +0.0500. Oracle: clean-room qwen4_oracle.</p></div></body></html>

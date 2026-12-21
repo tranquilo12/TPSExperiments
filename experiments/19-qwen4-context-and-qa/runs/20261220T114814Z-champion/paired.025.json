@@ -1,0 +1,280 @@
+{
+  "arm_a": {
+    "dcut": false,
+    "drafter": null,
+    "frspec": false,
+    "label": "stock-m1",
+    "m": 1,
+    "stock": true,
+    "tap": "A",
+    "turbo": false
+  },
+  "arm_b": {
+    "dcut": false,
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "turbo-bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A",
+    "turbo": true
+  },
+  "block_ids": [
+    [
+      "short_code-512",
+      "greedy",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      137
+    ],
+    [
+      "short_code-512",
+      "primary",
+      999
+    ],
+    [
+      "short_code-512",
+      "primary",
+      2025
+    ],
+    [
+      "short_code-512",
+      "primary",
+      7777
+    ],
+    [
+      "short_code-512",
+      "raw",
+      42
+    ],
+    [
+      "long_code-4096",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      137
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      999
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-4096",
+      "raw",
+      42
+    ],
+    [
+      "long_code-16384",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      137
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      999
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-16384",
+      "raw",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "greedy",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      137
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      999
+    ]
+  ],
+  "blocks": 25,
+  "legacy": false,
+  "max_drift_a": 1.6730997406251058,
+  "max_drift_b": 1.9642401613260807,
+  "min_coverage": 0.9983827998250385,
+  "retries": 11,
+  "source": "20261220T114814Z-champion \u00b7 block-001 to 025",
+  "statistics": null,
+  "total": 35,
+  "workloads": {
+    "long_code-16384": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 40.7112396484496,
+        "draft_ms": 0.00017115098039215685,
+        "emitted_per_round": 1,
+        "prefill_ms": 13975.629834,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1363.206103176838,
+        "trials": 10,
+        "verify_ms": 24.557521732941176,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 12.64867297049921
+      },
+      "B": {
+        "accepted_per_round": 1.7960526315789473,
+        "decode": 75.45225599444858,
+        "draft_ms": 5.089253294956141,
+        "emitted_per_round": 2.7960526315789473,
+        "prefill_ms": 13975.629834,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1278.4134427320378,
+        "trials": 10,
+        "verify_ms": 32.036335024122806,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 14.744587988656832
+      }
+    },
+    "long_code-4096": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 41.24623875534037,
+        "draft_ms": 0.00016357490196078432,
+        "emitted_per_round": 1,
+        "prefill_ms": 3259.38775,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1360.909286392864,
+        "trials": 10,
+        "verify_ms": 24.239123271764704,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 27.113533361780725
+      },
+      "B": {
+        "accepted_per_round": 1.8207964601769913,
+        "decode": 79.28655253596692,
+        "draft_ms": 4.897434567477876,
+        "emitted_per_round": 2.8207964601769913,
+        "prefill_ms": 3259.38775,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1326.4364461393814,
+        "trials": 10,
+        "verify_ms": 30.722228585176993,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 39.516857756009024
+      }
+    },
+    "math_reasoning-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 44.115969781319606,
+        "draft_ms": 0.00015569827305311176,
+        "emitted_per_round": 1,
+        "prefill_ms": 234.30325,
+        "reasoning_tokens": 6144,
+        "trial_mhz": 1345.0640118257963,
+        "trials": 6,
+        "verify_ms": 22.66556527028348,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 43.71731692181725
+      },
+      "B": {
+        "accepted_per_round": 3.4737609329446064,
+        "decode": 139.5786688551607,
+        "draft_ms": 4.394523905976676,
+        "emitted_per_round": 4.473760932944606,
+        "prefill_ms": 234.30325,
+        "reasoning_tokens": 6144,
+        "trial_mhz": 1269.1045114333203,
+        "trials": 6,
+        "verify_ms": 27.655756888483964,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 135.38613809721858
+      }
+    },
+    "short_code-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 44.18819733007201,
+        "draft_ms": 0.00014841240242844753,
+        "emitted_per_round": 1,
+        "prefill_ms": 615.931709,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1352.1995791505226,
+        "trials": 10,
+        "verify_ms": 22.63892457372073,
+        "visible_completions": 6,
+        "visible_tokens": 2310,
+        "with_prefill": 39.58432879232313
+      },
+      "B": {
+        "accepted_per_round": 2.042959427207637,
+        "decode": 96.92292549681032,
+        "draft_ms": 4.248095700477327,
+        "emitted_per_round": 3.042959427207637,
+        "prefill_ms": 615.931709,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1335.5059228740836,
+        "trials": 10,
+        "verify_ms": 27.283967576372316,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 78.7870152097881
+      }
+    }
+  }
+}

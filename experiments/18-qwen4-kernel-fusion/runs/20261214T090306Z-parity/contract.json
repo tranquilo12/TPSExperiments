@@ -1,0 +1,131 @@
+{
+  "checkpoints": [
+    "/Users/shriramsunder/.cache/huggingface/hub/models--orcarouter--Qwen4-35B-A3B-abliterated-MLX/snapshots/63990e58ce78c2362c87aa97c7dceefa2e0858ce/Qwen4-35B-A3B-abliterated-MLX-43GB",
+    "/Users/shriramsunder/.cache/huggingface/hub/models--RadixArk--Qwen4-35B-A3B-Dflash2/snapshots/cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "/Users/shriramsunder/.cache/huggingface/hub/models--exalandru--Qwen4-35B-A3B-Dflash2-MLX-8bit/snapshots/02723d99256e6e393e225d6d7f530c02131eff80"
+  ],
+  "files": {
+    "bench/tps-suite/manifests/kl_corpus_qwen4.json": "57c1c41859bd783b63408b4c8e822753976a8aee58eb2872b027a273663eb694",
+    "bench/tps-suite/manifests/primary_workloads.json": "f93e7066b6c8d27f7c6ad085594e7cce058562b40f589de968c83455b631ce53",
+    "bench/tps-suite/tests/qwen4_gpu/test_chain_negative_controls.py": "9e98260da8664b01e75003c308942f44327e28c72b18a55bfae50390c2bf624f",
+    "bench/tps-suite/tests/qwen4_gpu/test_compat_loader.py": "be367734beaa5a8e8505e2ba3c529e5c836eff6b152450778f56138ec6f0d917",
+    "bench/tps-suite/tests/qwen4_gpu/test_exp17_smoke.py": "0884a8f58e54a895cc3e4f305f394f301aa661d36cc3914a6bad751a4532b378",
+    "bench/tps-suite/tests/qwen4_gpu/test_spec_cache_rollback.py": "e4c8fcd28c2df7185936ec558129cb0026a325d0b220ef58bfc4569096604881",
+    "bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py": "840dafb3bc45de5af15b52fac64f30f9c98ba653903603a0a8920278dd21747b",
+    "bench/tps-suite/tps_suite/__init__.py": "c198e3816bdf617becc5343b32024b9764d53b87d65e8cc31f2647d6aa895485",
+    "bench/tps-suite/tps_suite/__main__.py": "abe16c2db76118b1d378f5d994c0355aaa731774ec03f4bbdb72916c98c3eeb2",
+    "bench/tps-suite/tps_suite/adapters/__init__.py": "c6c4ec86d6dd697c2e9ad9f1b10c20ff6631f01028a4b9720e517b1e1c8ad4d0",
+    "bench/tps-suite/tps_suite/adapters/base.py": "2a883ecc63450cf4bf033564304465d2a2c8c70f528ab20e0596aed4e5e45787",
+    "bench/tps-suite/tps_suite/adapters/inkling_qa_bridge.py": "8f22b3d92bf4da5d29efc1655d11d688fcd3f62f45f8146e286db03d6e16105b",
+    "bench/tps-suite/tps_suite/adapters/openai_http.py": "d6bb8b7e57c8518a5770c388c8b9bdb4dba86fb3be205985d950e1956a8adb57",
+    "bench/tps-suite/tps_suite/adapters/qwen4_mlx.py": "d2c01a12be401f4a548fa4f07489d98b9f25e3e6476ae79ea97d877d8ff8a081",
+    "bench/tps-suite/tps_suite/core/__init__.py": "aaf7660e90363645949432e1f4056effda9c3f579daeadffdfa20db9038f6fdf",
+    "bench/tps-suite/tps_suite/core/checkpoint_audit.py": "cfd918d6417109858ad5203d8dd3b2d4a2294da365f3e1bd7dd411015049f847",
+    "bench/tps-suite/tps_suite/core/comparison.py": "02cba205aa92424a6cbf4da69cd80a6048eaf352e75eab5c06449bf14af817f1",
+    "bench/tps-suite/tps_suite/core/figures.py": "0929d84e19ed1495aea48453040b5d4bb3586581498042b2cafcd0b42dd0093f",
+    "bench/tps-suite/tps_suite/core/gpu_guard.py": "5424ab3b115b4d80a2bfb47aec887231a78e6547b069205005705458dcae61ff",
+    "bench/tps-suite/tps_suite/core/oracle.py": "77528570e6873b47f7b6a1a90529154a5b5c1af0afb8029249a9c70b880660c8",
+    "bench/tps-suite/tps_suite/core/power.py": "f73371e3d90df5e2ae19cd56a56e60a5a98ded6e72348b02aeac60bb0909f180",
+    "bench/tps-suite/tps_suite/core/progress.py": "823087b136e8c53c3bc6496f9e3981352365d5ff248b3150c40bf00b60c44864",
+    "bench/tps-suite/tps_suite/core/publish.py": "203e555804511d7aaf91948ba0d0fa5f72f48d550d5aafde1ad37959da0d7376",
+    "bench/tps-suite/tps_suite/core/quality.py": "80ca29fea6299acf98556a562427699cd8f42eb92109e4c792ea0c48ce1b4dbd",
+    "bench/tps-suite/tps_suite/core/results.py": "eab46584edb3cba9b0f0afe3c1a85dd7262ee1148e2b4cb9ea04fcbc20f4dcb9",
+    "bench/tps-suite/tps_suite/core/roofline.py": "cdbca838d9f5b3c81dec6f54d54f7800e089b5b0d634df9985bfad08eff6e0ad",
+    "bench/tps-suite/tps_suite/core/runner.py": "8f2f8a0c50004f283ca28740d21df3efa849446ec92aa7a7633acee544258d3b",
+    "bench/tps-suite/tps_suite/core/stats.py": "76c60f96a7e102cb041fca4a8cfc464524039ef342762f7a441c04a804b256c1",
+    "bench/tps-suite/tps_suite/core/telemetry.py": "1869baf1ada9b36affea7d2dff63c5704d49348a9f78a95e673c283fef2d67ab",
+    "bench/tps-suite/tps_suite/qwen4/__init__.py": "1ad04b538fd026afe329c2512b51b9ef913f9417452158b6679960a6549baabe",
+    "bench/tps-suite/tps_suite/qwen4/compat.py": "6044fe05118b436198e2ec0233d1f6132c80ebc277351f5e4d14c2bfd79140df",
+    "bench/tps-suite/tps_suite/qwen4/dcut.py": "689b931c7893684992b10a1732c3ecb97ee2a61436ffae2f7238307540f01533",
+    "bench/tps-suite/tps_suite/qwen4/dflash2.py": "0bbad312c60e08529893ce6150957b05c9a5ae2a5fadae74236fa6bb152aeb41",
+    "bench/tps-suite/tps_suite/qwen4/frspec.py": "cc4f8b016536248bb985ebd43b3e75beea0c3ac9810a0935043d8b113d312f9c",
+    "bench/tps-suite/tps_suite/qwen4/kernels/__init__.py": "5af6667124b45d9044be4173954a75eee2254023aeaa0ec74c189d380e1f2351",
+    "bench/tps-suite/tps_suite/qwen4/kernels/drafter_fast.py": "8dc9e3b79c02d136f5f40aa8a2931eb56cc34f72b295d6f4cfb6ede2f3d0b42f",
+    "bench/tps-suite/tps_suite/qwen4/kernels/gdn_fused.py": "a0add1c7783ba3fc52641a0e4d742bac539d9f3c8f55915b5022dca55819ccee",
+    "bench/tps-suite/tps_suite/qwen4/kernels/gdn_qsa.py": "420589c44e729294b67c9a696c81c4a004587dcf8907d8be7d2c744554113be6",
+    "bench/tps-suite/tps_suite/qwen4/kernels/hc.py": "b362f317d25aca39213daa28bfd94a7e000d01d22e2f593a0dbfdf2df70b05a2",
+    "bench/tps-suite/tps_suite/qwen4/kernels/hc_fused.py": "8ed2ff8619fd6c712be669e4f5222c6429c60a5c025d30741c348bee5b2c1bb4",
+    "bench/tps-suite/tps_suite/qwen4/kernels/moe.py": "d0c7322e6fd99970205bbc54c714eed48ff2ddde62ecdef194a87f6480bacb5e",
+    "bench/tps-suite/tps_suite/qwen4/kernels/moe_union.py": "2661bcc39a5693c2f48d6e365f4af9b49b6762685f5c7990dd967dda2d10c458",
+    "bench/tps-suite/tps_suite/qwen4/kernels/qmm8.py": "2a789d055d4f37d8715b347703badfdeb6749ce0ec9407944ed8535547e9afc8",
+    "bench/tps-suite/tps_suite/qwen4/kernels/qsa_sparse.py": "8a267903c9889525d847a4f4206e36a3d1e48a4fb79f144f91aad39f858e855b",
+    "bench/tps-suite/tps_suite/qwen4/sampling.py": "f17b7482ac32197ad9d5fa9aac2084fcd2e416fdbcfbc2724433aabee878b9ba",
+    "bench/tps-suite/tps_suite/qwen4/spec_cache.py": "2bb4f08ae21acaff565de9697727a2fb0841870525afeb3f9ff3ad851843da8e",
+    "bench/tps-suite/tps_suite/qwen4/spec_loop.py": "9dbe00c71953769ba1d8f0840e5feca3ad0dc16faede79fd973c1f40b7a0d128",
+    "bench/tps-suite/tps_suite/qwen4/taps.py": "1d71504ca3313af43b455124794a2b3f5319c1f4d302af3b25e8a3596614714e",
+    "bench/tps-suite/tps_suite/qwen4/turbo_model.py": "1c2e0c33ee08a4713f5dce398b99e56056f63393d204799eac7800fb567efac9",
+    "bench/tps-suite/tps_suite/workers/__init__.py": "8d706744b27e52873e391cf5cba61fa257fdfe752abf9a57a25cb7e60bdd9442",
+    "bench/tps-suite/tps_suite/workers/freeze_qwen4_manifests.py": "6eb7a82414e48384d8daf03bf7ede815d1c5a319f094226e356614232c45bd3b",
+    "bench/tps-suite/tps_suite/workers/qwen4_oracle.py": "c1b51d274b3bf300c9b2ee9d39a6ad961afbe34d48d1ea8970bfd8546eaf3294",
+    "bench/tps-suite/tps_suite/workers/qwen4_worker.py": "b3dc5777e3d6e4bc1bf4a111c0c37a275ef405846a3631aa9f749172724b60fa",
+    "experiments/16-qwen4-baseline-and-tap/scripts/run_exp16.py": "350843f5051300d404db06ac8f317b708cfc8e8795af865d4ea0a0f3ede199e9",
+    "experiments/17-qwen4-dflash2-chain/scripts/run_exp17.py": "187d54f43d665fdf65b734c08c487f845aad8156213974363194358afbb36752",
+    "experiments/18-qwen4-kernel-fusion/scripts/run_exp18.py": "75e9fa239a7e23c5b9e2510e7022195b2937235ec4259d7bce9bb3ca461ad7a2"
+  },
+  "max_drift_pct": 2.0,
+  "min_coverage": 0.95,
+  "runtime": "658847c239c6b098b83d76c99ed96fff4b57b274",
+  "sampling": [
+    [
+      "greedy",
+      0.0,
+      1.0,
+      0,
+      42
+    ],
+    [
+      "primary",
+      1.0,
+      0.95,
+      20,
+      42
+    ],
+    [
+      "primary",
+      1.0,
+      0.95,
+      20,
+      137
+    ],
+    [
+      "primary",
+      1.0,
+      0.95,
+      20,
+      999
+    ],
+    [
+      "primary",
+      1.0,
+      0.95,
+      20,
+      2025
+    ],
+    [
+      "primary",
+      1.0,
+      0.95,
+      20,
+      7777
+    ],
+    [
+      "raw",
+      1.0,
+      1.0,
+      0,
+      42
+    ]
+  ],
+  "token_limits": {
+    "chat_prose-512": 256,
+    "long_code-16384": 256,
+    "long_code-4096": 256,
+    "math_reasoning-512": 1024,
+    "short_code-512": 256
+  },
+  "versions": {
+    "mlx-0.32.5.dist-info": "70794d35dc31dfd052f50c94b3f940c7bc152bab9fc193c9edd5a070aa7e9db8",
+    "mlx_lm-0.32.3.dev27+g7b35ab571.dist-info": "fba02f82cbe178a094036119b968dd59642ebc4b607bb9403e71bbc6fc14c596",
+    "mlx_metal-0.32.5.dist-info": "f4de898ff1b089c3eaa42ec803d45eb9d2a3a6efa9b1225947d792413c92bb75"
+  }
+}

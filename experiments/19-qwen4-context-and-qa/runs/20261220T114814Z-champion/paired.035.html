@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen4 · stock-m1 and turbo-bf16-frspec-m6</title><style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#202124);font:14px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{--soft:color-mix(in srgb,currentColor 72%,transparent);--rule:color-mix(in srgb,currentColor 19%,transparent);--focus:color-mix(in srgb,var(--chart-1,#386c70) 55%,currentColor)}
+p{margin:0} h2{font-size:17px;line-height:1.3;margin:0 0 5px;font-weight:600}
+.meta,footer,small,thead,caption{font-size:12px;color:var(--soft)}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0}
+th,td{text-align:right;font-weight:400;padding:6px 0;vertical-align:middle}
+th:first-child{text-align:left;width:17%}
+thead,tbody tr:last-child{border-bottom:1px solid var(--rule)}
+thead th{vertical-align:bottom;line-height:1.3}
+th:nth-child(2){width:34%}
+th:nth-child(3), th:nth-child(5){width:12%}
+th:nth-child(4){width:14%}
+th:nth-child(6){width:11%}
+span.plot{position:relative;display:block;height:18px}
+i{display:block;position:absolute;left:0;height:5px;background:var(--soft);top:2px}
+i.b{top:11px;background:var(--focus)}
+strong{color:var(--focus);font-weight:600}
+caption{text-align:left;caption-side:bottom;padding-top:7px}
+footer{padding-top:6px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+footer p+p{margin-top:4px}
+@media(max-width:565px){td,tbody th{font-size:12px}th:first-child{width:25%}th:nth-child(2){width:26%}th:nth-child(3){width:15%}th:nth-child(4){width:17%}th:nth-child(5){width:17%}.extra{display:none}}
+</style>
+<main><h2>42.61 → 98.34 tok/s · Primary mean</h2>
+<p class="meta">Provisional timings · 35/35 blocks · T = 1 · Quality review separate</p>
+<p>A · stock-m1 &nbsp; <strong>B · turbo-bf16-frspec-m6</strong></p>
+<table><thead><tr><th>Workload</th><th>0–150 tok/s</th><th>A</th><th>B</th><th>B with<br>prefill</th><th class="extra">B tokens<br>per round</th></tr></thead>
+<tbody><tr><th>Short code</th><td><span class="plot" aria-hidden="true">
+            <i style="width:29.459%"></i><i class="b" style="width:64.615%"></i>
+            </span></td><td>44.2</td><td><strong>96.9</strong></td>
+            <td>78.8</td><td class="extra">3.04</td></tr><tr><th>Code · 4K</th><td><span class="plot" aria-hidden="true">
+            <i style="width:27.497%"></i><i class="b" style="width:52.858%"></i>
+            </span></td><td>41.2</td><td><strong>79.3</strong></td>
+            <td>39.5</td><td class="extra">2.82</td></tr><tr><th>Code · 16K</th><td><span class="plot" aria-hidden="true">
+            <i style="width:27.141%"></i><i class="b" style="width:50.302%"></i>
+            </span></td><td>40.7</td><td><strong>75.5</strong></td>
+            <td>14.7</td><td class="extra">2.80</td></tr><tr><th>Math</th><td><span class="plot" aria-hidden="true">
+            <i style="width:29.525%"></i><i class="b" style="width:94.461%"></i>
+            </span></td><td>44.3</td><td><strong>141.7</strong></td>
+            <td>137.4</td><td class="extra">4.49</td></tr><tr><th>Chat</th><td><span class="plot" aria-hidden="true">
+            <i style="width:29.994%"></i><i class="b" style="width:55.310%"></i>
+            </span></td><td>45.0</td><td><strong>83.0</strong></td>
+            <td>75.9</td><td class="extra">2.52</td></tr></tbody><caption>Bars show decode rates. The prefill estimate adds the stored prompt time to each trial. The primary mean excludes chat. Each workload uses five seeds. B finished 0 of 10 math trials with a visible answer.</caption></table>
+<footer><p>Paired geometric mean 2.233× · 95% interval 1.885–2.816× across four workload groups.</p><p>Maximum drift · A 1.67% · B 1.99% · Minimum telemetry coverage 99.8%</p>
+<p>Source · 20261220T114814Z-champion · block-001 to 035</p></footer></main></html>

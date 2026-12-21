@@ -1,0 +1,17 @@
+{
+  "cancelled": false,
+  "child_returncode": 1,
+  "exit_code": 1,
+  "idle_gpu_gb": 1.8703155517578125,
+  "mode": "run",
+  "ok": false,
+  "server_restored": true,
+  "server_unloaded": true,
+  "service_before": {
+    "loaded": true,
+    "lstart": "Sat Dec 19 12:45:13 2026",
+    "pid": 89219,
+    "state": "running"
+  },
+  "violations": []
+}

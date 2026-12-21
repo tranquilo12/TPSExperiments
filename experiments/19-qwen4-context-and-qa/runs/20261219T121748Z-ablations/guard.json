@@ -1,0 +1,19 @@
+{
+  "cancelled": false,
+  "child_returncode": null,
+  "exit_code": 1,
+  "idle_gpu_gb": null,
+  "mode": "run",
+  "ok": false,
+  "server_restored": true,
+  "server_unloaded": true,
+  "service_before": {
+    "loaded": true,
+    "lstart": "Sat Dec 19 15:36:48 2026",
+    "pid": 35842,
+    "state": "running"
+  },
+  "violations": [
+    "GPU did not stay at or below 5% for calibration"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "arm_a": {
+    "drafter": null,
+    "frspec": false,
+    "label": "stock-m1",
+    "m": 1,
+    "stock": true,
+    "tap": "A",
+    "turbo": false
+  },
+  "arm_b": {
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A",
+    "turbo": false
+  },
+  "block_ids": [
+    [
+      "short_code-512",
+      "greedy",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      137
+    ],
+    [
+      "short_code-512",
+      "primary",
+      999
+    ],
+    [
+      "short_code-512",
+      "primary",
+      2025
+    ],
+    [
+      "short_code-512",
+      "primary",
+      7777
+    ],
+    [
+      "short_code-512",
+      "raw",
+      42
+    ],
+    [
+      "long_code-4096",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      137
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      999
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-4096",
+      "raw",
+      42
+    ],
+    [
+      "long_code-16384",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      137
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      999
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      7777
+    ]
+  ],
+  "blocks": 20,
+  "legacy": false,
+  "max_drift_a": 1.6614929242142629,
+  "max_drift_b": 1.6942674252048429,
+  "min_coverage": 0.9985895859273375,
+  "retries": 7,
+  "source": "20261214T102244Z-confirm \u00b7 block-001 to 020",
+  "statistics": null,
+  "total": 35,
+  "workloads": {
+    "long_code-16384": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 39.854638875055116,
+        "draft_ms": 0.00020972117647058823,
+        "emitted_per_round": 1,
+        "prefill_ms": 19919.106042,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1367.352121623419,
+        "trials": 10,
+        "verify_ms": 25.082347412156864,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 9.727405454406728
+      },
+      "B": {
+        "accepted_per_round": 1.7597402597402598,
+        "decode": 58.44081710579628,
+        "draft_ms": 4.819723568181818,
+        "emitted_per_round": 2.75974025974026,
+        "prefill_ms": 19919.106042,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1355.129022540288,
+        "trials": 10,
+        "verify_ms": 42.5097932987013,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 10.538839745735652
+      }
+    },
+    "long_code-4096": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 40.20769082539371,
+        "draft_ms": 0.00020983686274509805,
+        "emitted_per_round": 1,
+        "prefill_ms": 4055.731333,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1367.3069666393403,
+        "trials": 10,
+        "verify_ms": 24.862259492156863,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 24.620571332752125
+      },
+      "B": {
+        "accepted_per_round": 1.7537796976241902,
+        "decode": 57.29720882893077,
+        "draft_ms": 4.917428281857451,
+        "emitted_per_round": 2.75377969762419,
+        "prefill_ms": 4055.731333,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1264.5163412974382,
+        "trials": 10,
+        "verify_ms": 43.41369362311015,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 30.052240958785678
+      }
+    },
+    "short_code-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 42.98388058545925,
+        "draft_ms": 0.0002104231433506045,
+        "emitted_per_round": 1,
+        "prefill_ms": 1272.318333,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1365.009900417704,
+        "trials": 10,
+        "verify_ms": 23.250787870034543,
+        "visible_completions": 6,
+        "visible_tokens": 2320,
+        "with_prefill": 34.8592447828116
+      },
+      "B": {
+        "accepted_per_round": 2.2419354838709675,
+        "decode": 75.50631120230625,
+        "draft_ms": 4.019783110215053,
+        "emitted_per_round": 3.239247311827957,
+        "prefill_ms": 1272.318333,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1361.6319926193003,
+        "trials": 10,
+        "verify_ms": 38.776388,
+        "visible_completions": 2,
+        "visible_tokens": 2418,
+        "with_prefill": 54.10269698475897
+      }
+    }
+  }
+}

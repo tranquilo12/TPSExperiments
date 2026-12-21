@@ -1,0 +1,90 @@
+{
+  "arm_a": {
+    "dcut": false,
+    "drafter": null,
+    "frspec": false,
+    "label": "stock-m1",
+    "m": 1,
+    "stock": true,
+    "tap": "A",
+    "turbo": false
+  },
+  "arm_b": {
+    "dcut": false,
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "turbo-bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A",
+    "turbo": true
+  },
+  "block_ids": [
+    [
+      "short_code-512",
+      "greedy",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      137
+    ],
+    [
+      "short_code-512",
+      "primary",
+      999
+    ],
+    [
+      "short_code-512",
+      "primary",
+      2025
+    ]
+  ],
+  "blocks": 5,
+  "legacy": false,
+  "max_drift_a": 1.1781895158315974,
+  "max_drift_b": 1.9642401613260807,
+  "min_coverage": 0.9983827998250385,
+  "retries": 3,
+  "source": "20261220T114814Z-champion \u00b7 block-001 to 005",
+  "statistics": null,
+  "total": 35,
+  "workloads": {
+    "short_code-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 44.1275974645677,
+        "draft_ms": 0.0001514745575221239,
+        "emitted_per_round": 1,
+        "prefill_ms": 615.931709,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1352.4804837116822,
+        "trials": 8,
+        "verify_ms": 22.67715520022124,
+        "visible_completions": 4,
+        "visible_tokens": 1812,
+        "with_prefill": 39.4324668365208
+      },
+      "B": {
+        "accepted_per_round": 2.0177514792899407,
+        "decode": 95.77015788713439,
+        "draft_ms": 4.275880655325444,
+        "emitted_per_round": 3.0177514792899407,
+        "prefill_ms": 615.931709,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1331.9756482021357,
+        "trials": 8,
+        "verify_ms": 27.383257090236686,
+        "visible_completions": 0,
+        "visible_tokens": 2048,
+        "with_prefill": 78.01965963303203
+      }
+    }
+  }
+}

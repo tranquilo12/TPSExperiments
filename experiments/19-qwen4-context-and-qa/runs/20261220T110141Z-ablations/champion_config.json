@@ -1,0 +1,5 @@
+{
+  "dcut": false,
+  "drafter": "bf16",
+  "label": "turbo-bf16-frspec-m6"
+}

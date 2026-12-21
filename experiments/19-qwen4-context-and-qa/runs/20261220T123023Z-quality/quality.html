@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exp 19 4-tier quality</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif); color: var(--foreground); font-size: 13px; line-height: 1.45; }
+  .wrap { padding: 4px 0 6px; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sub { font-size: 11px; color: var(--muted-foreground); margin: 0 0 12px; }
+  h2 { font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { font-size: 11px; font-weight: 500; color: var(--muted-foreground); text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+  td:last-child, th:last-child { padding-right: 0; }
+  .accent { color: var(--accent); font-weight: 600; }
+  .muted { color: var(--muted-foreground); }
+  .foot { font-size: 11px; color: var(--muted-foreground); margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border); }
+  .scroll { overflow-x: auto; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>4-tier quality contract · turbo-bf16-frspec-m6</h1><p class="sub">Overall: FAIL · 20261220T123023Z-quality</p><div class="scroll"><table><thead><tr><th>Tier</th><th>Metric</th><th>Value</th><th>Verdict</th></tr></thead><tbody><tr><td>Tier 1</td><td>GPU parity suite</td><td>42 tests</td><td class="accent">PASS</td></tr><tr><td>Tier 2</td><td>Pooled PPL Δ / excess KL</td><td>+0.002% / +0.00092</td><td class="accent">PASS</td></tr><tr><td>Tier 3</td><td>Primary NLL CI hi / raw(n=5) CI lo / max margin</td><td>+0.0295 / +0.0540 / 0.750</td><td class="accent">FAIL</td></tr><tr><td>Tier 4</td><td>QA smoke (n=36)</td><td>29→28 (-2.8 pp, p=1.000)</td><td class="accent">PASS</td></tr></tbody></table></div><h2>Tier 4 breakdown by category (visible answers only)</h2><div class="scroll"><table><thead><tr><th>Category</th><th>n</th><th>Stock</th><th>Champ</th><th>Δ pp</th><th>McNemar p</th></tr></thead><tbody><tr><td>coding</td><td>8</td><td>7</td><td>6</td><td>-12.5</td><td class="muted">1.000</td></tr><tr><td>instruction</td><td>8</td><td>6</td><td>6</td><td>+0.0</td><td class="muted">1.000</td></tr><tr><td>knowledge</td><td>8</td><td>8</td><td>8</td><td>+0.0</td><td class="muted">1.000</td></tr><tr><td>long_context</td><td>4</td><td>0</td><td>0</td><td>+0.0</td><td class="muted">1.000</td></tr><tr><td>math</td><td>8</td><td>8</td><td>8</td><td>+0.0</td><td class="muted">1.000</td></tr></tbody></table></div><p class="foot">Visible math (reasoning_effort=low, 2048 cap): stock closed=True, champ closed=True, answers match=True. Tier 3 core (primary n=25 + greedy margins) passed; FAIL is solely from secondary raw (n=5) ci_low &gt; 0.05.</p></div></body></html>

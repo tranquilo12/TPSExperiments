@@ -1,0 +1,10 @@
+{
+  "liveArtifacts": [
+    {
+      "matchCommand": "run_exp\\d+\\.py",
+      "watchPath": "experiments/.live/current.html",
+      "title": "Experiment Progress",
+      "height": 320
+    }
+  ]
+}

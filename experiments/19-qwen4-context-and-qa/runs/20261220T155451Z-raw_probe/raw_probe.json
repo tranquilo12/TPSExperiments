@@ -1,0 +1,129 @@
+{
+  "a_mean_nll": 0.5867004372262411,
+  "a_mean_tps": 41.44712574433777,
+  "arm_a": {
+    "dcut": false,
+    "drafter": null,
+    "frspec": false,
+    "label": "stock-m1",
+    "m": 1,
+    "stock": true,
+    "tap": "A",
+    "turbo": false
+  },
+  "b_mean_nll": 0.6620814390481565,
+  "b_mean_tps": 86.35209147163201,
+  "champion": {
+    "dcut": false,
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "turbo-bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A",
+    "turbo": true
+  },
+  "champion_source": "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/19-qwen4-context-and-qa/runs/20261220T110141Z-ablations/champion_config.json",
+  "n_pairs": 25,
+  "overall": {
+    "alpha": 0.05,
+    "ci_high": 0.19565549599958415,
+    "ci_low": -0.04360842583978533,
+    "mean": 0.0753810018219155,
+    "n": 25,
+    "n_boot": 10000,
+    "seed": 20261207
+  },
+  "per_workload": {
+    "chat_prose-512": {
+      "a_mean_nll": 0.5574362358409823,
+      "a_mean_tps": 41.897942751123004,
+      "b_mean_nll": 0.5629758667333192,
+      "b_mean_tps": 67.03977551211405,
+      "excess_nll": {
+        "alpha": 0.05,
+        "ci_high": 0.05995552050672078,
+        "ci_low": -0.0726044173671528,
+        "mean": 0.0055396308923369,
+        "n": 5,
+        "n_boot": 10000,
+        "seed": 20261207
+      }
+    },
+    "long_code-16384": {
+      "a_mean_nll": 0.7556428056182107,
+      "a_mean_tps": 40.33256739442763,
+      "b_mean_nll": 0.7833925846089629,
+      "b_mean_tps": 70.76193859995192,
+      "excess_nll": {
+        "alpha": 0.05,
+        "ci_high": 0.36530685772494464,
+        "ci_low": -0.30980729974344057,
+        "mean": 0.027749778990752084,
+        "n": 5,
+        "n_boot": 10000,
+        "seed": 20261207
+      }
+    },
+    "long_code-4096": {
+      "a_mean_nll": 0.7628391911534099,
+      "a_mean_tps": 40.82813957443608,
+      "b_mean_nll": 1.1742337490639743,
+      "b_mean_tps": 70.96050113755737,
+      "excess_nll": {
+        "alpha": 0.05,
+        "ci_high": 0.70435752146173,
+        "ci_low": 0.18776889443576933,
+        "mean": 0.4113945579105643,
+        "n": 5,
+        "n_boot": 10000,
+        "seed": 20261207
+      }
+    },
+    "math_reasoning-512": {
+      "a_mean_nll": 0.1686412604990396,
+      "a_mean_tps": 39.59892876720575,
+      "b_mean_nll": 0.17070299131875957,
+      "b_mean_tps": 120.74724707023198,
+      "excess_nll": {
+        "alpha": 0.05,
+        "ci_high": 0.03623754052487837,
+        "ci_low": -0.026436357304687963,
+        "mean": 0.0020617308197199867,
+        "n": 5,
+        "n_boot": 10000,
+        "seed": 20261207
+      }
+    },
+    "short_code-512": {
+      "a_mean_nll": 0.6889426930195628,
+      "a_mean_tps": 44.578050234496374,
+      "b_mean_nll": 0.619102003515767,
+      "b_mean_tps": 102.25099503830472,
+      "excess_nll": {
+        "alpha": 0.05,
+        "ci_high": 0.14253484511120518,
+        "ci_low": -0.3659069813487795,
+        "mean": -0.06984068950379577,
+        "n": 5,
+        "n_boot": 10000,
+        "seed": 20261207
+      }
+    }
+  },
+  "raw_non_inferior": false,
+  "raw_null_consistent": true,
+  "run_name": "20261220T155451Z-raw_probe",
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "seeds": [
+    42,
+    137,
+    999,
+    2025,
+    7777
+  ]
+}

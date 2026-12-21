@@ -1,0 +1,77 @@
+[Tier1 MoE S=1] max_abs=0.00049 rel_l2=0.00374
+[Tier1 MoE S=4] max_abs=0.00098 rel_l2=0.00429
+[Tier1 MoE S=6] max_abs=0.00098 rel_l2=0.00409
+[Tier1 MoE S=8] max_abs=0.00195 rel_l2=0.00447
+PASS test_6bit_dequant_and_moe_union_parity
+[Tier1 qmm8 o_proj S=1] max_abs=0.00000 rel_l2=0.00000
+[Tier1 HC S=1] mix=(0.00781,0.00401) inj=(0.00000,0.00000) upd=(0.00781,0.00303)
+Traceback (most recent call last):
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/18-qwen4-kernel-fusion/runs/20261214T091454Z-isolate/isolate.py", line 48, in main
+    fn(stack)
+    ~~^^^^^^^
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py", line 178, in test_hc_and_qmm8_parity
+    assert max(m_m, m_i, m_u) <= 2e-2 and max(r_m, r_i, r_u) <= 3e-3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+FAIL test_hc_and_qmm8_parity
+Traceback (most recent call last):
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/18-qwen4-kernel-fusion/runs/20261214T091454Z-isolate/isolate.py", line 48, in main
+    fn(stack)
+    ~~^^^^^^^
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py", line 215, in test_gdn_qsa_and_drafter_parity
+    assert ma <= 2e-2 and rl <= 3e-3, (s, name, ma, rl)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (1, 'q', 0.00048828125, 0.004924007011971181)
+FAIL test_gdn_qsa_and_drafter_parity
+[Tier1 40L S=1] max_abs=0.54688 rel_l2=0.04763
+Traceback (most recent call last):
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/experiments/18-qwen4-kernel-fusion/runs/20261214T091454Z-isolate/isolate.py", line 48, in main
+    fn(stack)
+    ~~^^^^^^^
+  File "/Users/shriramsunder/Projects/MLResearch/TPSExperiments/bench/tps-suite/tests/qwen4_gpu/test_turbo_kernels.py", line 344, in test_turbo_40layer_parity_rollback_and_neg_controls
+    assert rl <= 0.015 and ma <= 0.4, (s, ma, rl)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (1, 0.546875, 0.04763360241379351)
+FAIL test_turbo_40layer_parity_rollback_and_neg_controls
+ABLATION 1 hc+inject+gdn+gates+qmm+moe 0.546875 0.0476336
+ABLATION 1 original 0.0 0.0
+ABLATION 1 hc 0.453125 0.0421197
+ABLATION 1 inject 0.0 0.0
+ABLATION 1 gdn 0.546875 0.0463394
+ABLATION 1 gates 0.53125 0.0464514
+ABLATION 1 qmm 0.125 0.0117017
+ABLATION 1 moe 0.53125 0.0478496
+ABLATION 1 inject+gdn+gates+qmm+moe 0.53125 0.0468541
+ABLATION 1 hc+gdn+gates+qmm+moe 0.546875 0.0476336
+ABLATION 1 hc+inject+gates+qmm+moe 0.421875 0.0282857
+ABLATION 1 hc+inject+gdn+qmm+moe 0.40625 0.0243156
+ABLATION 1 hc+inject+gdn+gates+moe 0.53125 0.0461958
+ABLATION 1 hc+inject+gdn+gates+qmm 0.59375 0.0543132
+ABLATION 6 hc+inject+gdn+gates+qmm+moe 0.9375 0.0629969
+ABLATION 6 original 0.0 0.0
+ABLATION 6 hc 1.0625 0.0442055
+ABLATION 6 inject 0.0 0.0
+ABLATION 6 gdn 1.3125 0.0623408
+ABLATION 6 gates 1.0625 0.0535519
+ABLATION 6 qmm 0.945312 0.0585499
+ABLATION 6 moe 0.84375 0.0483882
+ABLATION 6 inject+gdn+gates+qmm+moe 0.984375 0.0520542
+ABLATION 6 hc+gdn+gates+qmm+moe 0.9375 0.0629969
+ABLATION 6 hc+inject+gates+qmm+moe 0.859375 0.0520155
+ABLATION 6 hc+inject+gdn+qmm+moe 0.957031 0.0577063
+ABLATION 6 hc+inject+gdn+gates+moe 0.875 0.0460601
+ABLATION 6 hc+inject+gdn+gates+qmm 0.99707 0.0554944
+ABLATION 8 hc+inject+gdn+gates+qmm+moe 0.9375 0.0624677
+ABLATION 8 original 0.0 0.0
+ABLATION 8 hc 1.0625 0.0506597
+ABLATION 8 inject 0.0 0.0
+ABLATION 8 gdn 1.3125 0.0766219
+ABLATION 8 gates 1.0625 0.0611806
+ABLATION 8 qmm 1.28125 0.0792916
+ABLATION 8 moe 1.125 0.06306
+ABLATION 8 inject+gdn+gates+qmm+moe 0.984375 0.0560026
+ABLATION 8 hc+gdn+gates+qmm+moe 0.9375 0.0624677
+ABLATION 8 hc+inject+gates+qmm+moe 0.859375 0.0568557
+ABLATION 8 hc+inject+gdn+qmm+moe 0.957031 0.0622089
+ABLATION 8 hc+inject+gdn+gates+moe 0.875 0.0515524
+ABLATION 8 hc+inject+gdn+gates+qmm 0.99707 0.0530119

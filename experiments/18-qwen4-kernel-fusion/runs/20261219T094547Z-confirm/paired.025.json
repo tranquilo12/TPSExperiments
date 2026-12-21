@@ -1,0 +1,278 @@
+{
+  "arm_a": {
+    "drafter": null,
+    "frspec": false,
+    "label": "stock-m1",
+    "m": 1,
+    "stock": true,
+    "tap": "A",
+    "turbo": false
+  },
+  "arm_b": {
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A",
+    "turbo": false
+  },
+  "block_ids": [
+    [
+      "short_code-512",
+      "greedy",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      137
+    ],
+    [
+      "short_code-512",
+      "primary",
+      999
+    ],
+    [
+      "short_code-512",
+      "primary",
+      2025
+    ],
+    [
+      "short_code-512",
+      "primary",
+      7777
+    ],
+    [
+      "short_code-512",
+      "raw",
+      42
+    ],
+    [
+      "long_code-4096",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      137
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      999
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-4096",
+      "raw",
+      42
+    ],
+    [
+      "long_code-16384",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      42
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      137
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      999
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      2025
+    ],
+    [
+      "long_code-16384",
+      "primary",
+      7777
+    ],
+    [
+      "long_code-16384",
+      "raw",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "greedy",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      42
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      137
+    ],
+    [
+      "math_reasoning-512",
+      "primary",
+      999
+    ]
+  ],
+  "blocks": 25,
+  "legacy": false,
+  "max_drift_a": 1.6062787520794184,
+  "max_drift_b": 1.5087270519897333,
+  "min_coverage": 0.9986080888247839,
+  "retries": 4,
+  "source": "20261219T094547Z-confirm \u00b7 block-001 to 025",
+  "statistics": null,
+  "total": 35,
+  "workloads": {
+    "long_code-16384": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 41.640918994155626,
+        "draft_ms": 0.00014832470588235295,
+        "emitted_per_round": 1,
+        "prefill_ms": 14403.445333,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1367.5736681372246,
+        "trials": 10,
+        "verify_ms": 24.010675167058825,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 12.47109063436094
+      },
+      "B": {
+        "accepted_per_round": 1.65625,
+        "decode": 59.53497793996901,
+        "draft_ms": 4.621965892708333,
+        "emitted_per_round": 2.65625,
+        "prefill_ms": 14403.445333,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1351.2786180961539,
+        "trials": 10,
+        "verify_ms": 40.149685580208335,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 13.690904497204889
+      }
+    },
+    "long_code-4096": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 41.889179621931945,
+        "draft_ms": 0.0001450756862745098,
+        "emitted_per_round": 1,
+        "prefill_ms": 3527.523292,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1364.5844408802927,
+        "trials": 10,
+        "verify_ms": 23.868412388235296,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 26.62472570201001
+      },
+      "B": {
+        "accepted_per_round": 1.7127659574468086,
+        "decode": 61.555836281210055,
+        "draft_ms": 4.63446744787234,
+        "emitted_per_round": 2.7127659574468086,
+        "prefill_ms": 3527.523292,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1339.722668695757,
+        "trials": 10,
+        "verify_ms": 39.77383713723404,
+        "visible_completions": 0,
+        "visible_tokens": 2560,
+        "with_prefill": 33.313650756026604
+      }
+    },
+    "math_reasoning-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 44.87279650687775,
+        "draft_ms": 0.00013731247963506027,
+        "emitted_per_round": 1,
+        "prefill_ms": 253.043666,
+        "reasoning_tokens": 6144,
+        "trial_mhz": 1357.694430943484,
+        "trials": 6,
+        "verify_ms": 22.281944766210493,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 44.423560791675094
+      },
+      "B": {
+        "accepted_per_round": 3.65,
+        "decode": 115.19578044886613,
+        "draft_ms": 4.006716247727272,
+        "emitted_per_round": 4.65,
+        "prefill_ms": 253.043666,
+        "reasoning_tokens": 6144,
+        "trial_mhz": 1347.116559717683,
+        "trials": 6,
+        "verify_ms": 36.50978020227273,
+        "visible_completions": 0,
+        "visible_tokens": 0,
+        "with_prefill": 112.10270220502059
+      }
+    },
+    "short_code-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 45.238073935303035,
+        "draft_ms": 0.00013411665221162186,
+        "emitted_per_round": 1,
+        "prefill_ms": 670.5865,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1352.2123737256125,
+        "trials": 10,
+        "verify_ms": 22.099206055507373,
+        "visible_completions": 6,
+        "visible_tokens": 2310,
+        "with_prefill": 40.03589279381261
+      },
+      "B": {
+        "accepted_per_round": 2.0217391304347827,
+        "decode": 71.44596505436095,
+        "draft_ms": 4.035125402173913,
+        "emitted_per_round": 3.016304347826087,
+        "prefill_ms": 670.5865,
+        "reasoning_tokens": 0,
+        "trial_mhz": 1200.9242337268079,
+        "trials": 10,
+        "verify_ms": 38.56794078125,
+        "visible_completions": 4,
+        "visible_tokens": 2226,
+        "with_prefill": 58.572329626455854
+      }
+    }
+  }
+}

@@ -22,6 +22,7 @@ bench/serving-bench/hw_telemetry
 *.swo
 .t3-progress.html
 .t3-progress.json
+experiments/.live/
 
 # Experiment 14 large teacher caches, training checkpoints, and merged drafter weights (~14.7 GB local)
 experiments/14-dflash2-drafter-alignment/runs/**/teacher_cache/
@@ -32,3 +33,15 @@ experiments/14-dflash2-drafter-alignment/runs/**/*.safetensors
 
 # Experiment 15F pinned HF dataset downloads (~98 MB, sha256-recorded in corpus_manifest.json)
 experiments/15-upstream-and-drafter-audit/runs/**/sources/
+
+# Compiled local extensions for bench/tps-suite (rebuilt locally)
+bench/tps-suite/**/*.so
+bench/tps-suite/**/build/
+
+# Experiment 17 intermediate shards & progress log (exp17_summary.json is SHA-256 locked and tracked)
+experiments/17-qwen4-dflash2-chain/runs/exp17_summary.part*.json
+experiments/17-qwen4-dflash2-chain/runs/exp17_summary.progress.jsonl
+
+# Experiment 19 large oracle logit caches and trace scratch arrays (~6 GB local)
+experiments/19-qwen4-context-and-qa/runs/oracle-cache/
+experiments/19-qwen4-context-and-qa/runs/**/trace-scratch/

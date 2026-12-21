@@ -1,0 +1,7 @@
+{
+  "launcher_sha256": "eda1db411037d88865827bbeb7a18d686633576da804fbfab6d640dcc214ec4c",
+  "limit_pct": 9.0,
+  "required_samples": 3,
+  "source": "20261214T102049Z-inspect_ops.jsonl",
+  "watch_sha256": "2f3b8784f27dc2fd1d9e4b5ee95d17f4c9b7d353800d5b17e8e63539a1a56551"
+}

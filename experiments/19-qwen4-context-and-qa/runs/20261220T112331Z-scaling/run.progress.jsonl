@@ -1,0 +1,14 @@
+{"event":"start","experiment":19,"run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:24:25Z"}
+{"context":16384,"event":"hygiene_ab","experiment":19,"run_id":"92a10093c9774eaf85c861eb087f064a","speedup":1.0292484015974699,"utc":"2026-12-20T11:25:33Z"}
+{"context":32768,"event":"hygiene_ab","experiment":19,"run_id":"92a10093c9774eaf85c861eb087f064a","speedup":0.9625210289051204,"utc":"2026-12-20T11:28:23Z"}
+{"champ_tps":110.52834274839086,"context":512,"event":"scaling_row","experiment":19,"mode":"greedy","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:28:26Z"}
+{"champ_tps":91.35918230242909,"context":512,"event":"scaling_row","experiment":19,"mode":"primary","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:28:30Z"}
+{"champ_tps":63.75429061857842,"context":4096,"event":"scaling_row","experiment":19,"mode":"greedy","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:28:52Z"}
+{"champ_tps":55.950498942385124,"context":4096,"event":"scaling_row","experiment":19,"mode":"primary","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:29:08Z"}
+{"champ_tps":7.664358978422395,"context":8192,"event":"scaling_row","experiment":19,"mode":"greedy","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:29:34Z"}
+{"champ_tps":11.52987049891583,"context":8192,"event":"scaling_row","experiment":19,"mode":"primary","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:29:55Z"}
+{"champ_tps":65.43082409894203,"context":16384,"event":"scaling_row","experiment":19,"mode":"greedy","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:30:42Z"}
+{"champ_tps":62.716724276611714,"context":16384,"event":"scaling_row","experiment":19,"mode":"primary","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:31:24Z"}
+{"champ_tps":51.750674547223525,"context":32768,"event":"scaling_row","experiment":19,"mode":"greedy","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:32:48Z"}
+{"champ_tps":60.01796874658227,"context":32768,"event":"scaling_row","experiment":19,"mode":"primary","run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:34:09Z"}
+{"event":"scaling_complete","experiment":19,"run_id":"92a10093c9774eaf85c861eb087f064a","utc":"2026-12-20T11:34:09Z"}

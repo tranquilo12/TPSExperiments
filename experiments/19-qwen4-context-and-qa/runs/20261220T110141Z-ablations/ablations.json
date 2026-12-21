@@ -1,0 +1,165 @@
+{
+  "champion": {
+    "dcut": false,
+    "drafter": "bf16",
+    "frspec": true,
+    "label": "turbo-bf16-frspec-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A",
+    "turbo": true
+  },
+  "dcut_probe": {
+    "arm_a": {
+      "dcut": false,
+      "drafter": "bf16",
+      "frspec": true,
+      "label": "turbo-bf16-frspec-m6",
+      "m": 6,
+      "stock": false,
+      "tap": "A",
+      "turbo": true
+    },
+    "arm_b": {
+      "dcut": true,
+      "drafter": "bf16",
+      "frspec": true,
+      "label": "turbo-bf16-frspec-m6-dcut",
+      "m": 6,
+      "stock": false,
+      "tap": "A",
+      "turbo": true
+    },
+    "blocks": 9,
+    "summary": {
+      "a_pooled_decode_tps": 83.26585152110177,
+      "all": {
+        "ci95_high": 1.0189410181510967,
+        "ci95_low": 0.9440838949981386,
+        "geo_mean_ratio": 0.9830317221997992,
+        "mean_ratio": 0.9847066508592511,
+        "min_ratio": 0.8699279312605428,
+        "n": 9,
+        "n_boot": 10000,
+        "seed": 20261207
+      },
+      "b_pooled_decode_tps": 81.84393891307666,
+      "per_workload": {
+        "chat_prose-512": {
+          "a_mean_decode_tps": 86.61923931306633,
+          "b_mean_decode_tps": 84.16136306788675,
+          "ci95_high": 1.027498475844086,
+          "ci95_low": 0.8699279312605428,
+          "geo_mean_ratio": 0.969471608023697,
+          "mean_ratio": 0.9722724909529452,
+          "min_ratio": 0.8699279312605428,
+          "n": 3,
+          "n_boot": 10000,
+          "seed": 20261207
+        },
+        "long_code-16384": {
+          "a_mean_decode_tps": 77.63350878918578,
+          "b_mean_decode_tps": 75.6044044484689,
+          "ci95_high": 1.0110281485396817,
+          "ci95_low": 0.9345539485157235,
+          "geo_mean_ratio": 0.973534843227254,
+          "mean_ratio": 0.9740383291541707,
+          "min_ratio": 0.9345539485157235,
+          "n": 3,
+          "n_boot": 10000,
+          "seed": 20261207
+        },
+        "long_code-4096": {
+          "a_mean_decode_tps": 85.54480646105321,
+          "b_mean_decode_tps": 85.76604922287433,
+          "ci95_high": 1.0584052069226075,
+          "ci95_low": 0.9383345709109397,
+          "geo_mean_ratio": 1.0065051545522603,
+          "mean_ratio": 1.0078091324706377,
+          "min_ratio": 0.9383345709109397,
+          "n": 3,
+          "n_boot": 10000,
+          "seed": 20261207
+        }
+      }
+    },
+    "verdict": "REJECT dcut"
+  },
+  "drafter_probe": {
+    "arm_a": {
+      "dcut": false,
+      "drafter": "bf16",
+      "frspec": true,
+      "label": "turbo-bf16-frspec-m6",
+      "m": 6,
+      "stock": false,
+      "tap": "A",
+      "turbo": true
+    },
+    "arm_b": {
+      "dcut": false,
+      "drafter": "8bit",
+      "frspec": true,
+      "label": "turbo-8bit-frspec-m6",
+      "m": 6,
+      "stock": false,
+      "tap": "A",
+      "turbo": true
+    },
+    "blocks": 9,
+    "summary": {
+      "a_pooled_decode_tps": 93.50126564728797,
+      "all": {
+        "ci95_high": 1.037952436404568,
+        "ci95_low": 0.9471175178729959,
+        "geo_mean_ratio": 0.9892565921483761,
+        "mean_ratio": 0.9918433104577835,
+        "min_ratio": 0.9095680838461027,
+        "n": 9,
+        "n_boot": 10000,
+        "seed": 20261207
+      },
+      "b_pooled_decode_tps": 92.29936488442762,
+      "per_workload": {
+        "chat_prose-512": {
+          "a_mean_decode_tps": 85.67600866650622,
+          "b_mean_decode_tps": 84.54394843034655,
+          "ci95_high": 1.0683071544999199,
+          "ci95_low": 0.9095680838461027,
+          "geo_mean_ratio": 0.9852631825858043,
+          "mean_ratio": 0.9873901808925764,
+          "min_ratio": 0.9095680838461027,
+          "n": 3,
+          "n_boot": 10000,
+          "seed": 20261207
+        },
+        "long_code-4096": {
+          "a_mean_decode_tps": 85.4158763067414,
+          "b_mean_decode_tps": 87.7196970070177,
+          "ci95_high": 1.1466952702963278,
+          "ci95_low": 0.9585390087357768,
+          "geo_mean_ratio": 1.0294294392222574,
+          "mean_ratio": 1.0325791772828854,
+          "min_ratio": 0.9585390087357768,
+          "n": 3,
+          "n_boot": 10000,
+          "seed": 20261207
+        },
+        "short_code-512": {
+          "a_mean_decode_tps": 109.41191196861627,
+          "b_mean_decode_tps": 104.63444921591861,
+          "ci95_high": 1.0193327181393699,
+          "ci95_low": 0.9174360536679345,
+          "geo_mean_ratio": 0.954504589010932,
+          "mean_ratio": 0.9555605731978889,
+          "min_ratio": 0.9174360536679345,
+          "n": 3,
+          "n_boot": 10000,
+          "seed": 20261207
+        }
+      }
+    },
+    "verdict": "REJECT 8bit"
+  },
+  "run_name": "20261220T110141Z-ablations"
+}

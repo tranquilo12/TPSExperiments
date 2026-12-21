@@ -1,0 +1,141 @@
+{
+  "arm_a": {
+    "drafter": null,
+    "frspec": false,
+    "label": "stock-m1",
+    "m": 1,
+    "stock": true,
+    "tap": "A"
+  },
+  "arm_b": {
+    "drafter": "bf16",
+    "frspec": false,
+    "label": "bf16-m6",
+    "m": 6,
+    "stock": false,
+    "tap": "A"
+  },
+  "block_ids": [
+    [
+      "short_code-512",
+      "greedy",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      42
+    ],
+    [
+      "short_code-512",
+      "primary",
+      137
+    ],
+    [
+      "short_code-512",
+      "primary",
+      999
+    ],
+    [
+      "short_code-512",
+      "primary",
+      2025
+    ],
+    [
+      "short_code-512",
+      "primary",
+      7777
+    ],
+    [
+      "short_code-512",
+      "raw",
+      42
+    ],
+    [
+      "long_code-4096",
+      "greedy",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      42
+    ],
+    [
+      "long_code-4096",
+      "primary",
+      137
+    ]
+  ],
+  "blocks": 10,
+  "legacy": true,
+  "max_drift_a": 1.1085861922929867,
+  "max_drift_b": 0.7117705055533663,
+  "min_coverage": 0.9985020493679178,
+  "retries": null,
+  "source": "Experiment 17 \u00b7 blocks \u00b7 73c3526aec5e",
+  "statistics": null,
+  "total": 35,
+  "workloads": {
+    "long_code-4096": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 40.60871480106671,
+        "draft_ms": 0.00020544705882352942,
+        "emitted_per_round": 1,
+        "prefill_ms": 4095.380709,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 4,
+        "verify_ms": 24.616650198039217,
+        "visible_completions": 0,
+        "visible_tokens": 1024,
+        "with_prefill": 24.675119066727536
+      },
+      "B": {
+        "accepted_per_round": 1.7272727272727273,
+        "decode": 57.73895539261863,
+        "draft_ms": 5.836128112299465,
+        "emitted_per_round": 2.727272727272727,
+        "prefill_ms": 4095.380709,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 4,
+        "verify_ms": 41.46002272727273,
+        "visible_completions": 0,
+        "visible_tokens": 1024,
+        "with_prefill": 30.06501762924858
+      }
+    },
+    "short_code-512": {
+      "A": {
+        "accepted_per_round": 0,
+        "decode": 43.255374549974476,
+        "draft_ms": 0.00021130354058721934,
+        "emitted_per_round": 1,
+        "prefill_ms": 653.079167,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 23.115609813039725,
+        "visible_completions": 6,
+        "visible_tokens": 2320,
+        "with_prefill": 38.671921527609484
+      },
+      "B": {
+        "accepted_per_round": 2.132394366197183,
+        "decode": 72.39722973903513,
+        "draft_ms": 5.1072551732394365,
+        "emitted_per_round": 3.1267605633802815,
+        "prefill_ms": 653.079167,
+        "reasoning_tokens": 0,
+        "trial_mhz": null,
+        "trials": 10,
+        "verify_ms": 38.387159516901406,
+        "visible_completions": 4,
+        "visible_tokens": 2226,
+        "with_prefill": 59.61461654518081
+      }
+    }
+  }
+}

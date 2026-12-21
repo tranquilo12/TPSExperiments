@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Shriram Sunder" />
+  <title>Qwen4-35B-A3B on Metal</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">
+:root {
+--nc-primary: #245A48; 
+--nc-dark: #352541; 
+--nc-accent: #EDA77D; 
+--nc-ink: #352541; 
+--nc-rule: #D6CEBE; 
+--nc-rowshade: #F3EDE0; 
+--nc-headbg: #245A48; 
+--nc-tint: #EFE9D8; 
+--nc-muted: #544562; 
+--measure: 42rem;
+}
+html { font-size: 17px; }
+body {
+color: var(--nc-ink);
+background: #fff;
+font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+line-height: 1.6;
+margin: 0 auto;
+max-width: var(--measure);
+padding: 3rem 1.5rem 6rem;
+}
+
+header#title-block-header { margin-bottom: 2.5rem; }
+h1.title {
+font-family: "Avant Garde", "Century Gothic", "Trebuchet MS", sans-serif;
+font-weight: 700;
+font-size: 2.4rem;
+line-height: 1.15;
+color: var(--nc-dark);
+border-top: 3px solid var(--nc-accent);
+padding-top: 0.8rem;
+margin-bottom: 0.4rem;
+}
+p.subtitle {
+font-style: italic;
+font-size: 1.2rem;
+color: var(--nc-muted);
+margin-top: 0;
+}
+p.author, p.date { color: var(--nc-muted); font-size: 0.95rem; margin: 0.2rem 0; }
+
+h1, h2, h3, h4 {
+font-family: "Avant Garde", "Century Gothic", "Trebuchet MS", sans-serif;
+line-height: 1.2;
+}
+h2 {
+color: var(--nc-dark);
+font-size: 1.6rem;
+border-bottom: 2px solid var(--nc-accent);
+padding-bottom: 0.25rem;
+margin-top: 2.8rem;
+}
+h3 { color: var(--nc-dark); font-size: 1.22rem; margin-top: 2rem; }
+h3::before {
+content: "";
+display: inline-block;
+width: 3px; height: 0.9em;
+background: var(--nc-accent);
+margin-right: 0.5rem;
+vertical-align: -0.05em;
+}
+h4 { color: var(--nc-primary); font-size: 1.05rem; }
+a { color: var(--nc-primary); text-decoration-color: var(--nc-accent); }
+a:hover { color: var(--nc-dark); }
+
+.aside {
+display: block;
+border-left: 3px solid var(--nc-accent);
+background: color-mix(in srgb, var(--nc-tint) 40%, #fff);
+color: var(--nc-muted);
+font-style: italic;
+font-size: 0.92rem;
+padding: 0.5rem 0.9rem;
+margin: 0.4rem 0 0.8rem;
+}
+
+@media (min-width: 68rem) {
+.aside {
+float: right;
+clear: right;
+width: 15rem;
+margin-right: -17rem;
+background: none;
+border-left: none;
+border-top: 2px solid var(--nc-accent);
+padding: 0.4rem 0 0;
+}
+}
+.story-sequence > ol { padding-inline-start: 1.95em; }
+.story-sequence > ol > li { padding-inline-start: .3em; margin-block: .45em; }
+.story-sequence > ol > li::marker { color: var(--nc-primary); font-weight: 700; }
+.story-sequence strong { color: var(--nc-dark); }
+
+.gate {
+position: relative;
+background: color-mix(in srgb, var(--nc-tint) 45%, #fff);
+border-left: 3.5px solid var(--nc-primary);
+border-radius: 3px;
+padding: 0.9rem 1rem 0.6rem;
+margin: 1rem 0;
+}
+.gate::before {
+content: "GATE";
+position: absolute;
+top: 0.4rem; right: 0.7rem;
+font-family: sans-serif;
+font-weight: 700;
+font-size: 0.7rem;
+color: var(--nc-primary);
+letter-spacing: 0.05em;
+}
+.gate pre, .gate code { background: none; }
+
+.callout, .lane-block {
+background: color-mix(in srgb, var(--nc-tint) 35%, #fff);
+border-left: 4px solid var(--nc-primary);
+border-radius: 3px;
+padding: 1rem 1.1rem;
+margin: 1.2rem 0;
+}
+.callout > *:first-child, .lane-block > *:first-child { margin-top: 0; }
+.callout > *:last-child, .lane-block > *:last-child { margin-bottom: 0; }
+
+figure { margin: 1.6rem 0; text-align: center; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--nc-rule); border-radius: 2px; }
+figure.nc-figure img { border: none; }
+figcaption {
+color: var(--nc-muted);
+font-size: 0.9rem;
+margin-top: 0.5rem;
+text-align: left;
+}
+figcaption strong { color: var(--nc-primary); }
+
+table {
+border-collapse: collapse;
+width: 100%;
+margin: 1.2rem 0;
+font-size: 0.94rem;
+}
+table caption {
+caption-side: top;
+text-align: left;
+font-weight: 700;
+color: var(--nc-primary);
+font-family: sans-serif;
+font-size: 0.92rem;
+margin-bottom: 0.35rem;
+}
+th {
+background: var(--nc-headbg);
+color: #fff;
+font-family: sans-serif;
+text-align: left;
+padding: 0.5rem 0.7rem;
+}
+td { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--nc-rule); }
+tbody tr:nth-child(even) { background: var(--nc-rowshade); }
+
+.table-scroll { overflow-x: auto; }
+
+pre {
+background: #f5f2ec;
+border-radius: 3px;
+padding: 0.8rem 1rem;
+overflow-x: auto;
+font-size: 0.85rem;
+}
+code { font-family: "DejaVu Sans Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+
+.nc-preview-banner {
+background: var(--nc-dark);
+color: #fff;
+font-family: sans-serif;
+font-size: 0.8rem;
+text-align: center;
+padding: 0.4rem;
+margin: -3rem -1.5rem 2.5rem;
+}
+
+:root { --nc-link: #245A48; --nc-page: #F8F4E9; --nc-fail: #9C4723; }
+body {
+background: var(--nc-page);
+font-family: "Newsreader", Georgia, "Times New Roman", serif;
+}
+h1.title, h1, h2 {
+font-family: "Newsreader", Georgia, "Times New Roman", serif;
+font-weight: 500;
+}
+h1.title { color: var(--nc-primary); }
+h2 { border-bottom: 1px solid var(--nc-rule); }
+a { color: var(--nc-link); text-decoration-color: var(--nc-link); }
+a:hover { color: var(--nc-dark); }
+.aside, .gate, .callout, .lane-block { background: var(--nc-tint); }
+@media (min-width: 68rem) { .aside { background: none; border-top: 1px solid var(--nc-rule); } }
+pre { background: var(--nc-tint); }
+code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+
+span.gain { color: var(--nc-primary); }
+span.loss { color: var(--nc-fail); }
+span.caveat { color: var(--nc-muted); }
+span.verdict-pass, span.verdict-fail, span.label {
+font-family: "Libertinus Sans", "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+font-weight: 700;
+}
+span.verdict-pass { color: var(--nc-primary); }
+span.verdict-fail { color: var(--nc-fail); }
+span.label { color: var(--nc-ink); }
+.callout.verdict-fail { border-left-color: var(--nc-fail); }
+.callout.caveat { border-left-color: var(--nc-muted); }
+</style>
+</head>
+<body>
+<div class="nc-preview-banner">Next Chapter HTML preview — the PDF is the primary deliverable.</div>
+<header id="title-block-header">
+<h1 class="title">Qwen4-35B-A3B on Metal</h1>
+<p class="subtitle">Sequential notes on Experiments 16–19 (M3 Max)</p>
+<p class="author">Shriram Sunder</p>
+<p class="date">December 2026</p>
+</header>
+<div class="pagebreak">
+
+</div>
+<div class="callout" title="Summary of results">
+<p>Across four sequential experiments on a 128 GB M3 Max, stacking
+DFlash 2 (bf16, width 6), frequency shortlisting (<code>FR-Spec</code>),
+and zero-hook fused Metal kernels lifted
+<code>Qwen4-35B-A3B-abliterated-MLX</code> from <strong>42.61 to 98.34
+tok/s</strong> on primary sampled workloads (<strong>2.233×</strong>,
+95% CI [2.038, 2.468]). Peak GPU memory stayed between <strong>45.31 and
+45.85 GB</strong> from 512 to 32,768 tokens. Tiers 1, 2, 3-primary, and
+4 passed; a secondary unrestricted sampling flag (<code>n=5</code>)
+resolved null-consistent overall at <code>n=25</code> with one prompt
+shift detailed in Chapter 4.</p>
+</div>
+<h2 data-number="1" data-desc="Audit, P0 roofline (m=1..16), P1 tap screen." id="exp16"><span class="header-section-number">1</span> Experiment 16:
+Audit, Roofline, and Tap Selection</h2>
+<p><span class="aside"><strong>Test machine.</strong> Apple M3 Max, 128
+GB unified memory, 329.1 GB/s measured DRAM ceiling, single stream.
+Target: <code>Qwen4-35B-A3B-abliterated-MLX-43GB</code> (40 layers, 256
+routed experts, 8 active/token, 248,320 vocab).</span>Earlier
+Inkling-2-Mini runs pushed a 21 GB looped model past 100 tok/s on this
+machine. Moving to Qwen4-35B-A3B doubled the resident weight footprint
+and replaced uniform attention with a 3:1 hybrid stack: thirty Gated
+DeltaNet (<code>GDN</code>) linear-attention layers, ten sparse
+block-selected attention (<code>QSA</code>) layers (every fourth layer),
+four-stream hyper-connections (<code>HC=4</code>), and per-layer n-gram
+embeddings (<code>PLE</code>) at layer 2.</p>
+<p>Before timing anything, Experiment 16 verified the weights and
+rollback mechanics. The target audit confirmed all 9 shards intact,
+2,191 indexed keys matching shard headers, zero incomplete downloads,
+and unmodified <code>1+w</code> hyper-connection norms across 81 tensors
+(median 0.996). The two DFlash 2 drafter checkpoints were checked
+against their roofline byte budgets: <strong>790.3 MB</strong> for the
+bf16 drafter (81 tensors) and <strong>539.2 MB</strong> for the 8-bit
+drafter (175 tensors, saving 251.2 MB). All 34 Tier 1 GPU rollback and
+negative-control tests passed before the first benchmark call.</p>
+<h3 data-number="1.1" id="reconciled-roofline-p0"><span class="header-section-number">1.1</span> Reconciled roofline (P0)</h3>
+<p><span class="aside"><strong>Why measure first.</strong> On sparse
+MoE, extra rows pull extra experts from DRAM.</span>Experiment 16 timed
+five workloads (23.08–25.06 ms at m = 1). Table 1 isolates
+<code>chat_prose-512</code> (m = 1, 6, 16) to separate fixed costs from
+MoE routing growth.</p>
+<table id="tbl-p0" data-layout="full">
+<caption>Table 1. Experiment 16 reconciled component timings from
+<code>exp16_summary.json</code>. At width 1, <code>gdn</code> and
+<code>hc</code> exceed <code>routed_moe</code>; by width 6,
+<code>routed_moe</code> multiplies by 3.58× as expert union jumps from
+8.0 to 28.1.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Component
+(<code>chat_prose-512</code>)</th>
+<th style="text-align: right;">m = 1 (ms)</th>
+<th style="text-align: right;">m = 6 (ms)</th>
+<th style="text-align: right;">m = 16 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Mean distinct experts/layer</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">28.1</td>
+<td style="text-align: right;">48.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Routed MoE (<code>routed_moe</code>)</td>
+<td style="text-align: right;">3.34</td>
+<td style="text-align: right;">11.95</td>
+<td style="text-align: right;">25.50</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gated DeltaNet (<code>gdn</code>)</td>
+<td style="text-align: right;">5.47</td>
+<td style="text-align: right;">6.01</td>
+<td style="text-align: right;">8.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hyper-connections (<code>hc</code>)</td>
+<td style="text-align: right;">5.44</td>
+<td style="text-align: right;">7.04</td>
+<td style="text-align: right;">8.54</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sparse attention (<code>qsa</code>)</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">1.93</td>
+<td style="text-align: right;">2.57</td>
+</tr>
+<tr>
+<td style="text-align: left;">Output layer (<code>lm_head</code>)</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr>
+<td style="text-align: left;">Per-layer embeddings
+(<code>ple</code>)</td>
+<td style="text-align: right;">1.18</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">1.08</td>
+</tr>
+<tr>
+<td style="text-align: left;">Router, shared MoE, glue</td>
+<td style="text-align: right;">4.82</td>
+<td style="text-align: right;">5.52</td>
+<td style="text-align: right;">5.32</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total reconciled
+step</strong></td>
+<td style="text-align: right;"><strong>23.29</strong></td>
+<td style="text-align: right;"><strong>35.54</strong></td>
+<td style="text-align: right;"><strong>52.08</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two conclusions follow: at m = 1, <code>gdn</code> (5.47 ms) and
+<code>hc</code> (5.44 ms) take nearly half the step, so fusion cannot
+target <code>lm_head</code> or <code>qsa</code> alone; widening 1 → 16
+raises experts/layer (8.0 → 48.7) and <code>routed_moe</code> (3.34 →
+25.50 ms).</p>
+<h3 data-number="1.2" id="five-tap-screen-and-negative-control-p1"><span class="header-section-number">1.2</span> Five-tap screen and negative
+control (P1)</h3>
+<p><span class="aside"><strong>Tap control.</strong> Five candidate
+activation sites (<code>A</code>–<code>E</code>) feed the DFlash 2
+context projector. A deliberate <code>wrong</code> tap checks that
+acceptance collapses without aligned target features.</span>DFlash 2
+predicts drafts from tapped target states. Across five candidate sites
+plus a misaligned <code>wrong</code> tap, <strong>Tap A</strong> led at
+<strong>4.92</strong> accepted tokens/round (math 6.50, code 3.33,
+margin 0.198), ahead of E (4.10), D (3.52), B (2.96), C (2.40), and
+<code>wrong</code> (1.35).</p>
+<div class="callout verdict-pass" title="Experiment 16 decision">
+<p>The checkpoint audit, reconciled roofline, and negative-control tap
+screen all passed. <strong>Tap A</strong> unlocked Experiment 17, with
+fusion priorities set on <code>routed_moe</code>, <code>hc</code>, and
+<code>gdn</code>.</p>
+</div>
+<h2 data-number="2" data-desc="Widths m=2..8, 8-bit, FR-Spec, oracle baseline." id="exp17"><span class="header-section-number">2</span> Experiment 17:
+DFlash 2 Width and Shortlists</h2>
+<p><span class="aside"><strong>MoE union tax.</strong> Extra unaccepted
+draft rows do not share weights for free on a sparse MoE: they pull
+extra experts from DRAM and slow every token that did pass.</span>With
+Tap A locked, Experiment 17 asked three sequential questions before
+touching Metal kernels: how wide should the draft chain run, does an
+8-bit drafter match bf16, and does <code>FR-Spec</code> vocabulary
+shortlisting pay off across Qwen4’s 248,320-token head?</p>
+<p>The width sweep tested m = 2, 4, 6, and 8 on the stock MLX path. On
+math reasoning, acceptance grew steadily from 1.93 (m = 2) to 3.43 (m =
+4), 4.42 (m = 6), and 5.25 tokens/round (m = 8), while verification
+climbed from 28.96 to 42.10 ms (drafting from 4.10 to 5.63 ms). On chat
+prose, however, acceptance plateaued at 2.61 tokens/round (m = 6, verify
+38.42 ms) and slipped to 2.34 at m = 8 (verify 42.34 ms), crashing chat
+throughput from <strong>60.07 to 48.74 tok/s</strong>. Primary pooled
+throughput therefore peaked at <strong>m = 6 (75.14 tok/s)</strong>,
+ahead of m = 4 (70.10) and m = 8 (73.33).</p>
+<figure id="fig-qwen4-fig2-moe-and-width" class="nc-figure">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OTYgMTY5IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjE2OSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJERmxhc2ggMiB3aWR0aCBzd2VlcCDCtyBFeHBlcmltZW50IDE3ICh0b2svcykuIG0gPSAyIOKAlCBQcmltYXJ5IDUzLjg5LCBDaGF0IDU1LjMyLiBtID0gNCDigJQgUHJpbWFyeSA3MC4xMCwgQ2hhdCA2MC41MS4gbSA9IDYgKGxvY2tlZCkg4oCUIFByaW1hcnkgNzUuMTQsIENoYXQgNjAuMDcuIG0gPSA4IOKAlCBQcmltYXJ5IDczLjMzLCBDaGF0IDQ4Ljc0LiI+CiAgPHRpdGxlPkRGbGFzaCAyIHdpZHRoIHN3ZWVwIMK3IEV4cGVyaW1lbnQgMTcgKHRvay9zKS4gbSA9IDIg4oCUIFByaW1hcnkgNTMuODksIENoYXQgNTUuMzIuIG0gPSA0IOKAlCBQcmltYXJ5IDcwLjEwLCBDaGF0IDYwLjUxLiBtID0gNiAobG9ja2VkKSDigJQgUHJpbWFyeSA3NS4xNCwgQ2hhdCA2MC4wNy4gbSA9IDgg4oCUIFByaW1hcnkgNzMuMzMsIENoYXQgNDguNzQuPC90aXRsZT4KICA8ZGVzYz5tID0gMiDigJQgUHJpbWFyeSA1My44OSwgQ2hhdCA1NS4zMi4gbSA9IDQg4oCUIFByaW1hcnkgNzAuMTAsIENoYXQgNjAuNTEuIG0gPSA2IChsb2NrZWQpIOKAlCBQcmltYXJ5IDc1LjE0LCBDaGF0IDYwLjA3LiBtID0gOCDigJQgUHJpbWFyeSA3My4zMywgQ2hhdCA0OC43NC48L2Rlc2M+Cjx0ZXh0IHg9IjMiIHk9IjE3IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNjAwIj5ERmxhc2ggMiB3aWR0aCBzd2VlcCDCtyBFeHBlcmltZW50IDE3ICh0b2svcyk8L3RleHQ+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIzOSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPlByaW1hcnk8L3RleHQ+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSIzOSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNjAwIj5DaGF0PC90ZXh0Pgo8cGF0aCBkPSJNMyA0NiBMNDkzIDQ2IiBzdHJva2U9InZhcigtLWZpZy1ydWxlLCAjRDZDRUJFKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPHBhdGggZD0iTTE1OC4wIDQ2IEwxNTguMCAxNjciIHN0cm9rZT0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPHRleHQgeD0iMTU4LjAiIHk9IjM5IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj4wPC90ZXh0Pgo8dGV4dCB4PSIyMzYuMDUiIHk9IjM5IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+NDAuMDA8L3RleHQ+Cjx0ZXh0IHg9IjMxNC4xIiB5PSIzOSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1tdXRlZCwgIzU0NDU2MikiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPjgwLjAwPC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSI2NiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+bSA9IDI8L3RleHQ+CjxwYXRoIGQ9Ik0xNTguMCA1OC41IEwyNjMuMTUgNTguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI2My4xNSIgY3k9IjU4LjUiIHI9IjIuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iNDA4LjAiIHk9IjY2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjUzLjg5PC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgNjUuNSBMMjY1Ljk0IDY1LjUiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPGNpcmNsZSBjeD0iMjY1Ljk0IiBjeT0iNjUuNSIgcj0iMi45IiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjY2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj41NS4zMjwvdGV4dD4KPHRleHQgeD0iMyIgeT0iOTYiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPm0gPSA0PC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgODguNSBMMjk0Ljc4IDg4LjUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIyOTQuNzgiIGN5PSI4OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSI5NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj43MC4xMDwvdGV4dD4KPHBhdGggZD0iTTE1OC4wIDk1LjUgTDI3Ni4wNyA5NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI3Ni4wNyIgY3k9Ijk1LjUiIHI9IjIuOSIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSI5NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NjAuNTE8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjEyNiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+bSA9IDYgKGxvY2tlZCk8L3RleHQ+CjxwYXRoIGQ9Ik0xNTguMCAxMTguNSBMMzA0LjYxIDExOC41IiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPGNpcmNsZSBjeD0iMzA0LjYxIiBjeT0iMTE4LjUiIHI9IjIuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iNDA4LjAiIHk9IjEyNiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj43NS4xNDwvdGV4dD4KPHBhdGggZD0iTTE1OC4wIDEyNS41IEwyNzUuMjEgMTI1LjUiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPGNpcmNsZSBjeD0iMjc1LjIxIiBjeT0iMTI1LjUiIHI9IjIuOSIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSIxMjYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjYwLjA3PC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSIxNTYiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPm0gPSA4PC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgMTQ4LjUgTDMwMS4wOCAxNDguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjMwMS4wOCIgY3k9IjE0OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIxNTYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NzMuMzM8L3RleHQ+CjxwYXRoIGQ9Ik0xNTguMCAxNTUuNSBMMjUzLjEgMTU1LjUiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPGNpcmNsZSBjeD0iMjUzLjEiIGN5PSIxNTUuNSIgcj0iMi45IiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjE1NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NDguNzQ8L3RleHQ+CjxwYXRoIGQ9Ik0zIDE2NyBMNDkzIDE2NyIgc3Ryb2tlPSJ2YXIoLS1maWctcnVsZSwgI0Q2Q0VCRSkiIHN0cm9rZS13aWR0aD0iMS4wIi8+Cjwvc3ZnPgo=" class="nc-figure" alt="DFlash 2 width sweep · Experiment 17 (tok/s)" />
+<figcaption>Figure 1. Primary pooled throughput (four non-chat
+workloads, <em>T</em><sub>1</sub>) vs chat prose across draft widths in
+Experiment 17. Width 6 peaks before the MoE union tax pulls width 8
+down, especially on chat.</figcaption>
+</figure>
+<p>Two isolated pairwise A/B tests then separated drafter precision from
+shortlisting. Swapping the 790.3 MB bf16 drafter for the 539.2 MB 8-bit
+drafter yielded no net speed gain (73.70 → 73.60 tok/s,
+<strong>0.995×</strong>, 95% CI [0.943, 1.049]), so bf16 remained
+locked. Turning on <code>FR-Spec</code> shortlisting over the
+248,320-token output head lifted primary decode from 73.69 to 76.39
+tok/s (<strong>+3.47%</strong>, 1.035×, 95% CI [1.004, 1.066]).</p>
+<h3 data-number="2.1" id="calibrating-the-unmodified-oracle-baseline"><span class="header-section-number">2.1</span> Calibrating the unmodified
+oracle baseline</h3>
+<p><span class="aside"><strong>Why calibrate stock-6?</strong> Batched
+verification changes bf16 matmul tiling relative to single-token decode.
+Comparing against stock-6 instead of zero avoids mistaking benign
+rounding for kernel bugs.</span>Experiment 17 also recorded the
+reference Tier 2 distribution for unmodified <code>stock-6</code>
+against clean-room <code>qwen4_oracle</code> across 5,632 positions:
+mean KL <strong>0.01189</strong>, margin &gt; 0.50 flip rate
+<strong>0.515%</strong>, and greedy mismatch rate
+<strong>5.10%</strong>. Every later excess KL and flip-rate check in
+Experiment 19 subtracts this unmodified baseline rather than zero.</p>
+<div class="callout verdict-pass" title="Experiment 17 decision">
+<p>Width <strong>m = 6</strong>, <strong>bf16</strong> drafter
+precision, and <strong><code>FR-Spec</code></strong> shortlisting were
+locked as <code>bf16-frspec-m6</code> (41.71 → 73.83 tok/s, 1.714× in
+the sweep), advancing to guarded confirmation and kernel fusion in
+Experiment 18.</p>
+</div>
+<h2 data-number="3" data-desc="Confirm run, _qwen4_turbo fusion, O(1) rollback." id="exp18"><span class="header-section-number">3</span> Experiment 18:
+Confirmation and Metal Fusion</h2>
+<p><span class="aside"><strong>ABBA controls.</strong> Each 35-block
+stage runs A/B/B/A plus five A/A controls to cancel
+drift.</span>Experiment 18 split verification into two guarded 35-block
+stages so algorithmic speculation gains and custom Metal kernel gains
+stayed strictly separated.</p>
+<h3 data-number="3.1" id="stage-1-stock-path-confirmation-confirm"><span class="header-section-number">3.1</span> Stage 1: Stock-path
+confirmation (<code>confirm</code>)</h3>
+<p>First, <code>confirm</code> paired <code>stock-m1</code> against
+<code>bf16-frspec-m6</code> on the unmodified MLX execution path
+(guarded, 38/38 parity tests passing, max A/A control noise 1.03%).
+Primary pooled decode rose from <strong>43.43 to 76.95 tok/s</strong>
+(<strong>1.704×</strong>, 95% CI [1.540, 1.906]; workload bootstrap
+[1.445, 2.227]). Math reached 115.26 tok/s (2.561×), short code 71.45
+(1.577×), 4K code 61.56 (1.464×), 16K code 59.53 (1.427×), and chat
+60.07 (1.320×).</p>
+<h3 data-number="3.2" id="stage-2-zero-hook-metal-fusion-turbo"><span class="header-section-number">3.2</span> Stage 2: Zero-hook Metal fusion
+(<code>turbo</code>)</h3>
+<p><span class="aside"><strong>O(1) rollback.</strong> Rewinds
+<code>GDN</code>, <code>QSA</code>, and <code>PLE</code> state in
+constant time without copying full KV caches.</span>On the stock path,
+Python hook dispatch and separate <code>hc</code>, <code>gdn</code>, and
+<code>routed_moe</code> launches left significant M3 Max bandwidth
+unused. <code>_qwen4_turbo</code> (<code>turbo_model.py</code>) replaced
+the hooked forward pass with direct fused Metal
+primitives—<code>hc_inject_and_norm</code>,
+<code>gdn_conv_silu_qknorm</code>, <code>gated_delta_packed_hist</code>,
+<code>sparse_moe_fused</code>, concatenated <code>qmm8</code>
+projections, and a compiled <code>QSA</code> block selector—paired with
+constant-time rollback across <code>GDN</code>, <code>QSA</code>, and
+<code>PLE</code>.</p>
+<p>Before timing, every fusion had to pass <strong>42/42</strong> GPU
+parity and rollback tests—including zero-ULP 40-layer parity checks at
+widths 6 and 8 and negative controls that deliberately corrupt
+<code>GDN</code> offset, skip <code>PLE</code> rollback, or skip
+<code>QSA</code> trimming.</p>
+<p>With <code>FR-Spec</code> held off on both arms to isolate kernel
+speed alone, <code>turbo</code> lifted <code>bf16-m6</code> from
+<strong>76.03 to 99.32 tok/s</strong> (<strong>1.295×</strong>, 95% CI
+[1.209, 1.381]; workload bootstrap [1.239, 1.344]). Math hit 145.92
+tok/s (1.360×) and short code cleared 100 at 101.60 (1.299×). Control
+noise hit <strong>3.24%</strong>—higher than <code>confirm</code>
+(1.03%)—which prompted explicit out-of-window thermal cooldowns in
+Experiment 19.</p>
+<table id="tbl-stages" style="width:99%;" data-layout="full">
+<caption>Table 2. Staged progression across all three guarded 35/35 ABBA
+runs (5 A/A controls, primary pool n = 20 at <em>T</em><sub>1</sub>,
+tok/s). <code>turbo</code> held <code>FR-Spec</code> off.</caption>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Ref arm</th>
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: right;">Ref</th>
+<th style="text-align: right;">Cand</th>
+<th style="text-align: right;">Geo-mean (CI95)</th>
+<th style="text-align: right;">Noise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Exp 18 <code>confirm</code></td>
+<td style="text-align: left;"><code>stock-m1</code></td>
+<td style="text-align: left;"><code>bf16-frspec-m6</code></td>
+<td style="text-align: right;">43.43</td>
+<td style="text-align: right;">76.95</td>
+<td style="text-align: right;">1.704× [1.540, 1.906]</td>
+<td style="text-align: right;">1.03%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Exp 18 <code>turbo</code></td>
+<td style="text-align: left;"><code>bf16-m6</code></td>
+<td style="text-align: left;"><code>turbo-bf16-m6</code></td>
+<td style="text-align: right;">76.03</td>
+<td style="text-align: right;">99.32</td>
+<td style="text-align: right;">1.295× [1.209, 1.381]</td>
+<td style="text-align: right;">3.24%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Exp 19 <code>champion</code></td>
+<td style="text-align: left;"><code>stock-m1</code></td>
+<td style="text-align: left;"><code>turbo-bf16-frspec-m6</code></td>
+<td style="text-align: right;"><strong>42.61</strong></td>
+<td style="text-align: right;"><strong>98.34</strong></td>
+<td style="text-align: right;"><strong>2.233× [2.038,
+2.468]</strong></td>
+<td style="text-align: right;"><strong>0.256%</strong></td>
+</tr>
+</tbody>
+</table>
+<table id="tbl-e18-pw" data-layout="full">
+<caption>Table 3. Per-workload Experiment 18 <code>confirm</code> and
+<code>turbo</code> means (<code>comparison.json</code>,
+<em>T</em><sub>1</sub>).</caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Workload (Exp 18)</th>
+<th style="text-align: right;">Confirm (stock → cand)</th>
+<th style="text-align: right;">Turbo (base → fused)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Math reasoning (512)</td>
+<td style="text-align: right;">44.96 → 115.26 (2.561×)</td>
+<td style="text-align: right;">107.38 → 145.92 (1.360×)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Short code (512)</td>
+<td style="text-align: right;">45.24 → 71.45 (1.577×)</td>
+<td style="text-align: right;">78.28 → 101.60 (1.299×)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Long code (4,096)</td>
+<td style="text-align: right;">41.89 → 61.56 (1.464×)</td>
+<td style="text-align: right;">60.71 → 73.69 (1.216×)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Long code (16,384)</td>
+<td style="text-align: right;">41.64 → 59.53 (1.427×)</td>
+<td style="text-align: right;">57.76 → 76.05 (1.311×)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Chat prose (512, sep.)</td>
+<td style="text-align: right;">45.39 → 60.07 (1.320×)</td>
+<td style="text-align: right;">58.35 → 77.85 (1.336×)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary pooled (n =
+20)</strong></td>
+<td style="text-align: right;"><strong>43.43 → 76.95
+(1.704×)</strong></td>
+<td style="text-align: right;"><strong>76.03 → 99.32
+(1.295×)</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout verdict-pass" title="Experiment 18 decision">
+<p>Both speculation (<code>confirm</code>, 1.704×) and zero-hook Metal
+fusion (<code>turbo</code>, 1.295×) cleared the +3% threshold
+independently with passing GPU parity. Experiment 19 stacked both, added
+thermal cooldowns, tested remaining ablations, scaled to 32K, and ran
+the full four-tier quality contract.</p>
+</div>
+<h2 data-number="4" data-desc="Ablations, 32K, 2.233× champion, QA, raw probe." id="exp19"><span class="header-section-number">4</span> Experiment 19:
+Ablations, 32K Scaling, and Quality</h2>
+<p>Experiment 19 closed the Qwen4 track across five strictly guarded
+sequential stages—every stage exited with <code>guard.json</code>
+<code>ok: true</code> and zero violations.</p>
+<h3 data-number="4.1" id="stage-1-ablations-two-inkling-wins-rejected"><span class="header-section-number">4.1</span> Stage 1: Ablations — two
+Inkling wins rejected</h3>
+<p><span class="aside"><strong>Promotion rule.</strong> Each 9-block
+probe required geo-mean ≥ 1.03× and CI95 lower &gt; 1.00×.</span>Two
+optimizations that helped Inkling-2-Mini were tested directly on top of
+<code>turbo-bf16-frspec-m6</code>: the 8-bit quantized drafter and
+<code>DynamicCut</code> branch pruning. Both probes ran nine
+counterbalanced blocks and are summarized alongside the four-slot
+prefill hygiene comparison in Table 4.</p>
+<table id="tbl-rejected" data-layout="full">
+<caption>Table 4. Experiment 19 ablations (<code>ablations.json</code>)
+and Stage 2 prefill hygiene A/B (<code>scaling.json</code>). Both
+<code>8-bit</code> and <code>DynamicCut</code> fell slightly below
+parity and were excluded from the champion.</caption>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Probe</th>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Blocks</th>
+<th style="text-align: right;">Ref</th>
+<th style="text-align: right;">Cand</th>
+<th style="text-align: right;">Ratio</th>
+<th style="text-align: right;">95% CI</th>
+<th style="text-align: center;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Drafter precision</td>
+<td style="text-align: left;"><code>bf16</code> vs
+<code>8-bit</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">93.50 tok/s</td>
+<td style="text-align: right;">92.30 tok/s</td>
+<td style="text-align: right;">0.989×</td>
+<td style="text-align: right;">[0.947, 1.038]</td>
+<td style="text-align: center;"><span class="verdict-fail">✗
+Reject</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DynamicCut</code></td>
+<td style="text-align: left;">off vs on</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">83.27 tok/s</td>
+<td style="text-align: right;">81.84 tok/s</td>
+<td style="text-align: right;">0.983×</td>
+<td style="text-align: right;">[0.944, 1.019]</td>
+<td style="text-align: center;"><span class="verdict-fail">✗
+Reject</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hygiene (16K)</td>
+<td style="text-align: left;">legacy vs step=4096</td>
+<td style="text-align: right;">4 slots</td>
+<td style="text-align: right;">14.35 s</td>
+<td style="text-align: right;">14.37 s</td>
+<td style="text-align: right;">0.999×</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: center;">Flat</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hygiene (32K)</td>
+<td style="text-align: left;">legacy vs step=4096</td>
+<td style="text-align: right;">4 slots</td>
+<td style="text-align: right;">29.70 s</td>
+<td style="text-align: right;">29.41 s</td>
+<td style="text-align: right;">1.010×</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: center;">Flat</td>
+</tr>
+</tbody>
+</table>
+<div class="callout verdict-fail" title="Reject 8-bit drafter and DynamicCut">
+<p>The 8-bit drafter (<span class="loss">0.989×</span>) gave back the
+small memory saving to dequantization and lost acceptance.
+<code>DynamicCut</code> (<span class="loss">0.983×</span>) had worked on
+Inkling’s wider 8-row sampled tree, where low-score side branches waste
+expert visits; on Qwen4’s tighter 6-token chain, pruning frequently cut
+continuations that the target would have accepted, ending rounds early.
+Both were dropped; <strong><code>turbo-bf16-frspec-m6</code></strong>
+locked as champion.</p>
+</div>
+<h3 data-number="4.2" id="stage-2-prefill-hygiene-and-51232768-context-scaling"><span class="header-section-number">4.2</span> Stage 2: Prefill hygiene and
+512–32,768 context scaling</h3>
+<p><span class="aside"><strong>Suffix fix.</strong> An initial scaling
+sweep sliced off the 77-token closing suffix at 512 and 8K, causing
+premature stops. Preserving that suffix yielded full 128-token decodes
+at all five lengths.</span>Before scaling decode, a four-slot A/B
+checked prefill hygiene (<code>kv_cache.step = 4096</code>,
+<code>idx_cache.step = 4096</code>, and tail-2047 tap trimming): TTFT
+was throughput-neutral at 16K (14.35 → 14.37 s, 0.999×) and 32K (29.70 →
+29.41 s, 1.010×), so hygiene stays purely for bounded scratch
+memory.</p>
+<p>With full 128-token decodes verified across all five contexts (GPU
+clocks 1330–1376 MHz), <code>scaling</code> compared
+<code>stock-m1</code> against <code>turbo-bf16-frspec-m6</code> from 512
+to 32,768 tokens.</p>
+<figure id="fig-qwen4-fig3-context-scaling" class="nc-figure">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OTYgMTk5IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjE5OSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDb250ZXh0IHNjYWxpbmcgwrcgVD0xLCBzZWVkIDQyICh0b2svcykuIDUxMiB0b2tlbnMg4oCUIFN0b2NrIG09MSA0NC4yOSwgQ2hhbXBpb24gMTA3LjM3LiA0LDA5NiB0b2tlbnMg4oCUIFN0b2NrIG09MSAzOC4yNywgQ2hhbXBpb24gNjQuMTQuIDgsMTkyIHRva2VucyDigJQgU3RvY2sgbT0xIDM3LjYzLCBDaGFtcGlvbiA2Ny4wMS4gMTYsMzg0IHRva2VucyDigJQgU3RvY2sgbT0xIDM3LjM3LCBDaGFtcGlvbiA2MS42Ni4gMzIsNzY4IHRva2VucyDigJQgU3RvY2sgbT0xIDM2LjYzLCBDaGFtcGlvbiA2Mi4wNy4iPgogIDx0aXRsZT5Db250ZXh0IHNjYWxpbmcgwrcgVD0xLCBzZWVkIDQyICh0b2svcykuIDUxMiB0b2tlbnMg4oCUIFN0b2NrIG09MSA0NC4yOSwgQ2hhbXBpb24gMTA3LjM3LiA0LDA5NiB0b2tlbnMg4oCUIFN0b2NrIG09MSAzOC4yNywgQ2hhbXBpb24gNjQuMTQuIDgsMTkyIHRva2VucyDigJQgU3RvY2sgbT0xIDM3LjYzLCBDaGFtcGlvbiA2Ny4wMS4gMTYsMzg0IHRva2VucyDigJQgU3RvY2sgbT0xIDM3LjM3LCBDaGFtcGlvbiA2MS42Ni4gMzIsNzY4IHRva2VucyDigJQgU3RvY2sgbT0xIDM2LjYzLCBDaGFtcGlvbiA2Mi4wNy48L3RpdGxlPgogIDxkZXNjPjUxMiB0b2tlbnMg4oCUIFN0b2NrIG09MSA0NC4yOSwgQ2hhbXBpb24gMTA3LjM3LiA0LDA5NiB0b2tlbnMg4oCUIFN0b2NrIG09MSAzOC4yNywgQ2hhbXBpb24gNjQuMTQuIDgsMTkyIHRva2VucyDigJQgU3RvY2sgbT0xIDM3LjYzLCBDaGFtcGlvbiA2Ny4wMS4gMTYsMzg0IHRva2VucyDigJQgU3RvY2sgbT0xIDM3LjM3LCBDaGFtcGlvbiA2MS42Ni4gMzIsNzY4IHRva2VucyDigJQgU3RvY2sgbT0xIDM2LjYzLCBDaGFtcGlvbiA2Mi4wNy48L2Rlc2M+Cjx0ZXh0IHg9IjMiIHk9IjE3IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNjAwIj5Db250ZXh0IHNjYWxpbmcgwrcgVD0xLCBzZWVkIDQyICh0b2svcyk8L3RleHQ+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIzOSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPlN0b2NrIG09MTwvdGV4dD4KPHRleHQgeD0iNDkxLjAiIHk9IjM5IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPkNoYW1waW9uPC90ZXh0Pgo8cGF0aCBkPSJNMyA0NiBMNDkzIDQ2IiBzdHJva2U9InZhcigtLWZpZy1ydWxlLCAjRDZDRUJFKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPHBhdGggZD0iTTE1OC4wIDQ2IEwxNTguMCAxOTciIHN0cm9rZT0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPHRleHQgeD0iMTU4LjAiIHk9IjM5IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj4wPC90ZXh0Pgo8dGV4dCB4PSIyMjcuNTciIHk9IjM5IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+NTAuMDA8L3RleHQ+Cjx0ZXh0IHg9IjI5Ny4xMyIgeT0iMzkiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj4xMDAuMDA8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjY2IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj41MTIgdG9rZW5zPC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgNTguNSBMMjE5LjYyIDU4LjUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIyMTkuNjIiIGN5PSI1OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSI2NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NC4yOTwvdGV4dD4KPHBhdGggZD0iTTE1OC4wIDY1LjUgTDMwNy4zOCA2NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjMwNy4zOCIgY3k9IjY1LjUiIHI9IjIuOSIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSI2NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+MTA3LjM3PC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSI5NiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+NCwwOTYgdG9rZW5zPC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgODguNSBMMjExLjI1IDg4LjUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIyMTEuMjUiIGN5PSI4OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSI5NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4zOC4yNzwvdGV4dD4KPHBhdGggZD0iTTE1OC4wIDk1LjUgTDI0Ny4yNCA5NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI0Ny4yNCIgY3k9Ijk1LjUiIHI9IjIuOSIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSI5NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NjQuMTQ8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjEyNiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+OCwxOTIgdG9rZW5zPC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgMTE4LjUgTDIxMC4zNSAxMTguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjIxMC4zNSIgY3k9IjExOC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIxMjYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+MzcuNjM8L3RleHQ+CjxwYXRoIGQ9Ik0xNTguMCAxMjUuNSBMMjUxLjIzIDEyNS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI1MS4yMyIgY3k9IjEyNS41IiByPSIyLjkiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iMTI2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj42Ny4wMTwvdGV4dD4KPHRleHQgeD0iMyIgeT0iMTU2IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj4xNiwzODQgdG9rZW5zPC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgMTQ4LjUgTDIwOS45OSAxNDguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjIwOS45OSIgY3k9IjE0OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIxNTYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+MzcuMzc8L3RleHQ+CjxwYXRoIGQ9Ik0xNTguMCAxNTUuNSBMMjQzLjc5IDE1NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI0My43OSIgY3k9IjE1NS41IiByPSIyLjkiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iMTU2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj42MS42NjwvdGV4dD4KPHRleHQgeD0iMyIgeT0iMTg2IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj4zMiw3NjggdG9rZW5zPC90ZXh0Pgo8cGF0aCBkPSJNMTU4LjAgMTc4LjUgTDIwOC45NiAxNzguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjIwOC45NiIgY3k9IjE3OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIxODYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+MzYuNjM8L3RleHQ+CjxwYXRoIGQ9Ik0xNTguMCAxODUuNSBMMjQ0LjM2IDE4NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI0NC4zNiIgY3k9IjE4NS41IiByPSIyLjkiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iMTg2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj42Mi4wNzwvdGV4dD4KPHBhdGggZD0iTTMgMTk3IEw0OTMgMTk3IiBzdHJva2U9InZhcigtLWZpZy1ydWxlLCAjRDZDRUJFKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPC9zdmc+Cg==" class="nc-figure" alt="Context scaling · T=1, seed 42 (tok/s)" />
+<figcaption>Figure 2. Decode throughput from 512 to 32,768 tokens at
+<em>T</em><sub>1</sub> (seed 42). Sustained 1.65× to 2.42× advantage
+across a 64× context span.</figcaption>
+</figure>
+<table id="tbl-scaling" style="width:99%;" data-layout="full">
+<caption>Table 5. Experiment 19 context scaling
+(<code>scaling.json</code>, seed 42). Draft/verify medians and emitted
+tokens/round (<code>E/rd</code>) come from <em>T</em><sub>1</sub>
+champion runs. Greedy 512 reaches 145.18 tok/s (3.26× vs 44.48
+stock).</caption>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Context</th>
+<th style="text-align: right;">Stock <em>T</em><sub>1</sub></th>
+<th style="text-align: right;">Champ <em>T</em><sub>1</sub></th>
+<th style="text-align: right;">Ratio</th>
+<th style="text-align: right;">Champ <em>T</em><sub>0</sub></th>
+<th style="text-align: right;">Draft / Ver (ms)</th>
+<th style="text-align: right;">E/rd</th>
+<th style="text-align: right;">TTFT (s)</th>
+<th style="text-align: right;">Peak GB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">512</td>
+<td style="text-align: right;">44.29</td>
+<td style="text-align: right;">107.37</td>
+<td style="text-align: right;">2.42×</td>
+<td style="text-align: right;">145.18</td>
+<td style="text-align: right;">4.36 / 27.58</td>
+<td style="text-align: right;">3.43</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">45.47</td>
+</tr>
+<tr>
+<td style="text-align: left;">4,096</td>
+<td style="text-align: right;">38.27</td>
+<td style="text-align: right;">64.14</td>
+<td style="text-align: right;">1.68×</td>
+<td style="text-align: right;">72.85</td>
+<td style="text-align: right;">4.53 / 29.16</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">3.36</td>
+<td style="text-align: right;">45.33</td>
+</tr>
+<tr>
+<td style="text-align: left;">8,192</td>
+<td style="text-align: right;">37.63</td>
+<td style="text-align: right;">67.01</td>
+<td style="text-align: right;">1.78×</td>
+<td style="text-align: right;">69.73</td>
+<td style="text-align: right;">5.04 / 31.50</td>
+<td style="text-align: right;">2.95</td>
+<td style="text-align: right;">7.00</td>
+<td style="text-align: right;">45.62</td>
+</tr>
+<tr>
+<td style="text-align: left;">16,384</td>
+<td style="text-align: right;">37.37</td>
+<td style="text-align: right;">61.66</td>
+<td style="text-align: right;">1.65×</td>
+<td style="text-align: right;">62.89</td>
+<td style="text-align: right;">5.01 / 31.58</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">14.43</td>
+<td style="text-align: right;">45.71</td>
+</tr>
+<tr>
+<td style="text-align: left;">32,768</td>
+<td style="text-align: right;">36.63</td>
+<td style="text-align: right;">62.07</td>
+<td style="text-align: right;">1.69×</td>
+<td style="text-align: right;">52.41</td>
+<td style="text-align: right;">5.02 / 32.01</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">29.85</td>
+<td style="text-align: right;">45.79</td>
+</tr>
+</tbody>
+</table>
+<p>The architectural payoff of 3:1 <code>GDN</code> + sparse
+<code>QSA</code> shows starkly in Table 5. Across a 64× jump in prompt
+length, primary GPU memory grew by only <strong>0.46 GB</strong>
+(overall range 45.31–45.85 GB), and median verify time crept from 27.58
+ms to just 32.01 ms. The step down from 512 (107.37 tok/s, 3.43
+tokens/round) to 4K (64.14, 2.49) reflects lower acceptance on long code
+review rather than KV bandwidth saturation; from 4K to 32K, decode holds
+nearly flat at 62.07 tok/s.</p>
+<h3 data-number="4.3" id="stage-3-stacked-champion-3535-abba"><span class="header-section-number">4.3</span> Stage 3: Stacked champion
+(35/35 ABBA)</h3>
+<p>Adding out-of-window cooldowns between retries and blocks cut A/A
+control noise from 3.24% in Experiment 18 <code>turbo</code> down to
+<strong>0.256%</strong> (a 12× reduction). Passing 42/42 GPU parity
+tests, <code>turbo-bf16-frspec-m6</code> lifted primary pooled decode
+from <strong>42.61 to 98.34 tok/s</strong> (<strong>2.233×</strong>, 95%
+CI [2.038, 2.468]; workload bootstrap [1.885, 2.816]; all five workloads
+n = 25: 2.149×, CI [1.987, 2.346]).</p>
+<figure id="fig-qwen4-fig1-progression" class="nc-figure">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OTYgMjI5IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjIyOSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFeHBlcmltZW50IDE5IGNoYW1waW9uIMK3IDM1LzM1IEFCQkEgKHRvay9zKS4gTWF0aCAoNTEyKSDigJQgU3RvY2sgbT0xIDQ0LjI5LCBDaGFtcGlvbiAxNDEuNjkuIFNob3J0IGNvZGUgKDUxMikg4oCUIFN0b2NrIG09MSA0NC4xOSwgQ2hhbXBpb24gOTYuOTIuIExvbmcgY29kZSAoNEspIOKAlCBTdG9jayBtPTEgNDEuMjUsIENoYW1waW9uIDc5LjI5LiBMb25nIGNvZGUgKDE2Sykg4oCUIFN0b2NrIG09MSA0MC43MSwgQ2hhbXBpb24gNzUuNDUuIENoYXQgKDUxMikg4oCUIFN0b2NrIG09MSA0NC45OSwgQ2hhbXBpb24gODIuOTYuIFByaW1hcnkgcG9vbGVkIOKAlCBTdG9jayBtPTEgNDIuNjEsIENoYW1waW9uIDk4LjM0LiI+CiAgPHRpdGxlPkV4cGVyaW1lbnQgMTkgY2hhbXBpb24gwrcgMzUvMzUgQUJCQSAodG9rL3MpLiBNYXRoICg1MTIpIOKAlCBTdG9jayBtPTEgNDQuMjksIENoYW1waW9uIDE0MS42OS4gU2hvcnQgY29kZSAoNTEyKSDigJQgU3RvY2sgbT0xIDQ0LjE5LCBDaGFtcGlvbiA5Ni45Mi4gTG9uZyBjb2RlICg0Sykg4oCUIFN0b2NrIG09MSA0MS4yNSwgQ2hhbXBpb24gNzkuMjkuIExvbmcgY29kZSAoMTZLKSDigJQgU3RvY2sgbT0xIDQwLjcxLCBDaGFtcGlvbiA3NS40NS4gQ2hhdCAoNTEyKSDigJQgU3RvY2sgbT0xIDQ0Ljk5LCBDaGFtcGlvbiA4Mi45Ni4gUHJpbWFyeSBwb29sZWQg4oCUIFN0b2NrIG09MSA0Mi42MSwgQ2hhbXBpb24gOTguMzQuPC90aXRsZT4KICA8ZGVzYz5NYXRoICg1MTIpIOKAlCBTdG9jayBtPTEgNDQuMjksIENoYW1waW9uIDE0MS42OS4gU2hvcnQgY29kZSAoNTEyKSDigJQgU3RvY2sgbT0xIDQ0LjE5LCBDaGFtcGlvbiA5Ni45Mi4gTG9uZyBjb2RlICg0Sykg4oCUIFN0b2NrIG09MSA0MS4yNSwgQ2hhbXBpb24gNzkuMjkuIExvbmcgY29kZSAoMTZLKSDigJQgU3RvY2sgbT0xIDQwLjcxLCBDaGFtcGlvbiA3NS40NS4gQ2hhdCAoNTEyKSDigJQgU3RvY2sgbT0xIDQ0Ljk5LCBDaGFtcGlvbiA4Mi45Ni4gUHJpbWFyeSBwb29sZWQg4oCUIFN0b2NrIG09MSA0Mi42MSwgQ2hhbXBpb24gOTguMzQuPC9kZXNjPgo8dGV4dCB4PSIzIiB5PSIxNyIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjYwMCI+RXhwZXJpbWVudCAxOSBjaGFtcGlvbiDCtyAzNS8zNSBBQkJBICh0b2svcyk8L3RleHQ+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIzOSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPlN0b2NrIG09MTwvdGV4dD4KPHRleHQgeD0iNDkxLjAiIHk9IjM5IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPkNoYW1waW9uPC90ZXh0Pgo8cGF0aCBkPSJNMyA0NiBMNDkzIDQ2IiBzdHJva2U9InZhcigtLWZpZy1ydWxlLCAjRDZDRUJFKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPHBhdGggZD0iTTI2NC42NyA0NiBMMjY0LjY3IDIyNyIgc3Ryb2tlPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiBzdHJva2Utd2lkdGg9IjEuMCIgc3Ryb2tlLWRhc2hhcnJheT0iMywyIi8+Cjx0ZXh0IHg9IjI2NC42NyIgeT0iMzkiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj4xMDA8L3RleHQ+Cjx0ZXh0IHg9IjE1OC4wIiB5PSIzOSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1tdXRlZCwgIzU0NDU2MikiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPjA8L3RleHQ+Cjx0ZXh0IHg9IjIxMS4zMyIgeT0iMzkiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj41MC4wMDwvdGV4dD4KPHRleHQgeD0iMyIgeT0iNjYiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPk1hdGggKDUxMik8L3RleHQ+CjxwYXRoIGQ9Ik0yNjQuNjcgNTguNSBMMjA1LjI0IDU4LjUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIyMDUuMjQiIGN5PSI1OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSI2NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NC4yOTwvdGV4dD4KPHBhdGggZD0iTTI2NC42NyA2NS41IEwzMDkuMTQgNjUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIzMDkuMTQiIGN5PSI2NS41IiByPSIyLjkiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iNjYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjE0MS42OTwvdGV4dD4KPHRleHQgeD0iMyIgeT0iOTYiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPlNob3J0IGNvZGUgKDUxMik8L3RleHQ+CjxwYXRoIGQ9Ik0yNjQuNjcgODguNSBMMjA1LjE0IDg4LjUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIyMDUuMTQiIGN5PSI4OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSI5NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NC4xOTwvdGV4dD4KPHBhdGggZD0iTTI2NC42NyA5NS41IEwyNjEuMzggOTUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIyNjEuMzgiIGN5PSI5NS41IiByPSIyLjkiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iOTYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjk2LjkyPC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSIxMjYiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPkxvbmcgY29kZSAoNEspPC90ZXh0Pgo8cGF0aCBkPSJNMjY0LjY3IDExOC41IEwyMDIuMCAxMTguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjIwMi4wIiBjeT0iMTE4LjUiIHI9IjIuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iNDA4LjAiIHk9IjEyNiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40MS4yNTwvdGV4dD4KPHBhdGggZD0iTTI2NC42NyAxMjUuNSBMMjQyLjU4IDEyNS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI0Mi41OCIgY3k9IjEyNS41IiByPSIyLjkiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iMTI2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj43OS4yOTwvdGV4dD4KPHRleHQgeD0iMyIgeT0iMTU2IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj5Mb25nIGNvZGUgKDE2Syk8L3RleHQ+CjxwYXRoIGQ9Ik0yNjQuNjcgMTQ4LjUgTDIwMS40MiAxNDguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjIwMS40MiIgY3k9IjE0OC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIxNTYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NDAuNzE8L3RleHQ+CjxwYXRoIGQ9Ik0yNjQuNjcgMTU1LjUgTDIzOC40OCAxNTUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS4yNSIvPgo8Y2lyY2xlIGN4PSIyMzguNDgiIGN5PSIxNTUuNSIgcj0iMi45IiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjE1NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NzUuNDU8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjE4NiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+Q2hhdCAoNTEyKTwvdGV4dD4KPHBhdGggZD0iTTI2NC42NyAxNzguNSBMMjA1Ljk5IDE3OC41IiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPGNpcmNsZSBjeD0iMjA1Ljk5IiBjeT0iMTc4LjUiIHI9IjIuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iNDA4LjAiIHk9IjE4NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NC45OTwvdGV4dD4KPHBhdGggZD0iTTI2NC42NyAxODUuNSBMMjQ2LjQ5IDE4NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI0Ni40OSIgY3k9IjE4NS41IiByPSIyLjkiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iMTg2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj44Mi45NjwvdGV4dD4KPHBhdGggZD0iTTMgMTk3IEw0OTMgMTk3IiBzdHJva2U9InZhcigtLWZpZy1ydWxlLCAjRDZDRUJFKSIgc3Ryb2tlLXdpZHRoPSIwLjc1Ii8+Cjx0ZXh0IHg9IjMiIHk9IjIxNiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+UHJpbWFyeSBwb29sZWQ8L3RleHQ+CjxwYXRoIGQ9Ik0yNjQuNjcgMjA4LjUgTDIwMy40NSAyMDguNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjIwMy40NSIgY3k9IjIwOC41IiByPSIyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjQwOC4wIiB5PSIyMTYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NDIuNjE8L3RleHQ+CjxwYXRoIGQ9Ik0yNjQuNjcgMjE1LjUgTDI2Mi45IDIxNS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CjxjaXJjbGUgY3g9IjI2Mi45IiBjeT0iMjE1LjUiIHI9IjIuOSIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSIyMTYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjk4LjM0PC90ZXh0Pgo8cGF0aCBkPSJNMyAyMjcgTDQ5MyAyMjciIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjEuMCIvPgo8L3N2Zz4K" class="nc-figure" alt="Experiment 19 champion · 35/35 ABBA (tok/s)" />
+<figcaption>Figure 3. Per-workload decode throughput in Experiment 19
+<code>champion</code> (35/35 ABBA, <em>T</em><sub>1</sub>). Math reaches
+141.69 tok/s; short code nears 100 tok/s. Dashed rule marks 100
+tok/s.</figcaption>
+</figure>
+<h3 data-number="4.4" id="stages-4-5-four-tier-quality-contract-and-the-5-seed-raw-probe"><span class="header-section-number">4.4</span> Stages 4 &amp; 5: Four-tier
+quality contract and the 5-seed raw probe</h3>
+<p><span class="aside"><strong>Unmodified record.</strong>
+<code>quality.json</code> retains <code>all_tiers_passed = false</code>
+due to the secondary <code>raw (n=5)</code> CI lower bound (+0.0540). We
+never loosened a threshold; we ran a larger probe instead.</span>Stage 4
+evaluated <code>turbo-bf16-frspec-m6</code> across all four quality
+tiers. Tier 2 compared 5,632 positions against <code>qwen4_oracle</code>
+minus Exp 17 <code>stock-6</code>: pooled PPL +0.002% (spans 512:
+−0.113%, 4K: +0.159%, 16K: −0.564%), excess KL +0.00092 (spans:
++0.00444, +0.00058, +0.00049), and excess flip&gt;0.50 −0.00053. Tier 3
+core passed with greedy mismatch 1.54% (vs 5.10% baseline) and
+flip&gt;0.50 0.05% (vs 0.51%). Tier 4 matched visible math exactly (208
+= 208 at 145.98 vs 44.51 tok/s, 3.28×) and scored 29 → 28 on 36 visible
+items (−2.8 pp, McNemar two-sided p = 1.0, one-sided p = 0.5), with one
+discordant coding item (<code>mbppplus_462</code>, reversed subset
+ordering).</p>
+<table id="tbl-quality" data-layout="full">
+<caption>Table 6. Experiment 19 four-tier checks
+(<code>quality.json</code>, <code>raw_probe.json</code>). Tier 4:
+knowledge 8/8 → 8/8, math 8/8 → 8/8, instruction 6/8 → 6/8, coding 7/8 →
+6/8 (<code>mbppplus_462</code>), long ctx 0/4 → 0/4.</caption>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tier</th>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Measured result</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tier 1</td>
+<td style="text-align: left;">GPU parity &amp; negative controls</td>
+<td style="text-align: left;">42/42 tests passed</td>
+<td style="text-align: center;"><span class="verdict-pass">✓
+Pass</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tier 2</td>
+<td style="text-align: left;">5,632 pos. vs oracle (<code>stock-6</code>
+cal.)</td>
+<td style="text-align: left;">PPL +0.002%, ex. KL +0.00092, flip
+−0.00053</td>
+<td style="text-align: center;"><span class="verdict-pass">✓
+Pass</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tier 3 (core)</td>
+<td style="text-align: left;">Primary NLL (n = 25)</td>
+<td style="text-align: left;">−0.0267, [−0.0860, +0.0295]; mis.
+1.54%</td>
+<td style="text-align: center;"><span class="verdict-pass">✓
+Pass</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tier 3 (sec.)</td>
+<td style="text-align: left;">Unrestricted <code>raw</code> (n = 5 →
+25)</td>
+<td style="text-align: left;">n=5 lo +0.0540; n=25 +0.0754, [−0.0436,
++0.1957]</td>
+<td style="text-align: center;"><span class="caveat">Caveat</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tier 4</td>
+<td style="text-align: left;">Math + 36-item QA</td>
+<td style="text-align: left;">208=208 (3.28×); QA 29→28 (p=1.0)</td>
+<td style="text-align: center;"><span class="verdict-pass">✓
+Pass</span></td>
+</tr>
+</tbody>
+</table>
+<p>In <code>quality.json</code>, secondary <code>raw</code>
+(<code>T=1, top_p=1, top_k=0</code>, n=5) hit mean +0.3464 (CI low <span class="loss">+0.0540</span>, above 0.05); Stage 5 ran a 5-seed
+<code>raw_probe</code> (n=25, <code>raw_probe.json</code>).</p>
+<figure id="fig-qwen4-fig4-raw-probe" class="nc-figure">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OTYgMjI5IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjIyOSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSYXcgdmVyaWZpY2F0aW9uIHByb2JlIMK3IGV4Y2VzcyBOTEwgKG49MjUsIFQ9MSwgdG9wX3A9MSkuIFNob3J0IGNvZGUgKDUxMikg4oCUIEV4Y2VzcyBOTEwg4oiSMC4wNzAgKDk1JSBDSSDiiJIwLjM2NiB0byArMC4xNDMpLiBNYXRoICg1MTIpIOKAlCBFeGNlc3MgTkxMICswLjAwMiAoOTUlIENJIOKIkjAuMDI2IHRvICswLjAzNikuIENoYXQgKDUxMikg4oCUIEV4Y2VzcyBOTEwgKzAuMDA2ICg5NSUgQ0kg4oiSMC4wNzMgdG8gKzAuMDYwKS4gTG9uZyBjb2RlICgxNkspIOKAlCBFeGNlc3MgTkxMICswLjAyOCAoOTUlIENJIOKIkjAuMzEwIHRvICswLjM2NSkuIExvbmcgY29kZSAoNEspIOKAlCBFeGNlc3MgTkxMICswLjQxMSAoOTUlIENJICswLjE4OCB0byArMC43MDQpLiBPdmVyYWxsIChuPTI1KSDigJQgRXhjZXNzIE5MTCArMC4wNzUgKDk1JSBDSSDiiJIwLjA0NCB0byArMC4xOTYpLiI+CiAgPHRpdGxlPlJhdyB2ZXJpZmljYXRpb24gcHJvYmUgwrcgZXhjZXNzIE5MTCAobj0yNSwgVD0xLCB0b3BfcD0xKS4gU2hvcnQgY29kZSAoNTEyKSDigJQgRXhjZXNzIE5MTCDiiJIwLjA3MCAoOTUlIENJIOKIkjAuMzY2IHRvICswLjE0MykuIE1hdGggKDUxMikg4oCUIEV4Y2VzcyBOTEwgKzAuMDAyICg5NSUgQ0kg4oiSMC4wMjYgdG8gKzAuMDM2KS4gQ2hhdCAoNTEyKSDigJQgRXhjZXNzIE5MTCArMC4wMDYgKDk1JSBDSSDiiJIwLjA3MyB0byArMC4wNjApLiBMb25nIGNvZGUgKDE2Sykg4oCUIEV4Y2VzcyBOTEwgKzAuMDI4ICg5NSUgQ0kg4oiSMC4zMTAgdG8gKzAuMzY1KS4gTG9uZyBjb2RlICg0Sykg4oCUIEV4Y2VzcyBOTEwgKzAuNDExICg5NSUgQ0kgKzAuMTg4IHRvICswLjcwNCkuIE92ZXJhbGwgKG49MjUpIOKAlCBFeGNlc3MgTkxMICswLjA3NSAoOTUlIENJIOKIkjAuMDQ0IHRvICswLjE5NikuPC90aXRsZT4KICA8ZGVzYz5TaG9ydCBjb2RlICg1MTIpIOKAlCBFeGNlc3MgTkxMIOKIkjAuMDcwICg5NSUgQ0kg4oiSMC4zNjYgdG8gKzAuMTQzKS4gTWF0aCAoNTEyKSDigJQgRXhjZXNzIE5MTCArMC4wMDIgKDk1JSBDSSDiiJIwLjAyNiB0byArMC4wMzYpLiBDaGF0ICg1MTIpIOKAlCBFeGNlc3MgTkxMICswLjAwNiAoOTUlIENJIOKIkjAuMDczIHRvICswLjA2MCkuIExvbmcgY29kZSAoMTZLKSDigJQgRXhjZXNzIE5MTCArMC4wMjggKDk1JSBDSSDiiJIwLjMxMCB0byArMC4zNjUpLiBMb25nIGNvZGUgKDRLKSDigJQgRXhjZXNzIE5MTCArMC40MTEgKDk1JSBDSSArMC4xODggdG8gKzAuNzA0KS4gT3ZlcmFsbCAobj0yNSkg4oCUIEV4Y2VzcyBOTEwgKzAuMDc1ICg5NSUgQ0kg4oiSMC4wNDQgdG8gKzAuMTk2KS48L2Rlc2M+Cjx0ZXh0IHg9IjMiIHk9IjE3IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNjAwIj5SYXcgdmVyaWZpY2F0aW9uIHByb2JlIMK3IGV4Y2VzcyBOTEwgKG49MjUsIFQ9MSwgdG9wX3A9MSk8L3RleHQ+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSIzOSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPkV4Y2VzcyBOTEw8L3RleHQ+CjxwYXRoIGQ9Ik0zIDQ2IEw0OTMgNDYiIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjEuMCIvPgo8cGF0aCBkPSJNMjMxLjY4IDQ2IEwyMzEuNjggMjI3IiBzdHJva2U9InZhcigtLWZpZy1tdXRlZCwgIzU0NDU2MikiIHN0cm9rZS13aWR0aD0iMS4wIiBzdHJva2UtZGFzaGFycmF5PSIzLDIiLz4KPHRleHQgeD0iMjMxLjY4IiB5PSIzOSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+MDwvdGV4dD4KPHRleHQgeD0iMTYxLjUxIiB5PSIzOSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1tdXRlZCwgIzU0NDU2MikiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPuKIkjAuNDAwPC90ZXh0Pgo8dGV4dCB4PSIzNTQuNDciIHk9IjM5IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+KzAuNzAwPC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSI2NiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+U2hvcnQgY29kZSAoNTEyKTwvdGV4dD4KPHBhdGggZD0iTTE2Ny40NyA2MiBMMjU2Ljc2IDYyIiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPHBhdGggZD0iTTE2Ny40NyA1OC41IEwxNjcuNDcgNjUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0yNTYuNzYgNTguNSBMMjU2Ljc2IDY1LjUiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyMTkuNCIgY3k9IjYyIiByPSIzLjEiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iNjYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPuKIkjAuMDcwPC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSI5NiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+TWF0aCAoNTEyKTwvdGV4dD4KPHBhdGggZD0iTTIyNy4xMiA5MiBMMjM3Ljk5IDkyIiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPHBhdGggZD0iTTIyNy4xMiA4OC41IEwyMjcuMTIgOTUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0yMzcuOTkgODguNSBMMjM3Ljk5IDk1LjUiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyMzIuMDMiIGN5PSI5MiIgcj0iMy4xIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiLz4KPHRleHQgeD0iNDkxLjAiIHk9Ijk2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4rMC4wMDI8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjEyNiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+Q2hhdCAoNTEyKTwvdGV4dD4KPHBhdGggZD0iTTIxOC44NyAxMjIgTDI0Mi4yIDEyMiIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik0yMTguODcgMTE4LjUgTDIxOC44NyAxMjUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0yNDIuMiAxMTguNSBMMjQyLjIgMTI1LjUiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyMzIuNzMiIGN5PSIxMjIiIHI9IjMuMSIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSIxMjYiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPiswLjAwNjwvdGV4dD4KPHRleHQgeD0iMyIgeT0iMTU2IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj5Mb25nIGNvZGUgKDE2Syk8L3RleHQ+CjxwYXRoIGQ9Ik0xNzcuMyAxNTIgTDI5NS43MSAxNTIiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8cGF0aCBkPSJNMTc3LjMgMTQ4LjUgTDE3Ny4zIDE1NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHBhdGggZD0iTTI5NS43MSAxNDguNSBMMjk1LjcxIDE1NS41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPGNpcmNsZSBjeD0iMjM2LjU5IiBjeT0iMTUyIiByPSIzLjEiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIvPgo8dGV4dCB4PSI0OTEuMCIgeT0iMTU2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4rMC4wMjg8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjE4NiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWNyaW1zb24sICM5QzQ3MjMpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPkxvbmcgY29kZSAoNEspPC90ZXh0Pgo8cGF0aCBkPSJNMjY0LjY2IDE4MiBMMzU1LjE4IDE4MiIgc3Ryb2tlPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik0yNjQuNjYgMTc4LjUgTDI2NC42NiAxODUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0zNTUuMTggMTc4LjUgTDM1NS4xOCAxODUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxjaXJjbGUgY3g9IjMwMy43OCIgY3k9IjE4MiIgcj0iMy4xIiBmaWxsPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjE4NiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1jcmltc29uLCAjOUM0NzIzKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+KzAuNDExPC90ZXh0Pgo8cGF0aCBkPSJNMyAxOTcgTDQ5MyAxOTciIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjAuNzUiLz4KPHRleHQgeD0iMyIgeT0iMjE2IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj5PdmVyYWxsIChuPTI1KTwvdGV4dD4KPHBhdGggZD0iTTIyMy45NiAyMTIgTDI2Ni4wNiAyMTIiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik0yMjMuOTYgMjA4LjUgTDIyMy45NiAyMTUuNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHBhdGggZD0iTTI2Ni4wNiAyMDguNSBMMjY2LjA2IDIxNS41IiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyNDQuODMiIGN5PSIyMTIiIHI9IjMuMSIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjIxNiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4rMC4wNzU8L3RleHQ+CjxwYXRoIGQ9Ik0zIDIyNyBMNDkzIDIyNyIgc3Ryb2tlPSJ2YXIoLS1maWctcnVsZSwgI0Q2Q0VCRSkiIHN0cm9rZS13aWR0aD0iMS4wIi8+Cjwvc3ZnPgo=" class="nc-figure" alt="Raw verification probe · excess NLL (n=25, T=1, top_p=1)" />
+<figcaption>Figure 4. Paired excess NLL across 25 unrestricted pairs
+(<code>qwen4_oracle</code>); only <code>long_code-4096</code> shifts
+positive.</figcaption>
+</figure>
+<div class="callout caveat" title="Unrestricted sampling diagnosis (Stage 5)">
+<p>Over 25 pairs: NLL 0.5867→0.6621, excess +0.0754 (CI [−0.0436,
++0.1957]): <strong>null-consistent</strong>
+(<code>raw_null_consistent = true</code>), above +0.05
+(<code>raw_non_inferior = false</code>). Four workloads sat near zero
+(<code>short_code-512</code> −0.0698, <code>math_reasoning-512</code>
++0.0021, <code>chat_prose-512</code> +0.0055,
+<code>long_code-16384</code> +0.0277); only <code>long_code-4096</code>
+shifted up 5/5 (<span class="loss">+0.4114</span>, CI [+0.1878,
++0.7044]) because <code>stock-m1</code> opened
+<code>bench_projections.py</code> (4/5) while champion opened
+<code>block_yield.py</code> (5/5). Greedy matched; primary mixed
+cleanly.</p>
+</div>
+<h2 data-number="5" data-desc="Inkling transfer matrix and hardware guards." id="transfer"><span class="header-section-number">5</span> Transfer
+Ledger and Measurement Discipline</h2>
+<p><span class="aside"><strong>Hardware guard.</strong>
+<code>gpu_guard.py</code> (5% idle), <code>runner.py</code> (2% drift),
+and <code>hw_telemetry</code>.</span>Table 7 compares what carried over
+from the 21 GB Inkling-2-Mini series versus what changed on the 43 GB
+hybrid MoE under AC power and clock telemetry.</p>
+<table id="tbl-transfer" data-layout="full">
+<caption>Table 7. Inkling-2-Mini (Series 1) vs Qwen4-35B-A3B
+(Experiments 16–19).</caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Technique</th>
+<th style="text-align: left;">Inkling-2-Mini (21 GB, looped)</th>
+<th style="text-align: left;">Qwen4-35B-A3B (43 GB, hybrid MoE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DFlash 2 + Tap screen</td>
+<td style="text-align: left;">Transferred directly</td>
+<td style="text-align: left;">Required <code>P1</code> tap screen (Tap A
+won)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zero-hook Metal fusion</td>
+<td style="text-align: left;">Core win (Turbo v1–v3)</td>
+<td style="text-align: left;">Core win (1.295× isolated; 2.233×
+stacked)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FR-Spec</code> shortlisting</td>
+<td style="text-align: left;">Promoted (49K empirical)</td>
+<td style="text-align: left;">Promoted (+3.47% in Exp 17)</td>
+</tr>
+<tr>
+<td style="text-align: left;">8-bit drafter</td>
+<td style="text-align: left;">Explored alongside
+<code>lm_head</code></td>
+<td style="text-align: left;"><span class="verdict-fail">✗
+Rejected</span> (0.989×)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DynamicCut</code> pruning</td>
+<td style="text-align: left;">Promoted in Turbo v3
+(<em>T</em><sub>1</sub>)</td>
+<td style="text-align: left;"><span class="verdict-fail">✗
+Rejected</span> (0.983×)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Long-context memory</td>
+<td style="text-align: left;">Linear KV growth (opt-in KV8)</td>
+<td style="text-align: left;">Flat 45.31–45.85 GB to 32K via 3:1
+<code>GDN</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">4-tier + oracle contract</td>
+<td style="text-align: left;">Caught NVFP4 &amp; <code>k_proj</code>
+flips</td>
+<td style="text-align: left;">Caught <code>raw n=5</code> variance &amp;
+<code>mbppplus_462</code></td>
+</tr>
+</tbody>
+</table>
+<p>Aggregate inputs, guard verdicts, and SHA-256 hashes for all 21
+source files appear in the <a href="https://shriramsunder.com/papers/qwen4-evidence.html">evidence
+index</a> (<code>experiments/16-*</code> to
+<code>experiments/19-*</code>).</p>
+<div class="pagebreak">
+
+</div>
+<h2 class="unnumbered" id="glossary">Appendix A: Technical Glossary</h2>
+<h3 data-number="5.1" id="gloss-gdn"><span class="header-section-number">5.1</span> Gated DeltaNet
+(<code>GDN</code>)</h3>
+<p>A linear-attention recurrence occupying 30 of Qwen4’s 40 layers.
+Fixed-size recurrent state keeps memory flat as prompt length scales
+64×.</p>
+<h3 data-number="5.2" id="gloss-qsa"><span class="header-section-number">5.2</span> Sparse Attention
+(<code>QSA</code>)</h3>
+<p>Every fourth layer uses sparse block-selected attention with a
+compact key/value cache (<code>kv_cache.step = 4096</code> under prefill
+hygiene).</p>
+<h3 data-number="5.3" id="gloss-ple"><span class="header-section-number">5.3</span> Per-Layer Embeddings
+(<code>PLE</code>)</h3>
+<p>An n-gram lookup embedding applied at layer 2 requiring exact
+rollback on rejected speculative tokens, verified by negative
+controls.</p>
+<h3 data-number="5.4" id="gloss-hc"><span class="header-section-number">5.4</span> Hyper-Connections
+(<code>HC=4</code>)</h3>
+<p>Four parallel residual streams mixed and normalized around each
+block; fused into <code>hc_inject_and_norm</code> inside
+<code>_qwen4_turbo</code>.</p>
+<h3 data-number="5.5" id="gloss-tapa"><span class="header-section-number">5.5</span> Tap A, DFlash 2, and
+<code>FR-Spec</code></h3>
+<p>Tap A supplies aligned target features to the DFlash 2 drafter;
+<code>FR-Spec</code> restricts the drafter’s head to frequent tokens
+while the target keeps the full 248,320 vocabulary.</p>
+<h3 data-number="5.6" id="gloss-oracle"><span class="header-section-number">5.6</span> Clean-Room Oracle &amp;
+Counterbalanced ABBA</h3>
+<p><code>qwen4_oracle</code> scores candidate probabilities
+independently in float32. <code>A/B/B/A</code> block ordering cancels
+linear thermal drift across 35 paired blocks.</p>
+<div class="pagebreak">
+
+</div>
+<h2 class="unnumbered" id="appendix-b">Appendix B: Evidence Ledger</h2>
+<table id="tbl-b1" data-layout="full">
+<caption>Table B.1. Canonical run records locked by SHA-256 in
+<code>publication.lock.json</code>.</caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Exp</th>
+<th style="text-align: left;">Run record</th>
+<th style="text-align: left;">Guard / Parity</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;"><code>exp16_summary.json</code></td>
+<td style="text-align: left;">Audit ok, 34/34 T1</td>
+<td style="text-align: left;">Roofline <code>P0</code> + tap
+<code>P1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">17</td>
+<td style="text-align: left;"><code>exp17_summary.json</code></td>
+<td style="text-align: left;">Tier 1 pass</td>
+<td style="text-align: left;">Width m=2..8 + <code>FR-Spec</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;"><code>20261219T094547Z-confirm</code></td>
+<td style="text-align: left;">Ok, 38/38</td>
+<td style="text-align: left;">Stock <code>bf16-frspec-m6</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;"><code>20261219T103928Z-turbo</code></td>
+<td style="text-align: left;">Ok, 42/42</td>
+<td style="text-align: left;">Isolated Turbo (no
+<code>FR-Spec</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"><code>20261220T110141Z-ablations</code></td>
+<td style="text-align: left;">Guard ok</td>
+<td style="text-align: left;">Rejects 8-bit &amp;
+<code>DynamicCut</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"><code>20261220T113610Z-scaling</code></td>
+<td style="text-align: left;">Guard ok</td>
+<td style="text-align: left;">Hygiene + 512–32K scaling</td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"><code>20261220T114814Z-champion</code></td>
+<td style="text-align: left;">Ok, 42/42</td>
+<td style="text-align: left;">Stacked 35/35 ABBA</td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"><code>20261220T123023Z-quality</code></td>
+<td style="text-align: left;">Ok, 42/42</td>
+<td style="text-align: left;">Unmodified 4-tier QA</td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"><code>20261220T155451Z-raw_probe</code></td>
+<td style="text-align: left;">Guard ok</td>
+<td style="text-align: left;">5-seed <code>raw</code> probe (n=25)</td>
+</tr>
+</tbody>
+</table>
+<table id="tbl-b2" data-layout="full">
+<caption>Table B.2. Exp 19 <code>champion</code> breakdown
+(<code>comparison.json</code>, tok/s).</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Workload (Exp 19)</th>
+<th style="text-align: right;">Stock <em>T</em><sub>1</sub></th>
+<th style="text-align: right;">Champ <em>T</em><sub>1</sub></th>
+<th style="text-align: right;">Geo-mean</th>
+<th style="text-align: right;">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Math reasoning (512)</td>
+<td style="text-align: right;">44.29</td>
+<td style="text-align: right;">141.69</td>
+<td style="text-align: right;">3.199×</td>
+<td style="text-align: right;">[3.153, 3.257]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Short code (512)</td>
+<td style="text-align: right;">44.19</td>
+<td style="text-align: right;">96.92</td>
+<td style="text-align: right;">2.188×</td>
+<td style="text-align: right;">[2.054, 2.328]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Long code (4,096)</td>
+<td style="text-align: right;">41.25</td>
+<td style="text-align: right;">79.29</td>
+<td style="text-align: right;">1.921×</td>
+<td style="text-align: right;">[1.849, 1.984]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Long code (16,384)</td>
+<td style="text-align: right;">40.71</td>
+<td style="text-align: right;">75.45</td>
+<td style="text-align: right;">1.851×</td>
+<td style="text-align: right;">[1.785, 1.941]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Chat prose (512, separate)</td>
+<td style="text-align: right;">44.99</td>
+<td style="text-align: right;">82.96</td>
+<td style="text-align: right;">1.842×</td>
+<td style="text-align: right;">[1.775, 1.912]</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary pooled (n =
+20)</strong></td>
+<td style="text-align: right;"><strong>42.61</strong></td>
+<td style="text-align: right;"><strong>98.34</strong></td>
+<td style="text-align: right;"><strong>2.233×</strong></td>
+<td style="text-align: right;"><strong>[2.038, 2.468]</strong></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

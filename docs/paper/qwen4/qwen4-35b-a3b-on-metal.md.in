@@ -1,0 +1,256 @@
+---
+title: "Qwen4-35B-A3B on Metal"
+subtitle: "Sequential notes on Experiments 16–19 (M3 Max)"
+eyebrow: "Qwen4-35B-A3B on Metal · Experiments 16–19"
+author: "Shriram Sunder"
+date: "December 2026"
+contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
+footer: "Qwen4-35B-A3B on Metal — Experiments 16–19"
+palette: riso
+edition: reader
+paper: letter
+tables: flow
+contentsintro: "Four sequential experiments on an M3 Max: audit, DFlash 2, Metal fusion, and 32K QA."
+---
+
+::: {.pagebreak}
+:::
+
+::: {.callout title="Summary of results"}
+Across four sequential experiments on a 128 GB M3 Max, stacking DFlash 2 (bf16, width 6), frequency shortlisting (`FR-Spec`), and zero-hook fused Metal kernels lifted `Qwen4-35B-A3B-abliterated-MLX` from **@{ch_a} to @{ch_b} tok/s** on primary sampled workloads (**@{ch_geo}**, 95% CI @{ch_ci}). Peak GPU memory stayed between **@{sc_mem_lo} and @{sc_mem_hi} GB** from 512 to 32,768 tokens. Tiers 1, 2, 3-primary, and 4 passed; a secondary unrestricted sampling flag (`n=5`) resolved null-consistent overall at `n=25` with one prompt shift detailed in Chapter 4.
+:::
+
+## Experiment 16: Audit, Roofline, and Tap Selection {#exp16 desc="Audit, P0 roofline (m=1..16), P1 tap screen."}
+
+[**Test machine.** Apple M3 Max, 128 GB unified memory, @{bw_gb_s} GB/s measured DRAM ceiling, single stream. Target: `Qwen4-35B-A3B-abliterated-MLX-43GB` (40 layers, 256 routed experts, 8 active/token, 248,320 vocab).]{.aside}Earlier Inkling-2-Mini runs pushed a 21 GB looped model past 100 tok/s on this machine. Moving to Qwen4-35B-A3B doubled the resident weight footprint and replaced uniform attention with a 3:1 hybrid stack: thirty Gated DeltaNet (`GDN`) linear-attention layers, ten sparse block-selected attention (`QSA`) layers (every fourth layer), four-stream hyper-connections (`HC=4`), and per-layer n-gram embeddings (`PLE`) at layer 2.
+
+Before timing anything, Experiment 16 verified the weights and rollback mechanics. The target audit confirmed all @{e16_shards} shards intact, @{e16_keys} indexed keys matching shard headers, zero incomplete downloads, and unmodified `1+w` hyper-connection norms across @{e16_hc_tensors} tensors (median @{e16_hc_med}). The two DFlash 2 drafter checkpoints were checked against their roofline byte budgets: **@{e16_bf16_mb} MB** for the bf16 drafter (@{e16_bf16_t} tensors) and **@{e16_8b_mb} MB** for the 8-bit drafter (@{e16_8b_t} tensors, saving @{e16_mb_saved} MB). All @{e16_t1_n} Tier 1 GPU rollback and negative-control tests passed before the first benchmark call.
+
+### Reconciled roofline (P0)
+
+[**Why measure first.** On sparse MoE, extra rows pull extra experts from DRAM.]{.aside}Experiment 16 timed five workloads (@{p0_m1_min}–@{p0_m1_max} ms at m = 1). Table 1 isolates `chat_prose-512` (m = 1, 6, 16) to separate fixed costs from MoE routing growth.
+
+| Component (`chat_prose-512`) | m = 1 (ms) | m = 6 (ms) | m = 16 (ms) |
+| :--- | ---: | ---: | ---: |
+| Mean distinct experts/layer | @{p0_m1_union} | @{p0_m6_union} | @{p0_m16_union} |
+| Routed MoE (`routed_moe`) | @{p0_m1_moe} | @{p0_m6_moe} | @{p0_m16_moe} |
+| Gated DeltaNet (`gdn`) | @{p0_m1_gdn} | @{p0_m6_gdn} | @{p0_m16_gdn} |
+| Hyper-connections (`hc`) | @{p0_m1_hc} | @{p0_m6_hc} | @{p0_m16_hc} |
+| Sparse attention (`qsa`) | @{p0_m1_qsa} | @{p0_m6_qsa} | @{p0_m16_qsa} |
+| Output layer (`lm_head`) | @{p0_m1_lm} | @{p0_m6_lm} | @{p0_m16_lm} |
+| Per-layer embeddings (`ple`) | @{p0_m1_ple} | @{p0_m6_ple} | @{p0_m16_ple} |
+| Router, shared MoE, glue | @{p0_m1_other} | @{p0_m6_other} | @{p0_m16_other} |
+| **Total reconciled step** | **@{p0_m1_step}** | **@{p0_m6_step}** | **@{p0_m16_step}** |
+
+: Table 1. Experiment 16 reconciled component timings from `exp16_summary.json`. At width 1, `gdn` and `hc` exceed `routed_moe`; by width 6, `routed_moe` multiplies by @{p0_m6_moe_mult} as expert union jumps from @{p0_m1_union} to @{p0_m6_union}. {#tbl-p0 layout="full"}
+
+Two conclusions follow: at m = 1, `gdn` (@{p0_m1_gdn} ms) and `hc` (@{p0_m1_hc} ms) take nearly half the step, so fusion cannot target `lm_head` or `qsa` alone; widening 1 → 16 raises experts/layer (@{p0_m1_union} → @{p0_m16_union}) and `routed_moe` (@{p0_m1_moe} → @{p0_m16_moe} ms).
+
+### Five-tap screen and negative control (P1)
+
+[**Tap control.** Five candidate activation sites (`A`–`E`) feed the DFlash 2 context projector. A deliberate `wrong` tap checks that acceptance collapses without aligned target features.]{.aside}DFlash 2 predicts drafts from tapped target states. Across five candidate sites plus a misaligned `wrong` tap, **Tap A** led at **@{tap_A}** accepted tokens/round (math @{tap_A_math}, code @{tap_A_code}, margin @{tap_margin}), ahead of E (@{tap_E}), D (@{tap_D}), B (@{tap_B}), C (@{tap_C}), and `wrong` (@{tap_wrong}).
+
+::: {.callout .verdict-pass title="Experiment 16 decision"}
+The checkpoint audit, reconciled roofline, and negative-control tap screen all passed. **Tap A** unlocked Experiment 17, with fusion priorities set on `routed_moe`, `hc`, and `gdn`.
+:::
+
+## Experiment 17: DFlash 2 Width and Shortlists {#exp17 desc="Widths m=2..8, 8-bit, FR-Spec, oracle baseline."}
+
+[**MoE union tax.** Extra unaccepted draft rows do not share weights for free on a sparse MoE: they pull extra experts from DRAM and slow every token that did pass.]{.aside}With Tap A locked, Experiment 17 asked three sequential questions before touching Metal kernels: how wide should the draft chain run, does an 8-bit drafter match bf16, and does `FR-Spec` vocabulary shortlisting pay off across Qwen4's 248,320-token head?
+
+The width sweep tested m = 2, 4, 6, and 8 on the stock MLX path. On math reasoning, acceptance grew steadily from @{e17_m2_me} (m = 2) to @{e17_m4_me} (m = 4), @{e17_m6_me} (m = 6), and @{e17_m8_me} tokens/round (m = 8), while verification climbed from @{e17_m2_mv} to @{e17_m8_mv} ms (drafting from @{e17_m2_md} to @{e17_m8_md} ms). On chat prose, however, acceptance plateaued at @{e17_m6_ce} tokens/round (m = 6, verify @{e17_m6_cv} ms) and slipped to @{e17_m8_ce} at m = 8 (verify @{e17_m8_cv} ms), crashing chat throughput from **@{e17_m6_chat} to @{e17_m8_chat} tok/s**. Primary pooled throughput therefore peaked at **m = 6 (@{e17_m6_pri} tok/s)**, ahead of m = 4 (@{e17_m4_pri}) and m = 8 (@{e17_m8_pri}).
+
+@figure Primary pooled throughput (four non-chat workloads, @T1) vs chat prose across draft widths in Experiment 17. Width 6 peaks before the MoE union tax pulls width 8 down, especially on chat.
+
+Two isolated pairwise A/B tests then separated drafter precision from shortlisting. Swapping the @{e16_bf16_mb} MB bf16 drafter for the @{e16_8b_mb} MB 8-bit drafter yielded no net speed gain (@{e17_8bit_a} → @{e17_8bit_b} tok/s, **@{e17_8bit_geo}**, 95% CI @{e17_8bit_ci}), so bf16 remained locked. Turning on `FR-Spec` shortlisting over the 248,320-token output head lifted primary decode from @{e17_fr_a} to @{e17_fr_b} tok/s (**@{e17_frspec_gain}**, @{e17_frspec_geo}, 95% CI @{e17_frspec_ci}).
+
+### Calibrating the unmodified oracle baseline
+
+[**Why calibrate stock-6?** Batched verification changes bf16 matmul tiling relative to single-token decode. Comparing against stock-6 instead of zero avoids mistaking benign rounding for kernel bugs.]{.aside}Experiment 17 also recorded the reference Tier 2 distribution for unmodified `stock-6` against clean-room `qwen4_oracle` across @{e17_cal_pos} positions: mean KL **@{e17_cal_kl}**, margin > 0.50 flip rate **@{e17_cal_flip}**, and greedy mismatch rate **@{e17_cal_mis}**. Every later excess KL and flip-rate check in Experiment 19 subtracts this unmodified baseline rather than zero.
+
+::: {.callout .verdict-pass title="Experiment 17 decision"}
+Width **m = 6**, **bf16** drafter precision, and **`FR-Spec`** shortlisting were locked as `bf16-frspec-m6` (@{e17_stock_base_tps} → @{e17_win_tps} tok/s, @{e17_win_geo} in the sweep), advancing to guarded confirmation and kernel fusion in Experiment 18.
+:::
+
+## Experiment 18: Confirmation and Metal Fusion {#exp18 desc="Confirm run, _qwen4_turbo fusion, O(1) rollback."}
+
+[**ABBA controls.** Each 35-block stage runs A/B/B/A plus five A/A controls to cancel drift.]{.aside}Experiment 18 split verification into two guarded 35-block stages so algorithmic speculation gains and custom Metal kernel gains stayed strictly separated.
+
+### Stage 1: Stock-path confirmation (`confirm`)
+
+First, `confirm` paired `stock-m1` against `bf16-frspec-m6` on the unmodified MLX execution path (guarded, @{e18c_parity}/@{e18c_parity} parity tests passing, max A/A control noise @{e18c_noise}). Primary pooled decode rose from **@{e18c_a} to @{e18c_b} tok/s** (**@{e18c_geo}**, 95% CI @{e18c_ci}; workload bootstrap @{e18c_wb_ci}). Math reached @{e18c_math_b} tok/s (@{e18c_math_x}), short code @{e18c_sc_b} (@{e18c_sc_x}), 4K code @{e18c_lc4_b} (@{e18c_lc4_x}), 16K code @{e18c_lc16_b} (@{e18c_lc16_x}), and chat @{e18c_chat_b} (@{e18c_chat_x}).
+
+### Stage 2: Zero-hook Metal fusion (`turbo`)
+
+[**O(1) rollback.** Rewinds `GDN`, `QSA`, and `PLE` state in constant time without copying full KV caches.]{.aside}On the stock path, Python hook dispatch and separate `hc`, `gdn`, and `routed_moe` launches left significant M3 Max bandwidth unused. `_qwen4_turbo` (`turbo_model.py`) replaced the hooked forward pass with direct fused Metal primitives—`hc_inject_and_norm`, `gdn_conv_silu_qknorm`, `gated_delta_packed_hist`, `sparse_moe_fused`, concatenated `qmm8` projections, and a compiled `QSA` block selector—paired with constant-time rollback across `GDN`, `QSA`, and `PLE`.
+
+Before timing, every fusion had to pass **@{e18t_parity}/@{e18t_parity}** GPU parity and rollback tests—including zero-ULP 40-layer parity checks at widths 6 and 8 and negative controls that deliberately corrupt `GDN` offset, skip `PLE` rollback, or skip `QSA` trimming.
+
+With `FR-Spec` held off on both arms to isolate kernel speed alone, `turbo` lifted `bf16-m6` from **@{e18t_a} to @{e18t_b} tok/s** (**@{e18t_geo}**, 95% CI @{e18t_ci}; workload bootstrap @{e18t_wb_ci}). Math hit @{e18t_math_b} tok/s (@{e18t_math_x}) and short code cleared 100 at @{e18t_sc_b} (@{e18t_sc_x}). Control noise hit **@{e18t_noise}**—higher than `confirm` (@{e18c_noise})—which prompted explicit out-of-window thermal cooldowns in Experiment 19.
+
+| Stage | Ref arm | Candidate | Ref | Cand | Geo-mean (CI95) | Noise |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: |
+| Exp 18 `confirm` | `stock-m1` | `bf16-frspec-m6` | @{e18c_a} | @{e18c_b} | @{e18c_geo} @{e18c_ci} | @{e18c_noise} |
+| Exp 18 `turbo` | `bf16-m6` | `turbo-bf16-m6` | @{e18t_a} | @{e18t_b} | @{e18t_geo} @{e18t_ci} | @{e18t_noise} |
+| Exp 19 `champion` | `stock-m1` | `turbo-bf16-frspec-m6` | **@{ch_a}** | **@{ch_b}** | **@{ch_geo} @{ch_ci}** | **@{ch_noise}** |
+
+: Table 2. Staged progression across all three guarded 35/35 ABBA runs (5 A/A controls, primary pool n = 20 at @T1, tok/s). `turbo` held `FR-Spec` off. {#tbl-stages layout="full"}
+
+| Workload (Exp 18) | Confirm (stock → cand) | Turbo (base → fused) |
+| :--- | ---: | ---: |
+| Math reasoning (512) | @{e18c_math_a} → @{e18c_math_b} (@{e18c_math_x}) | @{e18t_math_a} → @{e18t_math_b} (@{e18t_math_x}) |
+| Short code (512) | @{e18c_sc_a} → @{e18c_sc_b} (@{e18c_sc_x}) | @{e18t_sc_a} → @{e18t_sc_b} (@{e18t_sc_x}) |
+| Long code (4,096) | @{e18c_lc4_a} → @{e18c_lc4_b} (@{e18c_lc4_x}) | @{e18t_lc4_a} → @{e18t_lc4_b} (@{e18t_lc4_x}) |
+| Long code (16,384) | @{e18c_lc16_a} → @{e18c_lc16_b} (@{e18c_lc16_x}) | @{e18t_lc16_a} → @{e18t_lc16_b} (@{e18t_lc16_x}) |
+| Chat prose (512, sep.) | @{e18c_chat_a} → @{e18c_chat_b} (@{e18c_chat_x}) | @{e18t_chat_a} → @{e18t_chat_b} (@{e18t_chat_x}) |
+| **Primary pooled (n = 20)** | **@{e18c_a} → @{e18c_b} (@{e18c_geo})** | **@{e18t_a} → @{e18t_b} (@{e18t_geo})** |
+
+: Table 3. Per-workload Experiment 18 `confirm` and `turbo` means (`comparison.json`, @T1). {#tbl-e18-pw layout="full"}
+
+::: {.callout .verdict-pass title="Experiment 18 decision"}
+Both speculation (`confirm`, @{e18c_geo}) and zero-hook Metal fusion (`turbo`, @{e18t_geo}) cleared the +3% threshold independently with passing GPU parity. Experiment 19 stacked both, added thermal cooldowns, tested remaining ablations, scaled to 32K, and ran the full four-tier quality contract.
+:::
+
+## Experiment 19: Ablations, 32K Scaling, and Quality {#exp19 desc="Ablations, 32K, @{ch_geo} champion, QA, raw probe."}
+
+Experiment 19 closed the Qwen4 track across five strictly guarded sequential stages—every stage exited with `guard.json` `ok: true` and zero violations.
+
+### Stage 1: Ablations — two Inkling wins rejected
+
+[**Promotion rule.** Each 9-block probe required geo-mean ≥ 1.03× and CI95 lower > 1.00×.]{.aside}Two optimizations that helped Inkling-2-Mini were tested directly on top of `turbo-bf16-frspec-m6`: the 8-bit quantized drafter and `DynamicCut` branch pruning. Both probes ran nine counterbalanced blocks and are summarized alongside the four-slot prefill hygiene comparison in Table 4.
+
+| Probe | Comparison | Blocks | Ref | Cand | Ratio | 95% CI | Verdict |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :---: |
+| Drafter precision | `bf16` vs `8-bit` | 9 | @{abl8_a} tok/s | @{abl8_b} tok/s | @{abl8_geo} | @{abl8_ci} | [✗ Reject]{.verdict-fail} |
+| `DynamicCut` | off vs on | 9 | @{abld_a} tok/s | @{abld_b} tok/s | @{abld_geo} | @{abld_ci} | [✗ Reject]{.verdict-fail} |
+| Hygiene (16K) | legacy vs step=4096 | 4 slots | @{hyg16_leg} s | @{hyg16_new} s | @{hyg16_ratio} | — | Flat |
+| Hygiene (32K) | legacy vs step=4096 | 4 slots | @{hyg32_leg} s | @{hyg32_new} s | @{hyg32_ratio} | — | Flat |
+
+: Table 4. Experiment 19 ablations (`ablations.json`) and Stage 2 prefill hygiene A/B (`scaling.json`). Both `8-bit` and `DynamicCut` fell slightly below parity and were excluded from the champion. {#tbl-rejected layout="full"}
+
+::: {.callout .verdict-fail title="Reject 8-bit drafter and DynamicCut"}
+The 8-bit drafter ([@{abl8_geo}]{.loss}) gave back the small memory saving to dequantization and lost acceptance. `DynamicCut` ([@{abld_geo}]{.loss}) had worked on Inkling's wider 8-row sampled tree, where low-score side branches waste expert visits; on Qwen4's tighter 6-token chain, pruning frequently cut continuations that the target would have accepted, ending rounds early. Both were dropped; **`turbo-bf16-frspec-m6`** locked as champion.
+:::
+
+### Stage 2: Prefill hygiene and 512–32,768 context scaling
+
+[**Suffix fix.** An initial scaling sweep sliced off the 77-token closing suffix at 512 and 8K, causing premature stops. Preserving that suffix yielded full 128-token decodes at all five lengths.]{.aside}Before scaling decode, a four-slot A/B checked prefill hygiene (`kv_cache.step = 4096`, `idx_cache.step = 4096`, and tail-2047 tap trimming): TTFT was throughput-neutral at 16K (@{hyg16_leg} → @{hyg16_new} s, @{hyg16_ratio}) and 32K (@{hyg32_leg} → @{hyg32_new} s, @{hyg32_ratio}), so hygiene stays purely for bounded scratch memory.
+
+With full 128-token decodes verified across all five contexts (GPU clocks @{sc_freq_lo}–@{sc_freq_hi} MHz), `scaling` compared `stock-m1` against `turbo-bf16-frspec-m6` from 512 to 32,768 tokens.
+
+@figure Decode throughput from 512 to 32,768 tokens at @T1 (seed 42). Sustained 1.65× to 2.42× advantage across a 64× context span.
+
+| Context | Stock @T1 | Champ @T1 | Ratio | Champ @T0 | Draft / Ver (ms) | E/rd | TTFT (s) | Peak GB |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | @{sc_512_s} | @{sc_512_c} | @{sc_512_x} | @{sc_512_g} | @{sc_512_d} / @{sc_512_v} | @{sc_512_epr} | @{sc_512_ttft} | @{sc_512_m} |
+| 4,096 | @{sc_4K_s} | @{sc_4K_c} | @{sc_4K_x} | @{sc_4K_g} | @{sc_4K_d} / @{sc_4K_v} | @{sc_4K_epr} | @{sc_4K_ttft} | @{sc_4K_m} |
+| 8,192 | @{sc_8K_s} | @{sc_8K_c} | @{sc_8K_x} | @{sc_8K_g} | @{sc_8K_d} / @{sc_8K_v} | @{sc_8K_epr} | @{sc_8K_ttft} | @{sc_8K_m} |
+| 16,384 | @{sc_16K_s} | @{sc_16K_c} | @{sc_16K_x} | @{sc_16K_g} | @{sc_16K_d} / @{sc_16K_v} | @{sc_16K_epr} | @{sc_16K_ttft} | @{sc_16K_m} |
+| 32,768 | @{sc_32K_s} | @{sc_32K_c} | @{sc_32K_x} | @{sc_32K_g} | @{sc_32K_d} / @{sc_32K_v} | @{sc_32K_epr} | @{sc_32K_ttft} | @{sc_32K_m} |
+
+: Table 5. Experiment 19 context scaling (`scaling.json`, seed 42). Draft/verify medians and emitted tokens/round (`E/rd`) come from @T1 champion runs. Greedy 512 reaches @{sc_g512_c} tok/s (@{sc_g512_x} vs @{sc_g512_s} stock). {#tbl-scaling layout="full"}
+
+The architectural payoff of 3:1 `GDN` + sparse `QSA` shows starkly in Table 5. Across a 64× jump in prompt length, primary GPU memory grew by only **@{sc_mem_delta} GB** (overall range @{sc_mem_lo}–@{sc_mem_hi} GB), and median verify time crept from @{sc_512_v} ms to just @{sc_32K_v} ms. The step down from 512 (@{sc_p512_c} tok/s, @{sc_512_epr} tokens/round) to 4K (@{sc_4K_c}, @{sc_4K_epr}) reflects lower acceptance on long code review rather than KV bandwidth saturation; from 4K to 32K, decode holds nearly flat at @{sc_p32_c} tok/s.
+
+### Stage 3: Stacked champion (35/35 ABBA)
+
+Adding out-of-window cooldowns between retries and blocks cut A/A control noise from @{e18t_noise} in Experiment 18 `turbo` down to **@{ch_noise}** (a 12× reduction). Passing @{ch_parity}/@{ch_parity} GPU parity tests, `turbo-bf16-frspec-m6` lifted primary pooled decode from **@{ch_a} to @{ch_b} tok/s** (**@{ch_geo}**, 95% CI @{ch_ci}; workload bootstrap @{ch_wb_ci}; all five workloads n = 25: @{ch_all_geo}, CI @{ch_all_ci}).
+
+@figure Per-workload decode throughput in Experiment 19 `champion` (35/35 ABBA, @T1). Math reaches @{ch_math_b} tok/s; short code nears 100 tok/s. Dashed rule marks 100 tok/s.
+
+### Stages 4 & 5: Four-tier quality contract and the 5-seed raw probe
+
+[**Unmodified record.** `quality.json` retains `all_tiers_passed = false` due to the secondary `raw (n=5)` CI lower bound (+0.0540). We never loosened a threshold; we ran a larger probe instead.]{.aside}Stage 4 evaluated `turbo-bf16-frspec-m6` across all four quality tiers. Tier 2 compared @{q_t2_pos} positions against `qwen4_oracle` minus Exp 17 `stock-6`: pooled PPL @{q_t2_ppl} (spans 512: @{q_t2_512_ppl}, 4K: @{q_t2_4k_ppl}, 16K: @{q_t2_16k_ppl}), excess KL @{q_t2_kl} (spans: @{q_t2_512_kl}, @{q_t2_4k_kl}, @{q_t2_16k_kl}), and excess flip>0.50 @{q_t2_flip}. Tier 3 core passed with greedy mismatch @{q_t3_mis} (vs @{q_t3_base_mis} baseline) and flip>0.50 @{q_t3_flip} (vs @{q_t3_base_flip}). Tier 4 matched visible math exactly (@{q_t4_ans} = @{q_t4_ans} at @{q_t4_ch_tps} vs @{q_t4_st_tps} tok/s, @{q_t4_x}) and scored @{q_t4_a} → @{q_t4_b} on 36 visible items (@{q_t4_pp}, McNemar two-sided p = @{q_t4_p2}, one-sided p = @{q_t4_pdeg}), with one discordant coding item (`@{q_t4_disc_id}`, reversed subset ordering).
+
+| Tier | Check | Measured result | Status |
+| :--- | :--- | :--- | :---: |
+| Tier 1 | GPU parity & negative controls | @{ch_parity}/@{ch_parity} tests passed | [✓ Pass]{.verdict-pass} |
+| Tier 2 | @{q_t2_pos} pos. vs oracle (`stock-6` cal.) | PPL @{q_t2_ppl}, ex. KL @{q_t2_kl}, flip @{q_t2_flip} | [✓ Pass]{.verdict-pass} |
+| Tier 3 (core) | Primary NLL (n = 25) | @{q_t3_pri_mean}, @{q_t3_pri_ci}; mis. @{q_t3_mis} | [✓ Pass]{.verdict-pass} |
+| Tier 3 (sec.) | Unrestricted `raw` (n = 5 → 25) | n=5 lo @{q_t3_raw5_lo}; n=25 @{rp_mean}, @{rp_ci} | [Caveat]{.caveat} |
+| Tier 4 | Math + @{q_t4_n}-item QA | @{q_t4_ans}=@{q_t4_ans} (@{q_t4_x}); QA @{q_t4_a}→@{q_t4_b} (p=@{q_t4_p2}) | [✓ Pass]{.verdict-pass} |
+
+: Table 6. Experiment 19 four-tier checks (`quality.json`, `raw_probe.json`). Tier 4: knowledge @{q_t4_know}, math @{q_t4_math}, instruction @{q_t4_inst}, coding @{q_t4_code} (`@{q_t4_disc_id}`), long ctx @{q_t4_lctx}. {#tbl-quality layout="full"}
+
+In `quality.json`, secondary `raw` (`T=1, top_p=1, top_k=0`, n=5) hit mean @{q_t3_raw5_mean} (CI low [@{q_t3_raw5_lo}]{.loss}, above 0.05); Stage 5 ran a 5-seed `raw_probe` (n=@{rp_n}, `raw_probe.json`).
+
+@figure Paired excess NLL across 25 unrestricted pairs (`qwen4_oracle`); only `long_code-4096` shifts positive.
+
+::: {.callout .caveat title="Unrestricted sampling diagnosis (Stage 5)"}
+Over @{rp_n} pairs: NLL @{rp_a_nll}→@{rp_b_nll}, excess @{rp_mean} (CI @{rp_ci}): **null-consistent** (`raw_null_consistent = true`), above +0.05 (`raw_non_inferior = false`). Four workloads sat near zero (`short_code-512` @{rp_sc_m}, `math_reasoning-512` @{rp_math_m}, `chat_prose-512` @{rp_chat_m}, `long_code-16384` @{rp_lc16_m}); only `long_code-4096` shifted up 5/5 ([@{rp_lc4_m}]{.loss}, CI @{rp_lc4_ci}) because `stock-m1` opened `bench_projections.py` (4/5) while champion opened `block_yield.py` (5/5). Greedy matched; primary mixed cleanly.
+:::
+
+## Transfer Ledger and Measurement Discipline {#transfer desc="Inkling transfer matrix and hardware guards."}
+
+[**Hardware guard.** `gpu_guard.py` (5% idle), `runner.py` (2% drift), and `hw_telemetry`.]{.aside}Table 7 compares what carried over from the 21 GB Inkling-2-Mini series versus what changed on the 43 GB hybrid MoE under AC power and clock telemetry.
+
+| Technique | Inkling-2-Mini (21 GB, looped) | Qwen4-35B-A3B (43 GB, hybrid MoE) |
+| :--- | :--- | :--- |
+| DFlash 2 + Tap screen | Transferred directly | Required `P1` tap screen (Tap A won) |
+| Zero-hook Metal fusion | Core win (Turbo v1–v3) | Core win (@{e18t_geo} isolated; @{ch_geo} stacked) |
+| `FR-Spec` shortlisting | Promoted (49K empirical) | Promoted (@{e17_frspec_gain} in Exp 17) |
+| 8-bit drafter | Explored alongside `lm_head` | [✗ Rejected]{.verdict-fail} (@{abl8_geo}) |
+| `DynamicCut` pruning | Promoted in Turbo v3 (@T1) | [✗ Rejected]{.verdict-fail} (@{abld_geo}) |
+| Long-context memory | Linear KV growth (opt-in KV8) | Flat @{sc_mem_lo}–@{sc_mem_hi} GB to 32K via 3:1 `GDN` |
+| 4-tier + oracle contract | Caught NVFP4 & `k_proj` flips | Caught `raw n=5` variance & `@{q_t4_disc_id}` |
+
+: Table 7. Inkling-2-Mini (Series 1) vs Qwen4-35B-A3B (Experiments 16–19). {#tbl-transfer layout="full"}
+
+Aggregate inputs, guard verdicts, and SHA-256 hashes for all @{source_count} source files appear in the [evidence index](https://shriramsunder.com/papers/qwen4-evidence.html) (`experiments/16-*` to `experiments/19-*`).
+
+@break
+
+## Appendix A: Technical Glossary {#glossary .unnumbered}
+
+### Gated DeltaNet (`GDN`) {#gloss-gdn}
+
+A linear-attention recurrence occupying 30 of Qwen4's 40 layers. Fixed-size recurrent state keeps memory flat as prompt length scales 64×.
+
+### Sparse Attention (`QSA`) {#gloss-qsa}
+
+Every fourth layer uses sparse block-selected attention with a compact key/value cache (`kv_cache.step = 4096` under prefill hygiene).
+
+### Per-Layer Embeddings (`PLE`) {#gloss-ple}
+
+An n-gram lookup embedding applied at layer 2 requiring exact rollback on rejected speculative tokens, verified by negative controls.
+
+### Hyper-Connections (`HC=4`) {#gloss-hc}
+
+Four parallel residual streams mixed and normalized around each block; fused into `hc_inject_and_norm` inside `_qwen4_turbo`.
+
+### Tap A, DFlash 2, and `FR-Spec` {#gloss-tapa}
+
+Tap A supplies aligned target features to the DFlash 2 drafter; `FR-Spec` restricts the drafter's head to frequent tokens while the target keeps the full 248,320 vocabulary.
+
+### Clean-Room Oracle & Counterbalanced ABBA {#gloss-oracle}
+
+`qwen4_oracle` scores candidate probabilities independently in float32. `A/B/B/A` block ordering cancels linear thermal drift across 35 paired blocks.
+
+@break
+
+## Appendix B: Evidence Ledger {#appendix-b .unnumbered}
+
+| Exp | Run record | Guard / Parity | Role |
+| :--- | :--- | :--- | :--- |
+| 16 | `exp16_summary.json` | Audit ok, @{e16_t1_n}/@{e16_t1_n} T1 | Roofline `P0` + tap `P1` |
+| 17 | `exp17_summary.json` | Tier 1 pass | Width m=2..8 + `FR-Spec` |
+| 18 | `20261219T094547Z-confirm` | Ok, @{e18c_parity}/@{e18c_parity} | Stock `bf16-frspec-m6` |
+| 18 | `20261219T103928Z-turbo` | Ok, @{e18t_parity}/@{e18t_parity} | Isolated Turbo (no `FR-Spec`) |
+| 19 | `20261220T110141Z-ablations` | Guard ok | Rejects 8-bit & `DynamicCut` |
+| 19 | `20261220T113610Z-scaling` | Guard ok | Hygiene + 512–32K scaling |
+| 19 | `20261220T114814Z-champion` | Ok, @{ch_parity}/@{ch_parity} | Stacked 35/35 ABBA |
+| 19 | `20261220T123023Z-quality` | Ok, @{ch_parity}/@{ch_parity} | Unmodified 4-tier QA |
+| 19 | `20261220T155451Z-raw_probe` | Guard ok | 5-seed `raw` probe (n=25) |
+
+: Table B.1. Canonical run records locked by SHA-256 in `publication.lock.json`. {#tbl-b1 layout="full"}
+
+| Workload (Exp 19) | Stock @T1 | Champ @T1 | Geo-mean | 95% CI |
+| :--- | ---: | ---: | ---: | ---: |
+| Math reasoning (512) | @{ch_math_a} | @{ch_math_b} | @{ch_math_x} | @{ch_math_ci} |
+| Short code (512) | @{ch_sc_a} | @{ch_sc_b} | @{ch_sc_x} | @{ch_sc_ci} |
+| Long code (4,096) | @{ch_lc4_a} | @{ch_lc4_b} | @{ch_lc4_x} | @{ch_lc4_ci} |
+| Long code (16,384) | @{ch_lc16_a} | @{ch_lc16_b} | @{ch_lc16_x} | @{ch_lc16_ci} |
+| Chat prose (512, separate) | @{ch_chat_a} | @{ch_chat_b} | @{ch_chat_x} | @{ch_chat_ci} |
+| **Primary pooled (n = 20)** | **@{ch_a}** | **@{ch_b}** | **@{ch_geo}** | **@{ch_ci}** |
+
+: Table B.2. Exp 19 `champion` breakdown (`comparison.json`, tok/s). {#tbl-b2 layout="full"}

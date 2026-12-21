@@ -7,10 +7,14 @@ date: "November 2026"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
 footer: "Apple Silicon Inference — Part I"
 palette: riso
+edition: reader
 paper: letter
-contents: false
 tables: flow
+contentsintro: "Single-stream Inkling-2-Mini speed, drafter swaps, precision gates, and quality checks on an M3 Max."
 ---
+
+::: {.pagebreak}
+:::
 
 [**Test conditions.** Apple M3 Max, 128 GB, one request at a time. A token can be part of a word. A drafter proposes tokens.]{.aside}Candidate C, our fastest Inkling-2-Mini setup, averaged **105.98 tokens per second** on four greedy tests. With prompt processing, it averaged **81.57 tok/s**.
 
@@ -21,9 +25,6 @@ With llama.cpp, the modified Uncensored model ran at 29.82 tok/s. Its drafter, n
 [**Temperature.** Greedy decoding (*T*~0~) takes the most likely token. Sampling (*T*~1~) draws from the token probabilities.]{.aside}With C, math and long code cleared 100 tok/s, while chat reached **84.63 tok/s**. Short code averaged 100.09 (98.97 and 101.21). Sampling averaged 92.48 tok/s across all four prompts.
 
 ![Figure 1. Candidate C. The benchmark divides all 256 tokens by decode time. Prompt processing supplies the first token. Counting only the other 255 gives 99.70 tok/s on short code and 105.57 across all four greedy tests.](figures/part1-fig1-spine.pdf){#fig-spine alt="Candidate C · output tokens per second" layout="portrait" width="full"}
-
-::: {.pagebreak}
-:::
 
 ## What changed when we added a drafter? {#mechanism}
 
@@ -43,9 +44,6 @@ DSpark returned about three tokens per round in both cases. It added 50.89 ms to
 ![Figure 2. Mean time per round, including the work of the drafter where present.](figures/part1-fig2-ablation.pdf){#fig-ablation alt="Time per greedy round · ms" layout="portrait" width="full"}
 
 [**So far.** With DSpark, mean round time fell from 84.02 to 41.06 ms. The clock includes both models.]{.aside}We then replaced DSpark with DFlash 2 and raised the draft limit from 5 tokens to 7. Speed rose to **96.52 tok/s**. The log calls this a “chain”, a single path, yet 304 of 486 greedy rounds offered alternatives.
-
-::: {.pagebreak}
-:::
 
 ## Which shortcuts failed? {#dead-ends}
 
@@ -75,9 +73,6 @@ We tested what follows “Looped transformers de” in a fixed passage.
 
 Stock bf16 and C chose “compose”, while the broad conversion chose “coding”. All three missed the next token, “couple”.
 
-::: {.pagebreak}
-:::
-
 ## Which weights could we compress? {#scrape-through}
 
 [**Draft limit.** A, B and C each allowed seven draft tokens. The output layer in B scores possible next tokens.]{.aside}Turbo combines specialized graphics programs with settings for the drafter. In setup A we used Turbo for the expert calculations and changed how the target checked a tree of sampled continuations. We lowered the threshold for packed attention from 1,024 to 64 keys. In packed attention, several rows share one pass over earlier tokens.
@@ -93,12 +88,12 @@ Stock bf16 and C chose “compose”, while the broad conversion chose “coding
 
 With the 8-bit output layer, B averaged 100.11 tok/s. Counting only the 255 tokens from rounds gives 99.72 for B and 105.57 for C. In C, the weights that produce attention keys stayed in bf16. We used eight bits for the query, value, gate and output weights. These help select, filter and combine information from earlier tokens.
 
+::: {.pagebreak}
+:::
+
 ![Figure 4. Each prompt has equal weight. We counted all 256 tokens per run. C averaged 4.27 tokens per round, or 4.25 without the first token. At each step, shorter rounds more than offset the loss in output per round.](figures/part1-fig4-roofline.pdf){#fig-roofline alt="Greedy output · tokens per round" layout="portrait" width="full"}
 
 On A alone, switching from standard sampling to the sampled tree barely changed speed, from 87.18 to 87.25 tok/s.
-
-::: {.pagebreak}
-:::
 
 ## What we checked {#quality-contract}
 
@@ -122,9 +117,6 @@ Long code shows why the clock matters. Candidate C wrote 105.22 tok/s after it r
 In Experiment 02, we replayed long code on the reference model with input blocks of 256 and 512 tokens. At position 9, the same output token moved from rank 3 to rank 1.
 
 We therefore need the block size when we reproduce a result. We would need to replay the six disagreements to learn whether it mattered here.
-
-::: {.pagebreak}
-:::
 
 ## Methods and evidence {#pareto-unsloth}
 

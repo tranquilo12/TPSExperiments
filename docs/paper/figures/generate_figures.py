@@ -21,7 +21,7 @@ from typing import Any
 TPS_ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = Path(__file__).resolve().parent
 UNIFIED_JSON = TPS_ROOT / "experiments/10-unified-single-stream-baseline/runs/unified_m3max.json"
-SPICE_FONT_DIR = Path("/Users/shriramsunder/Projects/spice-pdf/pandoc/fonts")
+SPICE_FONT_DIR = Path("/Users/shriramsunder/Projects/next-chapter/pandoc/fonts")
 
 # One-Print Two-Ink Riso tokens matching shriramsunder-site & spice-pdf `riso`
 RISO_HEX = {

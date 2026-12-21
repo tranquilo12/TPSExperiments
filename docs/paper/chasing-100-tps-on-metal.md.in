@@ -7,10 +7,13 @@ date: "November 2026"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
 footer: "Apple Silicon Inference — Part I"
 palette: riso
+edition: reader
 paper: letter
-contents: false
 tables: flow
+contentsintro: "Single-stream Inkling-2-Mini speed, drafter swaps, precision gates, and quality checks on an M3 Max."
 ---
+
+@break
 
 [**Test conditions.** Apple M3 Max, 128 GB, one request at a time. A token can be part of a word. A drafter proposes tokens.]{.aside}Candidate C, our fastest Inkling-2-Mini setup, averaged **@{C0} tokens per second** on four greedy tests. With prompt processing, it averaged **@{e2e} tok/s**.
 
@@ -21,8 +24,6 @@ With llama.cpp, the modified Uncensored model ran at @{l0} tok/s. Its drafter, n
 [**Temperature.** Greedy decoding (@T0) takes the most likely token. Sampling (@T1) draws from the token probabilities.]{.aside}With C, math and long code cleared 100 tok/s, while chat reached **@{chat} tok/s**. Short code averaged @{shortMean} (@{short1} and @{short2}). Sampling averaged @{C1} tok/s across all four prompts.
 
 @figure Candidate C. The benchmark divides all 256 tokens by decode time. Prompt processing supplies the first token. Counting only the other 255 gives @{shortRoundOnly} tok/s on short code and @{CRoundOnly} across all four greedy tests.
-
-@break
 
 ## What changed when we added a drafter? {#mechanism}
 
@@ -42,8 +43,6 @@ DSpark returned about three tokens per round in both cases. It added @{stockCost
 @figure Mean time per round, including the work of the drafter where present.
 
 [**So far.** With DSpark, mean round time fell from @{dms0} to @{xms0} ms. The clock includes both models.]{.aside}We then replaced DSpark with DFlash 2 and raised the draft limit from @{dsCap} tokens to @{cap}. Speed rose to **@{c0} tok/s**. The log calls this a “chain”, a single path, yet @{branches} of @{rounds} greedy rounds offered alternatives.
-
-@break
 
 ## Which shortcuts failed? {#dead-ends}
 
@@ -73,8 +72,6 @@ We tested what follows “Looped transformers de” in a fixed passage.
 
 Stock bf16 and C chose “compose”, while the broad conversion chose “coding”. All three missed the next token, “couple”.
 
-@break
-
 ## Which weights could we compress? {#scrape-through}
 
 [**Draft limit.** A, B and C each allowed seven draft tokens. The output layer in B scores possible next tokens.]{.aside}Turbo combines specialized graphics programs with settings for the drafter. In setup A we used Turbo for the expert calculations and changed how the target checked a tree of sampled continuations. We lowered the threshold for packed attention from @{keysBefore} to @{keysAfter} keys. In packed attention, several rows share one pass over earlier tokens.
@@ -90,11 +87,11 @@ Stock bf16 and C chose “compose”, while the broad conversion chose “coding
 
 With the 8-bit output layer, B averaged @{B0} tok/s. Counting only the 255 tokens from rounds gives @{BRoundOnly} for B and @{CRoundOnly} for C. In C, the weights that produce attention keys stayed in bf16. We used eight bits for the query, value, gate and output weights. These help select, filter and combine information from earlier tokens.
 
+@break
+
 @figure Each prompt has equal weight. We counted all 256 tokens per run. C averaged @{cPerRound} tokens per round, or @{cPerRoundOnly} without the first token. At each step, shorter rounds more than offset the loss in output per round.
 
 On A alone, switching from standard sampling to the sampled tree barely changed speed, from @{chainA} to @{A1} tok/s.
-
-@break
 
 ## What we checked {#quality-contract}
 
@@ -118,8 +115,6 @@ Long code shows why the clock matters. Candidate C wrote @{longDecode} tok/s aft
 In Experiment 02, we replayed long code on the reference model with input blocks of 256 and 512 tokens. At position @{pos}, the same output token moved from rank @{rank1} to rank @{rank2}.
 
 We therefore need the block size when we reproduce a result. We would need to replay the six disagreements to learn whether it mattered here.
-
-@break
 
 ## Methods and evidence {#pareto-unsloth}
 

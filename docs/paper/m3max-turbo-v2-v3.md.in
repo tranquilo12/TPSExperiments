@@ -7,10 +7,13 @@ date: "November 2026"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
 footer: "Apple Silicon Inference — Part II"
 palette: riso
+edition: reader
 paper: letter
-contents: false
 tables: flow
+contentsintro: "Comparing Turbo v2 and v3, D-Cut pruning, token splits, and 16k KV8 scaling on an M3 Max."
 ---
+
+@break
 
 [**Timing.** The clock starts after the model reads the prompt. The output count includes the first token. A token can be part of a word.]{.aside}Turbo combines specialized graphics programs with settings for the drafter, a small model that proposes tokens. In each round, the main model (target) checks a draft. On 29 November we timed two versions with Inkling-2-Mini on one Apple M3 Max. With one request at a time, the greedy mean rose from **@{turbo2_tps0} to @{turbo3_tps0} tokens per second**. The largest greedy gain came on chat.
 
@@ -29,8 +32,6 @@ Greedy decoding (@T0) takes the most likely token. Sampling (@T1) draws from the
 
 Why use this v2 result? A day earlier, v2 averaged @{earlier} tok/s. Only the 29 November session put both versions through the same test together.
 
-@break
-
 ## Two ways to get faster {#veins-1-2}
 
 [**Short code.** In the first v3 run, @{shortRounds} rounds supplied 255 of 256 tokens. The benchmark gives 256/@{shortRounds}, or @{tokens3} per round. Excluding the first gives 255/@{shortRounds}, or @{shortRatioOnly}.]{.aside}On short code, v3 averaged **@{tokens3} tokens per round** against @{tokens2} for v2 in the first run. Both counts include the first token from prompt processing. The extra output outweighed a small increase in mean round time. On long code, both versions averaged @{longTokens} tokens per round. The time dropped from @{longMs2} to @{longMs3} ms on average.
@@ -47,8 +48,6 @@ Why use this v2 result? A day earlier, v2 averaged @{earlier} tok/s. Only the 29
 Chat gained on both measures. Mean round time fell and the first run returned more tokens per round. With sampling, the largest percentage gain came on long code (@{sampledCode}), ahead of chat (@{sampledChat}).
 
 @figure Percentage change in decoding speed on each prompt. Sampled math was the only slowdown.
-
-@break
 
 ## What did the speed test change? {#changes}
 
@@ -73,8 +72,6 @@ Only v3 sampling raised the cutoff with depth. We cannot assign the speed gain t
 | Score the vocabulary | @{head1} | @{head8} |
 
 : Table 4. The extra rows cost most in the experts. These separate timings do not add up to a complete round. {#tbl-costs layout="full"}
-
-@break
 
 ## What could a cut save on chat? {#vein-3}
 
@@ -101,8 +98,6 @@ We compared each tree with and without a mask to switch off rows. Scores matched
 
 Even with reasoning effort set to `none`, all four replays used the 256 tokens for reasoning before any Python appeared. We could compare tokens but could not grade the code. In a separate test of visible answers, v3 passed **@{visible} tasks**.
 
-@break
-
 ## What happened at 16,384 tokens? {#vein-4}
 
 [**Evidence limit.** The archived context table gives the memory and time figures here. The individual timing records were unavailable.]{.aside}The [KV cache](#gloss-kv-cache) stores information from earlier tokens. Most layers use only recent text, but some can look back to the first token. KV8 stores those longer histories in eight bits instead of sixteen.
@@ -123,8 +118,6 @@ At the longest input, KV8 cut cache storage by **@{cachepct}**. That saving appl
 
 With 16,384 input tokens, the smaller cache took longer to check the same number of rows. At the shortest input, the order reversed. The three tests at 128, 198 and 256 tokens cannot isolate the effect of input length.
 
-@break
-
 ## Methods and evidence {#methods}
 
 ### Test order
@@ -144,6 +137,8 @@ The greedy order was v2, v3, v3, v2. For sampling we alternated the first versio
 For token pairs, `20261130T1740Z-code-replay.json.gz` starts at zero. The reference file `20261130T1740Z-code-stock-scores.json` starts at one. For task grades, see `tier4-visible.json`.
 
 [Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/) explains the baseline. [Part III](https://shriramsunder.com/writing/m3max-ceilings-and-shortlists/) tests how a smaller draft vocabulary affects the output.
+
+@break
 
 ## Technical glossary {#glossary .unnumbered}
 

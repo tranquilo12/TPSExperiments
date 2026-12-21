@@ -28,12 +28,14 @@ from figures.generate_figures import (
     FONT_MONO_WEB,
     FONT_MONO_PDF,
 )
+import series_engine
 
 SLUGS = [
     "chasing-100-tps-on-metal",
     "m3max-turbo-v2-v3",
     "m3max-ceilings-and-shortlists",
 ]
+PLANNED_PAGES = {1: 8, 2: 9, 3: 13}
 NAMES = [
     ["spine", "ablation", "kl", "roofline"],
     ["roadmap-spine", "dcut-ladder", "context-scaling"],
@@ -373,6 +375,25 @@ def draft():
         (HERE / (slug + ".md")).write_text(doc)
 
 
+def build():
+    draft()
+    for p, slug in enumerate(SLUGS, 1):
+        md_path = HERE / (slug + ".md")
+        pdf_path = HERE / (slug + ".pdf")
+        preview_path = HERE / (slug + ".preview.html")
+        series_engine.build_riso_pdf(
+            md_path,
+            pdf_path,
+            writing_style=None,
+            profile="digital",
+            expected_footer=f"Apple Silicon Inference — Part {'I' * p}",
+            evidence_url=f"https://shriramsunder.com/papers/metal-evidence.html#part-{'i' * p}",
+        )
+        series_engine.build_html_preview(md_path, preview_path)
+        pages, kb = series_engine.pdf_meta(pdf_path)
+        print(f"Built {pdf_path.name}: {pages} pages, {kb} KB.")
+
+
 def check_inputs(lock):
     require(
         lock["inputs"] == SOURCES,
@@ -697,9 +718,11 @@ def reviewed():
 
 
 def outputs():
-    paths = [HERE / (s + ".pdf") for s in SLUGS] + [
-        HERE / "figures" / (s + ".pdf") for s in FIGS.values()
-    ]
+    paths = (
+        [HERE / (s + ".pdf") for s in SLUGS]
+        + [HERE / (s + ".preview.html") for s in SLUGS]
+        + [HERE / "figures" / (s + ".pdf") for s in FIGS.values()]
+    )
     return {str(p.relative_to(HERE)): digest(p) for p in paths}
 
 
@@ -727,8 +750,8 @@ def check_pdf(part, md, text):
     require(not expected - actual, f"Part {part} missing numbers: {expected - actual}")
     extra = [x for x in actual - expected if "." in x or "%" in x]
     require(not extra, f"Part {part} unexpected measurements: {extra}")
-    # Each manuscript section occupies one page. Poppler ends each page with FF.
-    planned = body.count("::: {.pagebreak}") + 1
+    # Match the reviewed Two-Ink Riso Reader page count. Poppler ends each page with FF.
+    planned = PLANNED_PAGES[part]
     pages = text.count("\f")
     require(pages == planned, f"Part {part} unplanned page count: {pages} vs {planned}")
 
@@ -764,10 +787,18 @@ def verify(site=None):
     for num, slug in enumerate(SLUGS, 1):
         md = manuscript(num, slug)
         require((HERE / (slug + ".md")).read_text() == md, slug + " text drift")
+        pdf_path = HERE / (slug + ".pdf")
         text = subprocess.check_output(
-            ["pdftotext", "-layout", HERE / (slug + ".pdf"), "-"], text=True
+            ["pdftotext", "-layout", pdf_path, "-"], text=True
         )
         check_pdf(num, md, text)
+        series_engine.repair_and_check_pdf(
+            pdf_path,
+            expected_footer=f"Apple Silicon Inference — Part {'I' * num}",
+            evidence_url=f"https://shriramsunder.com/papers/metal-evidence.html#part-{'i' * num}",
+            contact_urls=["shriramsunder.com", "github.com/tranquilo12/mlx-dspark"],
+            check_only=True,
+        )
     for key, name in FIGS.items():
         require(
             (HERE / "figures" / (name + ".svg")).read_text()
@@ -775,7 +806,9 @@ def verify(site=None):
             name + " graphic drift",
         )
     if site:
-        sync(site, False)
+        import sync_site  # noqa: PLC0415
+
+        sync_site.sync_site(site, write=False)
     print(
         f"Verified {len(SOURCES)} evidence files, {len(SLUGS)} articles and PDFs, and {len(FIGS)} figure pairs."
     )
@@ -786,7 +819,7 @@ def main():
     parser.add_argument(
         "action",
         nargs="?",
-        choices=["draft", "figures", "sync", "verify", "record"],
+        choices=["draft", "figures", "build", "sync", "verify", "record"],
         default="verify",
     )
     parser.add_argument("--site", type=Path, help="Local shriramsunder-site checkout")
@@ -798,6 +831,8 @@ def main():
         draft()
     elif args.action == "figures":
         figures()
+    elif args.action == "build":
+        build()
     elif args.action == "sync":
         if not args.site:
             parser.error("sync requires --site")
@@ -807,7 +842,9 @@ def main():
             candidate(args.site)["website"] == lock.get("website"),
             "Unreviewed web output",
         )
-        sync(args.site, True)
+        import sync_site  # noqa: PLC0415
+
+        sync_site.sync_site(args.site, write=True)
         verify(args.site)
     else:
         verify(args.site)

@@ -7,10 +7,14 @@ date: "December 2026"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
 footer: "Apple Silicon Inference — Part III"
 palette: riso
+edition: reader
 paper: letter
-contents: false
 tables: flow
+contentsintro: "NVFP4 experts, four-user batching forecasts, drafter training, and 49k shortlist evaluation on an M3 Max."
 ---
+
+::: {.pagebreak}
+:::
 
 ::: {.callout title="Result"}
 We shortened the draft list and changed how we chose its tokens. The mean speed gains were **+1.74%** and **+1.73%**. When we took the most likely token each time, the sequences differed in **9 of 24** comparisons.
@@ -31,9 +35,6 @@ We shortened the draft list and changed how we chose its tokens. The mean speed 
 
 The new list failed our rule for identical greedy output. [Section 6](#losslessness-gate) shows what the model chose when we removed the list entirely.
 
-::: {.pagebreak}
-:::
-
 ## Why did four bits cost us speed? {#exp12-nvfp4-floor}
 
 [**One round.** The drafter proposes tokens. The main model checks them and returns the tokens it can keep, plus one of its own.]{.aside}Before we changed the list, we tried to save memory in the main model. Each token uses only a few small networks called experts. In the last four expert layers, we changed the weight format from eight-bit MXFP8 to four-bit NVFP4. Active memory fell by **1.911 GB**.
@@ -51,9 +52,6 @@ We saved **1.21 ms per round on average**. But a round also returned fewer token
 
 ::: {.callout .verdict-fail title="Keep eight bits"}
 Perplexity measures how hard the text is to predict. We used the unmodified model as our shared reference. At one position per check, perplexity rose by 0.262% with eight bits and [0.532%]{.loss} with four. The four-bit model exceeded our 0.50% limit there but passed at four and eight positions per check. We also graded visible answers. A syntax error left the four-bit model at 21/22 against 22/22 for eight bits.
-:::
-
-::: {.pagebreak}
 :::
 
 ## Could four users share the work? {#exp13-batched-moe}
@@ -83,9 +81,6 @@ The earlier estimate of 43.70 tok/s per user corresponds to 256/96 tokens per ro
 The longer sample put us below 50 tok/s per user. The batched drafter also proposed a different sequence on one of four chats. We did not run a four-user service test.
 :::
 
-::: {.pagebreak}
-:::
-
 ## Could the drafter learn from its own chats? {#exp14-distill}
 
 [**So far.** Four bits cost us output per round. The four-user forecast also fell short when we revised that estimate. Could the drafter win back tokens?]{.aside}We trained the drafter on examples from the main models. Before another speed test, we wanted evidence that the main model would accept more proposals.
@@ -107,9 +102,6 @@ None of the 12 checkpoints beat the original. We stopped before the paired speed
 
 The 95% interval for the best score minus the original ran from −0.0792 to +0.0748. It includes zero. We also used the same examples to select the best checkpoint and to estimate that interval.
 
-::: {.pagebreak}
-:::
-
 ## How small could the list be? {#exp15-shortlist}
 
 [**Coverage** is the share of output tokens listed before and after we add up to 2,048 distinct input tokens absent from the list. **Fallback** applies if more than 5% of input tokens are non-ASCII. Only the second rate then counts every output token. We compare the **top 16 candidates**.]{.aside}We used the old 65,536-entry list as the baseline for the chat mix, multilingual prompts and a mixed set of code, math and fixed-format answers. Only coverage after input additions counted for multilingual prompts.
@@ -128,9 +120,6 @@ At 49,152 entries, the old selection method matched 12,570 of 17,906 code positi
 
 ::: {.callout .verdict-pass title="Revised coverage and candidate tests · Only the 49,152-entry frequency list passed"}
 Our first choice, the 32,768-entry frequency list, failed coverage. Before input additions it covered 19,400 of 19,648 mixed-set tokens against 19,427 for the old 65,536-entry list. We kept the smaller list only for comparison. Its top 16 match rates fell short on code (81.63% vs 83.46%) and the mixed set (81.85% vs 82.30%).
-:::
-
-::: {.pagebreak}
 :::
 
 ## Did the output stay the same? {#losslessness-gate}
@@ -168,9 +157,6 @@ The full-vocabulary control shows which token the system returned without a list
 **Clean-cache replay.** The earlier tokens match, but cached values can differ. Replay the split with the same stored keys and values.
 
 **Task grades.** Grade visible answers from both lists on the same tasks.
-
-::: {.pagebreak}
-:::
 
 ## Methods and evidence {#next}
 
@@ -236,9 +222,6 @@ This is the gap between adjacent scores at a given value.
 ### KV cache {#gloss-kv-cache}
 
 The model saves keys and values from earlier tokens. A shared clean cache gives both versions the same starting state for a replay.
-
-::: {.pagebreak}
-:::
 
 ## Appendix B: Measurement Ledger {#appendix-b .unnumbered}
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 229" width="496" height="229" role="img" aria-label="Raw verification probe · excess NLL (n=25, T=1, top_p=1). Short code (512) — Excess NLL −0.070 (95% CI −0.366 to +0.143). Math (512) — Excess NLL +0.002 (95% CI −0.026 to +0.036). Chat (512) — Excess NLL +0.006 (95% CI −0.073 to +0.060). Long code (16K) — Excess NLL +0.028 (95% CI −0.310 to +0.365). Long code (4K) — Excess NLL +0.411 (95% CI +0.188 to +0.704). Overall (n=25) — Excess NLL +0.075 (95% CI −0.044 to +0.196).">
+  <title>Raw verification probe · excess NLL (n=25, T=1, top_p=1). Short code (512) — Excess NLL −0.070 (95% CI −0.366 to +0.143). Math (512) — Excess NLL +0.002 (95% CI −0.026 to +0.036). Chat (512) — Excess NLL +0.006 (95% CI −0.073 to +0.060). Long code (16K) — Excess NLL +0.028 (95% CI −0.310 to +0.365). Long code (4K) — Excess NLL +0.411 (95% CI +0.188 to +0.704). Overall (n=25) — Excess NLL +0.075 (95% CI −0.044 to +0.196).</title>
+  <desc>Short code (512) — Excess NLL −0.070 (95% CI −0.366 to +0.143). Math (512) — Excess NLL +0.002 (95% CI −0.026 to +0.036). Chat (512) — Excess NLL +0.006 (95% CI −0.073 to +0.060). Long code (16K) — Excess NLL +0.028 (95% CI −0.310 to +0.365). Long code (4K) — Excess NLL +0.411 (95% CI +0.188 to +0.704). Overall (n=25) — Excess NLL +0.075 (95% CI −0.044 to +0.196).</desc>
+<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Raw verification probe · excess NLL (n=25, T=1, top_p=1)</text>
+<text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Excess NLL</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
+<path d="M231.68 46 L231.68 227" stroke="var(--fig-muted, #544562)" stroke-width="1.0" stroke-dasharray="3,2"/>
+<text x="231.68" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="161.51" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">−0.400</text>
+<text x="354.47" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">+0.700</text>
+<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Short code (512)</text>
+<path d="M167.47 62 L256.76 62" stroke="var(--fig-teal, #245A48)" stroke-width="1.4"/>
+<path d="M167.47 58.5 L167.47 65.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<path d="M256.76 58.5 L256.76 65.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<circle cx="219.4" cy="62" r="3.1" fill="var(--fig-teal, #245A48)"/>
+<text x="491.0" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">−0.070</text>
+<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Math (512)</text>
+<path d="M227.12 92 L237.99 92" stroke="var(--fig-teal, #245A48)" stroke-width="1.4"/>
+<path d="M227.12 88.5 L227.12 95.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<path d="M237.99 88.5 L237.99 95.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<circle cx="232.03" cy="92" r="3.1" fill="var(--fig-teal, #245A48)"/>
+<text x="491.0" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+0.002</text>
+<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Chat (512)</text>
+<path d="M218.87 122 L242.2 122" stroke="var(--fig-teal, #245A48)" stroke-width="1.4"/>
+<path d="M218.87 118.5 L218.87 125.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<path d="M242.2 118.5 L242.2 125.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<circle cx="232.73" cy="122" r="3.1" fill="var(--fig-teal, #245A48)"/>
+<text x="491.0" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+0.006</text>
+<text x="3" y="156" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Long code (16K)</text>
+<path d="M177.3 152 L295.71 152" stroke="var(--fig-teal, #245A48)" stroke-width="1.4"/>
+<path d="M177.3 148.5 L177.3 155.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<path d="M295.71 148.5 L295.71 155.5" stroke="var(--fig-teal, #245A48)" stroke-width="1.2"/>
+<circle cx="236.59" cy="152" r="3.1" fill="var(--fig-teal, #245A48)"/>
+<text x="491.0" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+0.028</text>
+<text x="3" y="186" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="start" font-weight="400">Long code (4K)</text>
+<path d="M264.66 182 L355.18 182" stroke="var(--fig-crimson, #9C4723)" stroke-width="1.4"/>
+<path d="M264.66 178.5 L264.66 185.5" stroke="var(--fig-crimson, #9C4723)" stroke-width="1.2"/>
+<path d="M355.18 178.5 L355.18 185.5" stroke="var(--fig-crimson, #9C4723)" stroke-width="1.2"/>
+<circle cx="303.78" cy="182" r="3.1" fill="var(--fig-crimson, #9C4723)"/>
+<text x="491.0" y="186" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">+0.411</text>
+<path d="M3 197 L493 197" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.75"/>
+<text x="3" y="216" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Overall (n=25)</text>
+<path d="M223.96 212 L266.06 212" stroke="var(--fig-ink, #352541)" stroke-width="1.4"/>
+<path d="M223.96 208.5 L223.96 215.5" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<path d="M266.06 208.5 L266.06 215.5" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
+<circle cx="244.83" cy="212" r="3.1" fill="var(--fig-ink, #352541)"/>
+<text x="491.0" y="216" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">+0.075</text>
+<path d="M3 227 L493 227" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
+</svg>

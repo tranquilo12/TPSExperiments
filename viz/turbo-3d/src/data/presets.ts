@@ -287,6 +287,15 @@ export function diffConfigKeys(a: Config, b: Config): (keyof Config)[] {
   return keys.filter((k) => a[k] !== b[k]);
 }
 
+// The paired Part I comparison uses a different session from the sandbox preset.
+export const PAIRED_27NOV_DFLASH2 = {
+  session: "27 Nov · Part I (paired)",
+  promptScope: "long_code 4,528 tok",
+  tps: /* @__PURE__ */ m(96.52, "unified_m3max.json arms.fused_metal_dflash2.t0.mean_tps"),
+  roundMs: /* @__PURE__ */ m(45.92, "unified_m3max.json arms.fused_metal_dflash2.t0.mean_ms_per_round"),
+  tokensPerRound: /* @__PURE__ */ m(4.433, "unified_m3max.json arms.fused_metal_dflash2.t0.mean_accept"),
+} as const;
+
 export const EXP10_CAND_ARMS = {
   bf16: {
     label: "Cand A · BF16 + MegaMoE v3",

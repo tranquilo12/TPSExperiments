@@ -13,7 +13,42 @@ npm run typecheck  # Strict TypeScript check
 npm run build      # Type check + static bundle into dist/
 ```
 
-## Views & Keyboard Shortcuts
+## Guided Phases
+
+The explorer starts with the clock at rest in Phase 1. Stock MLX produces one token per step at `30.20 tok/s` on the M3 Max.
+
+| Key | Phase | Lenses |
+| --- | --- | --- |
+| `1` | Overhead | Overview and dispatches |
+| `2` | Weight reuse | Draft tree and expert weights |
+| `3` | Target fusion | Scratch buffer and packed attention |
+| `4` | Precision | Attention and the shared output head |
+| `5` | Draft cost | Vocabulary and draft round |
+| `6` | Speed ceiling | Speed equation and the link between layers and output |
+
+Each phase pairs a question with two views of the 3D stage. The comparison buttons select a reference run, a candidate, or a rejected change.
+The card shows the measurement session and the source of each value. If you change a control, the reference values still describe the original run.
+The token strip in **Draft tree** and **Draft round** shows one example. Its token count can differ from the measured mean.
+
+- Select a slice in the architecture map at the top right. Select it again to cycle through the related phases.
+- Use `[` and `]` to change phases. Press `B` to compare Before and After with the same camera, lens controls, and playback state.
+- Use the arrow keys, `Home`, or `End` on the comparison buttons to select other runs.
+- Open **Equation, evidence & inspect** for the live equation, test limits, camera views, and object list.
+- Select **–** to fold the card. On screens up to 820 px wide, select **Card** to open the drawer.
+- Press `Space` to start or pause playback. Use `←` and `→` to move one step. Press `?` for all shortcuts.
+- Press `S` to switch between Guided Phases and Full Sandbox. Sandbox keeps the current scene and settings. The return restores the phase comparison.
+
+## Share a view
+
+**Share** copies a link with the current time. A link with `t` pauses the clock, including at `t=0`.
+The scene limits playback to its time window. The inspector can pin an object if the scene contains that object.
+
+- Guided example — `#mode=phase&phase=4&side=k8&lens=attn&t=10.5&pin=slabs:3`. The phase, run (`side`), and lens supply the defaults.
+- Sandbox example — `#scene=pipeline&preset=turbo-v3&explode=0.35&ab=after&theme=light`. Existing scene links open Full Sandbox.
+- Both formats support `theme`, `proj`, `speed`, camera index `v`, time in milliseconds `t`, and object `pin=field:index`.
+- Guided links omit default settings. Overrides include `R`, `wl`, `dcut`, `attn`, `sl`, `l20`, `explode`, and scene options such as `o.packed-attn.keys=1024`.
+
+## Full Sandbox views and shortcuts
 
 | Key | View | Question & Mechanism |
 | --- | --- | --- |
@@ -57,11 +92,11 @@ src/core      engine (ACES tone mapping, 3-pt lighting, idle GPU sleep, panel-aw
               BoxField (chamfered instanced boxes + dirty-tracked edges & recolor-only fast path),
               LineBatch (Float32-compared dirty tracking), labels (nudging + zero reflow),
               state (validated URL hash incl. t/v/pin + SSR/Node safety), theme (WCAG-AA CSS variables), SceneHost
-src/data      facts, presets, profiles (declarative control schemas), roundModel, telemetry
+src/data      phases (6 phases, 17 state options, 12 lenses), facts, presets, profiles (declarative control schemas), roundModel, telemetry
 src/scenes    manifest (lazy code-split loaders), registry, routing, types, plus 7 modular scene files
-src/ui        accessible HUD (keyboard-navigable radiogroups, focus-trapped modal, object jumper, WebGL-free fallback), & CSS
+src/ui        PhaseShell (comparison card, architecture map, playback), Sandbox HUD (keyboard-navigable radiogroups, focus-trapped modal, object jumper, WebGL-free fallback), & CSS
 src/__tests__ Vitest ground-truth, scientific validity, and BoxField/LineBatch/state unit tests
 ```
 
 - **Resilience & Accessibility:** Textual explanations, live telemetry, equations, glossary, custom `timeDisplay`, and inspectable object lists (`describeObject`) remain usable—and WebGL-free timeline playback continues—across all 7 scenes even if WebGL is unavailable or context-lost. Honors `prefers-reduced-motion` on initial state and keeps Arrow/Space isolated inside sliders/radiogroups.
-- **Diagnostics (`?debug=1` or dev mode):** `window.__viz` exposes `info()`, `set()`, `preset()`, `startStory()`, `stopStory()`, `storyIndex()`, `mount()`, `matrixVersions()`, `lineVersions()` (with `dropped` overflow count), `pickAt()`, `pickField()`, `tick(n)`, `labels()`, and `probe()`. Because browsers throttle `requestAnimationFrame` in hidden tabs and `BoxField` / `LineBatch` sleep at rest, use `__viz.tick(n)` in headless checks.
+- **Diagnostics (`?debug=1` or dev mode):** `window.__viz` exposes `info()`, `setMode()`, `setPhase()`, `setSide()`, `setLens()`, `set()`, `preset()`, `startStory()`, `stopStory()`, `storyIndex()`, `mount()`, `matrixVersions()`, `lineVersions()` (with `dropped` overflow count), `pickAt()`, `pickField()`, `tick(n)`, `labels()`, and `probe()`. Because browsers throttle `requestAnimationFrame` in hidden tabs and `BoxField` / `LineBatch` sleep at rest, use `__viz.tick(n)` in headless checks.

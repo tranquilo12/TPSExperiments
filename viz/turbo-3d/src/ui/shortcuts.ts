@@ -1,6 +1,8 @@
 import type { Engine } from "../core/engine";
 import type { SceneHost } from "../core/host";
 import type { Store } from "../core/state";
+import { getPhase, PHASES } from "../data/phases";
+import type { PhaseShell } from "./phaseShell";
 import { SCENE_ORDER } from "../scenes/manifest";
 import type { Hud } from "./hud";
 
@@ -39,10 +41,11 @@ export interface GlobalKeyDeps {
   host: SceneHost;
   hud: Hud;
   engine: Engine | null;
+  phaseShell?: PhaseShell;
 }
 
 /** Creates the global window keydown handler while respecting text/numeric inputs, sliders, buttons, and radiogroups. */
-export function createGlobalKeyHandler({ store, host, hud, engine }: GlobalKeyDeps) {
+export function createGlobalKeyHandler({ store, host, hud, engine, phaseShell }: GlobalKeyDeps) {
   let lastExplode = store.s.explode > 0.05 ? store.s.explode : 0.85;
   return (e: KeyboardEvent) => {
     if (hud.isHelpOpen()) {
@@ -50,6 +53,11 @@ export function createGlobalKeyHandler({ store, host, hud, engine }: GlobalKeyDe
         e.preventDefault();
         hud.toggleHelp(false);
       }
+      return;
+    }
+    if (e.key === "Escape" && store.s.mode === "phase" && phaseShell?.isDrawerOpen()) {
+      e.preventDefault();
+      phaseShell.closeDrawer();
       return;
     }
     if (isEditableTarget(e.target)) {
@@ -82,6 +90,22 @@ export function createGlobalKeyHandler({ store, host, hud, engine }: GlobalKeyDe
     const inRadioGroup = !!t?.closest?.('[role="radiogroup"]');
 
     const s = store.s;
+    if (e.key.toLowerCase() === "s") {
+      store.setMode(s.mode === "phase" ? "sandbox" : "phase");
+      return;
+    }
+    if (s.mode === "phase") {
+      if (/^[1-6]$/.test(e.key)) return store.applyPhase(getPhase(Number(e.key)).id);
+      if (e.key === "[" || e.key === "]") {
+        const next = s.phase + (e.key === "]" ? 1 : -1);
+        if (next >= 1 && next <= PHASES.length) store.applyPhase(getPhase(next).id);
+        return;
+      }
+      if (e.key.toLowerCase() === "b") {
+        return store.applyPhase(s.phase, s.phaseSide === "after" ? "before" : "after", s.phaseLens);
+      }
+      if (e.key === "0" || e.key.toLowerCase() === "g") return;
+    }
     if (/^[0-6]$/.test(e.key)) {
       store.set({ scene: SCENE_ORDER[Number(e.key)], viewIdx: undefined, pinKey: undefined });
     } else if (e.key === "[") {

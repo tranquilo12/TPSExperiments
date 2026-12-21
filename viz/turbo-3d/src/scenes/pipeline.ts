@@ -2,6 +2,8 @@ import * as THREE from "three";
 import type { BoxField, InspectInfo } from "../core/boxfield";
 import type { GeoZone, Label } from "../core/labels";
 import type { LineBatch } from "../core/lines";
+import type { Role } from "../core/theme";
+import type { PipelineFocus } from "../data/phases";
 import type { Key, State } from "../core/state";
 import {
   DISPATCH_COUNTS,
@@ -152,6 +154,12 @@ export function pipelineScene(): SceneModule {
   ) {
     const curOpts = meta?.state().opts ?? ctx?.store.s.opts ?? {};
     const nav = (patch: Partial<State>) => {
+      // Object links open arbitrary scenes outside the guided lens selection.
+      if ((meta?.state() ?? ctx?.store.s)?.mode === "phase") {
+        patch.mode = "sandbox";
+        patch.opts = { ...curOpts, ...patch.opts };
+        delete patch.opts["pipeline.focus"];
+      }
       if (meta) meta.navigate(patch);
       else ctx?.store.set(patch);
     };
@@ -256,6 +264,59 @@ export function pipelineScene(): SceneModule {
   }
 
   // ───────────── layout
+  let focus: PipelineFocus = "all";
+  const showGpu = () => focus === "all" || focus === "moe" || focus === "overhead";
+  const showSpine = () => showGpu() || focus === "attn";
+  const showDraft = () => focus === "all" || focus === "drafter" || focus === "ceiling";
+  const showHead = () => focus === "all" || focus === "head" || focus === "overhead";
+  const showOutput = () => showHead() || showDraft();
+
+  // Both layout and animation must use the same limits. A zero input stays hidden.
+  function limit(field: BoxField, i: number): number {
+    if (focus === "all") return 1;
+    if (field === gpu || field === pk) return showGpu() ? 1 : 0.10;
+    if (field === tok) return focus === "drafter" ? 1 : 0.10;
+    if (field === draft || field === mask || (field === bank && i >= 24 && i < 29)) {
+      if (focus === "overhead") return 0;
+      if (focus === "ceiling") return field === draft && i >= 7 ? 1 : 0.10;
+      return focus === "drafter" ? 1 : 0.10;
+    }
+    if (field === head) return (i === 0 ? showHead() : showOutput()) ? 1 : 0.10;
+    if (field === bank && i === 29) return showHead() ? 1 : 0.10;
+    if (field === bank && i === 30) return 0.07;
+    if (focus === "ceiling" && i >= 20 && field !== attn) return 1;
+    if (field === attn) return focus === "attn" ? 1 : 0.10;
+    if (focus === "overhead") return i === litLayer ? 1 : 0.14;
+    return focus === "moe" ? 1 : 0.11;
+  }
+
+  function alpha(field: BoxField, i: number, value: number, immediate = false) {
+    field.alpha(i, Math.min(value, limit(field, i)), immediate);
+  }
+
+  function paint(field: BoxField, i: number, fill: Role, edge: Role, strength: number) {
+    if (limit(field, i) === 1) field.paint(i, fill, edge, strength);
+    else field.paint(i, "slab", "muted", 0.42);
+  }
+
+  function setFocus(value: string | undefined) {
+    const next = value === "overhead" || value === "drafter" || value === "ceiling" ||
+      value === "moe" || value === "attn" || value === "head" ? value : "all";
+    if (next === focus) return;
+    focus = next;
+    selected = -1;
+    // Three forces opaque fragments to alpha 1. Enable blending only for dimmed fields.
+    for (const field of [mask, pk, tok]) {
+      const material = field.mesh.material as THREE.MeshStandardMaterial;
+      const blend = limit(field, 0) < 1;
+      if (material.transparent !== blend) {
+        material.transparent = blend;
+        material.depthWrite = !blend;
+        material.needsUpdate = true;
+      }
+    }
+  }
+
   function layout() {
     layoutVer++;
     lastStageSig = "";
@@ -268,59 +329,75 @@ export function pipelineScene(): SceneModule {
     const on = drafter(rm);
     const hb = headBytes(rm);
 
+    litLayer = -1;
+    litAttn = -1;
     let maxBankH = (hb / 1e9) * 2.05;
     for (let l = 0; l < 24; l++) {
       const b = 128 * expertBytes(layerFormat(l, cfg));
       const h = (b / 1e9) * 2.05;
       if (h > maxBankH) maxBankH = h;
       bank.set(l, lx(l), by + h / 2, 0, dx() * 0.72, h, 1.4);
-      bank.alpha(l, 0.28);
-      bank.paint(l, layerFormat(l, cfg).bits === 8 ? "inkSoft" : "slab", "inkSoft", 0.9);
+      const ceilHot = focus === "ceiling" && l >= 20;
+      const ceilRole = rm.l2023Effective === "nvfp4" ? "crimson" : "teal";
+      alpha(bank, l, ceilHot ? 0.86 : 0.28);
+      paint(
+        bank,
+        l,
+        ceilHot ? ceilRole : layerFormat(l, cfg).bits === 8 ? "inkSoft" : "slab",
+        ceilHot ? ceilRole : "inkSoft",
+        ceilHot ? 0.95 : 0.9,
+      );
     }
     for (let d = 0; d < 5; d++) {
       const h = (dBytes / 5 / 1e9) * 2.05;
       bank.set(24 + d, DRAFT_X + d * 0.55, by + h / 2, 0, 0.4, h, 1.1);
-      bank.alpha(24 + d, on ? 0.22 : 0);
-      bank.paint(24 + d, rm.drafterQ8 ? "teal" : "slab", "hair", 0.9);
+      alpha(bank, 24 + d, on ? 0.22 : 0);
+      paint(bank, 24 + d, rm.drafterQ8 ? "teal" : "slab", "hair", 0.9);
     }
     const hh = (hb / 1e9) * 2.05;
     bank.set(29, HEAD_X, by + hh / 2, 0, 0.7, hh, 1.4);
-    bank.alpha(29, 0.24);
-    bank.paint(29, hb === HEAD_Q8 ? "teal" : "slab", "hair", 0.9);
+    alpha(bank, 29, 0.24);
+    paint(bank, 29, hb === HEAD_Q8 ? "teal" : "slab", "hair", 0.9);
     bank.set(30, -1.2, by - 0.08, 0, 32, 0.05, 3.8);
-    bank.alpha(30, 0.08);
-    bank.paint(30, "slab", "hair", 0.6);
+    alpha(bank, 30, 0.08);
+    paint(bank, 30, "slab", "hair", 0.6);
 
     // spine
     for (let l = 0; l < 24; l++) {
       const fm = layerFormat(l, cfg);
       const depth = fm.bits === 8 ? 2.9 : 1.7;
       layers.set(l, lx(l), 0, 0, dx() * 0.55, 2.4, depth);
-      layers.alpha(l, 0.30);
-      layers.paint(l, "slab", isGlobal(l) ? "ink" : "inkSoft", 0.72);
+      const ceilHot = focus === "ceiling" && l >= 20;
+      const ceilRole = rm.l2023Effective === "nvfp4" ? "crimson" : "teal";
+      alpha(layers, l, ceilHot ? 0.92 : 0.30);
+      paint(
+        layers,
+        l,
+        ceilHot ? ceilRole : "slab",
+        ceilHot ? "ink" : isGlobal(l) ? "ink" : "inkSoft",
+        ceilHot ? 0.95 : 0.72,
+      );
       const ah = (ab / exactBf16) * 0.64;
       attn.set(l, lx(l), 1.2 + 0.08 + ah / 2, 0, dx() * 0.55, ah, depth);
-      attn.alpha(l, 0.34);
-      attn.paint(l, activeAttnPrec(rm) === "bf16" ? "slab" : "ochre", "hair", 0.8);
+      alpha(attn, l, 0.34);
+      paint(attn, l, activeAttnPrec(rm) === "bf16" ? "slab" : "ochre", "hair", 0.8);
     }
-    litLayer = -1;
-    litAttn = -1;
 
     // GPU 4-Stage Pipeline: Dequant -> SIMD MAC -> L2/SLC Scratch (or DRAM Spill) -> Writeback
     const gy = gpuY();
     const turbo = effectiveTurbo(rm);
     const R = rows(rm);
     gpu.set(0, -1.2, gy, GPU_Z, 14.8, 2.05, 3.2);
-    gpu.alpha(0, 0.045);
-    gpu.paint(0, "slab", "muted", 0.8);
+    alpha(gpu, 0, 0.045);
+    paint(gpu, 0, "slab", "muted", 0.8);
 
     // Stage A · Dequant + Scale Caps
     gpu.set(1, -7.35, gy - 0.14, GPU_Z, 1.35, 1.05, 1.75);
-    gpu.alpha(1, 0.65);
-    gpu.paint(1, "inkSoft", "ink", 0.75);
+    alpha(gpu, 1, 0.65);
+    paint(gpu, 1, "inkSoft", "ink", 0.75);
     gpu.set(2, -7.35, gy + 0.56, GPU_Z, 1.35, 0.24, 1.75);
-    gpu.alpha(2, 0.88);
-    gpu.paint(2, "ochre", "ink", 0.65);
+    alpha(gpu, 2, 0.88);
+    paint(gpu, 2, "ochre", "ink", 0.65);
 
     // Stage B · SIMD Compute Array (2×16 persistent slots in Turbo, 1×8 in non-Turbo)
     const slotsShown = turbo ? Math.min(32, rm.gridSlots) : 8;
@@ -333,8 +410,8 @@ export function pipelineScene(): SceneModule {
         } else {
           gpu.set(3 + i, -5.1 + i * 0.58, gy - 0.15, GPU_Z, 0.36, 0.36, 0.48);
         }
-        gpu.alpha(3 + i, 0.55);
-        gpu.paint(3 + i, "slab", "hair", 0.7);
+        alpha(gpu, 3 + i, 0.55);
+        paint(gpu, 3 + i, "slab", "hair", 0.7);
       } else {
         gpu.hide(3 + i);
       }
@@ -359,40 +436,40 @@ export function pipelineScene(): SceneModule {
       gpu.set(38, xHid, gy - 0.04, GPU_Z, wHid, 0.9, 1.55);
       gpu.set(39, xDown, gy - 0.04, GPU_Z, wDown, 0.9, 1.55);
       for (let k = 0; k < 5; k++) {
-        gpu.alpha(35 + k, 0.72);
-        gpu.paint(35 + k, k === 0 ? "ochre" : "slab", "ink", 0.65);
+        alpha(gpu, 35 + k, 0.72);
+        paint(gpu, 35 + k, k === 0 ? "ochre" : "slab", "ink", 0.65);
       }
       gpu.set(41, 2.15, gy - 0.72, GPU_Z, 3.85, 0.08, 1.8);
-      gpu.alpha(41, 0.22);
-      gpu.paint(41, "ochre", "hair", 0.5);
+      alpha(gpu, 41, 0.22);
+      paint(gpu, 41, "ochre", "hair", 0.5);
     } else {
       gpu.set(35, 2.15, gy - 0.08, GPU_Z, 3.1, 0.56, 1.25);
-      gpu.alpha(35, 0.42);
-      gpu.paint(35, "crimson", "crimson", 0.85);
+      alpha(gpu, 35, 0.42);
+      paint(gpu, 35, "crimson", "crimson", 0.85);
       for (let k = 1; k < 5; k++) gpu.hide(35 + k);
       gpu.hide(41);
     }
 
     // Stage D · Output Writeback
     gpu.set(40, 5.05, gy - 0.08, GPU_Z, 1.25, 1.05, 1.75);
-    gpu.alpha(40, 0.58);
-    gpu.paint(40, "inkSoft", "ink", 0.75);
+    alpha(gpu, 40, 0.58);
+    paint(gpu, 40, "inkSoft", "ink", 0.75);
 
     // drafter (resident checkpoint when on), shortlist, canonical tree (active only when R > 1)
     const activeD = rm.draft.drafterInvoked;
     for (let d = 0; d < 5; d++) {
       draft.set(d, DRAFT_X + d * 0.55, 0, 0, 0.38, 1.9, 1.1);
-      draft.alpha(d, on ? (activeD ? 0.35 : 0.14) : 0);
-      draft.paint(d, "slab", "hair", 0.9);
+      alpha(draft, d, on ? (activeD ? 0.35 : 0.14) : 0);
+      paint(draft, d, "slab", "hair", 0.9);
     }
     const fullH = 4.6;
     const sh = rm.draftHead.shortlistActive ? (rm.draftHead.projectedRows / MODEL.vocab) * fullH : fullH;
     draft.set(5, DRAFT_X + 3.3, 0, 0, 0.3, fullH, 1.1);
-    draft.alpha(5, on ? (activeD ? 0.06 : 0.02) : 0);
-    draft.paint(5, "slab", "hair", 0.6);
+    alpha(draft, 5, on ? (activeD ? 0.06 : 0.02) : 0);
+    paint(draft, 5, "slab", "hair", 0.6);
     draft.set(6, DRAFT_X + 3.3, -fullH / 2 + sh / 2, 0, 0.31, sh, 1.12);
-    draft.alpha(6, on ? (activeD ? 0.8 : 0.16) : 0);
-    draft.paint(6, rm.draftHead.shortlistActive ? "teal" : "slab", "ink", 0.6);
+    alpha(draft, 6, on ? (activeD ? 0.8 : 0.16) : 0);
+    paint(draft, 6, rm.draftHead.shortlistActive ? "teal" : "slab", "ink", 0.6);
 
     rm.tree.forEach((n, i) => {
       const sibs = rm.tree.filter((m) => m.depth === n.depth);
@@ -401,34 +478,34 @@ export function pipelineScene(): SceneModule {
       const y = -(k - (sibs.length - 1) / 2) * 0.42 + 0.2;
       const visible = activeD && i < R;
       draft.set(7 + i, x, y, 0, 0.22, 0.22, 0.22);
-      draft.alpha(7 + i, visible ? (n.keep ? 1 : 0.38) : 0);
-      draft.paint(7 + i, i === 0 ? "ink" : n.keep ? "inkSoft" : "crimson", n.keep ? "hair" : "crimson", 0.6);
+      alpha(draft, 7 + i, visible ? (n.keep ? 1 : 0.38) : 0);
+      paint(draft, 7 + i, i === 0 ? "ink" : n.keep ? "inkSoft" : "crimson", n.keep ? "hair" : "crimson", 0.6);
       const dl = LDraft[i];
       if (dl) {
         dl.setHtml(i === 0 ? `<b>${n.token}</b> <span class="m">prev</span>` : `<b>${n.token}</b>`);
         dl.setAt([x, y + (k % 2 === 0 ? 0.28 : -0.28), 0.15], null);
         dl.el.classList.toggle("acc-crimson", !n.keep);
-        dl.show(activeD && i < R && i < 8);
+        dl.show(showDraft() && activeD && i < R && i < 8);
       }
     });
     for (let i = 0; i < 16; i++) {
       const kept = rm.tree[i]?.keep ?? false;
       mask.set(i, DRAFT_X + 4.0 + i * 0.22, -2.0, 0, 0.17, 0.17, 0.08);
-      mask.alpha(i, activeD && i < R ? 1 : 0);
-      mask.paint(i, kept ? "teal" : "crimson", "hair", 0.6);
+      alpha(mask, i, activeD && i < R ? 1 : 0);
+      paint(mask, i, kept ? "teal" : "crimson", "hair", 0.6);
     }
 
     // head verify + accepted tokens
     const thick = hb === HEAD_FP32 ? 2.4 : hb === HEAD_BF16 ? 1.2 : 0.68;
     head.set(0, HEAD_X, 0, 0, thick * 0.5, 4.6, 1.3);
-    head.alpha(0, 0.32);
-    head.paint(0, hb === HEAD_Q8 ? "teal" : "slab", "ink", 0.7);
+    alpha(head, 0, 0.32);
+    paint(head, 0, hb === HEAD_Q8 ? "teal" : "slab", "ink", 0.7);
     const ver = rm.verification;
     for (let i = 0; i < 8; i++) {
       const isBonus = ver !== null && i === ver.emitted.length - 1 && ver.emitted[i]?.kind === "bonus";
       const extraGap = isBonus ? 0.14 : 0;
       head.set(1 + i, ACC_X, 1.4 - i * 0.38 - extraGap, 0, 0.28, 0.28, 0.28);
-      head.alpha(1 + i, 0);
+      alpha(head, 1 + i, 0);
     }
 
     // Reserve 3D bounding regions so Overview & Mobile labels cleanly avoid covering geometry
@@ -438,7 +515,7 @@ export function pipelineScene(): SceneModule {
       { min: [HEAD_X - 0.85, -2.35, -0.8], max: [ACC_X + 0.35, 2.35, 0.8], padPx: 3 },
       { min: [DRAFT_X - 0.5, by - 0.15, -1.6], max: [HEAD_X + 0.6, by + maxBankH + 0.15, 1.6], padPx: 3 },
     ];
-    if (on) {
+    if (on && focus !== "overhead") {
       zones.push({ min: [DRAFT_X - 0.25, -1.0, -0.6], max: [DRAFT_X + 2.45, 1.0, 0.6], padPx: 2 });
       zones.push({ min: [DRAFT_X + 3.1, -2.35, -0.6], max: [DRAFT_X + 3.5, 2.35, 0.6], padPx: 2 });
     }
@@ -511,6 +588,15 @@ export function pipelineScene(): SceneModule {
     const by = bankY();
     const u = rm.uniqueExperts;
 
+    L.bank.show(showGpu());
+    for (const label of [L.gpu, L.gpuDeq, L.gpuSimd, L.gpuScratch, L.gpuOut]) label.show(showGpu());
+    L.pro.show(showSpine());
+    L.core.show(showSpine());
+    L.tail.show(showSpine() || focus === "ceiling");
+    L.draft.show(showDraft() && focus !== "ceiling");
+    L.head.show(showHead());
+    L.acc.show(showOutput());
+    if (!showSpine()) L.stage.show(false);
     L.bank.setAt([lx(1), by - 0.15, 1.4], [-0.4, -1.1, 0]);
     L.gpu.setHtml(
       turbo
@@ -551,7 +637,7 @@ export function pipelineScene(): SceneModule {
     L.draft.setAt([DRAFT_X, 2.35, 0], [0, 0.9, 0]);
     L.draftTree.setHtml(`<b>Tree</b>: prev <b>def</b> + ${Math.max(0, R - 1)} drafts`);
     L.draftTree.setAt([DRAFT_X + 4.0, 2.05, 0], [0, 0.72, 0]);
-    L.draftTree.show(on && rm.draft.drafterInvoked);
+    L.draftTree.show(showDraft() && on && rm.draft.drafterInvoked);
 
     const dcutOn = cfg.dcut !== "off";
     const cutCount = rm.rowMask.filter((k) => !k).length;
@@ -566,7 +652,7 @@ export function pipelineScene(): SceneModule {
             : `R=${R} active rows · D-Cut off (no mask)`
         : "",
     );
-    L.mask.show(on);
+    L.mask.show(on && (focus === "all" || focus === "drafter"));
     L.mask.setAt([DRAFT_X + 0.8, -1.35, 0], [0, -0.5, 0]);
     L.pro.setAt([lx(2.5), by - 0.15, 0], [0, -1.05, 0]);
     L.core.setHtml(`<b>2</b> looped core 6–17 × 3 passes · lanes in Z`);
@@ -658,21 +744,40 @@ export function pipelineScene(): SceneModule {
     const turbo = effectiveTurbo(rm);
     const gy = gpuY();
     const by = bankY();
-    if (draftActive) {
+    if (draftActive && showDraft() && focus !== "ceiling") {
       spinePoint(0, _vB);
       drawArcOrSeg(DRAFT_X + 6.9, 0, 0, _vB.x, _vB.y, _vB.z, visitNow >= 0, false);
     }
-    for (let i = 0; i < 47; i++) {
-      spinePoint(i, _vA);
-      spinePoint(i + 1, _vB);
-      drawArcOrSeg(_vA.x, _vA.y, _vA.z, _vB.x, _vB.y, _vB.z, i < visitNow, VISITS[i + 1]! < VISITS[i]!);
+    if (showSpine()) {
+      for (let i = 0; i < 47; i++) {
+        spinePoint(i, _vA);
+        spinePoint(i + 1, _vB);
+        drawArcOrSeg(_vA.x, _vA.y, _vA.z, _vB.x, _vB.y, _vB.z, i < visitNow, VISITS[i + 1]! < VISITS[i]!);
+      }
+      spinePoint(47, _vA);
+      drawArcOrSeg(_vA.x, _vA.y, _vA.z, HEAD_X, 0, 0, visitNow >= 48, false);
     }
-    spinePoint(47, _vA);
-    drawArcOrSeg(_vA.x, _vA.y, _vA.z, HEAD_X, 0, 0, visitNow >= 48, false);
-    drawArcOrSeg(HEAD_X, 0, 0, ACC_X, 0, 0, visitNow >= 48, false);
+    if (focus === "ceiling") {
+      // Link the last four expert layers to output, independently of the playback clock.
+      const role = rm.l2023Effective === "nvfp4" ? "crimson" : "teal";
+      const start = lx(21.5);
+      let x = start;
+      let y = 1.2;
+      for (let i = 1; i <= 32; i++) {
+        const f = i / 32;
+        const nx = lerp(start, ACC_X, f);
+        const ny = lerp(1.2, 1.4, f) + 2.6 * Math.sin(Math.PI * f);
+        lines.seg(x, y, 0, nx, ny, 0, role, 0.9);
+        lines.seg(x, y + 0.05, 0, nx, ny + 0.05, 0, role, 0.55);
+        x = nx;
+        y = ny;
+      }
+    } else if (showOutput()) {
+      drawArcOrSeg(HEAD_X, 0, 0, ACC_X, 0, 0, visitNow >= 48, false);
+    }
 
     // Canonical D-Cut tree edges (active only when drafter runs; resident link stays dimmed at R=1)
-    if (draftActive) {
+    if (draftActive && showDraft()) {
       const R = rows(rm);
       for (const n of rm.tree) {
         if (n.parent < 0 || n.id >= R || n.parent >= R) continue;
@@ -681,12 +786,21 @@ export function pipelineScene(): SceneModule {
         lines.segV(_vA, _vB, n.keep ? "inkSoft" : "crimson", n.keep ? 0.85 : 0.45);
       }
     }
-    if (draftOn) {
+    if (draftOn && showDraft() && focus !== "ceiling") {
       draft.center(6, _vA);
       draft.size(6, _vB);
       lines.seg(_vA.x, _vA.y - _vB.y / 2, _vA.z, HEAD_X, by + 0.4, 0, "muted", draftActive ? 0.22 : 0.12);
     }
 
+    if (showGpu()) drawGpuLines(t, plan, turbo, gy, by);
+    if (selected >= 0) {
+      layers.center(selected, _vA);
+      lines.seg(_vA.x, _vA.y - 1.2, _vA.z + 0.9, _vA.x, -1.5, 4.3, "teal", 0.72);
+    }
+    lines.end();
+  }
+
+  function drawGpuLines(t: number, plan: RoundPlan, turbo: boolean, gy: number, by: number) {
     // Internal GPU pipeline arrows (Dequant A -> SIMD B -> Staging C -> Writeback D)
     const pipeY = gy - 0.08;
     lines.seg(-6.62, pipeY, 0, -5.85, pipeY, 0, "teal", 0.65);
@@ -770,12 +884,6 @@ export function pipelineScene(): SceneModule {
         }
       }
     }
-
-    if (selected >= 0) {
-      layers.center(selected, _vA);
-      lines.seg(_vA.x, _vA.y - 1.2, _vA.z + 0.9, _vA.x, -1.5, 4.3, "teal", 0.72);
-    }
-    lines.end();
   }
 
   function frameStep(t: number) {
@@ -793,28 +901,37 @@ export function pipelineScene(): SceneModule {
     const attnNow = v && s.step === 1 ? v.layer : -1;
     const moeNow = v && s.step >= 2 ? v.layer : -1;
     if (moeNow !== litLayer) {
-      if (litLayer >= 0) {
-        layers.alpha(litLayer, 0.30);
-        layers.paint(litLayer, "slab", isGlobal(litLayer) ? "ink" : "inkSoft", 0.72);
-        bank.paint(litLayer, layerFormat(litLayer, rm.cfg).bits === 8 ? "inkSoft" : "slab", "inkSoft", 0.9);
-        bank.alpha(litLayer, 0.28);
+      const previous = litLayer;
+      litLayer = moeNow;
+      if (previous >= 0) {
+        const ceilHot = focus === "ceiling" && previous >= 20;
+        const ceilRole = rm.l2023Effective === "nvfp4" ? "crimson" : "teal";
+        alpha(layers, previous, ceilHot ? 0.92 : 0.30);
+        paint(layers, previous, ceilHot ? ceilRole : "slab", ceilHot ? "ink" : isGlobal(previous) ? "ink" : "inkSoft", ceilHot ? 0.95 : 0.72);
+        paint(
+          bank,
+          previous,
+          ceilHot ? ceilRole : layerFormat(previous, rm.cfg).bits === 8 ? "inkSoft" : "slab",
+          ceilHot ? ceilRole : "inkSoft",
+          ceilHot ? 0.95 : 0.9,
+        );
+        alpha(bank, previous, ceilHot ? 0.86 : 0.28);
       }
       if (moeNow >= 0) {
-        layers.alpha(moeNow, 0.88);
-        layers.paint(moeNow, "teal", "ink", 1);
-        bank.alpha(moeNow, 0.5);
-        bank.paint(moeNow, "teal", "teal", 1);
+        alpha(layers, moeNow, 0.88);
+        paint(layers, moeNow, "teal", "ink", 1);
+        alpha(bank, moeNow, 0.5);
+        paint(bank, moeNow, "teal", "teal", 1);
       }
-      litLayer = moeNow;
     }
     if (attnNow !== litAttn) {
       if (litAttn >= 0) {
-        attn.alpha(litAttn, 0.34);
-        attn.paint(litAttn, activeAttnPrec(rm) === "bf16" ? "slab" : "ochre", "hair", 0.8);
+        alpha(attn, litAttn, 0.34);
+        paint(attn, litAttn, activeAttnPrec(rm) === "bf16" ? "slab" : "ochre", "hair", 0.8);
       }
       if (attnNow >= 0) {
-        attn.alpha(attnNow, 1);
-        attn.paint(attnNow, "teal", "ink", 1);
+        alpha(attn, attnNow, 1);
+        paint(attn, attnNow, "teal", "ink", 1);
       }
       litAttn = attnNow;
     }
@@ -838,14 +955,14 @@ export function pipelineScene(): SceneModule {
               ? Math.min(slotsShown, sampleRuns)
               : 0;
     const deqHot = (s.step === 0 && rm.draft.drafterInvoked) || s.step === 1 || s.step === 3 || s.step === 5 || s.step === 7;
-    gpu.paint(1, deqHot ? "teal" : "inkSoft", "ink", 0.75);
-    gpu.alpha(1, deqHot ? 0.88 : 0.55);
+    paint(gpu, 1, deqHot ? "teal" : "inkSoft", "ink", 0.75);
+    alpha(gpu, 1, deqHot ? 0.88 : 0.55);
 
     for (let i = 0; i < 32; i++) {
       if (i < slotsShown) {
         const active = i < busy;
-        gpu.alpha(3 + i, active ? 0.95 : busy === 0 ? 0.25 : 0.4);
-        gpu.paint(3 + i, active ? "teal" : "slab", "hair", active ? 0.7 : busy === 0 ? 0.55 : 0.7);
+        alpha(gpu, 3 + i, active ? 0.95 : busy === 0 ? 0.25 : 0.4);
+        paint(gpu, 3 + i, active ? "teal" : "slab", "hair", active ? 0.7 : busy === 0 ? 0.55 : 0.7);
       } else {
         gpu.hide(3 + i);
       }
@@ -856,86 +973,86 @@ export function pipelineScene(): SceneModule {
       for (let k = 0; k < 5; k++) {
         let fill: "teal" | "ochre" | "slab" = k === 0 ? "ochre" : "slab";
         let edge: "teal" | "ochre" | "ink" = "ink";
-        let alpha = k === 0 ? 0.48 : 0.42;
+        let slabAlpha = k === 0 ? 0.48 : 0.42;
         if (s.step === 2) {
           if (k === 0) {
             fill = "teal";
             edge = "teal";
-            alpha = 0.98;
+            slabAlpha = 0.98;
           } else {
             fill = "slab";
-            alpha = 0.36;
+            slabAlpha = 0.36;
           }
         } else if (s.step === 3) {
           if (k === 1 || k === 2) {
             fill = "teal";
             edge = "teal";
-            alpha = 0.96;
+            slabAlpha = 0.96;
           } else if (k === 0) {
             fill = "ochre";
-            alpha = 0.58;
+            slabAlpha = 0.58;
           } else {
             fill = "slab";
-            alpha = 0.38;
+            slabAlpha = 0.38;
           }
         } else if (s.step === 4) {
           if (k === 3) {
             fill = "teal";
             edge = "teal";
-            alpha = 0.98;
+            slabAlpha = 0.98;
           } else if (k === 1 || k === 2) {
             fill = "ochre";
             edge = "ochre";
-            alpha = 0.65;
+            slabAlpha = 0.65;
           } else if (k === 0) {
             fill = "ochre";
-            alpha = 0.45;
+            slabAlpha = 0.45;
           } else {
             fill = "slab";
-            alpha = 0.36;
+            slabAlpha = 0.36;
           }
         } else if (s.step === 5) {
           if (k === 4) {
             fill = "teal";
             edge = "teal";
-            alpha = 0.96;
+            slabAlpha = 0.96;
           } else if (k === 3) {
             fill = "ochre";
             edge = "ochre";
-            alpha = 0.62;
+            slabAlpha = 0.62;
           } else if (k === 0) {
             fill = "ochre";
-            alpha = 0.45;
+            slabAlpha = 0.45;
           } else {
             fill = "slab";
-            alpha = 0.38;
+            slabAlpha = 0.38;
           }
         } else if (s.step === 6) {
           if (k === 4) {
             fill = "ochre";
             edge = "ochre";
-            alpha = 0.72;
+            slabAlpha = 0.72;
           } else if (k === 0) {
             fill = "ochre";
-            alpha = 0.45;
+            slabAlpha = 0.45;
           } else {
             fill = "slab";
-            alpha = 0.38;
+            slabAlpha = 0.38;
           }
         }
-        gpu.paint(35 + k, fill, edge, 0.72);
-        gpu.alpha(35 + k, alpha);
+        paint(gpu, 35 + k, fill, edge, 0.72);
+        alpha(gpu, 35 + k, slabAlpha);
       }
     } else {
       const spillAlpha =
         s.step === 2 || s.step === 4 ? 0.92 : s.step === 3 || s.step === 5 ? 0.80 : s.step === 6 ? 0.72 : 0.34;
-      gpu.paint(35, "crimson", "crimson", 0.9);
-      gpu.alpha(35, spillAlpha);
+      paint(gpu, 35, "crimson", "crimson", 0.9);
+      alpha(gpu, 35, spillAlpha);
     }
 
     const outHot = s.step === 6 || s.step === 7 || (v !== null && s.step === 1);
-    gpu.paint(40, outHot ? "teal" : "inkSoft", outHot ? "teal" : "ink", 0.75);
-    gpu.alpha(40, s.step === 6 ? 0.98 : outHot ? 0.92 : 0.5);
+    paint(gpu, 40, outHot ? "teal" : "inkSoft", outHot ? "teal" : "ink", 0.75);
+    alpha(gpu, 40, s.step === 6 ? 0.98 : outHot ? 0.92 : 0.5);
 
     // 3 closed packet streams (count = 48):
     //   0..15: weight slices flying along rear arc (bank -> Stage A Dequant)
@@ -973,8 +1090,8 @@ export function pipelineScene(): SceneModule {
       const jx = ((j * 37) % 11) / 11 - 0.5;
       const rearZ = -2.4 * Math.sin(Math.PI * a) + (((j * 53) % 7) / 7 - 0.5) * (1 - a) * 0.5;
       pk.set(j, lerp(srcX + jx * 0.4, -7.35 + jx * 0.25, a), lerp(by + 0.6, gy - 0.3, a), rearZ, 0.16, 0.16, 0.16, true);
-      pk.paint(j, j % 4 === 0 ? "ochre" : "teal", "ink", 0.3);
-      pk.alpha(j, q > 0 && q < 1 ? 0.95 : 0, true);
+      paint(pk, j, j % 4 === 0 ? "ochre" : "teal", "ink", 0.3);
+      alpha(pk, j, q > 0 && q < 1 ? 0.95 : 0, true);
     }
     const axSpan = Math.min(4.2, Math.max(1.2, R * 0.26));
     for (let j = 0; j < 16; j++) {
@@ -986,8 +1103,8 @@ export function pipelineScene(): SceneModule {
       const frontZ = lerp(srcZ, 0, a) + 0.9 * Math.sin(Math.PI * a);
       const laneOff = R > 1 ? (j / (R - 1) - 0.5) * axSpan : 0;
       pk.set(idx, lerp(axStart, -3.1 + laneOff, a), lerp(1.25, gy - 0.5, a), frontZ, 0.12, 0.08, 0.12, true);
-      pk.paint(idx, "inkSoft", "hair", 0.4);
-      pk.alpha(idx, j < R && q > 0 && q < 1 ? 0.85 : 0, true);
+      paint(pk, idx, "inkSoft", "hair", 0.4);
+      alpha(pk, idx, j < R && q > 0 && q < 1 ? 0.85 : 0, true);
 
       const retIdx = 32 + j;
       const retDelay = R > 1 ? (j / (R - 1)) * 0.35 : 0;
@@ -995,14 +1112,14 @@ export function pipelineScene(): SceneModule {
       const ra = ease(rq);
       const retZ = lerp(0, srcZ, ra) + 1.35 * Math.sin(Math.PI * ra);
       pk.set(retIdx, lerp(5.05 + laneOff * 0.15, srcX, ra), lerp(gy - 0.45, 1.25, ra), retZ, 0.12, 0.12, 0.12, true);
-      pk.paint(retIdx, turbo ? "teal" : "ochre", "ink", 0.35);
-      pk.alpha(retIdx, j < R && wbProg > 0 && rq > 0 && rq < 1 ? 0.88 : 0, true);
+      paint(pk, retIdx, turbo ? "teal" : "ochre", "ink", 0.35);
+      alpha(pk, retIdx, j < R && wbProg > 0 && rq > 0 && rq < 1 ? 0.88 : 0, true);
     }
 
     tokenPos(t, plan, _vA);
     for (let i = 0; i < 16; i++) {
       tok.set(i, _vA.x, _vA.y + 0.48 + i * 0.11, _vA.z, 0.2, 0.08, 0.2, true);
-      tok.alpha(i, i < R ? 1 : 0, true);
+      alpha(tok, i, i < R ? 1 : 0, true);
     }
 
     const ver = rm.verification;
@@ -1017,33 +1134,33 @@ export function pipelineScene(): SceneModule {
         const shown = !inDraft || dp > n.depth * 0.17;
         const cut = !n.keep && (cutNow || !inDraft);
         const matched = verifyNow && matchDraftSet.has(i);
-        draft.alpha(7 + i, shown ? (cut ? 0.38 : 1) : 0);
-        draft.paint(
+        alpha(draft, 7 + i, shown ? (cut ? 0.38 : 1) : 0);
+        paint(draft,
           7 + i,
           i === 0 ? "ink" : cut ? "crimson" : matched ? "teal" : "inkSoft",
           cut ? "crimson" : matched ? "ink" : "hair",
           0.5,
         );
-        mask.paint(i, !shown ? "slab" : cut ? "crimson" : "teal", "hair", 0.6);
+        paint(mask, i, !shown ? "slab" : cut ? "crimson" : "teal", "hair", 0.6);
       }
-      for (let d = 0; d < 5; d++) draft.paint(d, inDraft && Math.floor(dp * 5) === d ? "teal" : "slab", "hair", 0.9);
+      for (let d = 0; d < 5; d++) paint(draft, d, inDraft && Math.floor(dp * 5) === d ? "teal" : "slab", "hair", 0.9);
     } else if (on) {
       for (let i = 0; i < 16; i++) {
-        draft.alpha(7 + i, 0);
-        mask.alpha(i, 0);
+        alpha(draft, 7 + i, 0);
+        alpha(mask, i, 0);
       }
-      for (let d = 0; d < 5; d++) draft.paint(d, "slab", "hair", 0.9);
+      for (let d = 0; d < 5; d++) paint(draft, d, "slab", "hair", 0.9);
     }
 
     const emitted = ver?.emitted ?? [];
     const hp = verifyNow ? (t - headStage.t0) / Math.max(1e-6, headStage.t1 - headStage.t0) : 0;
-    head.paint(0, verifyNow ? "teal" : headBytes(rm) === HEAD_Q8 ? "teal" : "slab", "ink", 0.7);
-    head.alpha(0, verifyNow ? 0.72 : 0.32);
+    paint(head, 0, verifyNow ? "teal" : headBytes(rm) === HEAD_Q8 ? "teal" : "slab", "ink", 0.7);
+    alpha(head, 0, verifyNow ? 0.72 : 0.32);
     for (let i = 0; i < 8; i++) {
       const em = emitted[i];
-      const show = em !== undefined && hp > 0.35 + i * 0.08;
-      head.alpha(1 + i, show ? 1 : 0);
-      head.paint(1 + i, em?.kind === "bonus" ? "ochre" : "teal", "ink", 0.6);
+      const show = em !== undefined && (focus === "ceiling" || hp > 0.35 + i * 0.08);
+      alpha(head, 1 + i, show ? 1 : 0);
+      paint(head, 1 + i, em?.kind === "bonus" ? "ochre" : "teal", "ink", 0.6);
     }
 
     if (v) {
@@ -1059,7 +1176,7 @@ export function pipelineScene(): SceneModule {
       }
       L.stage.setAt([lx(v.layer), -1.45, lane(v.visit) + 0.6], [0, -1.35, 0.3]);
     }
-    L.stage.show(!!v);
+    L.stage.show(showSpine() && !!v);
     drawLines(t, plan, v ? v.visit : t >= headStage.t0 ? 48 : -1);
   }
 
@@ -2152,6 +2269,7 @@ export function pipelineScene(): SceneModule {
   function wire() {
     layers.describe = (l) => describeField("layers", l, st);
     layers.onClick = (l) => {
+      if (!showSpine()) return;
       selected = selected === l ? -1 : l;
       layoutDetail();
       if (selected >= 0) ctx.engine.flyTo([lx(selected) + 4, 2, 22], [lx(selected), -1.0, 1.8], 550);
@@ -2236,6 +2354,7 @@ export function pipelineScene(): SceneModule {
     sync(s, ch) {
       st = s;
       const has = (k: Key) => ch === null || ch.has(k);
+      if (has("opts")) setFocus(s.opts["pipeline.focus"]);
       if (has("explode")) {
         ex = smooth(0.0, 0.6, s.explode);
         ey = smooth(0.2, 0.8, s.explode);

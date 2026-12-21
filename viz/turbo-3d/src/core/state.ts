@@ -1,9 +1,16 @@
 import { CONTROL_SCHEMAS, type Config, type Dcut } from "../data/profiles";
+import { getPhase, getPhaseLens, getPhaseState, type PhaseId } from "../data/phases";
 import { PRESETS, type PresetId } from "../data/presets";
 import { SCENE_ORDER, type SceneId } from "../scenes/manifest";
 import type { ThemeName } from "./theme";
 
+export type AppMode = "phase" | "sandbox";
+
 export interface State extends Config {
+  mode: AppMode;
+  phase: PhaseId;
+  phaseSide: string;
+  phaseLens: string;
   scene: SceneId;
   preset: PresetId;
   explode: number;
@@ -31,7 +38,28 @@ const prefersReducedMotion = () =>
     ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
     : false;
 
-export const DEFAULT_STATE: State = {
+export function phaseStatePatch(phaseId: PhaseId, sideId?: string, lensId?: string): Partial<State> {
+  const phase = getPhase(phaseId);
+  const st = getPhaseState(phase, sideId);
+  const lens = getPhaseLens(phase, lensId);
+  const opts = { ...lens.opts, ...st.optsPatch };
+  if (lens.scene === "pipeline" && lens.pipelineFocus) opts["pipeline.focus"] = lens.pipelineFocus;
+  if (lens.scene === "attn-pack" && opts["attn-pack.layer"]) {
+    opts["attn-pack.pass"] ??= opts["attn-pack.layer"] === "6" ? "2" : "1";
+  }
+  return {
+    ...PRESETS[st.preset].config, ...st.configPatch,
+    mode: "phase", phase: phase.id, phaseSide: st.id, phaseLens: lens.id,
+    preset: st.preset, after: st.after, scene: lens.scene,
+    explode: lens.explode ?? 0.25, viewIdx: lens.viewIdx ?? 0, opts,
+  };
+}
+
+const SANDBOX_BASE: State = {
+  mode: "sandbox",
+  phase: 1,
+  phaseSide: "before",
+  phaseLens: "overview",
   ...PRESETS["turbo-v3"].config,
   scene: "pipeline",
   preset: "turbo-v3",
@@ -45,6 +73,12 @@ export const DEFAULT_STATE: State = {
   viewIdx: undefined,
   pinKey: undefined,
   tMs: undefined,
+};
+
+export const DEFAULT_STATE: State = {
+  ...SANDBOX_BASE,
+  ...phaseStatePatch(1),
+  playing: false,
 };
 
 const ONE_OF = <T extends string>(v: string | undefined, allowed: readonly T[], d: T): T =>
@@ -67,12 +101,22 @@ export function fromHashString(hashStr: string, base: State = DEFAULT_STATE): Pa
   const g = (k: string) => h.get(k) ?? undefined;
   const out: Partial<State> = {};
 
-  if (g("scene") !== undefined) out.scene = ONE_OF(g("scene"), SCENE_ORDER, base.scene);
-  if (g("preset") !== undefined) {
-    const id = ONE_OF(g("preset"), Object.keys(PRESETS) as PresetId[], base.preset);
-    out.preset = id;
-    Object.assign(out, PRESETS[id].config);
-    out.after = PRESETS[id].tier === "turbo";
+  const mode = g("mode");
+  const legacy = ["scene", "preset", "ab", "R", "wl", "dcut", "attn", "sl", "l20"];
+  if (mode === "phase" || (mode === undefined && h.has("phase"))) {
+    const phase = getPhase(Number(g("phase")));
+    Object.assign(out, phaseStatePatch(phase.id, g("side"), g("lens")), { playing: false });
+  } else if (mode === "sandbox" || legacy.some((k) => h.has(k)) || [...h.keys()].some((k) => k.startsWith("o."))) {
+    out.mode = "sandbox";
+    if (base.mode === "phase") base = SANDBOX_BASE;
+    if (h.has("scene")) out.scene = ONE_OF(g("scene"), SCENE_ORDER, base.scene);
+    if (h.has("preset")) {
+      const id = ONE_OF(g("preset"), Object.keys(PRESETS) as PresetId[], base.preset);
+      out.preset = id;
+      Object.assign(out, PRESETS[id].config);
+      out.after = PRESETS[id].tier === "turbo";
+    }
+    if (h.has("ab")) out.after = g("ab") !== "before";
   }
 
   const rawExplode = g("explode");
@@ -80,8 +124,6 @@ export function fromHashString(hashStr: string, base: State = DEFAULT_STATE): Pa
     const n = Number(rawExplode);
     if (Number.isFinite(n)) out.explode = Math.min(1, Math.max(0, n));
   }
-
-  if (g("ab") !== undefined) out.after = g("ab") !== "before";
 
   const rawR = g("R");
   if (rawR !== undefined) {
@@ -116,7 +158,7 @@ export function fromHashString(hashStr: string, base: State = DEFAULT_STATE): Pa
     if (/^[a-zA-Z0-9_-]{1,32}:\d{1,4}$/.test(pv)) out.pinKey = pv;
   }
 
-  const opts: Record<string, string> = {};
+  const opts: Record<string, string> = out.opts ?? {};
   const validScenePrefix = new Set<string>(SCENE_ORDER);
   h.forEach((v, k) => {
     if (!k.startsWith("o.")) return;
@@ -135,11 +177,20 @@ export function fromHashString(hashStr: string, base: State = DEFAULT_STATE): Pa
 
 export function toHashString(s: State): string {
   const p = new URLSearchParams();
-  p.set("scene", s.scene);
-  p.set("preset", s.preset);
-  p.set("explode", s.explode.toFixed(2));
-  p.set("ab", s.after ? "after" : "before");
-  const pc = PRESETS[s.preset].config;
+  const phase = s.mode === "phase" ? phaseStatePatch(s.phase, s.phaseSide, s.phaseLens) : undefined;
+  if (phase) {
+    p.set("mode", "phase");
+    p.set("phase", String(s.phase));
+    p.set("side", s.phaseSide);
+    p.set("lens", s.phaseLens);
+    if (s.explode !== phase.explode) p.set("explode", String(s.explode));
+  } else {
+    p.set("scene", s.scene);
+    p.set("preset", s.preset);
+    p.set("explode", s.explode.toFixed(2));
+    p.set("ab", s.after ? "after" : "before");
+  }
+  const pc = phase ?? PRESETS[s.preset].config;
   if (s.R !== pc.R) p.set("R", String(s.R));
   if (s.workload !== pc.workload) p.set("wl", s.workload);
   if (s.dcut !== pc.dcut) p.set("dcut", s.dcut);
@@ -149,24 +200,28 @@ export function toHashString(s: State): string {
   p.set("theme", s.theme);
   if (s.proj !== "persp") p.set("proj", s.proj);
   if (s.speed !== 1) p.set("speed", String(s.speed));
-  if (s.viewIdx !== undefined && s.viewIdx > 0) p.set("v", String(s.viewIdx));
+  if (s.viewIdx !== undefined && (phase ? s.viewIdx !== phase.viewIdx : s.viewIdx > 0)) p.set("v", String(s.viewIdx));
   if (s.pinKey) p.set("pin", s.pinKey);
   if (s.tMs !== undefined && s.tMs >= 0) p.set("t", String(s.tMs));
-  for (const [k, v] of Object.entries(s.opts)) p.set(`o.${k}`, v);
+  for (const [k, v] of Object.entries(s.opts)) {
+    if (phase?.opts?.[k] !== v) p.set(`o.${k}`, v);
+  }
   return "#" + p.toString().replace(/%2C/g, ",");
 }
 
-export function mergeHashNavigation(current: State, rawHash: string): State {
-  const nextParsed = fromHashString(rawHash, DEFAULT_STATE);
-  return {
-    ...DEFAULT_STATE,
-    ...nextParsed,
-    playing: nextParsed.tMs !== undefined ? false : current.playing,
-    viewIdx: nextParsed.viewIdx,
-    pinKey: nextParsed.pinKey,
-    tMs: nextParsed.tMs,
-    opts: { ...(nextParsed.opts ?? {}) },
-  };
+function stateFromParsed(parsed: Partial<State>): State {
+  if (parsed.mode === "sandbox") {
+    return {
+      ...SANDBOX_BASE, ...parsed, opts: parsed.opts ?? {},
+      playing: parsed.tMs === undefined && !prefersReducedMotion(),
+    };
+  }
+  const opts = parsed.mode === "phase" ? parsed.opts ?? {} : { ...DEFAULT_STATE.opts, ...parsed.opts };
+  return { ...DEFAULT_STATE, ...parsed, opts };
+}
+
+export function mergeHashNavigation(_current: State, rawHash: string): State {
+  return stateFromParsed(fromHashString(rawHash));
 }
 
 export class Store {
@@ -180,7 +235,7 @@ export class Store {
     const rawHash = initialHash ?? (hasWindow ? location.hash : "");
     const parsed = fromHashString(rawHash, DEFAULT_STATE);
     if (parsed.theme !== undefined) this.userSetTheme = true;
-    this.s = { ...DEFAULT_STATE, ...parsed, opts: { ...DEFAULT_STATE.opts, ...(parsed.opts ?? {}) } };
+    this.s = stateFromParsed(parsed);
 
     if (hasWindow) {
       const onHashChange = () => this.applyHash(location.hash);
@@ -228,6 +283,39 @@ export class Store {
         const h = toHashString(this.s);
         if (h !== location.hash) history.replaceState(null, "", h);
       }, 150);
+    }
+  }
+
+  applyPhase(phaseId: PhaseId, sideId?: string, lensId?: string) {
+    const phase = getPhase(phaseId);
+    const st = getPhaseState(phase, sideId);
+    const lens = getPhaseLens(phase, lensId);
+    const sameViewFlip = this.s.mode === "phase" && this.s.phase === phase.id &&
+      this.s.phaseLens === lens.id && this.s.scene === lens.scene;
+    const patch = phaseStatePatch(phase.id, st.id, lens.id);
+    if (sameViewFlip) {
+      patch.explode = this.s.explode;
+      patch.viewIdx = this.s.viewIdx;
+      patch.playing = this.s.playing;
+      const opts = { ...this.s.opts };
+      // Discard the previous arm's variant when the new arm has no override.
+      for (const key of Object.keys(getPhaseState(phase, this.s.phaseSide).optsPatch ?? {})) delete opts[key];
+      patch.opts = { ...patch.opts, ...opts, ...st.optsPatch };
+    } else {
+      patch.playing = false;
+      patch.tMs = undefined;
+      patch.pinKey = undefined;
+    }
+    this.set(patch);
+  }
+
+  setMode(mode: AppMode) {
+    if (mode === "phase") {
+      this.applyPhase(this.s.phase, this.s.phaseSide, this.s.phaseLens);
+    } else {
+      const opts = { ...this.s.opts };
+      delete opts["pipeline.focus"];
+      this.set({ mode, opts });
     }
   }
 

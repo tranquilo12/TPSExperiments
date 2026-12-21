@@ -137,8 +137,8 @@ export class BoxField {
 
     const mat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: o.opaque ? 0.72 : 0.26,
-      metalness: o.opaque ? 0.02 : 0.04,
+      roughness: o.opaque ? 0.52 : 0.22,
+      metalness: o.opaque ? 0.06 : 0.08,
       transparent: !o.opaque,
       depthWrite: !!o.opaque,
       polygonOffset: true,
@@ -155,8 +155,19 @@ export class BoxField {
           "#include <color_fragment>",
           "#include <color_fragment>\ndiffuseColor.a *= vInstAlpha;\nif (diffuseColor.a < 0.004) discard;",
         );
+      if (!this.opaque) {
+        sh.fragmentShader = sh.fragmentShader.replace(
+          "#include <dithering_fragment>",
+          /* glsl */ `
+#ifndef FLAT_SHADED
+  float facing=abs(dot(normalize(vNormal),normalize(vViewPosition)));
+  gl_FragColor.rgb+=pow(max(0.,1.-facing),2.6)*.22*vInstAlpha;
+#endif
+#include <dithering_fragment>`,
+        );
+      }
     };
-    mat.customProgramCacheKey = () => "boxfield-std-alpha";
+    mat.customProgramCacheKey = () => this.opaque ? "boxfield-std-alpha-opaque" : "boxfield-std-alpha-glass";
 
     const g = UNIT_BEVEL_BOX.clone();
     this.alphaAttr = new THREE.InstancedBufferAttribute(this.aCur, 1);

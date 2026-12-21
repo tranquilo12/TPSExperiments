@@ -950,6 +950,7 @@ export function scratchScene(): SceneModule {
         layout();
         if (mode !== lastMode) {
           lastMode = mode;
+          if (s.mode === "phase") return;
           if (mode === "exp05") ctx.engine.flyTo([0.0, 3.8, 36.5], [0.0, 0.8, 0], 600);
           else ctx.engine.flyTo([5, 10, 42.5], [0.6, 0.2, 0], 600);
         }

@@ -96,17 +96,19 @@ export class SceneHost {
       return;
     }
     this.cachedBlockers = [
-      ...document.querySelectorAll(".cap, .rail, .bottom, .top, .insp:not(.empty), .eqbar:not(.empty)"),
+      ...document.querySelectorAll(".cap, .rail, .bottom, .top, .insp:not(.empty), .eqbar:not(.empty), .phase-top, .phase-card, .cake-map, .phase-play"),
     ]
       .filter((e) => getComputedStyle(e).display !== "none")
       .map((e) => {
         const r = e.getBoundingClientRect();
         return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
-      });
+      })
+      .filter((r) => r.right > r.left && r.bottom > r.top);
     this.labels?.invalidate();
+    this.engine?.markDirty();
   }
 
-  async mount(id: SceneId, flyMs = 900): Promise<SceneModule | null> {
+  async mount(id: SceneId, flyMs = 900, opts?: { preserveCamera?: boolean }): Promise<SceneModule | null> {
     const seq = ++this.mountSeq;
     const factory = await this.loadFactory(id);
     if (seq !== this.mountSeq) return null;
@@ -161,7 +163,8 @@ export class SceneHost {
       this.updateWindow(s);
       this.t = this.window[0];
       const v = mod.views[s.viewIdx ?? 0] ?? mod.views[0];
-      if (v) this.engine.flyTo(v.pos, v.target, flyMs, v.bounds);
+      if (opts?.preserveCamera) this.engine.updateViewBoundsOnly(v?.bounds);
+      else if (v) this.engine.flyTo(v.pos, v.target, flyMs, v.bounds);
       if (s.tMs !== undefined && s.tMs >= this.window[0] && s.tMs <= this.window[1] + 1e-4) {
         this.t = Math.min(this.window[1], s.tMs);
       }

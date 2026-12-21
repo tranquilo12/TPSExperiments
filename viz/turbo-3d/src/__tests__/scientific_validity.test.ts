@@ -38,6 +38,7 @@ import {
   resolvePackedAttn,
 } from "../data/roundModel";
 import { HEAD_BF16, HEAD_Q8, STEP_NAMES, attnBytesPerVisit, buildTimelineEvents, computeTelemetry, layerFormat, roundPlan, stepAt } from "../data/telemetry";
+import { CAKE_SLICES, PHASES, nextPhaseForSlice } from "../data/phases";
 import { STORY_CHAPTERS } from "../data/walkthrough";
 import { SCENE_META, SCENE_ORDER } from "../scenes/manifest";
 import { attnPackScene } from "../scenes/attnPack";
@@ -50,6 +51,7 @@ import { scratchScene } from "../scenes/scratch";
 import type { SceneCtx } from "../scenes/types";
 import { vocabScene } from "../scenes/vocab";
 import { Hud, buildInspectorMarkup, sanitizeInspectorInlineHtml } from "../ui/hud";
+import { PhaseShell } from "../ui/phaseShell";
 import { createGlobalKeyHandler } from "../ui/shortcuts";
 
 function collectParse5Text(node: unknown, out: string[]): void {
@@ -5052,6 +5054,124 @@ describe("Scientific validity of interactive experiments & RoundModel", () => {
         hud.dispose();
         store.dispose();
       }
+    });
+  });
+});
+
+describe("Guided phase evidence and navigation", () => {
+  it("mounts every paired and rejected state with both lenses without WebGL", async () => {
+    expect(PHASES).toHaveLength(6);
+    expect(PHASES.flatMap(p => p.states)).toHaveLength(17);
+    expect(PHASES.flatMap(p => p.lenses)).toHaveLength(12);
+    let mounts = 0;
+    for (const p of PHASES) {
+      for (const st of p.states) {
+        expect(st.metrics.length).toBeGreaterThan(0);
+        for (const metric of st.metrics) {
+          expect(metric.label && metric.value).toBeTruthy();
+          expect(["measured", "derived"]).toContain(metric.kind);
+        }
+        for (const lens of p.lenses) {
+          const store = new Store(`#phase=${p.id}&side=${st.id}&lens=${lens.id}`);
+          const host = new SceneHost(null, store, SCENES.load);
+          const mod = (await host.mount(store.s.scene, 0))!;
+          expect(mod.id).toBe(lens.scene);
+          expect(mod.views[store.s.viewIdx!]?.name).toBeTruthy();
+          const meta = host.metaCtx();
+          const eq = mod.equation?.(host.t, store.s, meta);
+          expect(eq?.label && eq.html).toBeTruthy();
+          const objects = mod.objects?.(store.s, meta) ?? [];
+          expect(objects.length).toBeGreaterThan(0);
+          for (const obj of objects) {
+            const desc = mod.describeObject?.(obj.field, obj.index, store.s, meta);
+            expect(desc?.rows.length, `${p.id} ${st.id} ${lens.id} ${obj.label}`).toBeGreaterThan(0);
+          }
+          host.dispose();
+          store.dispose();
+          mounts++;
+        }
+      }
+    }
+    expect(mounts).toBe(34);
+  });
+
+  it("cycles each architecture slice through the phases that use it", () => {
+    expect(CAKE_SLICES).toHaveLength(5);
+    for (const slice of CAKE_SLICES) {
+      for (const p of PHASES) {
+        const idx = slice.phases.indexOf(p.id);
+        expect(p.activeSlices.includes(slice.id)).toBe(idx >= 0);
+        expect(nextPhaseForSlice(slice.id, p.id)).toBe(slice.phases[(idx + 1) % slice.phases.length]);
+      }
+    }
+  });
+
+  it("refreshes label positions on a paused stage after the card changes size", async () => {
+    await withMiniDom(async () => {
+      const store = new Store("");
+      let redraws = 0;
+      const engine = { markDirty: () => redraws++ } as unknown as SceneCtx["engine"];
+      const host = new SceneHost(engine, store, SCENES.load);
+      host.invalidateBlockers();
+      expect(redraws).toBe(1);
+      store.dispose();
+    });
+  });
+
+  it("connects the shell to the comparison keys, token example, drawer, fold and Sandbox", async () => {
+    await withMiniDom(async (doc, root) => {
+      const store = new Store("");
+      const host = new SceneHost(null, store, SCENES.load);
+      const hud = new Hud(root, store, host, null, SCENES.titles);
+      let layouts = 0;
+      const phaseShell = new PhaseShell(root, store, host, hud, () => layouts++);
+      const key = createGlobalKeyHandler({ store, host, hud, engine: null, phaseShell });
+      const press = (keyName: string) => key({ key: keyName, preventDefault() {} } as KeyboardEvent);
+      store.subscribe((s, ch) => {
+        host.recompute(s);
+        phaseShell.onState(s, ch);
+        phaseShell.frame();
+      });
+      const mount = async () => phaseShell.setScene((await host.mount(store.s.scene))!);
+      await mount();
+      expect(doc.querySelector(".phase-metrics")!.textContent).toContain("30.20 tok/s");
+      expect(doc.querySelector(".phase-eq-math")!.innerHTML).toBeTruthy();
+      doc.querySelector(".phase-fold")!.click();
+      expect(phaseShell.isFolded()).toBe(true);
+      expect(layouts).toBe(1);
+      doc.querySelector(".phase-fold")!.click();
+      press("]");
+      expect(store.s.phase).toBe(2);
+      expect(doc.querySelector(".phase-tokflow")!.textContent).toContain("+1 bonus");
+      press("b");
+      expect(doc.querySelector(".phase-tokflow")!.textContent).toContain("1 target token");
+      press("[");
+      expect(store.s.phase).toBe(1);
+      press("4");
+      await mount();
+      doc.querySelector('.phase-ctls [data-v="6"]')!.click();
+      doc.querySelector(".phase-compare button")!.dispatchEvent({ type: "keydown", key: "End" });
+      expect(store.s.phaseSide).toBe("broad8");
+      expect(doc.activeElement?.getAttribute("aria-checked")).toBe("true");
+      press("B");
+      expect(store.s.phaseSide).toBe("after");
+      expect(store.s.opts["attn-pack.pass"]).toBe("2");
+      doc.querySelector(".phase-objects button")!.click();
+      expect(store.s.pinKey).toBeTruthy();
+      phaseShell.toggleDrawer(true);
+      press("Escape");
+      expect(phaseShell.isDrawerOpen()).toBe(false);
+      expect(store.s.pinKey).toBeTruthy();
+      press("Escape");
+      expect(store.s.pinKey).toBeUndefined();
+      press("s");
+      expect(store.s.mode).toBe("sandbox");
+      press("S");
+      expect(store.s.mode).toBe("phase");
+      phaseShell.dispose();
+      hud.dispose();
+      host.dispose();
+      store.dispose();
     });
   });
 });

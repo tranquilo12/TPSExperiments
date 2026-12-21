@@ -12,6 +12,7 @@ export interface PickHit {
 }
 
 const FOV = 32;
+const VIEW_HEIGHT_PER_UNIT = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
 /** Pull camera along its pos→target ray so an axis-aligned 3D bounding box fits inside the free stage rectangle. */
@@ -70,6 +71,95 @@ const _v2 = new THREE.Vector3();
 const _v4 = new THREE.Vector3();
 const _isoDir = new THREE.Vector3(0.76, 0.48, 0.88).normalize();
 
+// Bake the panels once. Only the filtered cube map must survive the bake.
+function studioEnvironment(renderer: THREE.WebGLRenderer) {
+  const studio = new THREE.Scene();
+  const plane = new THREE.PlaneGeometry();
+  const materials: THREE.MeshBasicMaterial[] = [];
+  let generator: THREE.PMREMGenerator | undefined;
+  try {
+    if (!renderer.capabilities?.isWebGL2) return null;
+    studio.background = new THREE.Color(0x16151a);
+    const panel = (x: number, y: number, z: number, w: number, h: number, tint: number, gain: number) => {
+      const material = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(tint).multiplyScalar(gain),
+        toneMapped: false,
+      });
+      materials.push(material);
+      const mesh = new THREE.Mesh(plane, material);
+      mesh.position.set(x, y, z);
+      mesh.scale.set(w, h, 1);
+      mesh.lookAt(0, 0, 0);
+      studio.add(mesh);
+    };
+    panel(-3, 8, 2, 9, 5, 0xfff6e9, 3.2); // overhead key
+    panel(1, 2, 8, 8, 6, 0xeaf2ff, 1.15); // front fill
+    panel(7, 3, -4, 2, 8, 0xddeaff, 3.8); // narrow rim
+    panel(0, -6, 1, 9, 7, 0xffedda, 0.45); // floor bounce
+    generator = new THREE.PMREMGenerator(renderer);
+    return generator.fromScene(studio);
+  } catch {
+    // Direct lights remain available on renderers without floating-point targets.
+    return null;
+  } finally {
+    generator?.dispose();
+    plane.dispose();
+    for (const material of materials) material.dispose();
+    studio.clear();
+  }
+}
+
+function datumFloor() {
+  const material = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    forceSinglePass: true,
+    uniforms: {
+      uMajorColor: { value: new THREE.Color() },
+      uMinorColor: { value: new THREE.Color() },
+      uMajorAlpha: { value: 0 },
+      uMinorAlpha: { value: 0 },
+    },
+    // Three r187 requires WebGL 2. Smaller cells fade out before they alias.
+    vertexShader: /* glsl */ `
+varying vec2 vWorldXZ;
+void main(){
+  vec4 p=modelMatrix*vec4(position,1.);
+  vWorldXZ=p.xz;
+  gl_Position=projectionMatrix*viewMatrix*p;
+}`,
+    fragmentShader: /* glsl */ `
+varying vec2 vWorldXZ;
+uniform vec3 uMajorColor,uMinorColor;
+uniform float uMajorAlpha,uMinorAlpha;
+float grid(float s,float w,vec2 px){
+  vec2 d=abs(fract(vWorldXZ/s+.5)-.5)*s/px;
+  vec2 a=(1.-smoothstep(0.,w,d))*(1.-smoothstep(.18,.48,px/s));
+  return max(a.x,a.y);
+}
+void main(){
+  vec2 p=abs(vWorldXZ);
+#if __VERSION__ >= 300
+  vec2 px=max(fwidth(vWorldXZ),vec2(.0001));
+#else
+  vec2 px=vec2(.04);
+#endif
+  float r=length(p),m=grid(4.,1.12,px);
+  p/=px;
+  float tick=(1.-smoothstep(.4,1.6,min(p.x,p.y)))*(1.-smoothstep(.52,.62,r));
+  float a=max(grid(1.,.78,px)*uMinorAlpha,(m+tick)*uMajorAlpha);
+  gl_FragColor=vec4(mix(uMinorColor,uMajorColor,m),a*(1.-smoothstep(14.,42.,r)));
+  #include <colorspace_fragment>
+}`,
+  });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(96, 96), material);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -6.6;
+  floor.renderOrder = -1;
+  return floor;
+}
+
 export class Engine {
   readonly renderer: THREE.WebGLRenderer;
   readonly css: CSS2DRenderer;
@@ -108,7 +198,8 @@ export class Engine {
   private hoverBox: THREE.LineSegments;
   private pinnedBox: THREE.LineSegments;
   private pinnedTarget: { field: BoxField; index: number } | null = null;
-  private datumGrid: THREE.GridHelper;
+  private readonly datumGrid = datumFloor();
+  private envRT: THREE.WebGLRenderTarget | null = null;
   private hemi: THREE.HemisphereLight;
   private keyLight: THREE.DirectionalLight;
   private rimLight: THREE.DirectionalLight;
@@ -122,15 +213,12 @@ export class Engine {
   private userOrbited = false;
   private resizeObs: ResizeObserver;
   private unsubTheme: () => void;
-  private cleanups: (() => void)[] = [];
+  private events = new AbortController();
 
   constructor(private host: HTMLElement) {
     const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.0;
-    r.info.autoReset = true;
     host.appendChild(r.domElement);
     r.domElement.className = "gl";
     this.renderer = r;
@@ -144,71 +232,56 @@ export class Engine {
     this.ortho = new THREE.OrthographicCamera(-10, 10, 10, -10, -500, 2000);
     this.camera = this.persp;
 
-    this.controls = new OrbitControls(this.persp, r.domElement);
-    this.controls.enableDamping = true;
-    this.controls.dampingFactor = 0.09;
-    this.controls.screenSpacePanning = true;
-    this.controls.maxDistance = 400;
-    this.controls.addEventListener("start", () => {
+    const controls = new OrbitControls(this.persp, r.domElement);
+    this.controls = controls;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.09;
+    controls.maxDistance = 400;
+    controls.addEventListener("start", () => {
       // User drag always wins over automated camera fly-to & resize refit
       this.fly = null;
       this.userOrbited = true;
       this.dirty = true;
     });
-    this.controls.addEventListener("change", () => {
+    controls.addEventListener("change", () => {
       this.dirty = true;
     });
 
-    // Calibrated 3-point architectural lighting (eliminates top-face irradiance clipping)
-    this.hemi = new THREE.HemisphereLight(0xffffff, 0xbdb6ae, 0.68);
-    this.keyLight = new THREE.DirectionalLight(0xfffdf8, 1.05);
+    this.hemi = new THREE.HemisphereLight();
+    this.keyLight = new THREE.DirectionalLight(0xfffaf2);
     this.keyLight.position.set(-9, 14, 10);
-    this.rimLight = new THREE.DirectionalLight(0xdce6ef, 0.38);
+    this.rimLight = new THREE.DirectionalLight(0xdce6ef);
     this.rimLight.position.set(12, 5, -9);
-    this.fog = new THREE.FogExp2(0xfaf7ef, 0.0038);
+    this.fog = new THREE.FogExp2(0xfaf7ef, 0.0028);
     this.scene.fog = this.fog;
-
-    // Subtle Tufte architectural datum grid on the floor plane
-    this.datumGrid = new THREE.GridHelper(56, 28, 0x8b8391, 0xcbc5bc);
-    this.datumGrid.position.set(0, -6.6, 0);
-    const gm = this.datumGrid.material as THREE.Material;
-    gm.transparent = true;
-    gm.opacity = 0.14;
-    gm.depthWrite = false;
-
+    this.bakeEnvironment();
     this.scene.add(this.hemi, this.keyLight, this.rimLight, this.datumGrid, this.root);
 
     const tmpBox = new THREE.BoxGeometry(1, 1, 1);
     this.unitWireGeo = new THREE.EdgesGeometry(tmpBox);
     tmpBox.dispose();
 
-    this.hoverBox = new THREE.LineSegments(
-      this.unitWireGeo,
-      new THREE.LineBasicMaterial({ transparent: true, opacity: 0.72, depthTest: true }),
-    );
-    this.hoverBox.visible = false;
-    this.hoverBox.renderOrder = 10;
-
-    this.pinnedBox = new THREE.LineSegments(
-      this.unitWireGeo,
-      new THREE.LineBasicMaterial({ transparent: true, opacity: 0.96, depthTest: true }),
-    );
-    this.pinnedBox.visible = false;
-    this.pinnedBox.renderOrder = 11;
-
+    const outline = (opacity: number, order: number) => {
+      const box = new THREE.LineSegments(this.unitWireGeo, new THREE.LineBasicMaterial({ transparent: true, opacity }));
+      box.visible = false;
+      box.renderOrder = order;
+      return box;
+    };
+    this.hoverBox = outline(0.72, 10);
+    this.pinnedBox = outline(0.96, 11);
     this.scene.add(this.hoverBox, this.pinnedBox);
 
     this.applyTheme();
-    this.unsubTheme = theme.on(() => {
-      this.applyTheme();
-      this.dirty = true;
-    });
+    this.unsubTheme = theme.on(() => this.applyTheme());
 
     const el = r.domElement;
-    const onDown = (e: PointerEvent) => {
+    const { signal } = this.events;
+    const listen = <K extends keyof HTMLElementEventMap>(type: K, handler: (e: HTMLElementEventMap[K]) => void) =>
+      el.addEventListener(type, handler, { signal });
+    listen("pointerdown", (e) => {
       this.downAt = { x: e.clientX, y: e.clientY };
-    };
-    const onUp = (e: PointerEvent) => {
+    });
+    listen("pointerup", (e) => {
       if (!this.downAt) return;
       const moved = Math.hypot(e.clientX - this.downAt.x, e.clientY - this.downAt.y);
       this.downAt = null;
@@ -218,45 +291,27 @@ export class Engine {
         this.pin(hit ? { field: hit.field, index: hit.index } : null);
         this.onClick(hit);
       }
-    };
-    const onMove = (e: PointerEvent) => {
+    });
+    listen("pointermove", (e) => {
       if (e.buttons) return;
       this.hoverPending = { x: e.clientX, y: e.clientY };
       this.dirty = true;
-    };
-    const onLeave = () => {
+    });
+    listen("pointerleave", () => {
       this.hoverBox.visible = false;
       this.dirty = true;
       this.onHover(null);
-    };
-    const onCtxLost = (e: Event) => {
+    });
+    el.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
       this.onContextLost(true);
-    };
-    const onCtxRestored = () => {
+    }, { signal });
+    el.addEventListener("webglcontextrestored", () => {
+      this.bakeEnvironment();
       this.applyTheme();
-      this.dirty = true;
       this.onContextLost(false);
-    };
-    const onScroll = () => this.refreshRect();
-
-    el.addEventListener("pointerdown", onDown);
-    el.addEventListener("pointerup", onUp);
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    el.addEventListener("webglcontextlost", onCtxLost);
-    el.addEventListener("webglcontextrestored", onCtxRestored);
-    window.addEventListener("scroll", onScroll, true);
-
-    this.cleanups.push(
-      () => el.removeEventListener("pointerdown", onDown),
-      () => el.removeEventListener("pointerup", onUp),
-      () => el.removeEventListener("pointermove", onMove),
-      () => el.removeEventListener("pointerleave", onLeave),
-      () => el.removeEventListener("webglcontextlost", onCtxLost),
-      () => el.removeEventListener("webglcontextrestored", onCtxRestored),
-      () => window.removeEventListener("scroll", onScroll, true),
-    );
+    }, { signal });
+    window.addEventListener("scroll", () => this.refreshRect(), { signal, capture: true });
 
     this.resizeObs = new ResizeObserver(() => this.resize());
     this.resizeObs.observe(host);
@@ -273,6 +328,12 @@ export class Engine {
     this.dirty = true;
   }
 
+  private bakeEnvironment() {
+    this.envRT?.dispose();
+    this.envRT = studioEnvironment(this.renderer);
+    this.scene.environment = this.envRT?.texture ?? null;
+  }
+
   applyTheme() {
     const paper = theme.color("paper");
     this.scene.background = paper;
@@ -281,12 +342,15 @@ export class Engine {
     const dark = theme.name === "dark";
     this.hemi.color.set(dark ? 0xd9d4e3 : 0xffffff);
     this.hemi.groundColor.set(dark ? 0x26222f : 0xcbc3b8);
-    this.hemi.intensity = dark ? 0.58 : 0.7;
-    this.keyLight.intensity = dark ? 1.15 : 1.05;
-    this.rimLight.intensity = dark ? 0.48 : 0.36;
-    const gm = this.datumGrid.material as THREE.LineBasicMaterial;
-    gm.color.copy(theme.color("hair"));
-    gm.opacity = dark ? 0.14 : 0.22;
+    this.scene.environmentIntensity = dark ? 0.58 : 0.42;
+    this.hemi.intensity = dark ? 0.44 : 0.52;
+    this.keyLight.intensity = dark ? 1.02 : 0.94;
+    this.rimLight.intensity = dark ? 0.44 : 0.32;
+    const u = this.datumGrid.material.uniforms;
+    u.uMajorColor!.value.copy(theme.color("muted"));
+    u.uMinorColor!.value.copy(theme.color("slab"));
+    u.uMajorAlpha!.value = dark ? 0.18 : 0.15;
+    u.uMinorAlpha!.value = dark ? 0.16 : 0.085;
     (this.hoverBox.material as THREE.LineBasicMaterial).color.copy(theme.color("ink"));
     (this.pinnedBox.material as THREE.LineBasicMaterial).color.copy(theme.color("teal"));
     for (const f of this.fields) f.themeChanged();
@@ -308,19 +372,16 @@ export class Engine {
     this.css.setSize(w, h);
     this.refreshRect();
     this.persp.aspect = w / h;
-    this.persp.updateProjectionMatrix();
     this.updateOrthoFrustum();
     this.applyViewOffset();
-    if (!this.userOrbited && this.lastView) this.flyTo(this.lastView.pos, this.lastView.target, 0, this.lastView.bounds);
-    this.dirty = true;
   }
 
   /** panel insets in CSS px; the projection centre moves to the middle of the free area */
   setInsets(i: { left: number; right: number; top: number; bottom: number }) {
+    const { left, right, top, bottom } = this.insets;
+    if (i.left === left && i.right === right && i.top === top && i.bottom === bottom) return;
     this.insets = i;
     this.applyViewOffset();
-    if (!this.userOrbited && this.lastView) this.flyTo(this.lastView.pos, this.lastView.target, 0, this.lastView.bounds);
-    this.dirty = true;
   }
 
   private applyViewOffset() {
@@ -328,8 +389,10 @@ export class Engine {
     const dy = -(this.insets.top - this.insets.bottom) / 2;
     for (const c of [this.persp, this.ortho]) {
       c.setViewOffset(this.w, this.h, dx, dy, this.w, this.h);
-      c.updateProjectionMatrix();
     }
+    const view = this.lastView;
+    if (!this.userOrbited && view) this.flyTo(view.pos, view.target, 0, view.bounds);
+    this.dirty = true;
   }
 
   get viewW() {
@@ -347,30 +410,28 @@ export class Engine {
     this.ortho.top = h / 2;
     this.ortho.bottom = -h / 2;
     this.ortho.updateProjectionMatrix();
-    if (this.ortho.view) {
-      this.ortho.setViewOffset(this.w, this.h, this.ortho.view.offsetX, this.ortho.view.offsetY, this.w, this.h);
-    }
   }
 
   setProjection(p: "persp" | "ortho", snapIsometric = true) {
-    const target = this.controls.target;
-    if (p === "ortho" && this.camera !== this.ortho) {
-      const d = this.persp.position.distanceTo(target);
-      this.orthoH = 2 * d * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-      this.ortho.zoom = 1;
-      this.ortho.position.copy(this.persp.position);
-      this.ortho.up.copy(this.persp.up);
-      this.ortho.lookAt(target);
+    const { persp, ortho, controls } = this;
+    const target = controls.target;
+    if (p === "ortho" && this.camera !== ortho) {
+      const d = persp.position.distanceTo(target);
+      this.orthoH = d * VIEW_HEIGHT_PER_UNIT;
+      ortho.zoom = 1;
+      ortho.position.copy(persp.position);
+      ortho.up.copy(persp.up);
+      ortho.lookAt(target);
       this.updateOrthoFrustum();
-      this.camera = this.ortho;
+      this.camera = ortho;
       if (snapIsometric) {
         // Snap smoothly to an architectural isometric three-quarter angle
         const isoPos = _v1.copy(target).addScaledVector(_isoDir, Math.max(d, 60));
         const dur = reducedMotion() ? 0 : 420;
-        if (dur <= 0) this.ortho.position.copy(isoPos);
+        if (dur <= 0) ortho.position.copy(isoPos);
         else {
           this.fly = {
-            p0: this.ortho.position.clone(),
+            p0: ortho.position.clone(),
             p1: isoPos.clone(),
             t0: target.clone(),
             t1: target.clone(),
@@ -379,15 +440,15 @@ export class Engine {
           };
         }
       }
-    } else if (p === "persp" && this.camera !== this.persp) {
-      _v1.copy(this.ortho.position).sub(target).normalize();
-      const d = this.orthoH / this.ortho.zoom / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
-      this.persp.position.copy(target).addScaledVector(_v1, d);
-      this.persp.lookAt(target);
-      this.camera = this.persp;
+    } else if (p === "persp" && this.camera !== persp) {
+      _v1.copy(ortho.position).sub(target).normalize();
+      const d = this.orthoH / ortho.zoom / VIEW_HEIGHT_PER_UNIT;
+      persp.position.copy(target).addScaledVector(_v1, d);
+      persp.lookAt(target);
+      this.camera = persp;
     } else return;
-    this.controls.object = this.camera;
-    this.controls.update();
+    controls.object = this.camera;
+    controls.update();
     this.dirty = true;
   }
 
@@ -402,6 +463,18 @@ export class Engine {
     return Math.min(3.15, Math.max(1, widthPressure, heightPressure, aspectPressure));
   }
 
+  get isCameraSettled() {
+    return this.fly === null;
+  }
+
+  /** Keep the current orbit, pan and zoom when a comparison replaces the same view. */
+  updateViewBoundsOnly(bounds?: ViewBounds) {
+    this.fly = null;
+    if (this.lastView) this.lastView.bounds = bounds;
+    this.userOrbited = true;
+    this.dirty = true;
+  }
+
   flyTo(pos: [number, number, number], target: [number, number, number], ms = 900, bounds?: ViewBounds) {
     this.lastView = { pos: [...pos], target: [...target], bounds };
     this.userOrbited = false;
@@ -410,7 +483,7 @@ export class Engine {
     const p1 = bounds
       ? fitCameraToBounds(pos, target, bounds, this.w, this.h, this.insets, FOV)
       : new THREE.Vector3(...pos).sub(t1).multiplyScalar(this.fitScale()).add(t1);
-    this.fog.density = Math.min(0.0038, 0.22 / Math.max(40, p1.distanceTo(t1)));
+    this.fog.density = Math.min(0.0028, 0.22 / Math.max(40, p1.distanceTo(t1)));
     if (dur <= 0) {
       this.fly = null;
       this.place(p1, t1);
@@ -432,7 +505,7 @@ export class Engine {
     this.controls.target.copy(t);
     if (this.camera === this.ortho) {
       const d = p.distanceTo(t);
-      this.orthoH = 2 * d * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+      this.orthoH = d * VIEW_HEIGHT_PER_UNIT;
       this.ortho.zoom = 1;
       this.updateOrthoFrustum();
       _v4.copy(p).sub(t).normalize();
@@ -491,10 +564,8 @@ export class Engine {
       this.dirty = true;
       return;
     }
-    hit.field.center(hit.index, _v1);
-    hit.field.size(hit.index, _v2);
-    this.hoverBox.position.copy(_v1);
-    this.hoverBox.scale.set(_v2.x * 1.03 + 0.025, _v2.y * 1.03 + 0.025, _v2.z * 1.03 + 0.025);
+    hit.field.center(hit.index, this.hoverBox.position);
+    hit.field.size(hit.index, this.hoverBox.scale).multiplyScalar(1.03).addScalar(0.025);
     this.hoverBox.visible = true;
     this.dirty = true;
   }
@@ -560,10 +631,8 @@ export class Engine {
       const pf = this.pinnedTarget.field;
       const pi = this.pinnedTarget.index;
       if (pf.group.visible && pf.visibleAlpha(pi) > 0.004) {
-        pf.center(pi, _v1);
-        pf.size(pi, _v2);
-        this.pinnedBox.position.copy(_v1);
-        this.pinnedBox.scale.set(_v2.x * 1.035 + 0.03, _v2.y * 1.035 + 0.03, _v2.z * 1.035 + 0.03);
+        pf.center(pi, this.pinnedBox.position);
+        pf.size(pi, this.pinnedBox.scale).multiplyScalar(1.035).addScalar(0.03);
         this.pinnedBox.visible = true;
       } else {
         this.pinnedBox.visible = false;
@@ -619,14 +688,16 @@ export class Engine {
     cancelAnimationFrame(this.rafId);
     this.resizeObs.disconnect();
     this.unsubTheme();
-    for (const fn of this.cleanups) fn();
-    this.cleanups = [];
+    this.events.abort();
     this.controls.dispose();
     this.unitWireGeo.dispose();
     (this.hoverBox.material as THREE.Material).dispose();
     (this.pinnedBox.material as THREE.Material).dispose();
     this.datumGrid.geometry.dispose();
-    (this.datumGrid.material as THREE.Material).dispose();
+    this.datumGrid.material.dispose();
+    this.scene.environment = null;
+    this.envRT?.dispose();
+    this.envRT = null;
     this.renderer.dispose();
     this.renderer.domElement.remove();
     this.css.domElement.remove();

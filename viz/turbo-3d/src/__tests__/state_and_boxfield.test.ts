@@ -4,6 +4,8 @@ import { BoxField } from "../core/boxfield";
 import { fitCameraToBounds } from "../core/engine";
 import { LineBatch } from "../core/lines";
 import { DEFAULT_STATE, Store, fromHashString, toHashString } from "../core/state";
+import { getPhase, getPhaseState } from "../data/phases";
+import { PRESETS } from "../data/presets";
 import { SCENES } from "../scenes/registry";
 
 describe("URL hash state & BoxField spring sleep behavior", () => {
@@ -166,5 +168,98 @@ describe("URL hash state & BoxField spring sleep behavior", () => {
         expect(cssY, `${vp.name} x=${px} cssY=${cssY}`).toBeLessThanOrEqual(vp.h - vp.insets.bottom - 2);
       }
     }
+  });
+});
+
+describe("Guided phases and legacy Sandbox links", () => {
+  it("opens the stock single-row run at rest and keeps presentation-only hashes in Phase 1", () => {
+    for (const hash of ["", "#theme=dark&proj=ortho", "#mode=phase&phase=99&side=missing&lens=missing"]) {
+      const store = new Store(hash);
+      expect(store.s).toMatchObject({
+        mode: "phase", phase: 1, phaseSide: "before", phaseLens: "overview", scene: "pipeline",
+        preset: "stock", R: 1, after: false, explode: 0.25, playing: false, viewIdx: 0,
+        opts: { "pipeline.focus": "overhead" },
+      });
+      const st = getPhaseState(getPhase(store.s.phase), store.s.phaseSide);
+      expect(st.label).toBe("Stock MLX · R=1");
+      expect(st.metrics[0]?.value).toBe("30.20 tok/s");
+      store.dispose();
+    }
+  });
+
+  it("uses the Sandbox base for legacy links and clears phase options on hash navigation", () => {
+    const store = new Store("");
+    for (const hash of ["#scene=pipeline&preset=turbo-v3", "#scene=pipeline", "#mode=sandbox", "#ab=after"]) {
+      store.applyHash(hash);
+      expect(store.s).toMatchObject({ ...PRESETS["turbo-v3"].config, mode: "sandbox", preset: "turbo-v3", playing: true });
+      expect(store.s.opts).toEqual({});
+      expect(store.s.viewIdx).toBeUndefined();
+      expect(toHashString(store.s)).toBe(`#scene=pipeline&preset=turbo-v3&explode=0.35&ab=after&theme=${store.s.theme}`);
+      store.applyHash("");
+      expect(store.s).toEqual(DEFAULT_STATE);
+    }
+    store.applyHash("#o.moe-cube.scale=toy&t=0");
+    expect(store.s.mode).toBe("sandbox");
+    expect(store.s.playing).toBe(false);
+    expect(store.s.opts).toEqual({ "moe-cube.scale": "toy" });
+    store.dispose();
+  });
+
+  it("round-trips phase links, exact clocks, a zero camera override and only nondefault options", () => {
+    const store = new Store("#mode=phase&phase=4&side=k8&lens=attn&t=10.5&pin=slabs:3");
+    expect(store.s).toMatchObject({
+      mode: "phase", phase: 4, phaseSide: "k8", phaseLens: "attn", scene: "attn-pack",
+      playing: false, tMs: 10.5, pinKey: "slabs:3", attn: "k8",
+    });
+    expect(store.s.opts).toEqual({ "attn-pack.layer": "3", "attn-pack.pass": "1" });
+    const hash = toHashString(store.s);
+    expect(hash).toMatch(/^#mode=phase&phase=4&side=k8&lens=attn&theme=/);
+    expect(hash).not.toContain("o.attn-pack");
+    store.applyHash("#phase=2");
+    expect(store.s.opts).toEqual({ "pipeline.focus": "drafter" });
+    store.applyHash(hash);
+    expect(toHashString(store.s)).toBe(hash);
+    store.applyHash("#phase=4&lens=head&v=0&explode=0.123&R=12&speed=2&proj=ortho&dcut=0.25&t=0");
+    expect(toHashString(store.s)).toContain("&v=0");
+    expect(new Store(toHashString(store.s)).s).toEqual(store.s);
+    store.dispose();
+  });
+
+  it("retains user controls on the same lens, and resets the camera and clock on a lens change", () => {
+    const store = new Store("");
+    for (const [id, lens, opts] of [
+      [4, "attn", { "attn-pack.layer": "6", "attn-pack.pass": "2" }],
+      [2, "reuse", { "moe-cube.scale": "full" }],
+      [3, "packed", { "packed-attn.keys": "4096" }],
+    ] as const) {
+      store.applyPhase(id, "before", lens);
+      store.set({ opts: { ...store.s.opts, ...opts }, explode: 0.79, viewIdx: 1, playing: true });
+      store.applyPhase(id, "after", lens);
+      expect(store.s).toMatchObject({ opts, explode: 0.79, viewIdx: 1, playing: true });
+      expect(new Store(toHashString(store.s)).s.opts).toEqual(store.s.opts);
+      store.applyPhase(id, "before", lens);
+      expect(store.s).toMatchObject({ opts, explode: 0.79, viewIdx: 1, playing: true });
+      expect(store.s.opts["scratch.variant"]).toBeUndefined();
+    }
+    store.set({ pinKey: "slabs:3", tMs: 2, playing: false });
+    store.applyPhase(3, "exp05", "scratch");
+    expect(store.s).toMatchObject({ playing: false, viewIdx: 0, explode: 0.3, tMs: undefined, pinKey: undefined });
+    expect(store.s.opts).toEqual({ "scratch.variant": "exp05" });
+    store.applyPhase(3, "after", "scratch");
+    expect(store.s.opts).toEqual({ "scratch.variant": "v3" });
+    store.dispose();
+  });
+
+  it("keeps the scene on entry to Sandbox and restores the paired configuration on return", () => {
+    const store = new Store("#phase=5&side=before&lens=round");
+    store.setMode("sandbox");
+    expect(store.s).toMatchObject({ mode: "sandbox", scene: "pipeline", preset: "turbo-v2" });
+    expect(store.s.opts).toEqual({});
+    store.set({ scene: "vocab", R: 12, playing: true, opts: { "moe-cube.scale": "toy" } });
+    store.setMode("phase");
+    expect(store.s).toMatchObject({ mode: "phase", phase: 5, phaseSide: "before", phaseLens: "round",
+      scene: "pipeline", preset: "turbo-v2", R: 8, playing: false, viewIdx: 1 });
+    expect(store.s.opts).toEqual({ "pipeline.focus": "drafter" });
+    store.dispose();
   });
 });

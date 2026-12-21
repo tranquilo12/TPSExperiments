@@ -45,7 +45,7 @@ interface Seg<T extends string> {
   set(v: T): void;
 }
 
-function seg<T extends string>(
+export function seg<T extends string>(
   label: string,
   opts: readonly { v: T; label: string; title?: string; hint?: string }[],
   on: (v: T) => void,
@@ -61,8 +61,8 @@ function seg<T extends string>(
         title: o.hint ?? o.title ?? o.label,
         tabindex: idx === 0 ? "0" : "-1",
       },
-      o.label,
     );
+    b.textContent = o.label;
     b.addEventListener("click", () => on(o.v));
     b.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
@@ -260,6 +260,15 @@ export class Hud {
     top.appendChild(nav);
 
     const actions = h("div", { class: "top-actions" });
+    const back = h("button", {
+      type: "button", class: "icon-btn phase-back-btn", "data-mode-switch": "phase",
+      title: "Return to 6-phase guided view (S)",
+    }, "← Phases");
+    back.addEventListener("click", () => {
+      this.stopStory();
+      store.setMode("phase");
+    });
+    actions.appendChild(back);
     this.capDrawerBtn = h("button", { type: "button", class: "icon-btn capbtn", "aria-expanded": "false" }, "Notes");
     this.capDrawerBtn.addEventListener("click", () => this.toggleDrawer("cap"));
     this.railDrawerBtn = h("button", { type: "button", class: "icon-btn railbtn", "aria-expanded": "false" }, "Controls");
@@ -469,16 +478,23 @@ export class Hud {
         <button type="button" class="icon-btn" id="help-close" aria-label="Close shortcuts">×</button>
       </div>
       <table><tbody>
+        <tr><td><kbd>S</kbd></td><td>Switch between Guided Phases and Full Sandbox</td></tr>
+        <tr><td colspan="2"><b>Phase Mode</b></td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>Select a phase</td></tr>
+        <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Previous / next phase</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Compare Before and After with the same camera</td></tr>
+        <tr><td colspan="2"><b>Sandbox Mode</b></td></tr>
         <tr><td><kbd>0</kbd>–<kbd>6</kbd></td><td>Switch between Pipeline and the 6 kernel deep dives</td></tr>
         <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Previous / next scene</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Toggle Before / After optimization comparison</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Toggle 11-chapter Guided Walkthrough (tokens, kernels &amp; iterations)</td></tr>
+        <tr><td colspan="2"><b>Both modes</b></td></tr>
         <tr><td><kbd>Space</kbd></td><td>Play or pause timeline (when not focused on a button or slider)</td></tr>
         <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Step through kernel stages / timeline events</td></tr>
         <tr><td><kbd>E</kbd></td><td>Toggle 3D cube explosion</td></tr>
-        <tr><td><kbd>B</kbd></td><td>Toggle Before / After optimization comparison</td></tr>
         <tr><td><kbd>O</kbd></td><td>Toggle Perspective / Isometric (orthographic) camera</td></tr>
         <tr><td><kbd>R</kbd></td><td>Reset camera to scene overview</td></tr>
         <tr><td><kbd>T</kbd></td><td>Toggle Light / Dark theme</td></tr>
-        <tr><td><kbd>G</kbd></td><td>Toggle 11-chapter Guided Walkthrough (tokens, kernels &amp; iterations)</td></tr>
         <tr><td><kbd>H</kbd></td><td>Hide / show side panels</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>Unpin inspector or close drawer / modal</td></tr>
       </tbody></table>
@@ -672,15 +688,22 @@ export class Hud {
   }
 
   resetCamera() {
-    const v = this.host.active?.views[0];
-    if (v && this.engine) {
-      this.engine.flyTo(v.pos, v.target, 550, v.bounds);
-      this.highlightViewBtn(0);
-      this.store.set({ viewIdx: 0 });
-    }
+    this.selectView(0);
   }
 
-  private async copyShareLink() {
+  selectView(index: number) {
+    const v = this.host.active?.views[index];
+    if (!v) return;
+    // A repeated selection restores the preset after a manual orbit.
+    if (this.store.s.viewIdx === index) this.engine?.flyTo(v.pos, v.target, 550, v.bounds);
+    else this.store.set({ viewIdx: index });
+  }
+
+  announce(msg: string) {
+    this.liveAnnouncer.textContent = msg;
+  }
+
+  async copyShareLink(button = this.shareBtn) {
     const pinKey = this.pinned?.field && this.pinned.index !== undefined ? `${this.pinned.field}:${this.pinned.index}` : undefined;
     const snapState: State = {
       ...this.store.s,
@@ -691,13 +714,14 @@ export class Hud {
     const url = `${location.origin}${location.pathname}${hash}`;
     try {
       await navigator.clipboard.writeText(url);
-      this.shareBtn.textContent = "Copied!";
+      button.textContent = "Copied!";
     } catch {
       location.hash = hash;
-      this.shareBtn.textContent = "In URL";
+      button.textContent = "In URL";
     }
+    this.announce(button.textContent);
     setTimeout(() => {
-      this.shareBtn.textContent = "Share";
+      button.textContent = "Share";
     }, 1500);
   }
 
@@ -1049,11 +1073,7 @@ export class Hud {
     const activeViewIdx = rawIdx >= 0 && rawIdx < mod.views.length ? rawIdx : 0;
     mod.views.forEach((v, idx) => {
       const b = h("button", { type: "button", class: `view${idx === activeViewIdx ? " on" : ""}` }, v.name);
-      b.addEventListener("click", () => {
-        this.engine?.flyTo(v.pos, v.target, undefined, v.bounds);
-        this.highlightViewBtn(idx);
-        this.store.set({ viewIdx: idx });
-      });
+      b.addEventListener("click", () => this.selectView(idx));
       this.capViews.appendChild(b);
       this.capViewBtns.push(b);
     });
@@ -1155,7 +1175,7 @@ export class Hud {
     };
   }
 
-  private pinFromCaption(field: string, index: number, announcement?: string): InspectInfo | null {
+  pinObject(field: string, index: number, announcement?: string): InspectInfo | null {
     const hit = this.engine?.pinByName(field, index);
     const info = hit?.info ?? this.host.describeField(field, index);
     if (!info) return null;
@@ -1180,7 +1200,7 @@ export class Hud {
       for (const obj of objs) {
         const b = h("button", { type: "button", class: "obj-btn" }, obj.label);
         b.addEventListener("click", () => {
-          this.pinFromCaption(obj.field, obj.index);
+          this.pinObject(obj.field, obj.index);
         });
         list.appendChild(b);
       }
@@ -1203,7 +1223,7 @@ export class Hud {
           projSel.appendChild(h("option", { value: String(idx) }, `${idx}: ${name} (${projPrecTag(prec, id)})`));
         });
         const inspectDetail = (idx: number) => {
-          this.pinFromCaption("detail", idx);
+          this.pinObject("detail", idx);
         };
         const projBtn = h("button", { type: "button", class: "obj-btn obj-proj-go" }, "Proj");
         projSel.addEventListener("change", () => inspectDetail(Number(projSel.value)));
@@ -1309,7 +1329,18 @@ export class Hud {
   }
 
   onState(s: State, ch: Set<Key> | null) {
-    const all = ch === null;
+    if (s.mode === "phase") {
+      if (ch?.has("mode")) {
+        if (this.storyIdx >= 0) this.stopStory();
+        this.closeDrawers();
+      }
+      if (!ch?.has("scene") && !ch?.has("pinKey") && (this.pinned || this.hovered)) {
+        this.lastPinClockKey = this.lastHoverClockKey = "";
+        this.refreshInspector();
+      }
+      return;
+    }
+    const all = ch === null || ch.has("mode");
     const has = (k: Key) => all || ch!.has(k);
 
     if (has("scene")) {
@@ -1516,6 +1547,7 @@ export class Hud {
   }
 
   frame() {
+    if (this.store.s.mode === "phase") return this.refreshInspector();
     const plan = this.host.plan;
     const [a, b] = this.host.window;
     if (!this.scrubbing) {
@@ -1607,6 +1639,17 @@ export class Hud {
       this.lastObjStepKey = "";
     }
 
+    this.refreshInspector();
+
+    // Throttle perf readout to 250ms
+    const now = performance.now();
+    if (this.engine && now - this.lastPerfUpdate > 250) {
+      this.lastPerfUpdate = now;
+      this.perf.textContent = `${this.engine.fps.toFixed(0)} fps · ${this.engine.frameMs.toFixed(1)} ms/frame · ${this.engine.drawCalls} calls`;
+    }
+  }
+
+  private refreshInspector() {
     // Live-refresh pinned & hovered inspectors whenever timeline step, visit, or active micro tileY changes
     let inspChanged = false;
     if (this.pinned?.field && this.pinned.index !== undefined) {
@@ -1624,13 +1667,6 @@ export class Hud {
       }
     }
     if (inspChanged) this.renderInspector();
-
-    // Throttle perf readout to 250ms
-    const now = performance.now();
-    if (this.engine && now - this.lastPerfUpdate > 250) {
-      this.lastPerfUpdate = now;
-      this.perf.textContent = `${this.engine.fps.toFixed(0)} fps · ${this.engine.frameMs.toFixed(1)} ms/frame · ${this.engine.drawCalls} calls`;
-    }
   }
 
   private clockKeyFor(info: InspectInfo): string {

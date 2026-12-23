@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="Target time at 128 context tokens · ms. 2 rows — Chain 19.98, Tree 20.29. 4 rows — Chain 23.33, Tree 24.38. 6 rows — Chain 26.47, Tree 26.51. 8 rows — Chain 28.75, Tree 29.62.">
-  <title>Target time at 128 context tokens · ms. 2 rows — Chain 19.98, Tree 20.29. 4 rows — Chain 23.33, Tree 24.38. 6 rows — Chain 26.47, Tree 26.51. 8 rows — Chain 28.75, Tree 29.62.</title>
-  <desc>2 rows — Chain 19.98, Tree 20.29. 4 rows — Chain 23.33, Tree 24.38. 6 rows — Chain 26.47, Tree 26.51. 8 rows — Chain 28.75, Tree 29.62.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="Target time at 128 context tokens · ms. 2 rows: Chain 19.98, Tree 20.29. 4 rows: Chain 23.33, Tree 24.38. 6 rows: Chain 26.47, Tree 26.51. 8 rows: Chain 28.75, Tree 29.62.">
+  <title>Target time at 128 context tokens · ms. 2 rows: Chain 19.98, Tree 20.29. 4 rows: Chain 23.33, Tree 24.38. 6 rows: Chain 26.47, Tree 26.51. 8 rows: Chain 28.75, Tree 29.62.</title>
+  <desc>2 rows: Chain 19.98, Tree 20.29. 4 rows: Chain 23.33, Tree 24.38. 6 rows: Chain 26.47, Tree 26.51. 8 rows: Chain 28.75, Tree 29.62.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Target time at 128 context tokens · ms</text>
 <text x="408.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Chain</text>
 <text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Tree</text>

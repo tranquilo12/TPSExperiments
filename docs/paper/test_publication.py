@@ -68,7 +68,27 @@ class PublicationTests(unittest.TestCase):
     def test_pdf_footer_matches_series_and_part(self):
         for part, slug in enumerate(publish.SLUGS, 1):
             text = publish.manuscript(part, slug)
-            self.assertIn(f'footer: "Apple Silicon Inference — Part {"I" * part}"', text)
+            self.assertIn(f'footer: "Apple Silicon Inference · Part {"I" * part}"', text)
+
+    def test_zero_em_dashes_and_prose_density(self):
+        import re as _re
+
+        for part, slug in enumerate(publish.SLUGS, 1):
+            text = publish.manuscript(part, slug)
+            self.assertNotIn("\u2014", text, f"em dash found in {slug}")
+            long_sents = []
+            for line in text.splitlines():
+                s = line.strip()
+                if not s or s.startswith(("#", "|", "![", "<!--", "@", ">", ":", ":::")):
+                    continue
+                s = _re.sub(r"^\[[\s\S]*?\]\{\.aside\}", "", s)
+                clean = _re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+                clean = _re.sub(r"[`*_]", "", clean)
+                for sent in _re.split(r"(?<=[.!?])\s+(?=[A-Z0-9`\"‘“(\[])", clean):
+                    if len(sent.split()) > 35:
+                        long_sents.append(sent[:80])
+            self.assertLessEqual(len(long_sents), 3, f"{slug} >35w sentences: {long_sents}")
+        self.assertNotIn("\u2014", publish.evidence_index(), "em dash found in metal-evidence.html")
 
     def test_coverage_sets_precede_chat_result(self):
         doc = publish.manuscript(3, publish.SLUGS[2])

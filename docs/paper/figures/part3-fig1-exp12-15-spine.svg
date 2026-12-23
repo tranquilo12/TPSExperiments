@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="4-bit vs 8-bit experts · speed change (%). Original · greedy — Change −6.13. Original · sampled — Change −3.29. Direct · greedy — Change −3.20. One chat · sampled — Change +6.78.">
-  <title>4-bit vs 8-bit experts · speed change (%). Original · greedy — Change −6.13. Original · sampled — Change −3.29. Direct · greedy — Change −3.20. One chat · sampled — Change +6.78.</title>
-  <desc>Original · greedy — Change −6.13. Original · sampled — Change −3.29. Direct · greedy — Change −3.20. One chat · sampled — Change +6.78.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="4-bit vs 8-bit experts · speed change (%). Original · greedy: Change −6.13. Original · sampled: Change −3.29. Direct · greedy: Change −3.20. One chat · sampled: Change +6.78.">
+  <title>4-bit vs 8-bit experts · speed change (%). Original · greedy: Change −6.13. Original · sampled: Change −3.29. Direct · greedy: Change −3.20. One chat · sampled: Change +6.78.</title>
+  <desc>Original · greedy: Change −6.13. Original · sampled: Change −3.29. Direct · greedy: Change −3.20. One chat · sampled: Change +6.78.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">4-bit vs 8-bit experts · speed change (%)</text>
 <text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Change</text>
 <path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>

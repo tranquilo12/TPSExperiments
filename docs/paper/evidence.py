@@ -123,7 +123,7 @@ def projection_results(record, prefix, block_count):
             [
                 label,
                 VALUES[name + "Base"],
-                VALUES[name + "Twin"] if repeated else "—",
+                VALUES[name + "Twin"] if repeated else "None",
                 f"{row['shared_input']:.2f}",
                 VALUES[name],
             ]

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="Change in decode speed · v3 vs v2 (%). Short code — Greedy +4.17, Sampled +2.09. Long code — Greedy +1.79, Sampled +11.11. Math — Greedy +4.62, Sampled −0.62. Chat — Greedy +9.63, Sampled +7.04.">
-  <title>Change in decode speed · v3 vs v2 (%). Short code — Greedy +4.17, Sampled +2.09. Long code — Greedy +1.79, Sampled +11.11. Math — Greedy +4.62, Sampled −0.62. Chat — Greedy +9.63, Sampled +7.04.</title>
-  <desc>Short code — Greedy +4.17, Sampled +2.09. Long code — Greedy +1.79, Sampled +11.11. Math — Greedy +4.62, Sampled −0.62. Chat — Greedy +9.63, Sampled +7.04.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="Change in decode speed · v3 vs v2 (%). Short code: Greedy +4.17, Sampled +2.09. Long code: Greedy +1.79, Sampled +11.11. Math: Greedy +4.62, Sampled −0.62. Chat: Greedy +9.63, Sampled +7.04.">
+  <title>Change in decode speed · v3 vs v2 (%). Short code: Greedy +4.17, Sampled +2.09. Long code: Greedy +1.79, Sampled +11.11. Math: Greedy +4.62, Sampled −0.62. Chat: Greedy +9.63, Sampled +7.04.</title>
+  <desc>Short code: Greedy +4.17, Sampled +2.09. Long code: Greedy +1.79, Sampled +11.11. Math: Greedy +4.62, Sampled −0.62. Chat: Greedy +9.63, Sampled +7.04.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Change in decode speed · v3 vs v2 (%)</text>
 <text x="408.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Greedy</text>
 <text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Sampled</text>

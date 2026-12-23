@@ -581,18 +581,18 @@ def draw_chart(chart: dict[str, Any], *, themed: bool) -> str:
                 line(lo_x, y - 3.5, lo_x, y + 3.5, tone, 1.2)
                 line(hi_x, y - 3.5, hi_x, y + 3.5, tone, 1.2)
                 desc_parts.append(
-                    f"{label} — {heads[0]} {fmt_val(val)} (95% CI {fmt_val(float(cis[i][0]))} to {fmt_val(float(cis[i][1]))})"
+                    f"{label}: {heads[0]} {fmt_val(val)} (95% CI {fmt_val(float(cis[i][0]))} to {fmt_val(float(cis[i][1]))})"
                 )
             else:
                 line(start, y, x, y, tone, 1.3)
-                desc_parts.append(f"{label} — {heads[0]} {fmt_val(val)}")
+                desc_parts.append(f"{label}: {heads[0]} {fmt_val(val)}")
             items.append(
                 f'<circle cx="{x}" cy="{y}" r="3.1" fill="{_color(tone, themed)}"/>'
             )
             text(491.0, y + 4, fmt_val(val), "end", tone, num=True)
         else:
             desc_parts.append(
-                label + " — " + ", ".join(h + " " + fmt_val(v) for h, v in zip(heads, row))
+                label + ": " + ", ".join(h + " " + fmt_val(v) for h, v in zip(heads, row))
             )
             for j, (pos, val) in enumerate(zip(cols, row)):
                 is_focal = (j == focal_idx)

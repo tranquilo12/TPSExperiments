@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 145" width="496" height="145" role="img" aria-label="Distinct experts per layer visit · eight rows. One chat — Mean 25.31. Two chats — Mean 28.10. Chat and short code — Mean 31.85.">
-  <title>Distinct experts per layer visit · eight rows. One chat — Mean 25.31. Two chats — Mean 28.10. Chat and short code — Mean 31.85.</title>
-  <desc>One chat — Mean 25.31. Two chats — Mean 28.10. Chat and short code — Mean 31.85.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 145" width="496" height="145" role="img" aria-label="Distinct experts per layer visit · eight rows. One chat: Mean 25.31. Two chats: Mean 28.10. Chat and short code: Mean 31.85.">
+  <title>Distinct experts per layer visit · eight rows. One chat: Mean 25.31. Two chats: Mean 28.10. Chat and short code: Mean 31.85.</title>
+  <desc>One chat: Mean 25.31. Two chats: Mean 28.10. Chat and short code: Mean 31.85.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Distinct experts per layer visit · eight rows</text>
 <text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Mean</text>
 <path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>

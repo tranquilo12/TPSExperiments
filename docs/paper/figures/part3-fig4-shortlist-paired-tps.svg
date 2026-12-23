@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 145" width="496" height="145" role="img" aria-label="Speed change by timed block (%). Block 1 — Lists +1.89, Versions +1.96. Block 2 — Lists +1.59, Versions +1.74. Block 3 — Lists +1.75, Versions +1.50.">
-  <title>Speed change by timed block (%). Block 1 — Lists +1.89, Versions +1.96. Block 2 — Lists +1.59, Versions +1.74. Block 3 — Lists +1.75, Versions +1.50.</title>
-  <desc>Block 1 — Lists +1.89, Versions +1.96. Block 2 — Lists +1.59, Versions +1.74. Block 3 — Lists +1.75, Versions +1.50.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 145" width="496" height="145" role="img" aria-label="Speed change by timed block (%). Block 1: Lists +1.89, Versions +1.96. Block 2: Lists +1.59, Versions +1.74. Block 3: Lists +1.75, Versions +1.50.">
+  <title>Speed change by timed block (%). Block 1: Lists +1.89, Versions +1.96. Block 2: Lists +1.59, Versions +1.74. Block 3: Lists +1.75, Versions +1.50.</title>
+  <desc>Block 1: Lists +1.89, Versions +1.96. Block 2: Lists +1.59, Versions +1.74. Block 3: Lists +1.75, Versions +1.50.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Speed change by timed block (%)</text>
 <text x="408.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Lists</text>
 <text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Versions</text>

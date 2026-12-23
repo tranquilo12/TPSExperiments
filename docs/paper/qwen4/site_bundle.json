@@ -10,7 +10,7 @@
   },
   "evidence_html": {
     "filename": "qwen4-evidence.html",
-    "sha256": "2a0b5f5bf7657d28f8025076c89389ab7c34339b7f7ffe40f909e5f4bf5b408c"
+    "sha256": "6c02082312fff3e3a28dbbdd4415d012f7915279349e71be9e59fa564e0992ac"
   },
   "parts": [
     {
@@ -21,15 +21,15 @@
       "description": "Can Inkling’s fused Metal kernels, DFlash 2 drafting, and shortlisting carry over to a 43.02 GB hybrid model? On Qwen4-35B-A3B, they lifted primary decode from 42.61 to 98.34 tok/s (2.233× geo-mean) with flat 32K memory, though timed math stayed inside reasoning and Tier 3 failed its unrestricted sampling gate.",
       "pdf": {
         "filename": "qwen4-35b-a3b-on-metal.pdf",
-        "pages": 27,
-        "kb": 359,
-        "sha256": "8a4122c081a8b8f577f92f2dc257fbc45174c777772a25944f5b4092df4c0dd7"
+        "pages": 28,
+        "kb": 361,
+        "sha256": "e130f616e4988b4ba023cbb31dffb23fa6a20b883e8089497b93a98646bfd457"
       },
       "figures": [
         {
           "key": "12",
           "svg": "figures/qwen4-fig2-moe-and-width.svg",
-          "sha256": "ece11cdc96bb86c3170fbe2545781d2f10c2a7e973b03f7dedd4cc0cddd034dd"
+          "sha256": "e2b5b478b41d99146e9d1492ea559b745cb92e6d8a741222ae2ef2e589cb72c4"
         },
         {
           "key": "13",
@@ -39,12 +39,12 @@
         {
           "key": "11",
           "svg": "figures/qwen4-fig1-progression.svg",
-          "sha256": "7c50314b9331a47ba1e3c9a19741efe7ed764fba5abd850d4a6528dc1b6fc5a2"
+          "sha256": "626b73f3e9aeff9d6aafdfe1a3300280a785ed7dbe0d80aa46b8ab0486ff6017"
         },
         {
           "key": "14",
           "svg": "figures/qwen4-fig4-raw-probe.svg",
-          "sha256": "6bae356c8683f4681bde44041b6176729c52c9e945d799c8f56309a1b2dfc8bd"
+          "sha256": "9e12723fc4cfa5fc56633bf7a7fa59f6c0993af549185d1148a0a528d923cf67"
         }
       ],
       "evidence_anchor": "#part-i"

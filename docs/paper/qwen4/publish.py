@@ -39,7 +39,7 @@ SERIES_TITLE = "Qwen4-35B-A3B on Metal"
 SERIES_SUBTITLE = "Carrying Inkling’s fused Metal kernels, DFlash 2 drafting, and shortlisting to a 43 GB hybrid model"
 WRITING_STYLE = "riso-reader"
 WRITING_SCENE = ""
-EXPECTED_FOOTER = "Qwen4-35B-A3B on Metal — Experiments 16–19"
+EXPECTED_FOOTER = "Qwen4-35B-A3B on Metal · Experiments 16–19"
 EVIDENCE_URL = "https://shriramsunder.com/papers/qwen4-evidence.html"
 
 TEMPLATE = HERE / f"{SLUG}.md.in"
@@ -87,7 +87,7 @@ def render_evidence_html(sources: dict[str, dict[str, str]], v: dict[str, str]) 
         for rel, meta in sorted(sources.items()):
             parts.append(
                 f"<dt>{escape(rel)}</dt><dd><code>{escape(meta['sha256'])}</code>"
-                f" — fields: {escape(meta['fields'])}</dd>"
+                f" · fields: {escape(meta['fields'])}</dd>"
             )
         return "<dl>" + "".join(parts) + "</dl>"
 
@@ -136,6 +136,19 @@ def render_evidence_html(sources: dict[str, dict[str, str]], v: dict[str, str]) 
             ("Overall (n = 25)", v["rp_mean"], v["rp_ci"]),
         ],
     )
+    guards_data = json.loads(v["guard_verdicts_json"])
+    guard_rows = "".join(
+        f'<tr><th scope="row">{escape(g["stage"])}<code class="guard-path">{escape(g["path"])}</code></th>'
+        f"<td>{escape(str(g['ok']).lower())}</td>"
+        f"<td>{escape(str(g['violations']))}</td></tr>"
+        for g in guards_data
+    )
+    guards = (
+        '<div class="table-wrap"><table>'
+        '<caption>Hardware guard verdicts (Experiments 18–19; ok = true and zero violations on every recorded run)</caption>'
+        '<thead><tr><th scope="col">Stage and record</th><th scope="col">ok</th><th scope="col">violations</th></tr></thead>'
+        f"<tbody>{guard_rows}</tbody></table></div>"
+    )
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qwen4-35B-A3B on Metal · Evidence index</title>
@@ -154,6 +167,7 @@ caption {{text-align:left;padding-bottom:.45em}}
 td,th {{border-block:1px solid var(--line);text-align:right;padding:.35em .2em .35em .55em}}
 th:first-child {{text-align:left;padding-left:0}} tbody th {{font-weight:400}} td {{white-space:nowrap}}
 code,dt,dd {{overflow-wrap:anywhere}} dd {{margin:0 0 .75em}}
+.guard-path {{display:block;font-size:.72rem;opacity:.75;overflow-wrap:anywhere;font-weight:400;margin-top:.15em}}
 </style></head><body><main>
 <h1>Qwen4-35B-A3B on Metal · Evidence index</h1>
 <p>Aggregate inputs and SHA-256 fingerprints for Series II (Experiments 16–19). GPU memory peaks are binary GiB (1 GiB = 1,073,741,824 bytes); model weights are {escape(v["tgt_disk_gb"])} GB decimal ({escape(v["tgt_disk_gib"])} GiB binary). No raw trial transcripts or machine-specific paths are published here.</p>
@@ -165,6 +179,7 @@ code,dt,dd {{overflow-wrap:anywhere}} dd {{margin:0 0 .75em}}
 <p><strong>Locked quality contract (<code>quality.json</code>):</strong> Tier 1 GPU parity, Tier 2 float32 oracle fidelity through 16K, Tier 3 greedy/primary checks, and Tier 4 McNemar’s test passed, while <strong>Tier 3 failed in the locked record</strong> (<code>tier3.passed = false</code>, <code>all_tiers_passed = false</code>; unrestricted <code>n = 5</code> lower bound {escape(v["q_t3_raw5_lo"])} &gt; +0.05 nats). The expanded <code>n = 25</code> probe below spans zero yet fails +0.05 non-inferiority; Tier 4 QA missed its separate −2 pp non-inferiority bound ({escape(v["q_t4_ci_pp"])}).</p>
 {raw}
 <p>Tier 4 discordant item (36-item visible QA, 29 → 28, McNemar two-sided p = {escape(v["q_t4_p2"])}): <code>{escape(v["q_t4_disc_id"])}</code>.</p>
+{guards}
 <details><summary>Source files and SHA-256 hashes ({len(sources)} files)</summary>{hash_rows()}</details>
 </main></body></html>
 """

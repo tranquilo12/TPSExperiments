@@ -404,7 +404,7 @@ import Writing from "../../layouts/Writing.astro";
 {consts}
 ---
 <Writing
-  title="{escape(title)} — Shriram Sunder"
+  title="{escape(title)} · Shriram Sunder"
   description="{escape(description)}"
 >
   <article>
@@ -480,7 +480,7 @@ def _render_index_astro(series_groups: list[dict[str, Any]]) -> str:
 import Writing from "../../layouts/Writing.astro";
 ---
 <Writing
-  title="Writing — Shriram Sunder"
+  title="Writing · Shriram Sunder"
   description="Technical monographs and systems engineering notes by Shriram Sunder."
   isIndex={{true}}
 >

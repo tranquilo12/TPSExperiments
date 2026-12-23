@@ -5,7 +5,7 @@ eyebrow: "Apple Silicon Inference · Part III"
 author: "Shriram Sunder"
 date: "December 2026"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
-footer: "Apple Silicon Inference — Part III"
+footer: "Apple Silicon Inference · Part III"
 palette: riso
 edition: reader
 paper: letter
@@ -18,15 +18,15 @@ contentsintro: "NVFP4 experts, four-user batching, drafter training, and 49k sho
 
 Once a local model already clears 100 tok/s, every extra millisecond saved on one 128 GB M3 Max fights the memory-bandwidth wall and shaves felt wait time off long coding and reasoning replies. In [Part II](https://shriramsunder.com/writing/m3max-turbo-v2-v3/), Turbo v3 pushed `Inkling-2-Mini` to 113.05 tok/s greedy with a 65,536-token shortlist; here we test what real headroom remains once fused [Metal](https://shriramsunder.com/writing/glossary/#gloss-metal) kernels and a fast drafter are in place.
 
-Building on Part I’s Experiment 05 drift controls, we tested four bets with explicit stop gates: 4-bit expert layers (pooled speed and perplexity), four-user batching (component forecast), drafter distillation (bootstrap selection score), and cutting the shortlist to 49,152 tokens (paired three-block Student’s-*t* intervals). Three stopped at the gate; only the shortlist passed speed checks.
+Building on Part I’s Experiment 05 drift controls, we tested four bets with explicit stop gates. These covered 4-bit expert layers (pooled speed and perplexity), four-user batching (component forecast), drafter distillation (bootstrap selection score), and a 49,152-token shortlist (paired Student’s-*t* intervals). Three stopped at the gate; only the shortlist passed speed checks.
 
 ::: {.callout title="Summary of results"}
-Replacing the old 65,536-entry draft list with a 49,152-entry frequency shortlist raised mean decode speed by **+1.74%** in-process and **+1.73%** across software builds. Under greedy decoding, however, outputs diverged in **9 of 24** comparisons—leaving the strict losslessness gate F3, which requires paired speed gains plus exact greedy output identity, marked **NOT MET**.
+Replacing the old 65,536-entry draft list with a 49,152-entry frequency shortlist raised mean decode speed by **+1.74%** in-process and **+1.73%** across software builds. Under greedy decoding, however, outputs diverged in **9 of 24** comparisons. That left the strict losslessness gate F3 (paired speed gains plus exact greedy output identity) marked **NOT MET**.
 :::
 
 ## What did we keep? {#roadmap desc="Paired speed gains and the F3 caveat."}
 
-[**[Shortlist](https://shriramsunder.com/writing/glossary/#gloss-frspec-empirical).** A token is ~¾ of a word. The drafter scores only its shortlist; the target checks all 200,058 tokens.]{.aside}We evaluated two targets: the unmodified `Inkling-2-Mini` base model and a community-modified variant, with exact checkpoint IDs in Appendix B. Shrinking the drafter’s [frequency shortlist](https://shriramsunder.com/writing/glossary/#gloss-frspec-empirical) from 65,536 to 49,152 entries—reserving 1,688 fixed slots and filling the rest by weighted text frequency—aimed to trim drafter scoring time without losing likely guesses. Each Table 1 test ran three [counterbalanced `A, B, B, A` blocks](https://shriramsunder.com/writing/glossary/#gloss-counterbalanced-ab) and formed a 95% confidence interval across those three block gains using Student’s *t* distribution. To pass speed checks, in-process mean gain had to reach 0.5% with its 95% interval above zero; cross-build mean gain had to stay at or above zero, with no cross-build prompt set losing more than 1%.
+[**[Shortlist](https://shriramsunder.com/writing/glossary/#gloss-frspec-empirical).** A token is ~¾ of a word. The drafter scores only its shortlist; the target checks all 200,058 tokens.]{.aside}We evaluated two targets: the unmodified `Inkling-2-Mini` base model and a community-modified variant, with exact checkpoint IDs in Appendix B. Shrinking the drafter’s [frequency shortlist](https://shriramsunder.com/writing/glossary/#gloss-frspec-empirical) from 65,536 to 49,152 entries aimed to trim drafter scoring time without losing likely guesses. It reserved 1,688 fixed slots and filled the rest by weighted text frequency. Each Table 1 test ran three [counterbalanced `A, B, B, A` blocks](https://shriramsunder.com/writing/glossary/#gloss-counterbalanced-ab) and formed a 95% Student’s *t* interval across block gains. In-process mean gain had to reach 0.5% with its lower bound above zero. Cross-build mean gain had to stay at or above zero, with no prompt set losing more than 1%.
 
 | What we switched | Mean speed change | 95% interval |
 | :--- | ---: | ---: |
@@ -35,7 +35,7 @@ Replacing the old 65,536-entry draft list with a 49,152-entry frequency shortlis
 
 : Table 1. Three counterbalanced blocks per test on an M3 Max, excluding prompt time. Lists switched inside one process on the base model; software versions switched across both models (A: old 65,536 list, B: new 49,152 frequency list). {#tbl-exp12-15-ledger layout="full"}
 
-[**Where to look.** Sections 2–4: three dropped bets. Sections 5–6: shortlist and splits.]{.aside}On the four Part II prompts specifically, version B ran **0.55%** slower greedy and **0.60%** slower sampled across builds, and **0.90%** slower sampled in-process without continuous host telemetry, on the base model. The two cross-build cells passed the 1% cross-build suite limit (in-process checks only test the overall 0.5% mean and lower bound). Yet the effect remains **unresolved rather than a proven regression**. Across builds, the identical-work control shifted **−0.73%** greedy and **+0.42%** sampled on those same four prompts, while the pooled in-process stock A/A null averaged **−0.05%** with 95% CI −0.74% to +0.63% (see [Appendix B](#appendix-b) and Section 7). Because greedy outputs failed strict identity, [Section 6](#losslessness-gate) replays every divergence against the full 200,058-token vocabulary.
+[**Where to look.** Sections 2–4: three dropped bets. Sections 5–6: shortlist and splits.]{.aside}On the four Part II prompts specifically, version B ran **0.55%** slower greedy and **0.60%** slower sampled across builds, and **0.90%** slower sampled in-process without continuous host telemetry, on the base model. The two cross-build cells passed the 1% cross-build suite limit (in-process checks only test the overall 0.5% mean and lower bound). Yet the effect remains **unresolved rather than a proven regression**. Across builds, the identical-work control shifted **−0.73%** greedy and **+0.42%** sampled on those prompts. The pooled in-process stock A/A null averaged **−0.05%** with 95% CI −0.74% to +0.63% (see [Appendix B](#appendix-b) and Section 7). Because greedy outputs failed strict identity, [Section 6](#losslessness-gate) replays every divergence against the full 200,058-token vocabulary.
 
 ## Why did four bits cost us speed? {#exp12-nvfp4-floor desc="Exp 12: 4-bit experts lost tokens per round."}
 
@@ -48,12 +48,12 @@ Replacing the old 65,536-entry draft list with a 49,152-entry frequency shortlis
 
 : Table 2. Experiment 12 greedy decoding. Both token ratios include the first prompt-supplied token (Table 3 excludes it). Rates divide total tokens by decode time; averaging the four prompt rates gives 111.81 tok/s for 8-bit. {#tbl-nvfp4 layout="full"}
 
-Four bits indeed shaved **1.21 ms off each round**. Yet rounding noise lowered how many drafted tokens survived verification, and lost tokens per round outweighed the faster round—slowing three of four comparisons in Figure 1 (crimson bars).
+Four bits indeed shaved **1.21 ms off each round**. Yet rounding noise lowered how many drafted tokens survived verification, and lost tokens per round outweighed the faster round, slowing three of four comparisons in Figure 1 (crimson bars).
 
 ![Figure 1. Speed change from 4-bit versus 8-bit experts in Experiment 12. Original prompts allow reasoning before the answer; direct prompts start at the answer. Only sampled single chat favored 4 bits.](figures/part3-fig1-exp12-15-spine.pdf){#fig-exp12-15-spine alt="4-bit vs 8-bit experts · speed change (%)" layout="portrait" width="full"}
 
 ::: {.callout .verdict-fail title="Keep eight bits"}
-[Perplexity](https://shriramsunder.com/writing/glossary/#gloss-perplexity) measures how hard text is to predict against the unmodified reference. At one token per check, perplexity rose 0.262% with 8 bits and [0.532%]{.loss} with 4 bits—exceeding our 0.50% limit (though passing when checking 4 or 8 tokens per round). A syntax error also dropped 4-bit visible answers to 21/22 versus 22/22 for 8-bit.
+[Perplexity](https://shriramsunder.com/writing/glossary/#gloss-perplexity) measures how hard text is to predict against the unmodified reference. At one token per check, perplexity rose 0.262% with 8 bits and [0.532%]{.loss} with 4 bits, exceeding our 0.50% limit (though passing at 4 or 8 tokens per round). A syntax error also dropped 4-bit visible answers to 21/22 versus 22/22 for 8-bit.
 :::
 
 ## Could four users share the work? {#exp13-batched-moe desc="Exp 13: expert union and 4-user forecast."}
@@ -96,7 +96,7 @@ We trained small add-on weights (**adapters**), comparing adapters alone against
 None of the 12 checkpoints beat the baseline score of 2.3200, so we stopped before running a paired speed test.
 :::
 
-The 95% confidence interval for the best checkpoint minus baseline ran from −0.0792 to +0.0748—spanning zero. Because the same examples selected the best step and estimated that interval, even this tie is optimistic. One informative control underscored that limit: simply multiplying stock drafter scores by 1.15 (no training at all) raised the selection score to **2.3496**—above 2.3200, though without a confidence interval—showing why a higher selection score alone would not establish better drafts.
+The 95% confidence interval for the best checkpoint minus baseline ran from −0.0792 to +0.0748, spanning zero. Because the same examples selected the best step and estimated that interval, even this tie is optimistic. One informative control underscored that limit. Multiplying stock drafter scores by 1.15 with no training raised the selection score to **2.3496**, above 2.3200 without a confidence interval. A higher selection score alone would not establish better drafts.
 
 ## How small could the list be? {#exp15-shortlist desc="Exp 15F: 32k failed; 49k shortlist passed."}
 
@@ -105,7 +105,7 @@ The 95% confidence interval for the best checkpoint minus baseline ran from −0
 Before input additions, the old list covered 98.36% of 206,451 tokens from chat and structured tasks. The new 49,152-entry frequency list covered 99.32%.
 
 ::: {.callout .caveat title="When we changed the rule · After coverage and before the candidate test"}
-Our initial rule required all 24 native-language prompts to trigger fallback. Only 14 did—causing every candidate list (including all three old lists) to fail. Because fallback depends purely on the input prompt, we amended the rule to require matching the old list’s decision per prompt, while chat, the mixed set, and code had to match or beat both coverage rates and top-16 accuracy.
+Our initial rule required all 24 native-language prompts to trigger fallback. Only 14 did, causing every candidate list (including all three old lists) to fail. Fallback depends purely on the input prompt. We therefore amended the rule to match the old list’s fallback decision per prompt. Chat, the mixed set, and code still had to match or beat both coverage rates and top-16 accuracy.
 :::
 
 Figure 3 shows how often the 49,152-entry frequency list preserved the exact same top-16 candidates as the full 200,058-token vocabulary, versus the old 65,536-entry list.
@@ -131,7 +131,7 @@ Our first choice (32,768 entries) failed coverage: before input additions it cov
 
 : Table 5. Greedy split counts per model (12 prompts each). “Within one step” means both replays picked the top score and placed the other list’s chosen token within one bf16 step. {#tbl-ties layout="full"}
 
-In **7 of 9** splits (including chat prose), both score gaps sat within one bf16 step. On the base model’s `short_code` prompt, the first split fell at 0-indexed position 182 (1-indexed 183), flipping “key” to “mapping”—the exact same position and token pair from Part II Table 5 in reverse order, where the new shortlist returned Turbo v2’s token. Only two splits on the modified variant exceeded one step (0.125).
+In **7 of 9** splits (including chat prose), both score gaps sat within one bf16 step. On the base model’s `short_code` prompt, the first split fell at 0-indexed position 182 (1-indexed 183), flipping “key” to “mapping”. That matched Part II Table 5’s exact position and token pair in reverse order, where the new shortlist returned Turbo v2’s token. Only two splits on the modified variant exceeded one step (0.125).
 
 | Prompt | Old gap | New gap | Full vocabulary |
 | :--- | ---: | ---: | :---: |
@@ -142,14 +142,14 @@ In **7 of 9** splits (including chat prose), both score gaps sat within one bf16
 
 On the memo prompt, the old list produced “Higher” and the new list produced “Add” (both with a leading space). On TCP networking, the old token was a space while the new token was a space followed by “loss.”
 
-[**Speed requirements.** In one process: mean gain ≥ 0.5% and lower 95% bound above zero. Across versions: mean ≥ 0%. No prompt set can lose more than 1% across versions.]{.aside}Both speed criteria passed, yet greedy outputs diverged—so gate F3 stands at [NOT MET]{.verdict-fail}.
+[**Speed requirements.** In one process: mean gain ≥ 0.5% and lower 95% bound above zero. Across versions: mean ≥ 0%. No prompt set can lose more than 1% across versions.]{.aside}Both speed criteria passed, yet greedy outputs diverged, so gate F3 stands at [NOT MET]{.verdict-fail}.
 
 ::: {.callout .caveat title="Why we kept the change locally"}
 The 49,152-entry frequency list matched the full vocabulary at 7 of 9 first splits (six of those seven were within one bf16 step, with the memo as the exception). The old list matched on modified-variant chat prose and TCP.
 :::
 
 ::: {.callout .caveat title="Two checks remain open"}
-Matching the full vocabulary shows what the engine returned without a shortlist—not which reply was better. **Clean-cache replay.** The earlier tokens match, yet [stored cache histories](https://shriramsunder.com/writing/glossary/#gloss-bf16-kv-drift) can differ (even with the same [KV cache](https://shriramsunder.com/writing/glossary/#gloss-kv-cache) format); run a [replay from a shared cache](https://shriramsunder.com/writing/glossary/#gloss-shared-clean-kv-gate) at the first split. **Task grades.** Grade visible answers from both lists on the same tasks.
+Matching the full vocabulary shows what the engine returned without a shortlist, not which reply was better. **Clean-cache replay.** The earlier tokens match, yet [stored cache histories](https://shriramsunder.com/writing/glossary/#gloss-bf16-kv-drift) can differ (even with the same [KV cache](https://shriramsunder.com/writing/glossary/#gloss-kv-cache) format); run a [replay from a shared cache](https://shriramsunder.com/writing/glossary/#gloss-shared-clean-kv-gate) at the first split. **Task grades.** Grade visible answers from both lists on the same tasks.
 :::
 
 ## Methods, evidence, and what comes next {#next desc="Block design, controls, and Qwen4 bridge."}
@@ -169,7 +169,7 @@ Each test averaged three block gains and computed a 95% interval with Student’
 
 [**Timing control.** Both builds used the same 65,536 entries. 95% intervals: first block greedy (four prompts) −0.68% to −0.36%; two base blocks (greedy and sampled) −4.12% to +4.00%; plus one modified-variant block −0.92% to +1.09%.]{.aside}In the timing control, outputs matched exactly, yet the interval built from individual samples excluded zero because samples inside one pass share timing drift.
 
-During the second control block—before any candidate or speed test ran—we amended `f1_f2_preregistration.json` via `f1_f2_f3_amendment.json`, revising the fallback and code rules and adopting whole-block timing.
+During the second control block, before any candidate or speed test ran, we amended `f1_f2_preregistration.json` via `f1_f2_f3_amendment.json`. That revised the fallback and code rules and adopted whole-block timing.
 
 We recalculated the interval for the two planned blocks. The report added a third block with the modified variant. Both block intervals include zero.
 
@@ -177,7 +177,7 @@ Inspect all 9 first splits and Table 6 gaps in `shortlist_paired_eval.json` (plu
 
 ### Series bridge
 
-Series I started at 30.20 tok/s on a 21 GB model in [Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/), lifted the four-prompt greedy mean to 113.05 tok/s in [Part II](https://shriramsunder.com/writing/m3max-turbo-v2-v3/), and ended here with a frequency shortlist and strict drift controls. Part II also showed 256-token chat runs stayed inside the [reasoning channel](https://shriramsunder.com/writing/glossary/#gloss-reasoning-channel), leaving direct visible prose below 100 tok/s at 75.31–85.46 tok/s (mean 80.77 greedy; 85.46 on `chat_prose`, 74.10 sampled). Next, **[Qwen4-35B-A3B on Metal](https://shriramsunder.com/writing/qwen4-35b-a3b-on-metal/)** carries those three winning levers (fused Metal kernels, DFlash 2 block drafting, and draft-vocabulary shortlisting) onto a 43 GB hybrid model, showing which Inkling wins transfer and which flip under a different architecture.
+Series I started at 30.20 tok/s on a 21 GB model in [Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/) and hit 113.05 tok/s greedy in [Part II](https://shriramsunder.com/writing/m3max-turbo-v2-v3/). It closed here with a frequency shortlist and strict drift controls. Part II also showed 256-token chat runs stayed inside the [reasoning channel](https://shriramsunder.com/writing/glossary/#gloss-reasoning-channel). Direct visible prose stayed below 100 tok/s at 75.31–85.46 tok/s (mean 80.77 greedy; 85.46 on `chat_prose`, 74.10 sampled). Next, **[Qwen4-35B-A3B on Metal](https://shriramsunder.com/writing/qwen4-35b-a3b-on-metal/)** carries fused Metal kernels, DFlash 2 drafting, and shortlisting onto a 43 GB hybrid model. It shows which Inkling wins transfer and which flip under a different architecture.
 
 ## Appendix A: Technical Glossary {#glossary .unnumbered desc="Plain-English terms for Part III."}
 
@@ -276,4 +276,4 @@ On sampling, the base model used seeds 42, 137, and 999 on the original four pro
 
 ### Identical-work timing controls
 
-When both builds ran the identical 65,536-entry list across the four Part II prompts (`g1-8pass-analysis.json`), the base model shifted **−0.73%** greedy and **+0.42%** sampled, and two base-only blocks across greedy and sampled runs gave −4.12% to +4.00%. In the separate single-process test (`shortlist_paired_eval.json`), the pooled stock A/A null averaged **−0.05%** (95% CI −0.74% to +0.63%; combined across greedy and sampled runs).
+When both builds ran the identical 65,536-entry list across the four Part II prompts (`g1-8pass-analysis.json`), the base model shifted **−0.73%** greedy and **+0.42%** sampled. Two base-only blocks across greedy and sampled runs gave −4.12% to +4.00%. In the separate single-process test (`shortlist_paired_eval.json`), the pooled stock A/A null averaged **−0.05%** (95% CI −0.74% to +0.63%; combined across greedy and sampled runs).

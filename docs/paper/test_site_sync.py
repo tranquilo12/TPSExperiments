@@ -139,6 +139,28 @@ class SiteSyncTests(unittest.TestCase):
                 self.assertIn(gid, web_defs, f"missing #{gid} in glossary.astro (from {mp.name})")
                 self.assertEqual(clean_md, web_defs[gid], f"glossary drift for #{gid} in {mp.name}")
 
+    def test_zero_em_dashes_across_all_site_outputs(self) -> None:
+        check_paths = [
+            SITE / "src/pages/writing/chasing-100-tps-on-metal.astro",
+            SITE / "src/pages/writing/m3max-turbo-v2-v3.astro",
+            SITE / "src/pages/writing/m3max-ceilings-and-shortlists.astro",
+            SITE / "src/pages/writing/qwen4-35b-a3b-on-metal.astro",
+            SITE / "src/pages/writing/index.astro",
+            SITE / "src/pages/writing/glossary.astro",
+            SITE / "public/papers/metal-evidence.html",
+            SITE / "public/papers/qwen4-evidence.html",
+        ]
+        for p in check_paths:
+            txt = self.files[p].decode("utf-8") if p in self.files else p.read_text(encoding="utf-8")
+            self.assertNotIn("\u2014", txt, f"em dash found in {p.relative_to(SITE)}")
+        idx_html = self.files[SITE / "src/pages/writing/index.astro"].decode("utf-8")
+        descs = re.findall(r'<p class="series-part__desc">([\s\S]*?)</p>', idx_html)
+        self.assertEqual(len(descs), 4)
+        for d in descs:
+            first_s = re.split(r"(?<=[.!?])\s+", d.strip())[0]
+            self.assertLessEqual(len(first_s.split()), 26, f"teaser first sentence >26w: {first_s}")
+            self.assertLessEqual(len(d.split()), 60, f"teaser >60w: {d}")
+
 
 if __name__ == "__main__":
     unittest.main()

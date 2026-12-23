@@ -163,6 +163,61 @@ class Qwen4PublicationTests(unittest.TestCase):
         self.assertLessEqual(len(first_sent.split()), 25, f"teaser first sentence too long: {first_sent}")
         self.assertLessEqual(len(desc.split()), 65, f"teaser description too long: {desc}")
 
+    def test_r13_regression_guards(self) -> None:
+        import re as _re
+
+        ev_html = publish.EVIDENCE_HTML.read_text(encoding="utf-8")
+        bundle_raw = publish.SITE_BUNDLE.read_text(encoding="utf-8")
+        # Zero em dashes across manuscript, evidence HTML, and site bundle.
+        for label, body in (
+            ("qwen4.md", self.md),
+            ("qwen4-evidence.html", ev_html),
+            ("site_bundle.json", bundle_raw),
+        ):
+            self.assertNotIn("\u2014", body, f"em dash found in {label}")
+
+        # Prose density and above-the-fold opening leading with observed 6.16 -> 3.21 s wait.
+        body_part = self.md.split("::: {.pagebreak}", 1)[1].split(":::", 1)[1]
+        opening_para = next(p.strip() for p in body_part.split("\n\n") if p.strip())
+        first_opening_sent = _re.split(r"(?<=[.!?])\s+", opening_para)[0]
+        self.assertLessEqual(len(first_opening_sent.split()), 25, f"opening sentence too long: {first_opening_sent}")
+        self.assertLessEqual(len(opening_para.split()), 75, f"opening too long: {opening_para}")
+        self.assertIn(self.values["ch_256_obs_a"], opening_para)
+        self.assertIn(self.values["ch_256_obs_b"], opening_para)
+        long_sents = []
+        for line in self.md.splitlines():
+            s = line.strip()
+            if not s or s.startswith(("#", "|", "![", "<!--", "@", ">", ":", ":::")):
+                continue
+            s = _re.sub(r"^\[[\s\S]*?\]\{\.aside\}", "", s)
+            clean = _re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+            clean = _re.sub(r"[`*_]", "", clean)
+            for sent in _re.split(r"(?<=[.!?])\s+(?=[A-Z0-9`\"‘“(\[])", clean):
+                if len(sent.split()) > 35:
+                    long_sents.append(sent[:80])
+        self.assertLessEqual(len(long_sents), 3, f"Qwen4 >35w sentences: {long_sents}")
+
+        # Exp 20 closing cutoff honesty: completed 2,423-item QA results reported, ongoing phrasing banned.
+        closing = self.md.split("### Where the two-series investigation stands")[1].split("::: {.pagebreak}")[0]
+        for stale in ("run continues", "is under way", "planned"):
+            self.assertNotIn(stale, closing.lower(), f"stale Exp 20 phrase '{stale}' in closing")
+        for req in ("unresolved", "+1.16 pp", "−0.98 pp", "2,423"):
+            self.assertIn(req, closing, f"missing '{req}' in Exp 20 closing")
+
+        # Separate 8-bit drafter speed verdicts, 20-block pooled scope, early-stop seeds, roofline floor, and guard verdicts.
+        self.assertIn(f"**passed** the geometric-mean threshold at {self.values['e17_8bit_geo']}", self.md)
+        self.assertIn(f"**failed** the 0.97× minimum ratio ({self.values['e17_8bit_min']})", self.md)
+        self.assertIn("across the 20 non-chat primary blocks", self.md)
+        self.assertIn(self.values["ch_sc_early_seeds"], self.md)
+        self.assertIn(self.values["ch_sc_early_toks"], self.md)
+        self.assertIn(self.values["p0_m6_moe_floor"], self.md)
+        self.assertIn("Hardware guard verdicts", ev_html)
+        guards = json.loads(self.values["guard_verdicts_json"])
+        self.assertEqual(len(guards), 8)
+        for g in guards:
+            self.assertIn(g["path"], ev_html)
+            self.assertIn("<td>true</td>", ev_html)
+
     def test_honesty_and_rejected_branches_present(self) -> None:
         pdf_text = subprocess.check_output(
             ["pdftotext", "-layout", str(publish.PDF_OUT), "-"], text=True

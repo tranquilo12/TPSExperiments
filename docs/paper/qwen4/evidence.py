@@ -38,15 +38,19 @@ INK_CHAT_SCRIPT = "experiments/11-m3max-turbo-v2-v3/scripts/diagnose_chat_follow
 SOURCES: dict[str, dict[str, str]] = {}
 VALUES: dict[str, Any] = {}
 CHARTS: dict[str, dict[str, Any]] = {}
+GUARD_VERDICTS: list[dict[str, Any]] = []
 
 
 def _src(rel: str, selector: str) -> Any:
     return load_source(TPS_ROOT, rel, selector, SOURCES)
 
 
-def _check_guard(data: dict[str, Any], name: str) -> None:
+def _check_guard(data: dict[str, Any], name: str, rel: str = "") -> None:
     require(data.get("ok") is True, f"{name} guard failed: {data}")
     require(data.get("violations") == [], f"{name} guard violations: {data.get('violations')}")
+    GUARD_VERDICTS.append(
+        {"stage": name, "path": rel, "ok": bool(data["ok"]), "violations": len(data["violations"])}
+    )
 
 
 def _check_parity(data: dict[str, Any], name: str, expected_count: int = 42) -> None:
@@ -108,6 +112,7 @@ def _collect_exp16(v: dict[str, Any]) -> dict[str, Any]:
         v[f"p0_m{m}_step"] = fmt_num(row["profile"]["step_ms"], 2)
         v[f"p0_m{m}_union"] = fmt_num(row["union"]["mean_union"], 1)
         v[f"p0_m{m}_moe"] = fmt_num(c["routed_moe"], 2)
+        v[f"p0_m{m}_moe_floor"] = fmt_num(row["union_moe_floor_ms"], 2)
         v[f"p0_m{m}_gdn"] = fmt_num(c["gdn"], 2)
         v[f"p0_m{m}_hc"] = fmt_num(c["hc"], 2)
         v[f"p0_m{m}_qsa"] = fmt_num(c["qsa"], 2)
@@ -325,14 +330,14 @@ def _collect_exp18(v: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     conf = _src(f"{EXP18_CONFIRM_DIR}/comparison.json", "arm_a,arm_b,max_control_noise,meets_timing_threshold,statistics")
     conf_g = _src(f"{EXP18_CONFIRM_DIR}/guard.json", "ok,violations")
     conf_p = _src(f"{EXP18_CONFIRM_DIR}/parity.json", "passed,tests")
-    _check_guard(conf_g, "Exp 18 confirm")
+    _check_guard(conf_g, "Exp 18 confirm", f"{EXP18_CONFIRM_DIR}/guard.json")
     _check_parity(conf_p, "Exp 18 confirm", 38)
     require(conf["meets_timing_threshold"] is True, "Exp 18 confirm timing threshold failed")
 
     turb = _src(f"{EXP18_TURBO_DIR}/comparison.json", "arm_a,arm_b,max_control_noise,meets_timing_threshold,statistics")
     turb_g = _src(f"{EXP18_TURBO_DIR}/guard.json", "ok,violations")
     turb_p = _src(f"{EXP18_TURBO_DIR}/parity.json", "passed,tests")
-    _check_guard(turb_g, "Exp 18 turbo")
+    _check_guard(turb_g, "Exp 18 turbo", f"{EXP18_TURBO_DIR}/guard.json")
     _check_parity(turb_p, "Exp 18 turbo", 42)
     require(turb["meets_timing_threshold"] is True, "Exp 18 turbo timing threshold failed")
 
@@ -417,7 +422,7 @@ def _collect_exp18(v: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
 def _collect_exp19(v: dict[str, Any]) -> None:
     abl = _src(f"{EXP19_ABL_DIR}/ablations.json", "champion,drafter_probe,dcut_probe")
     abl_g = _src(f"{EXP19_ABL_DIR}/guard.json", "ok,violations")
-    _check_guard(abl_g, "Exp 19 ablations")
+    _check_guard(abl_g, "Exp 19 ablations", f"{EXP19_ABL_DIR}/guard.json")
     require(abl["drafter_probe"]["verdict"] == "REJECT 8bit", f"unexpected drafter verdict: {abl['drafter_probe']['verdict']}")
     require(abl["dcut_probe"]["verdict"] == "REJECT dcut", f"unexpected dcut verdict: {abl['dcut_probe']['verdict']}")
     require(abl["champion"]["label"] == "turbo-bf16-frspec-m6", "champion label mismatch")
@@ -436,7 +441,7 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     # Earlier guarded scaling run (disclosed for completeness)
     sc_e = _src(f"{EXP19_SCAL_EARLY_DIR}/scaling.json", "scaling,hygiene_ab")
     sc_eg = _src(f"{EXP19_SCAL_EARLY_DIR}/guard.json", "ok,violations")
-    _check_guard(sc_eg, "Exp 19 early scaling")
+    _check_guard(sc_eg, "Exp 19 early scaling", f"{EXP19_SCAL_EARLY_DIR}/guard.json")
     epri = {row["context"]: row for row in sc_e["scaling"] if row["mode"] == "primary"}
     e_mems = [epri[ctx]["champion"]["gpu_in_use_gb_max"] for ctx in (512, 4096, 8192, 16384, 32768)]
     e_clks = [row["champion"]["gpu_freq_mhz_mean"] for row in sc_e["scaling"]]
@@ -496,7 +501,7 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     # Scaling & prefill hygiene A/B
     sc = _src(f"{EXP19_SCAL_DIR}/scaling.json", "hygiene_ab,scaling")
     sc_g = _src(f"{EXP19_SCAL_DIR}/guard.json", "ok,violations")
-    _check_guard(sc_g, "Exp 19 scaling")
+    _check_guard(sc_g, "Exp 19 scaling", f"{EXP19_SCAL_DIR}/guard.json")
     hyg = {row["context"]: row for row in sc["hygiene_ab"]}
     v["hyg16_leg"] = fmt_num(hyg[16384]["legacy_ttft_ms"] / 1000.0, 2)
     v["hyg16_new"] = fmt_num(hyg[16384]["hygiene_ttft_ms"] / 1000.0, 2)
@@ -617,7 +622,7 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     ch = _src(f"{EXP19_CHAMP_DIR}/comparison.json", "arm_a,arm_b,max_control_noise,statistics")
     ch_g = _src(f"{EXP19_CHAMP_DIR}/guard.json", "ok,violations")
     ch_p = _src(f"{EXP19_CHAMP_DIR}/parity.json", "passed,tests")
-    _check_guard(ch_g, "Exp 19 champion")
+    _check_guard(ch_g, "Exp 19 champion", f"{EXP19_CHAMP_DIR}/guard.json")
     _check_parity(ch_p, "Exp 19 champion", 42)
     st = ch["statistics"]
     require(st["promotes_plus3pct"] is True, "Exp 19 champion did not pass +3% rule")
@@ -631,6 +636,9 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     math_a_s: list[float] = []
     tp_a_tok = tp_b_tok = 0
     tp_a_s = tp_b_s = 0.0
+    tp25_a_tok = tp25_b_tok = 0
+    tp25_a_s = tp25_b_s = 0.0
+    sc_early: list[tuple[int, int]] = []
     m256_n = 0
     m256_a_s: list[float] = []
     m256_b_s: list[float] = []
@@ -683,6 +691,24 @@ def _collect_exp19(v: dict[str, Any]) -> None:
                     math_a_s.append(float(run["decode_s"]))
                 if run["emitted_tokens"] == 1024 and 248069 not in run["token_ids"]:
                     math_unclosed += 1
+        if mode == "primary":
+            for sl, run in blk["runs"].items():
+                if sl.startswith("A"):
+                    tp25_a_tok += run["emitted_tokens"] - 1
+                    tp25_a_s += run["decode_s"]
+                elif sl.startswith("B"):
+                    tp25_b_tok += run["emitted_tokens"] - 1
+                    tp25_b_s += run["decode_s"]
+            if wl == "short_code-512":
+                a_len = blk["runs"]["A1"]["emitted_tokens"]
+                b_len = blk["runs"]["B1"]["emitted_tokens"]
+                if a_len < 256:
+                    require(
+                        blk["runs"]["A2"]["emitted_tokens"] == a_len
+                        and blk["runs"]["B2"]["emitted_tokens"] == b_len == 256,
+                        f"unexpected short_code early-stop symmetry on {bf.name}",
+                    )
+                    sc_early.append((int(blk["seed"]), int(a_len)))
         if mode == "primary" and wl != "chat_prose-512":
             for sl, run in blk["runs"].items():
                 if sl.startswith("A"):
@@ -696,6 +722,13 @@ def _collect_exp19(v: dict[str, Any]) -> None:
                 m256_a_s.extend([float(blk["runs"]["A1"]["decode_s"]), float(blk["runs"]["A2"]["decode_s"])])
                 m256_b_s.extend([float(blk["runs"]["B1"]["decode_s"]), float(blk["runs"]["B2"]["decode_s"])])
     require(m256_n == 12, f"expected 12 matched 256-tok primary blocks, got {m256_n}")
+    sc_early.sort()
+    require(
+        sc_early == [(42, 233), (999, 163), (7777, 250)],
+        f"unexpected short_code early stops: {sc_early}",
+    )
+    v["ch_sc_early_seeds"] = f"{sc_early[0][0]}, {sc_early[1][0]}, and {sc_early[2][0]}"
+    v["ch_sc_early_toks"] = f"{sc_early[0][1]}, {sc_early[1][1]}, and {sc_early[2][1]}"
     m256_a_mean = sum(m256_a_s) / len(m256_a_s)
     m256_b_mean = sum(m256_b_s) / len(m256_b_s)
     require(abs(m256_a_mean - 6.1565) < 0.02 and abs(m256_b_mean - 3.2055) < 0.02, f"unexpected m256 means {m256_a_mean:.4f}/{m256_b_mean:.4f}")
@@ -738,6 +771,13 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     v["ch_tok_pool_a"] = fmt_num(tp_a_tps, 2)
     v["ch_tok_pool_b"] = fmt_num(tp_b_tps, 2)
     v["ch_tok_pool_ratio"] = _ratio_fmt(tp_ratio, 2)
+    tp25_a_tps = tp25_a_tok / tp25_a_s
+    tp25_b_tps = tp25_b_tok / tp25_b_s
+    tp25_ratio = tp25_b_tps / tp25_a_tps
+    require(abs(tp25_ratio - 2.403) < 0.01, f"unexpected 25-block pooled ratio {tp25_ratio}")
+    v["ch_tok_pool25_a"] = fmt_num(tp25_a_tps, 2)
+    v["ch_tok_pool25_b"] = fmt_num(tp25_b_tps, 2)
+    v["ch_tok_pool25_ratio"] = _ratio_fmt(tp25_ratio, 2)
     v["ch_b008_split_pos"] = str(first_diff_idx + 1)
     v["ch_b008_diff_count"] = str(diff_count)
     v["ch_b008_len"] = str(len(t_a1))
@@ -793,7 +833,7 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     # Quality (4-tier contract, kept unmodified with raw n=5 flag honest)
     qual = _src(f"{EXP19_QUAL_DIR}/quality.json", "all_tiers_passed,tier1,tier2,tier3,tier4")
     qual_g = _src(f"{EXP19_QUAL_DIR}/guard.json", "ok,violations")
-    _check_guard(qual_g, "Exp 19 quality")
+    _check_guard(qual_g, "Exp 19 quality", f"{EXP19_QUAL_DIR}/guard.json")
     require(qual["tier1"]["passed"] is True and len(qual["tier1"]["tests"]) == 42, "Exp 19 Tier 1 failed")
     require(qual["tier2"]["passed"] is True, "Exp 19 Tier 2 failed")
     require(qual["tier3"]["passed"] is False, "expected tier3.passed=False in quality.json")
@@ -862,7 +902,7 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     # Raw 5-seed verification probe (n=25)
     rp = _src(f"{EXP19_RAW_DIR}/raw_probe.json", "n_pairs,overall,per_workload,raw_null_consistent,raw_non_inferior")
     rp_g = _src(f"{EXP19_RAW_DIR}/guard.json", "ok,violations")
-    _check_guard(rp_g, "Exp 19 raw_probe")
+    _check_guard(rp_g, "Exp 19 raw_probe", f"{EXP19_RAW_DIR}/guard.json")
     require(rp["n_pairs"] == 25, f"raw_probe n_pairs != 25: {rp['n_pairs']}")
     require(rp["raw_null_consistent"] is True, "raw_probe expected null-consistent overall")
     require(rp["raw_non_inferior"] is False, "raw_probe expected non-inferior=False")
@@ -969,10 +1009,13 @@ def collect() -> tuple[dict[str, dict[str, str]], dict[str, Any], dict[str, dict
     SOURCES.clear()
     VALUES.clear()
     CHARTS.clear()
+    GUARD_VERDICTS.clear()
     _collect_exp16(VALUES)
     _collect_exp17(VALUES)
     _collect_exp18(VALUES)
     _collect_exp19(VALUES)
+    require(len(GUARD_VERDICTS) == 8, f"expected 8 guard verdicts, got {len(GUARD_VERDICTS)}")
+    VALUES["guard_verdicts_json"] = json.dumps(GUARD_VERDICTS)
     VALUES["source_count"] = str(len(SOURCES))
     return SOURCES, VALUES, CHARTS
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="DFlash 2 width sweep · Experiment 17 (tok/s). m = 2 — Primary 53.89, Chat 55.32. m = 4 — Primary 70.10, Chat 60.51. m = 6 (locked) — Primary 75.14, Chat 60.07. m = 8 — Primary 73.33, Chat 48.74.">
-  <title>DFlash 2 width sweep · Experiment 17 (tok/s). m = 2 — Primary 53.89, Chat 55.32. m = 4 — Primary 70.10, Chat 60.51. m = 6 (locked) — Primary 75.14, Chat 60.07. m = 8 — Primary 73.33, Chat 48.74.</title>
-  <desc>m = 2 — Primary 53.89, Chat 55.32. m = 4 — Primary 70.10, Chat 60.51. m = 6 (locked) — Primary 75.14, Chat 60.07. m = 8 — Primary 73.33, Chat 48.74.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="DFlash 2 width sweep · Experiment 17 (tok/s). m = 2: Primary 53.89, Chat 55.32. m = 4: Primary 70.10, Chat 60.51. m = 6 (locked): Primary 75.14, Chat 60.07. m = 8: Primary 73.33, Chat 48.74.">
+  <title>DFlash 2 width sweep · Experiment 17 (tok/s). m = 2: Primary 53.89, Chat 55.32. m = 4: Primary 70.10, Chat 60.51. m = 6 (locked): Primary 75.14, Chat 60.07. m = 8: Primary 73.33, Chat 48.74.</title>
+  <desc>m = 2: Primary 53.89, Chat 55.32. m = 4: Primary 70.10, Chat 60.51. m = 6 (locked): Primary 75.14, Chat 60.07. m = 8: Primary 73.33, Chat 48.74.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">DFlash 2 width sweep · Experiment 17 (tok/s)</text>
 <text x="408.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Primary</text>
 <text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Chat</text>

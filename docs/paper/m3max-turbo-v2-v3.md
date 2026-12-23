@@ -1,11 +1,11 @@
 ---
 title: "Turbo v2/v3, D-Cut, and 16k Scaling on Metal"
-subtitle: "Speeding up the chat benchmark on one M3 Max—and what a reasoning-channel audit revealed"
+subtitle: "Speeding up the chat benchmark on one M3 Max, and what a reasoning-channel audit revealed"
 eyebrow: "Apple Silicon Inference · Part II"
 author: "Shriram Sunder"
 date: "November 2026"
 contact: "shriramsunder.com · github.com/tranquilo12/mlx-dspark"
-footer: "Apple Silicon Inference — Part II"
+footer: "Apple Silicon Inference · Part II"
 palette: riso
 edition: reader
 paper: letter
@@ -16,13 +16,13 @@ contentsintro: "Turbo v2 vs v3, depth-scaled D-Cut, token-split replays, and 16k
 ::: {.pagebreak}
 :::
 
-Waiting roughly three seconds for a 256-token chat reply at 84.63 tok/s feels noticeably slower than 100+ tok/s code and math runs. In [Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/), selective 8-bit attention pushed `Inkling-2-Mini` past 100 tok/s across code and math on a single M3 Max, leaving the roofline-explanation prompt (`Chat`) as the lone holdout. Could we speed up drafting and prune low-value side branches inside the **Turbo** runtime without losing answer fidelity?
+Waiting roughly three seconds for 256 tokens of `Chat` benchmark decoding at 84.63 tok/s lags noticeably behind our 100+ tok/s code and math runs. Worse, we had not yet checked whether those 256 tokens even reached a visible answer. In [Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/), selective 8-bit attention pushed `Inkling-2-Mini` past 100 tok/s across code and math on a single M3 Max, leaving the roofline-explanation prompt (`Chat`) as the lone holdout. Could we speed up drafting and prune low-value side branches inside the **Turbo** runtime without losing answer fidelity?
 
-[**Timing.** Clock starts after prompt read. Output counts include token 1; see [decode speed](https://shriramsunder.com/writing/glossary/#gloss-tok-per-sec). A token is ~¾ of a word.]{.aside}On November 29, we ran a new paired benchmark comparing **Turbo v2** and **Turbo v3** atop Part I’s selective 8-bit Candidate C weights. Unlike Part I Experiment 02—which rejected an 8-bit drafter *backbone* against the retained 4-bit model—the benchmark script here enabled a separate runtime 8-bit projection flag without isolated re-timing (Qwen4 later re-tested an 8-bit drafter cleanly). Both versions already used [D-Cut](https://shriramsunder.com/writing/glossary/#gloss-d-cut) to skip low-scoring draft branches; v3 added a GPU tree builder, a smaller draft vocabulary, and depth-scaled pruning during sampling. Greedy mean speed climbed from **107.84 to 113.05 tok/s**, led by the largest greedy gain on `Chat`—though a separate November 30 audit showed 256-token runs stayed inside the [reasoning channel](https://shriramsunder.com/writing/glossary/#gloss-reasoning-channel) rather than visible prose.
+[**Timing.** Clock starts after prompt read. Output counts include token 1; see [decode speed](https://shriramsunder.com/writing/glossary/#gloss-tok-per-sec). A token is ~¾ of a word.]{.aside}On November 29, we ran a new paired benchmark comparing **Turbo v2** and **Turbo v3** atop Part I’s selective 8-bit Candidate C weights. Unlike Part I Experiment 02 (which rejected an 8-bit drafter *backbone* against the 4-bit model), the script here set a separate 8-bit projection flag without isolated re-timing. Qwen4 later re-tested an 8-bit drafter cleanly. Both versions already used [D-Cut](https://shriramsunder.com/writing/glossary/#gloss-d-cut) to skip low-scoring draft branches; v3 added a GPU tree builder, a smaller draft vocabulary, and depth-scaled pruning during sampling. Greedy mean speed climbed from **107.84 to 113.05 tok/s**, led by the largest greedy gain on `Chat`. A separate November 30 audit later showed 256-token runs stayed inside the [reasoning channel](https://shriramsunder.com/writing/glossary/#gloss-reasoning-channel) rather than visible prose.
 
 ## How much faster was v3? {#roadmap desc="Paired November 29 speed jump across greedy and sampled modes."}
 
-Before comparing numbers, one protocol change separates this run from Part I. For long code, we expanded the input prompt from 4,528 tokens in [Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/) to 6,214 tokens—ruling out a direct speed subtraction against Candidate C. We timed both Turbo versions back-to-back in one session; because the November 29 greedy gain (+4.83%) comes from two runs per arm with no confidence interval, and prior-day v2 alone averaged 112.17 tok/s (**4.0%** above the paired baseline), pairing reduces session drift rather than holding it strictly constant.
+Before comparing numbers, one protocol change separates this run from Part I. For long code, we expanded the input prompt from 4,528 tokens in [Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/) to 6,214 tokens, ruling out a direct speed subtraction against Candidate C. We timed both Turbo versions back-to-back in one session. The November 29 greedy gain (+4.83%) comes from two runs per arm with no confidence interval. Prior-day v2 alone averaged 112.17 tok/s (**4.0%** above the paired baseline), so pairing reduces session drift rather than holding it strictly constant.
 
 At temperature zero (*T*~0~, **greedy**), the model picks the single most likely next token. At temperature one (*T*~1~, **sampled**), it draws randomly according to token probabilities. Table 1 summarizes four-prompt mean [decode speed](https://shriramsunder.com/writing/glossary/#gloss-tok-per-sec).
 
@@ -56,9 +56,9 @@ Under sampling (*T*~1~), Figure 1 plots speed change by workload: long code led 
 
 ## What changed between Turbo v2 and v3? {#changes desc="Draft vocabulary, GPU tree builder, and D-Cut thresholds."}
 
-[**Trees and depth.** A row holds one token; a tree explores alternatives ([sampled tree](https://shriramsunder.com/writing/glossary/#gloss-sampled-tree)). Depth counts steps from the start.]{.aside}We kept the target model and its weights fixed in memory and changed three things around the [drafter](https://shriramsunder.com/writing/glossary/#gloss-dspark-dflash): a **compact 65,536-token draft vocabulary**, a custom [Metal](https://shriramsunder.com/writing/glossary/#gloss-metal) **GPU tree builder**, and depth-scaled **[D-Cut](https://shriramsunder.com/writing/glossary/#gloss-d-cut)** pruning during sampling. The shortlist is built from tokenizer order and successor-codebook vector norm—later replaced by an empirical frequency list in Part III. At runtime, it appends up to 2,048 distinct prompt tokens and falls back to all 200,058 tokens whenever more than 5% of input tokens are non-ASCII.
+[**Trees and depth.** A row holds one token; a tree explores alternatives ([sampled tree](https://shriramsunder.com/writing/glossary/#gloss-sampled-tree)). Depth counts steps from the start.]{.aside}We kept the target model and its weights fixed in memory and changed three things around the [drafter](https://shriramsunder.com/writing/glossary/#gloss-dspark-dflash): a **compact 65,536-token draft vocabulary**, a custom [Metal](https://shriramsunder.com/writing/glossary/#gloss-metal) **GPU tree builder**, and depth-scaled **[D-Cut](https://shriramsunder.com/writing/glossary/#gloss-d-cut)** pruning during sampling. The shortlist combines tokenizer order with successor-codebook vector norm; Part III later replaces it with an empirical frequency list. At runtime, it appends up to 2,048 distinct prompt tokens and falls back to all 200,058 tokens whenever more than 5% of input tokens are non-ASCII.
 
-Each Table 3 cutoff thresholds a score computed before target verification, and both greedy and sampled modes always exempt the root and first child from pruning. Under greedy decoding *T*~0~, D-Cut compares cumulative path probability along the drafted branch against 0.25 in v2 or 0.20 in v3. Under sampling *T*~1~, it compares parent cumulative proposal probability times the largest remaining candidate probability—a pre-draw score estimate independent of that slot’s random draw—against 0.12 in v2 or 0.08 multiplied by 1.35 per depth level in v3.
+Each Table 3 cutoff thresholds a score computed before target verification, and both greedy and sampled modes always exempt the root and first child from pruning. Under greedy decoding *T*~0~, D-Cut compares cumulative path probability along the drafted branch against 0.25 in v2 or 0.20 in v3. Under sampling *T*~1~, it compares a pre-draw score estimate: parent cumulative proposal probability times the largest remaining candidate probability. That estimate is independent of the slot’s random draw, checked against 0.12 in v2 or 0.08 multiplied by 1.35 per depth level in v3.
 
 | Setting | v2 | v3 |
 | :--- | :--- | :--- |
@@ -69,7 +69,7 @@ Each Table 3 cutoff thresholds a score computed before target verification, and 
 
 : Table 3. Exact configuration differences between Turbo v2 and Turbo v3. Both versions already enabled D-Cut; only v3 scaled the sampled cutoff with depth. {#tbl-settings layout="full"}
 
-Because three settings moved together, Table 1 cannot isolate any single lever—so we timed the target model alone (no drafter) to see where extra checked rows cost GPU time. Figure 2 compares linear chains against branching trees across two to eight rows at 128 context tokens.
+Because three settings moved together, Table 1 cannot isolate any single lever. We timed the target model alone (no drafter) to see where extra checked rows cost GPU time. Figure 2 compares linear chains against branching trees across two to eight rows at 128 context tokens.
 
 ![Figure 2. Target verification time without the drafter at 128 input tokens. Each median uses seven checks after three warm-ups.](figures/part2-fig2-dcut-ladder.pdf){#fig-dcut-ladder alt="Target time at 128 context tokens · ms" layout="portrait" width="full"}
 
@@ -86,7 +86,7 @@ Table 4 splits that eight-row jump by component. Checking extra rows barely move
 
 [**How a cut ends a round.** If [D-Cut](https://shriramsunder.com/writing/glossary/#gloss-d-cut) hides the target’s chosen branch, the target emits that token and stops the round early.]{.aside}We timed the target alone on an eight-row tree, with 71 prompt tokens and 127 output tokens fixed at 198 total. For each active row count, we timed 11 checks after two warm-ups. Switching off four rows cut the median from **33.41 to 28.49 ms**. In a separate replay of the expert calculations, the median fell from 19.89 to 15.19 ms across nine replays per row count after two warm-ups.
 
-Compare that isolated target timing with Table 2’s **33.27 ms** full v3 chat round (which includes the drafter). Because [active width](https://shriramsunder.com/writing/glossary/#gloss-dcut-inflation) (rows checked after D-Cut) fluctuates across rounds, isolated timings cannot pin down drafter cost alone—yet they show how strongly pruning cuts expert work.
+Compare that isolated target timing with Table 2’s **33.27 ms** full v3 chat round (which includes the drafter). Because [active width](https://shriramsunder.com/writing/glossary/#gloss-dcut-inflation) (rows checked after D-Cut) fluctuates across rounds, isolated timings cannot pin down drafter cost alone. Yet they show how strongly pruning cuts expert work.
 
 A separate v3 chat trace exposes the downside of aggressive pruning: **75 of 82** greedy rounds ended early. In **19** cases, D-Cut hid the very branch the target ended up choosing; the target still supplied the correct token, ending the round on the spot. Every one of those 19 replays without the cut emitted more tokens.
 
@@ -102,12 +102,12 @@ Separately, four direct visible-prose prompts ran **75.31–85.46 tok/s** greedy
 | :--- | ---: | ---: | :---: | :---: |
 | Short code | 182 | 183 | mapping | key |
 | Long code | 126 | 127 | They | And |
-| Math | 256 | — | — | — |
-| Chat | 256 | — | — | — |
+| Math | 256 | None | None | None |
+| Chat | 256 | None | None | None |
 
-: Table 5. First greedy split on November 29 (1-indexed; token text from the November 30 replay, leading spaces omitted). A dash means zero divergence across 256 tokens. {#tbl-match layout="full"}
+: Table 5. First greedy split on November 29 (1-indexed; token text from the November 30 replay, leading spaces omitted). None means zero divergence across 256 tokens. {#tbl-match layout="full"}
 
-Both code replays split at the exact positions seen live. On both splits, the unmodified reference agreed with v2—though earlier in each answer, both Turbo versions had already drifted from the reference. One practical caveat on code grading: even with reasoning effort set to `none`, all four replays spent all 256 tokens inside reasoning before printing Python, so we could inspect token splits but not run generated code. In a separate test of visible answers, v3 passed **22/22 tasks**.
+Both code replays split at the exact positions seen live. On both splits, the unmodified reference agreed with v2, though earlier in each answer both Turbo versions had already drifted from the reference. One practical caveat applies to code grading. Even with reasoning effort set to `none`, all four replays spent all 256 tokens inside reasoning before printing Python. We could inspect token splits, but we could not run generated code. In a separate test of visible answers, v3 passed **22/22 tasks**.
 
 ::: {.pagebreak}
 :::
@@ -132,7 +132,7 @@ Greedy runs used counterbalanced order `v2, v3, v3, v2`; sampled runs alternated
 
 ### Where this story goes next
 
-Turbo v3 lifted greedy mean speed to **113.05 tok/s** and moved the `Chat` benchmark from **85.57 to 93.82 tok/s**, yet visible prose stayed below 100 tok/s: four direct prompts ran 75.31–85.46 tok/s greedy (mean 80.77, 85.46 on `chat_prose`, 74.10 sampled). Using that 65,536-token draft shortlist left two questions open: how small can the shortlist safely go, and could 4-bit experts, four-user batching, or drafter training beat the M3 Max ceiling? [Part III](https://shriramsunder.com/writing/m3max-ceilings-and-shortlists/) tests all four bets with explicit stop gates (pooled perplexity, a four-user forecast, bootstrap training scores, and paired three-block Student’s-*t* intervals on the final shortlist) before [Qwen4-35B-A3B on Metal](https://shriramsunder.com/writing/qwen4-35b-a3b-on-metal/) tests which of these wins survive on a 43 GB hybrid architecture.
+Turbo v3 lifted greedy mean speed to **113.05 tok/s** and moved `Chat` from **85.57 to 93.82 tok/s**. Yet visible prose stayed below 100 tok/s: four direct prompts ran 75.31–85.46 tok/s greedy (mean 80.77, 85.46 on `chat_prose`, 74.10 sampled). Using that 65,536-token draft shortlist left two questions open: how small can the shortlist safely go, and could 4-bit experts, four-user batching, or drafter training beat the M3 Max ceiling? [Part III](https://shriramsunder.com/writing/m3max-ceilings-and-shortlists/) tests all four bets with explicit stop gates: pooled perplexity, a four-user forecast, bootstrap training scores, and paired Student’s-*t* intervals. [Qwen4-35B-A3B on Metal](https://shriramsunder.com/writing/qwen4-35b-a3b-on-metal/) then checks which wins survive on a 43 GB hybrid architecture.
 
 ::: {.pagebreak}
 :::

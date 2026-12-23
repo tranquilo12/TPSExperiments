@@ -317,7 +317,7 @@ def build():
             pdf_path,
             writing_style=None,
             profile="digital",
-            expected_footer=f"Apple Silicon Inference — Part {'I' * p}",
+            expected_footer=f"Apple Silicon Inference · Part {'I' * p}",
             evidence_url=f"https://shriramsunder.com/papers/metal-evidence.html#part-{'i' * p}",
         )
         series_engine.build_html_preview(md_path, preview_path)
@@ -335,9 +335,9 @@ def check_inputs(lock):
 
 
 TEASERS = [
-    "Starting from @{s0} tok/s in stock MLX on one M3 Max, fused Metal GPU kernels, a block-diffusion drafter, and selective 8-bit weights lift greedy decode to @{C0} tok/s—leaving the Chat benchmark at @{chat} tok/s (later reproduced inside internal reasoning).",
-    "Returning to that @{chat} tok/s Chat holdout in a paired November 29 benchmark (with token ratios from the first run), Turbo v3 adds a GPU tree builder, a @{vocab}-token draft shortlist, and depth-scaled D-Cut. It lifts the Chat benchmark from @{v2_chat_prose} to @{v3_chat_prose} tok/s and averages @{turbo3_tps0} tok/s greedy, while separate November 30 tests stayed inside reasoning and direct visible prose ran @{directMinT0}–@{directMaxT0} tok/s (mean @{directMeanT0} greedy; @{directChatT1} sampled).",
-    "Testing four bets against the M3 Max ceiling—4-bit experts, four-user batching, drafter distillation, and a 49,152-token frequency shortlist—only the shortlist cleared paired speed checks (@{proc} in-process, @{branch} across builds), though @{diffs} of @{total} greedy runs diverged.",
+    "Fused Metal kernels, DFlash 2 drafting, and selective 8-bit weights lift greedy decode from @{s0} to @{C0} tok/s on one M3 Max. Only the @{chat} tok/s Chat benchmark stayed below 100 tok/s, later traced inside reasoning.",
+    "Turbo v3 pairs a GPU tree builder, a @{vocab}-token draft shortlist, and depth-scaled D-Cut to reach @{turbo3_tps0} tok/s greedy (token ratios from the first run). It lifts Chat from @{v2_chat_prose} to @{v3_chat_prose} tok/s, while direct visible prose ran @{directMinT0}–@{directMaxT0} tok/s (mean @{directMeanT0} greedy; @{directChatT1} sampled).",
+    "Four bets tested the M3 Max ceiling: 4-bit experts, four-user batching, drafter distillation, and a 49,152-token frequency shortlist. Only the shortlist cleared paired speed checks (@{proc} in-process, @{branch} across builds), though @{diffs} of @{total} greedy runs diverged.",
 ]
 NAV = [
     [
@@ -492,7 +492,7 @@ th:first-child {{text-align:left;padding-left:0}} tbody th {{font-weight:400}} t
 {table("Same decode time, two token counts (tok/s)", ["Setup", "256 tokens", "255 tokens"], paper1)}
 <p>Multiply each recorded rate by 255/256 to count only the tokens from verification rounds. With prompt time included, C averaged {v["e2e"]} tok/s across the four prompts.</p>
 <p>At eight rows, Experiment 05 required at least 3% less median time on every prompt in the same session. No session met this condition. The rule also required exact agreement and at most 2% more time at one and six rows.</p>
-<p>The initial session recorded one time per program in each block and used a single control. The next two sessions repeated the control and used the median of {v["controlCalls"]} calls per program per block. The tables give medians across blocks. A dash means no second control.</p>
+<p>The initial session recorded one time per program in each block and used a single control. The next two sessions repeated the control and used the median of {v["controlCalls"]} calls per program per block. The tables give medians across blocks. None means no second control.</p>
 <p>Times are in milliseconds. The last column compares the shared input with Control 1 in that session. We computed percentages before rounding the times.</p>
 {table(f"Initial · {v['initialBlocks']} blocks per prompt", ["Prompt", "Control 1", "Control 2", "Shared", "Change"], v["initialRows"])}
 {table(f"Repeat · {v['controlBlocks']} blocks per prompt", ["Prompt", "Control 1", "Control 2", "Shared", "Change"], v["joinRows"])}
@@ -809,7 +809,7 @@ def verify(site=None):
         check_pdf(num, md, text)
         series_engine.repair_and_check_pdf(
             pdf_path,
-            expected_footer=f"Apple Silicon Inference — Part {'I' * num}",
+            expected_footer=f"Apple Silicon Inference · Part {'I' * num}",
             evidence_url=f"https://shriramsunder.com/papers/metal-evidence.html#part-{'i' * num}",
             contact_urls=["shriramsunder.com", "github.com/tranquilo12/mlx-dspark"],
             check_only=True,

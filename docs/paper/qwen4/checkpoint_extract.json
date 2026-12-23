@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "target_repo": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+  "target_sha": "63990e58ce78c2362c87aa97c7dceefa2e0858ce",
+  "index_sha256": "d7944d4ce6f6c6daeed42aae904c9c6092fc609b2f7e4fa509817dd215e54601",
+  "tokenizer_sha256": "56ca6598031f546fdcc96fe408ca07831404490b236b4b4c82c7e3e0f8bd8308",
+  "tensor_bytes": 43021733328,
+  "file_bytes": 43022008715,
+  "block_008": {
+    "split_index_0": 114,
+    "split_pos_1": 115,
+    "a_token_id": 1919,
+    "b_token_id": 2592,
+    "a_token_text": "This",
+    "b_token_text": "If"
+  },
+  "raw_lc4_files": [
+    {
+      "file": "raw-06.json",
+      "seed": 42,
+      "a_sha256": "2a540561a8f2ba190322f365fa6660130c09f58cd4611c647c4357fcc804e3ce",
+      "b_sha256": "08695b54cf155e2d060539c6f1f8d8b7e62f24f73e7423b0b21f2ff00f9d5572",
+      "a_first_file": "bench_projections.py",
+      "b_first_file": "block_yield.py"
+    },
+    {
+      "file": "raw-07.json",
+      "seed": 137,
+      "a_sha256": "9e9da65138c732982128a7de1fd2c24691f14981edc07caa260f9232218457cd",
+      "b_sha256": "17201cd74ea68c0dbf7fa2569d47644e6082876904a2c8457603c5b8e2e1c87a",
+      "a_first_file": "bench_projections.py",
+      "b_first_file": "block_yield.py"
+    },
+    {
+      "file": "raw-08.json",
+      "seed": 999,
+      "a_sha256": "866d298d5d540c34820e8f839baca1b2cbd621e91a97110f2cec21f4ec09ffaf",
+      "b_sha256": "cbb37f0238639c09da9dcc38b95ee2874edb86f4e852b2916270a262fdca8f8d",
+      "a_first_file": "bench_projections.py",
+      "b_first_file": "block_yield.py"
+    },
+    {
+      "file": "raw-09.json",
+      "seed": 2025,
+      "a_sha256": "5b51943326e910eebaa1c791c03ee197415fb71d80ae471d4bf7aa4c8b684a3e",
+      "b_sha256": "57cc26a3a00a118ceb0ee6498ad5bc494656d5aac0faa680e6ac718901aee485",
+      "a_first_file": "bench_projections.py",
+      "b_first_file": "block_yield.py"
+    },
+    {
+      "file": "raw-10.json",
+      "seed": 7777,
+      "a_sha256": "094f238dcee92ef8e2c556ded1d14734d7685e6238b55395dbeb1958e1357260",
+      "b_sha256": "d355a60cf4bf6ea7288bc1aad7dc1542f89e5c2f8fd51f43284d6d5ce8ec47e7",
+      "a_first_file": "block_yield.py",
+      "b_first_file": "block_yield.py"
+    }
+  ]
+}

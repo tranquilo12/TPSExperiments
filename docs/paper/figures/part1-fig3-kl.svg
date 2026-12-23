@@ -1,33 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 139" width="496" height="139" role="img" aria-label="Next token · probability (%). Stock bf16 — compose 22.13, coding 11.79. Broad 8-bit — compose 12.67, coding 15.07. Candidate C — compose 21.32, coding 13.21.">
-  <title>Next token · probability (%). Stock bf16 — compose 22.13, coding 11.79. Broad 8-bit — compose 12.67, coding 15.07. Candidate C — compose 21.32, coding 13.21.</title>
-  <desc>Stock bf16 — compose 22.13, coding 11.79. Broad 8-bit — compose 12.67, coding 15.07. Candidate C — compose 21.32, coding 13.21.</desc>
-<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Next token · probability (%)</text>
-<text x="408" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">compose</text>
-<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">coding</text>
-<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
-<path d="M151.0 46 L151.0 137" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
-<text x="151.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
-<text x="312.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">22.13</text>
-<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Stock bf16</text>
-<path d="M151.0 59 L312.0 59" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
-<circle cx="312.0" cy="59" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
-<text x="408" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">22.13</text>
-<path d="M151.0 65 L236.81 65" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="236.81" cy="65" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">11.79</text>
-<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Broad 8-bit</text>
-<path d="M151.0 89 L243.19 89" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
-<circle cx="243.19" cy="89" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
-<text x="408" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">12.67</text>
-<path d="M151.0 95 L260.68 95" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="260.68" cy="95" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">15.07</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 214" width="640" height="214" role="img" aria-label="Next-token probability and KL shift · “Looped transformers de”. Stock bf16: Top-2 probability (%) (compose 22.13, coding 11.79) Pos-4 KL (nats) (KL 0.0000). Candidate C: Top-2 probability (%) (compose 21.32, coding 13.21) Pos-4 KL (nats) (KL 0.0045). C + 8-bit keys: Top-2 probability (%) (compose 16.94, coding 15.54) Pos-4 KL (nats) (KL 0.0675). Broad 8-bit: Top-2 probability (%) (compose 12.67, coding 15.07) Pos-4 KL (nats) (KL 0.1929).">
+  <title>Next-token probability and KL shift · “Looped transformers de”. Stock bf16: Top-2 probability (%) (compose 22.13, coding 11.79) Pos-4 KL (nats) (KL 0.0000). Candidate C: Top-2 probability (%) (compose 21.32, coding 13.21) Pos-4 KL (nats) (KL 0.0045). C + 8-bit keys: Top-2 probability (%) (compose 16.94, coding 15.54) Pos-4 KL (nats) (KL 0.0675). Broad 8-bit: Top-2 probability (%) (compose 12.67, coding 15.07) Pos-4 KL (nats) (KL 0.1929).</title>
+  <desc>Stock bf16: Top-2 probability (%) (compose 22.13, coding 11.79) Pos-4 KL (nats) (KL 0.0000). Candidate C: Top-2 probability (%) (compose 21.32, coding 13.21) Pos-4 KL (nats) (KL 0.0045). C + 8-bit keys: Top-2 probability (%) (compose 16.94, coding 15.54) Pos-4 KL (nats) (KL 0.0675). Broad 8-bit: Top-2 probability (%) (compose 12.67, coding 15.07) Pos-4 KL (nats) (KL 0.1929).</desc>
+<text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Next-token probability and KL shift · “Looped transformers de”</text>
+<path d="M3 27 L637 27" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.75"/>
+<path d="M438.0 27 L438.0 212" stroke="var(--fig-rule, #D6CEBE)" stroke-width="0.75"/>
+<path d="M3 66 L637 66" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
+<text x="118.0" y="42" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Top-2 probability (%)</text>
+<text x="369.0" y="59" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">compose</text>
+<text x="424.0" y="59" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">coding</text>
+<path d="M118.0 66 L118.0 212" stroke="var(--fig-muted, #544562)" stroke-width="1.0"/>
+<text x="118.0" y="59" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="193.2" y="59" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">10</text>
+<text x="268.4" y="59" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">20</text>
+<text x="3" y="90" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Stock bf16</text>
+<rect x="118.00" y="76.50" width="166.40" height="8.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.92"/>
+<text x="369.0" y="90" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">22.13</text>
+<rect x="118.00" y="87.50" width="88.69" height="8.00" rx="1.2" fill="var(--fig-ink, #352541)" fill-opacity="0.38"/>
+<text x="424.0" y="90" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">11.79</text>
 <text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Candidate C</text>
-<path d="M151.0 119 L306.16 119" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
-<circle cx="306.16" cy="119" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
-<text x="408" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">21.32</text>
-<path d="M151.0 125 L247.14 125" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="247.14" cy="125" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">13.21</text>
-<path d="M3 137 L493 137" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<rect x="118.00" y="112.50" width="160.36" height="8.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.92"/>
+<text x="369.0" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">21.32</text>
+<rect x="118.00" y="123.50" width="99.36" height="8.00" rx="1.2" fill="var(--fig-ink, #352541)" fill-opacity="0.38"/>
+<text x="424.0" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">13.21</text>
+<text x="3" y="162" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">C + 8-bit keys</text>
+<rect x="118.00" y="148.50" width="127.39" height="8.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.92"/>
+<text x="369.0" y="162" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">16.94</text>
+<rect x="118.00" y="159.50" width="116.84" height="8.00" rx="1.2" fill="var(--fig-ink, #352541)" fill-opacity="0.38"/>
+<text x="424.0" y="162" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">15.54</text>
+<text x="3" y="198" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Broad 8-bit</text>
+<rect x="118.00" y="184.50" width="95.28" height="8.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.92"/>
+<text x="369.0" y="198" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">12.67</text>
+<rect x="118.00" y="195.50" width="113.36" height="8.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.92"/>
+<text x="424.0" y="198" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">15.07</text>
+<text x="452.0" y="42" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Pos-4 KL (nats)</text>
+<text x="632.0" y="59" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">KL</text>
+<path d="M452.0 66 L452.0 212" stroke="var(--fig-muted, #544562)" stroke-width="1.0"/>
+<text x="452.0" y="59" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="506.29" y="59" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0.1</text>
+<text x="560.57" y="59" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0.2</text>
+<text x="632.0" y="90" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">0.0000</text>
+<rect x="452.00" y="116.50" width="2.45" height="11.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.90"/>
+<text x="632.0" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">0.0045</text>
+<rect x="452.00" y="152.50" width="36.63" height="11.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.90"/>
+<text x="632.0" y="162" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">0.0675</text>
+<rect x="452.00" y="188.50" width="104.71" height="11.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.90"/>
+<text x="632.0" y="198" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">0.1929</text>
+<path d="M3 212 L637 212" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
 </svg>

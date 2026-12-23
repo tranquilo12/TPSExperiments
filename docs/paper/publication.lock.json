@@ -28,9 +28,25 @@
       "sha256": "5cdc89c6ed35923a72a4f056b7e19c3bca1d537af51149fa23b27dd25b3d8cf6",
       "fields": "I · candidates.C_head_qvgo8_gs32_turbo.tier2.by_width.M=8"
     },
+    "experiments/01-baseline-gguf-vs-mlx/runs/bench_bf16_dflash2_t0.json": {
+      "sha256": "da3ac766e65dcdcc396e7ee06a439964cddde4ed390286782074f4c8ccdd784d",
+      "fields": "I · early Nov 25 bf16 DFlash 2 run (192 tokens, mean_median_decode_tps)"
+    },
+    "experiments/01-baseline-gguf-vs-mlx/runs/bench_tb8_dflash2_t0.json": {
+      "sha256": "aff70957dc8de2694e0599a3a47f8dfd581c162d780295c77090936cbd530fe1",
+      "fields": "I · early Nov 25 broad 8-bit DFlash 2 run (192 tokens, max_draft=3, mean_median_decode_tps)"
+    },
     "experiments/06-turbo-megamoe-qvgo8/runs/turbo_tier4_results.json": {
       "sha256": "4343ac1861c7e2cc5e5e0148e7588c15bf4f71d09f8579b59a78d2c7995396ea",
-      "fields": "I · arms.C.capability.tasks"
+      "fields": "I · arms.base/A/B/C.capability.tasks"
+    },
+    "experiments/04-chat-selector-and-k32/README.md": {
+      "sha256": "c34501b2b00b1304905a724ffd6f00c385ec575bb299c06d8877881c8efbd472",
+      "fields": "I · Experiment 04 K=16 vs K=32 verdict"
+    },
+    "experiments/04-chat-selector-and-k32/runs/selector_width_summary.json": {
+      "sha256": "ee49964d22eb0fbd0365007b47815cc3923d316a0bd457742f7a3c611552aef5",
+      "fields": "I · Experiment 04 K=32 stock-oracle NLL delta"
     },
     "experiments/06-turbo-megamoe-qvgo8/README.md": {
       "sha256": "26a51458fc9e57c2b922bf733c9abac44c088ff5f681d057f57a0a01aa2452e0",
@@ -122,11 +138,11 @@
     },
     "experiments/11-m3max-turbo-v2-v3/runs/20261130T184456Z-chat-diagnosis/summary.json": {
       "sha256": "7ddf0dcdf6ebb544d21bda0632010c616218664f96176b4921db4b02cdb63958",
-      "fields": "II · ladder_medians_ms.masked and component_medians_ms"
+      "fields": "II · ladder_medians_ms.masked, component_medians_ms and channel_counts"
     },
     "experiments/11-m3max-turbo-v2-v3/runs/20261130T193653Z-chat-followup/summary.json": {
       "sha256": "b0ae80c549fd4c991dd3997267ce5eaabf54c24cdce338a35ff28d3023b8d15e",
-      "fields": "II · funnel.greedy_archive.chat_prose"
+      "fields": "II · funnel.greedy_archive.chat_prose and channels"
     },
     "experiments/11-m3max-turbo-v2-v3/runs/20261130T184456Z-chat-diagnosis/denominator_audit.json": {
       "sha256": "05188de44f0b83e85294abf8f4fcd74d118a2bd0bc7e8518881fd0fb45b99bc3",
@@ -194,7 +210,7 @@
     },
     "experiments/14-dflash2-drafter-alignment/runs/20261207T130841Z-exp14-run3/summary.json": {
       "sha256": "4bf632942e0e2624c93834a262da97685bdcd026bb2d065f1e4e11ac1a9c594e",
-      "fields": "III · evaluations excluding step 0, gate, stage_5, paired_delta_against_stock"
+      "fields": "III · evaluations excluding step 0, gate, stage_5, paired_delta_against_stock, stock_score_scale_control"
     },
     "experiments/14-dflash2-drafter-alignment/README.md": {
       "sha256": "11c857e6618b8dbcefa366144885859e5e5c19555ae3b17516adb6eb9c8c054d",
@@ -336,6 +352,10 @@
       "sha256": "76c96c49db09f82e68fc8596cc57ad63bd88689f3a95b7e963d1da5eb0eb1a0f",
       "fields": "III · software revision, list hash, timed rows, tokens/decode_s and greedy ids"
     },
+    "experiments/15-upstream-and-drafter-audit/scripts/exp15f_common.py": {
+      "sha256": "f1cf7480fc85f790982201602b14fbba782c58736baab07e10a3486e042a8fa8",
+      "fields": "III · exact target and drafter checkpoint IDs and commits"
+    },
     "experiments/15-upstream-and-drafter-audit/runs/20261210T174220Z-exp15f/fullhead-control-base.json": {
       "sha256": "6f881feb8e4bce9a3f80deaf5a2776ba283bbd915d9e50b5a8a68762942839d5",
       "fields": "III · full-vocabulary disagreements by prompt"
@@ -354,31 +374,31 @@
     }
   },
   "reviewed": {
-    "evidence.py": "40cdfb51a198c8e3c8a6f192f9af754bbe9cb31e38d6dbf92ca0fd3476adf743",
-    "publish.py": "bbf7a4e0f89ad6719d8000b4a7c92672a08885ef262624ac3aae82e3ff0b72d3",
+    "evidence.py": "ed7d33c7a098871eaafcf9cc9954bdc47ff1328c04eb24146084d18ce2bffb15",
+    "publish.py": "07bf763e8cea3970697aaa1f5c14b081478692e090475b50002c4ae876941524",
     "pdf_navigation.py": "b8349894c7c3c5cda9336c016a7fe338b82458a7cbc47bfb7128c6b9799c44e5",
-    "chasing-100-tps-on-metal.md.in": "4024bdd9129cd2f326f3f230ee3cbdd2e7648cd60d7f41fde98f7e1823b5b501",
-    "m3max-turbo-v2-v3.md.in": "4c2387dd5092fcef4e52b3b13e61588b0f585ea2e5d97439ff1bf49f334f6aa8",
-    "m3max-ceilings-and-shortlists.md.in": "aaae831f7ff354cf7e4448431e26bc961ccbc01470362ec14f48ebb8dc751dcd"
+    "chasing-100-tps-on-metal.md.in": "ee9994006c16ff17606cbc8f14cae598423cad82b765e074e430ede67b5d6624",
+    "m3max-turbo-v2-v3.md.in": "e8f76f6a066ee325ac68ac30ce53a8cc1c3964e09c9a24342a7cffe07f7983a1",
+    "m3max-ceilings-and-shortlists.md.in": "e22276579b7dcf777e0131056627fe1e66ed76414175006a555ebe369a09b387"
   },
   "outputs": {
-    "chasing-100-tps-on-metal.pdf": "057838e7227ef9cbf9007bd75bb477c0ae5354eb618c5348c8e43cd503a36d81",
-    "m3max-turbo-v2-v3.pdf": "36fa16ab093e83bdd8d8e268d2b219a9c19a8d0d0356ec5657bad722022c5213",
-    "m3max-ceilings-and-shortlists.pdf": "e0166739885de9fee005a9b93f7af18742055086e4dac65ace9a3ebcd07fb179",
-    "chasing-100-tps-on-metal.preview.html": "2b2cd024d97f896b80b267174136513a0f283e6bfbd78970aca823dccbf2dbb2",
-    "m3max-turbo-v2-v3.preview.html": "812cebde7a6024e950a03aca26e2ed6426809eec82106e55f3cb6d915a92e75b",
-    "m3max-ceilings-and-shortlists.preview.html": "7de649cfac18d511b62f7873b649eb7d5cde7a5aed2e281fbf84619d63e83fef",
-    "figures/part1-fig1-spine.pdf": "796cc15090be1faf87d87b26a26705fdc02c5ad8e3e4dc6c5c468d98e131a022",
-    "figures/part1-fig2-ablation.pdf": "4ea64ba0c89367628aa82b250cbb40d2bd5024056f278788e05cbbd653fef517",
-    "figures/part1-fig3-kl.pdf": "d27ba667a2d67bf709cd5df34e419a9584cd5c05309a4e6ee093612c38897439",
-    "figures/part1-fig4-roofline.pdf": "4526cdc4534f91357f7d2270367565f1e11e20b4f2a29fe695cbe8f4b93c9e37",
-    "figures/part2-fig1-roadmap-spine.pdf": "803ea03daf638a96cb1992ce08f691e625781bcabda916cb0e6fea731069a0b0",
-    "figures/part2-fig2-dcut-ladder.pdf": "584336d005af59685e55b0e3564d496de24288345ec5b11e5578481c696b5719",
-    "figures/part2-fig3-context-scaling.pdf": "d282dd1f6c36555117ee53305ae7f5bcc593b3d3cfcabcb722108e742bd7cc42",
-    "figures/part3-fig1-exp12-15-spine.pdf": "29ec08f36c8dac25105bf6fe764bcd64480e67b7b30120bd65d254482203a2f9",
-    "figures/part3-fig2-verify-and-union.pdf": "33f541ca92e375ccd4393feb63afff2a009695656deac3b13029c40314ceebdb",
-    "figures/part3-fig3-distill-vs-shortlist.pdf": "031594180dae818c319cf3af2c846339eed6f58c929165816862fc140f1896fa",
-    "figures/part3-fig4-shortlist-paired-tps.pdf": "380d95913aa20889456427433a3dee26dcc4c54835c676c3a31b8ecce034c66d"
+    "chasing-100-tps-on-metal.pdf": "cb902e140975edf9eed75517ccb5f5463f0f580939ff75b415f4a816bcef6bbf",
+    "m3max-turbo-v2-v3.pdf": "14151d876248925bdb1093c463d749b1b6a603dadbc51b281826f6db456f64b4",
+    "m3max-ceilings-and-shortlists.pdf": "441c193534d09b07afdcdd96bc57d0316d0dd45d3e8e49b98d0cb3f0ab94ff3f",
+    "chasing-100-tps-on-metal.preview.html": "1a90424ce1aa33e415282ec98225b9221154a287d6cfb8939b1c41caeca5f5b2",
+    "m3max-turbo-v2-v3.preview.html": "3ab13ab48abadf1118ae492ec1667148d0a2d6955f5364d0b146dab08ebd830a",
+    "m3max-ceilings-and-shortlists.preview.html": "5bba0bb1d1be8a43924c397cf49813aeecb48614c8a5748995b041cd871a2fcc",
+    "figures/part1-fig1-spine.pdf": "3c20377d4a8e1c5fd79047f2ab11acf0ca26e24f5969dbf487f437ff9ab3af2c",
+    "figures/part1-fig2-ablation.pdf": "72d5531e30902ec3f37d43b75b5455ea77495c5d5a268c7f48b7683b2a0758c1",
+    "figures/part1-fig3-kl.pdf": "aa1e6fc8a25e2ad5917fd823bc80060833ef89d6800165ca7711c2ac4d55bbe4",
+    "figures/part1-fig4-roofline.pdf": "33b218bcdb3b18a58a3bdb9aafc49ce9eba9ada5ea71e507ba48a53f83a8659b",
+    "figures/part2-fig1-roadmap-spine.pdf": "c14555dc8f5e7568635afc66055e141a82c50c275ff1786fc482e7739641d054",
+    "figures/part2-fig2-dcut-ladder.pdf": "5b93f53954e22da18f98f3c887728b2cc88d500ffd277d66c73914915b5ace0e",
+    "figures/part2-fig3-context-scaling.pdf": "aa23b1f1fa4eb07194d67a80746c63800d15911466abda499d1be9fb3c0f889f",
+    "figures/part3-fig1-exp12-15-spine.pdf": "c92a1b1f53bc4cecd467bf9a0ca70c9907a612b7acab3e063debe0b93510183f",
+    "figures/part3-fig2-verify-and-union.pdf": "902cca86d56e936a9b77453441d4ab9710a34a56a70b3017a6f8c287f693466d",
+    "figures/part3-fig3-distill-vs-shortlist.pdf": "d153d11e7cab9deb95c0369162435584a3c4cfb8a97e653f87fdb92533acf843",
+    "figures/part3-fig4-shortlist-paired-tps.pdf": "eeb488a7fa35e1ca59b1bdf3a81771ee1c23e3885146b7e47f31b492e68c8aed"
   },
   "values": {
     "keysBefore": "1,024",
@@ -445,7 +465,7 @@
     "short1": "98.97",
     "short2": "101.21",
     "longPartI": "4,528",
-    "promptLengths": "short code 108, long code 4,528, math 57, and chat 71",
+    "promptLengths": "108 tokens (short code), 4,528 tokens (long code), 57 tokens (math), and 71 tokens (chat)",
     "chainA": "87.18",
     "stockCost": "50.89",
     "fusedCost": "19.74",
@@ -453,15 +473,88 @@
     "CRoundOnly": "105.57",
     "shortRoundOnly": "99.70",
     "chat": "84.63",
+    "dflashAccept": "4.43",
+    "aAccept": "4.35",
+    "bAccept": "4.31",
+    "cRoundDrop": "5.53",
+    "cOverBGain": "5.87",
+    "dsparkStockAccept": "3.01",
+    "dsparkFusedAccept": "3.05",
+    "stockEffMs": "28.0",
+    "fusedEffMs": "13.5",
+    "stockPooledSec": "58.76",
+    "stockPooledMs": "28.69",
+    "fusedPooledSec": "28.53",
+    "fusedPooledMs": "13.93",
+    "waitBaseline": "8.5",
+    "waitFinal": "2.48",
+    "e2eWait": "4.17",
+    "e2eWaitMin": "2.05",
+    "e2eWaitMax": "8.67",
+    "e2eLongWait": "8.65",
+    "shortSpreadPct": "2.2%",
+    "klPositions": 127,
+    "naiveKlPos4": "0.19289",
+    "naiveKlMean": "0.00725",
+    "naiveMaxMargin": "0.629",
+    "naiveFlips": 3,
+    "naiveLargeFlips": 1,
+    "kprojKlPos4": "0.06747",
+    "kprojKlMean": "0.00589",
+    "cKlPos4": "0.00452",
+    "cKlMean127": "0.00317",
+    "cKlMax127": "0.02871",
+    "kprojFactor": 15,
+    "kprojMeanFactor": "1.9",
+    "kprojFlips": 1,
+    "kprojLargeFlips": 0,
+    "kprojMaxMargin": "0.012",
+    "cFlips127": 1,
+    "cLargeFlips127": 0,
+    "cMaxMargin127": "0.031",
+    "kprojCompose": "16.94%",
+    "kprojCoding": "15.54%",
     "cPerRound": "4.27",
     "cPerRoundOnly": "4.25",
     "positions": 622,
     "flips": 6,
+    "aFlips": 5,
     "large": 0,
     "kl": "0.002388",
     "klMax": "0.138711",
     "largest": "0.27",
+    "cTop1Agree": "99.04%",
+    "cPplDelta": "−0.08%",
+    "treeRollouts": 12,
+    "treeDeltaNll": "0.0045",
+    "treeSeNll": "0.0823",
+    "t3aPos": 576,
+    "t3aCandMis": 7,
+    "t3aRefMis": 4,
+    "t3aDiffPp": "+0.52 pp",
+    "t3aLbPp": "−0.42 pp",
+    "t3aTolPp": "0.50 pp",
+    "t3aMaxMargin": "0.389",
+    "t3aLarge": 0,
+    "exp01Bf16": "102.44",
+    "exp01Tb8": "88.97",
+    "exp01Tokens": 192,
     "tasks": "22/22",
+    "baseTasks": "20/22",
+    "abTasks": "21/22",
+    "exp04NllDelta": "+0.05816",
+    "exp04NllUb": "+0.0807",
+    "exp04NllLimit": "+0.05",
+    "exp04K16Range": "48.9–70.6",
+    "exp04K32Range": "47.1–72.3",
+    "exp04K16VisRange": "48.8–78.1",
+    "exp04K32VisRange": "45.1–72.5",
+    "exp04K16VisWhole": "48.4–65.5",
+    "exp04K32VisWhole": "44.8–66.4",
+    "exp04Slot1O16": "71.0%",
+    "exp04Slot1O32": "71.2%",
+    "exp04Slots2to7Min": "+1.0",
+    "exp04Slots2to7Max": "+3.3",
     "rank1": 3,
     "rank2": 1,
     "pos": 9,
@@ -578,6 +671,11 @@
     "joinChatCut": "11.46%",
     "acChatSpread": "0.73%",
     "acCodeSpread": "2.03%",
+    "acMinSlow": "+8.09%",
+    "acMaxSlow": "+14.75%",
+    "acMinSlowMag": "8.09%",
+    "acMaxSlowMag": "14.75%",
+    "acControlMax": "2.03%",
     "earlier": "112.17",
     "turbo2_tps0": "107.84",
     "turbo3_tps0": "113.05",
@@ -589,6 +687,7 @@
     "turbo2_ms_rd1": "36.77",
     "turbo3_ms_rd1": "34.75",
     "gain1": "+4.16%",
+    "v2DayDrift": "4.0%",
     "sampledChat": "+7.04%",
     "sampledCode": "+11.11%",
     "longMs2": "38.52",
@@ -641,6 +740,15 @@
     "chatPrefix": 198,
     "chatPrompt": 71,
     "chatOutput": 127,
+    "diagReasoningRuns": "28",
+    "phaseEcho": "131.70",
+    "phaseThink": "72.83",
+    "phaseVisible": "84.02",
+    "directMinT0": "75.31",
+    "directMaxT0": "85.46",
+    "directMeanT0": "80.77",
+    "directChatT0": "85.46",
+    "directChatT1": "74.10",
     "chatRounds": 82,
     "masked": 19,
     "early": 75,
@@ -661,6 +769,8 @@
     "ctx0": "37.27",
     "ctx1": "39.98",
     "ctx8": "40.63",
+    "ctx1Mb": "800 MB",
+    "ctx8Mb": "552 MB",
     "cachepct": "31%",
     "roundSaving": "1.21",
     "arith": "111.81",
@@ -681,6 +791,7 @@
     "committedRatio": "256/96",
     "deliveredOutput": "2.65625",
     "deliveredRate": "43.53",
+    "scaleControl": "2.3496",
     "joint_calibrated": "8 | 100 | 2.3171",
     "lora_only_control": "4 | 75 | 2.3067",
     "steps": 12,
@@ -870,6 +981,11 @@
     "firstSampled": "+0.69% to +1.33%",
     "uncensoredSampled": "+0.38% to +0.69%",
     "controlSamples": "−0.68% to −0.36%",
+    "exp15IdenticalControl": "−0.73%",
+    "exp15ControlT0": "−0.73%",
+    "exp15ControlT1": "+0.42%",
+    "exp15InProcNull": "−0.05%",
+    "exp15InProcNullCI": "−0.74% to +0.63%",
     "controlBaseCI": "−4.12% to +4.00%",
     "controlBlocksCI": "−0.92% to +1.09%",
     "proc": "+1.74%",
@@ -892,6 +1008,8 @@
     "exp14_direct_external_t1": "+5.37% | +3.85%",
     "exp14_heldout_t0": "+1.93% | +0.35%",
     "exp14_heldout_t1": "+1.81% | +2.65%",
+    "exp15AnchorInProcT1": "−0.90%",
+    "exp15AnchorInProcT1Mag": "0.90%",
     "originalRanges": [
       [
         "Greedy A",
@@ -924,6 +1042,10 @@
     "lossSampled": "0.60%",
     "pooled0": "88.01",
     "pooled1": "89.54",
+    "p3ShortSplitIdx": "182",
+    "p3ShortSplitPos": "183",
+    "p3ShortOldTok": "key",
+    "p3ShortNewTok": "mapping",
     "base": "12 | 4 | 4 | 0",
     "uncensored": "12 | 5 | 3 | 2",
     "memoOther": "0.013",
@@ -974,10 +1096,39 @@
         "Sampled"
       ],
       "ref": 100,
-      "mark": null
+      "mark": null,
+      "kind": "bar",
+      "focal_idx": 0,
+      "cell_tones": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "crimson",
+          ""
+        ]
+      ],
+      "ref_label": "100",
+      "ref_dashed": true,
+      "domain": [
+        0,
+        142
+      ],
+      "ticks": [
+        50
+      ]
     },
     "12": {
-      "title": "Time per greedy round · ms",
+      "title": "2×2 ablation · MLX kernels vs DSpark drafter",
       "labels": [
         "Stock MLX",
         "Fused Metal"
@@ -998,14 +1149,72 @@
         "DSpark"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "split_bar",
+      "panels": [
+        {
+          "title": "Greedy speed (tok/s)",
+          "first": [
+            "Alone",
+            "DSpark"
+          ],
+          "data": [
+            [
+              30.2,
+              35.79
+            ],
+            [
+              46.94,
+              74.41
+            ]
+          ],
+          "fmt": ".2f",
+          "ref": 0,
+          "domain": [
+            0,
+            82
+          ],
+          "ticks": [
+            40,
+            80
+          ]
+        },
+        {
+          "title": "Time per round (ms)",
+          "first": [
+            "Alone",
+            "DSpark"
+          ],
+          "data": [
+            [
+              33.13,
+              84.02
+            ],
+            [
+              21.32,
+              41.06
+            ]
+          ],
+          "fmt": ".2f",
+          "ref": 0,
+          "domain": [
+            0,
+            92
+          ],
+          "ticks": [
+            40,
+            80
+          ]
+        }
+      ]
     },
     "13": {
-      "title": "Next token · probability (%)",
+      "title": "Next-token probability and KL shift · “Looped transformers de”",
       "labels": [
         "Stock bf16",
-        "Broad 8-bit",
-        "Candidate C"
+        "Candidate C",
+        "C + 8-bit keys",
+        "Broad 8-bit"
       ],
       "data": [
         [
@@ -1013,12 +1222,16 @@
           11.793800000000001
         ],
         [
-          12.670100000000001,
-          15.074499999999999
-        ],
-        [
           21.3245,
           13.2128
+        ],
+        [
+          16.9401,
+          15.5366
+        ],
+        [
+          12.670100000000001,
+          15.074499999999999
         ]
       ],
       "fmt": ".2f",
@@ -1027,36 +1240,423 @@
         "coding"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "split_bar",
+      "left_x": 118,
+      "divider_x": 438,
+      "panels": [
+        {
+          "title": "Top-2 probability (%)",
+          "first": [
+            "compose",
+            "coding"
+          ],
+          "focal_idx": 0,
+          "data": [
+            [
+              22.1277,
+              11.793800000000001
+            ],
+            [
+              21.3245,
+              13.2128
+            ],
+            [
+              16.9401,
+              15.5366
+            ],
+            [
+              12.670100000000001,
+              15.074499999999999
+            ]
+          ],
+          "fmt": ".2f",
+          "ref": 0,
+          "domain": [
+            0,
+            25
+          ],
+          "ticks": [
+            10,
+            20
+          ],
+          "cell_tones": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              "crimson"
+            ]
+          ]
+        },
+        {
+          "title": "Pos-4 KL (nats)",
+          "first": [
+            "KL"
+          ],
+          "val_w": 58,
+          "data": [
+            [
+              0.0
+            ],
+            [
+              0.00452
+            ],
+            [
+              0.067471
+            ],
+            [
+              0.19289
+            ]
+          ],
+          "fmt": ".4f",
+          "ref": 0,
+          "domain": [
+            0,
+            0.21
+          ],
+          "ticks": [
+            0.1,
+            0.2
+          ],
+          "row_tones": [
+            "ink",
+            "teal",
+            "crimson",
+            "crimson"
+          ]
+        }
+      ]
     },
     "14": {
-      "title": "Greedy output · tokens per round",
+      "title": "Greedy speed vs time per round · full climb and 100 tok/s crossing",
       "labels": [
+        "Stock MLX",
+        "Stock + DSpark",
+        "Fused Metal",
+        "Fused + DSpark",
         "DFlash 2",
-        "A · Turbo",
-        "B · Output layer",
-        "C · Attention"
+        "Candidate A",
+        "Candidate B",
+        "Candidate C"
       ],
       "data": [
         [
-          4.433
+          30.2
         ],
         [
-          4.354
+          35.79
         ],
         [
-          4.306
+          46.94
         ],
         [
-          4.266
+          74.41
+        ],
+        [
+          96.52
+        ],
+        [
+          99.08
+        ],
+        [
+          100.11
+        ],
+        [
+          105.98
         ]
       ],
       "fmt": ".2f",
       "first": [
-        "Tokens"
+        "tok/s"
       ],
-      "ref": 0,
-      "mark": null
+      "ref": 100,
+      "mark": null,
+      "kind": "scatter_climb",
+      "points": [
+        {
+          "id": "stock",
+          "label": "Stock MLX",
+          "ms": 33.13,
+          "acc": 1.0,
+          "tps": 30.2
+        },
+        {
+          "id": "stock_ds",
+          "label": "Stock + DSpark",
+          "ms": 84.02,
+          "acc": 3.006,
+          "tps": 35.79
+        },
+        {
+          "id": "fused",
+          "label": "Fused Metal",
+          "ms": 21.32,
+          "acc": 1.0,
+          "tps": 46.94
+        },
+        {
+          "id": "fused_ds",
+          "label": "Fused + DSpark",
+          "ms": 41.06,
+          "acc": 3.046,
+          "tps": 74.41
+        },
+        {
+          "id": "dflash2",
+          "label": "DFlash 2",
+          "ms": 45.92,
+          "acc": 4.433,
+          "tps": 96.52
+        },
+        {
+          "id": "cand_a",
+          "label": "Candidate A",
+          "ms": 44.08,
+          "acc": 4.354,
+          "tps": 99.08
+        },
+        {
+          "id": "cand_b",
+          "label": "Candidate B",
+          "ms": 43.11,
+          "acc": 4.306,
+          "tps": 100.11
+        },
+        {
+          "id": "cand_c",
+          "label": "Candidate C",
+          "ms": 40.39,
+          "acc": 4.266,
+          "tps": 105.98
+        }
+      ],
+      "panels": [
+        {
+          "subtitle": "Full climb · 30.20 to 105.98 tok/s",
+          "px": [
+            48,
+            326
+          ],
+          "py": [
+            62,
+            234
+          ],
+          "x_domain": [
+            8,
+            90
+          ],
+          "y_domain": [
+            20,
+            114
+          ],
+          "x_ticks": [
+            20,
+            40,
+            60,
+            80
+          ],
+          "y_ticks": [
+            30,
+            60,
+            100
+          ],
+          "x_label": "Time per greedy round (ms)",
+          "y_label": "tok/s",
+          "h_lines": [
+            {
+              "value": 100,
+              "label": "100 tok/s",
+              "lx": 64,
+              "ly": 103.5,
+              "anchor": "start",
+              "tone": "teal"
+            }
+          ],
+          "zoom_box": {
+            "x": [
+              38.5,
+              47.5
+            ],
+            "y": [
+              94,
+              109
+            ]
+          },
+          "paths": [
+            {
+              "ids": [
+                "stock",
+                "fused",
+                "fused_ds",
+                "dflash2",
+                "cand_c"
+              ],
+              "tone": "muted",
+              "width": 1.2
+            },
+            {
+              "ids": [
+                "stock",
+                "stock_ds"
+              ],
+              "tone": "muted",
+              "dash": "2,2",
+              "width": 1.0
+            }
+          ],
+          "plot_points": [
+            {
+              "id": "stock",
+              "tone": "ink",
+              "r": 3.0,
+              "text": "Stock · |30.20",
+              "dx": 0,
+              "dy": 15,
+              "anchor": "middle"
+            },
+            {
+              "id": "fused",
+              "tone": "ink",
+              "r": 3.0,
+              "text": "Fused\n46.94",
+              "dx": -6,
+              "dy": -3,
+              "anchor": "end"
+            },
+            {
+              "id": "stock_ds",
+              "tone": "ink",
+              "r": 3.2,
+              "hollow": true,
+              "text": "Stock+DSpark · |35.79",
+              "dx": 4,
+              "dy": -12,
+              "anchor": "end"
+            },
+            {
+              "id": "fused_ds",
+              "tone": "ink",
+              "r": 3.0,
+              "text": "+DSpark · |74.41",
+              "dx": 9,
+              "dy": 4,
+              "anchor": "start"
+            },
+            {
+              "id": "dflash2",
+              "tone": "ink",
+              "r": 2.5
+            },
+            {
+              "id": "cand_c",
+              "tone": "teal",
+              "r": 3.2
+            }
+          ]
+        },
+        {
+          "subtitle": "Crossing 100 tok/s · DFlash 2 to C",
+          "px": [
+            388,
+            624
+          ],
+          "py": [
+            62,
+            234
+          ],
+          "x_domain": [
+            39,
+            47.2
+          ],
+          "y_domain": [
+            94,
+            109
+          ],
+          "x_ticks": [
+            40,
+            42,
+            44,
+            46
+          ],
+          "y_ticks": [
+            95,
+            100,
+            105
+          ],
+          "x_label": "Time per greedy round (ms)",
+          "h_lines": [
+            {
+              "value": 100,
+              "label": "100 tok/s",
+              "lx": 39.25,
+              "ly": 100.7,
+              "anchor": "start",
+              "tone": "teal"
+            }
+          ],
+          "paths": [
+            {
+              "ids": [
+                "dflash2",
+                "cand_a",
+                "cand_b",
+                "cand_c"
+              ],
+              "tone": "muted",
+              "width": 1.3
+            }
+          ],
+          "plot_points": [
+            {
+              "id": "dflash2",
+              "tone": "ink",
+              "r": 3.3,
+              "text": "DFlash 2 · |96.52",
+              "dx": 4,
+              "dy": 16,
+              "anchor": "end"
+            },
+            {
+              "id": "cand_a",
+              "tone": "ink",
+              "r": 3.3,
+              "text": "A · |99.08",
+              "dx": -9,
+              "dy": 12,
+              "anchor": "end"
+            },
+            {
+              "id": "cand_b",
+              "tone": "ink",
+              "r": 3.3,
+              "text": "B · |100.11",
+              "dx": 8,
+              "dy": -9,
+              "anchor": "start"
+            },
+            {
+              "id": "cand_c",
+              "tone": "teal",
+              "r": 4.4,
+              "text": "C · |105.98",
+              "dx": 9,
+              "dy": 4,
+              "anchor": "start"
+            }
+          ]
+        }
+      ]
     },
     "21": {
       "title": "Change in decode speed · v3 vs v2 (%)",
@@ -1090,7 +1690,36 @@
         "Sampled"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "bar",
+      "focal_idx": 0,
+      "cell_tones": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "crimson"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "ref_dashed": true,
+      "domain": [
+        -2,
+        12
+      ],
+      "ticks": [
+        6,
+        12
+      ]
     },
     "22": {
       "title": "Target time at 128 context tokens · ms",
@@ -1124,10 +1753,22 @@
         "Tree"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "bar",
+      "focal_idx": 1,
+      "domain": [
+        0,
+        32
+      ],
+      "ticks": [
+        10,
+        20,
+        30
+      ],
+      "pdf_pitch": 22
     },
     "23": {
-      "title": "Cache size · MB at each context length",
+      "title": "Context scaling · KV cache size and 8-row check time",
       "labels": [
         "256 tokens",
         "1,024 tokens",
@@ -1163,7 +1804,88 @@
         "KV8"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "split_bar",
+      "panels": [
+        {
+          "title": "KV cache size (MB)",
+          "first": [
+            "bf16",
+            "KV8"
+          ],
+          "data": [
+            [
+              96,
+              84
+            ],
+            [
+              240,
+              217
+            ],
+            [
+              416,
+              348
+            ],
+            [
+              544,
+              416
+            ],
+            [
+              800,
+              552
+            ]
+          ],
+          "fmt": ".0f",
+          "ref": 0,
+          "domain": [
+            0,
+            860
+          ],
+          "ticks": [
+            400,
+            800
+          ]
+        },
+        {
+          "title": "8-row check time (ms)",
+          "first": [
+            "bf16",
+            "KV8"
+          ],
+          "data": [
+            [
+              37.27,
+              36.46
+            ],
+            [
+              37.41,
+              37.73
+            ],
+            [
+              37.65,
+              37.66
+            ],
+            [
+              38.73,
+              38.86
+            ],
+            [
+              39.98,
+              40.63
+            ]
+          ],
+          "fmt": ".2f",
+          "ref": 0,
+          "domain": [
+            0,
+            44
+          ],
+          "ticks": [
+            20,
+            40
+          ]
+        }
+      ]
     },
     "31": {
       "title": "4-bit vs 8-bit experts · speed change (%)",
@@ -1192,7 +1914,24 @@
         "Change"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "bar",
+      "focal_idx": 0,
+      "row_tones": [
+        "crimson",
+        "crimson",
+        "crimson",
+        "teal"
+      ],
+      "ref_dashed": true,
+      "domain": [
+        -8,
+        8
+      ],
+      "ticks": [
+        -8,
+        8
+      ]
     },
     "32": {
       "title": "Distinct experts per layer visit · eight rows",
@@ -1217,7 +1956,23 @@
         "Mean"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "bar",
+      "focal_idx": 0,
+      "row_tones": [
+        "muted",
+        "teal",
+        "crimson"
+      ],
+      "domain": [
+        0,
+        35
+      ],
+      "ticks": [
+        10,
+        20,
+        30
+      ]
     },
     "33": {
       "title": "Draft positions with the same top 16 (%)",
@@ -1256,7 +2011,17 @@
         "Frequency"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "bar",
+      "focal_idx": 1,
+      "domain": [
+        0,
+        100
+      ],
+      "ticks": [
+        50,
+        100
+      ]
     },
     "34": {
       "title": "Speed change by timed block (%)",
@@ -1285,14 +2050,25 @@
         "Versions"
       ],
       "ref": 0,
-      "mark": null
+      "mark": null,
+      "kind": "bar",
+      "focal_idx": 1,
+      "ref_dashed": true,
+      "domain": [
+        0,
+        2.5
+      ],
+      "ticks": [
+        1,
+        2
+      ]
     }
   },
   "website": {
-    "chasing-100-tps-on-metal.astro": "568ab23d5686542eaa1003b0baa975e921e2aeadcb29282f3e4f82be602bd11e",
-    "m3max-turbo-v2-v3.astro": "7e5a903fe24921458dc36c4f9eaa7b610aa5688b7bdbf9968e2ad6df0e1aef2d",
-    "m3max-ceilings-and-shortlists.astro": "55060f3afff564d75a29e8c6b07ce1afe80738c769988c069641a46687858d22",
-    "metal-evidence.html": "ac61dc00a7d61f807ab29f19fc19e97c65fd0019f13a7c2181962421a78b02b9",
-    "glossary.astro": "7411c60a737db8b3dc9bb0a9e40cf12d1fc7eb5a3291846b57006f0810dcab86"
+    "chasing-100-tps-on-metal.astro": "f79a48c33f4fff69dfca08fe69db4a4d93bc631a09e3292312261c4e34d1dc1a",
+    "m3max-turbo-v2-v3.astro": "5c80958a3785b5fff331378e6831fff410b4f8d2ff266b4884d16d13d0757880",
+    "m3max-ceilings-and-shortlists.astro": "d00180b8de263b838bbb2d9e9dab2999d19144645f7d70d49ea3e22124b8ddf4",
+    "metal-evidence.html": "5ff659b45cfd5b68b2b72e0c87d1d4a62dd4a85cf8710e350b1a56b18b8dfba0",
+    "glossary.astro": "3a8c2188700b2cdcbd8162135fdbb23d1f929107496d895afa9039d1a3beae0c"
   }
 }

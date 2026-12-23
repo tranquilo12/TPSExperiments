@@ -20,7 +20,7 @@ elif sys.path[0] != str(HERE):
 
 import evidence  # noqa: E402
 import publish  # noqa: E402
-from series_engine import check_aside_lengths, check_pdf_numbers, check_privacy  # noqa: E402
+from series_engine import check_aside_lengths, check_pdf_figures, check_pdf_numbers, check_privacy  # noqa: E402
 
 
 class Qwen4PublicationTests(unittest.TestCase):
@@ -91,6 +91,77 @@ class Qwen4PublicationTests(unittest.TestCase):
         with patch("series_engine.subprocess.check_output", return_value="sample.\njson"):
             with self.assertRaisesRegex(ValueError, "split or missing filename"):
                 check_pdf_numbers("---\ntitle: T\n---\n`sample.json`", Path("fake.pdf"), {}, label="t")
+
+    def test_reject_split_caption_and_wrong_chart_title(self) -> None:
+        md = "---\ntitle: T\n---\n![Figure 1. First caption begins here and concludes cleanly on the same page.](figures/a.svg)\n"
+        split_pdf = "Chart A\nFigure 1. First caption begins here\fand concludes cleanly on the same page.\n"
+        with self.assertRaisesRegex(ValueError, "caption split"):
+            check_pdf_figures(md, split_pdf, [{"title": "Chart A"}], label="t")
+        wrong_chart_pdf = "Chart B\nFigure 1. First caption begins here and concludes cleanly on the same page.\n"
+        with self.assertRaisesRegex(ValueError, "exact graphic title"):
+            check_pdf_figures(md, wrong_chart_pdf, [{"title": "Chart A"}], label="t")
+        suffix_title_pdf = "Chart A suffix\nFigure 1. First caption begins here and concludes cleanly on the same page.\n"
+        with self.assertRaisesRegex(ValueError, "exact graphic title"):
+            check_pdf_figures(md, suffix_title_pdf, [{"title": "Chart A"}], label="t")
+        altered_mid_pdf = "Chart A\nFigure 1. First caption begins here and concludes badly on the same page.\n"
+        with self.assertRaisesRegex(ValueError, "full caption split, altered, or missing"):
+            check_pdf_figures(md, altered_mid_pdf, [{"title": "Chart A"}], label="t")
+        good_pdf = "Chart A\nFigure 1. First caption begins here and concludes cleanly on the same page.\n"
+        check_pdf_figures(md, good_pdf, [{"title": "Chart A"}], label="t")
+
+    def test_r11_regression_guards(self) -> None:
+        import re as _re
+
+        tp_a = self.values["ch_tok_pool_a"]
+        tp_b = self.values["ch_tok_pool_b"]
+        tp_r = self.values["ch_tok_pool_ratio"]
+        self.assertIn(tp_r, self.md)
+        sentences = [s for ln in self.md.splitlines() for s in _re.split(r"(?<=[.!?])\s+", ln)]
+        pooled_sents = [s for s in sentences if tp_a in s and tp_b in s]
+        self.assertTrue(pooled_sents, f"missing pooled sentence with {tp_a} and {tp_b}")
+        for s in pooled_sents:
+            self.assertIn(tp_r, s, f"missing pooled ratio {tp_r} in sentence: {s}")
+            self.assertNotIn("2.31×", s, f"primary ratio 2.31× misattached in pooled sentence: {s}")
+        self.assertIn(self.values["e17_8bit_ci"], self.md)
+        self.assertIn(self.values["ch_all_ci"], self.md)
+        for forbidden in ("unguarded", "nominal thermal telemetry", "12.7×", "#gloss-ulp"):
+            self.assertNotIn(forbidden, self.md)
+        self.assertIn("32/140", self.md)
+
+    def test_r12_regression_guards(self) -> None:
+        import re as _re
+
+        # Shortlist primary-mean gain vs token-weighted pooled gain must stay paired to their own rates.
+        fr_a, fr_b = self.values["e17_fr_a"], self.values["e17_fr_b"]
+        fr_pg = self.values["e17_frspec_pooled_gain"]
+        fr_tpa, fr_tpb = self.values["e17_fr_tp_a"], self.values["e17_fr_tp_b"]
+        fr_tpg = self.values["e17_frspec_tok_pool_gain"]
+        self.assertIn(f"{fr_pg} ({fr_a} → {fr_b} tok/s", self.md)
+        self.assertIn(f"{fr_tpg} ({fr_tpa} → {fr_tpb} tok/s", self.md)
+        self.assertNotIn(f"{fr_pg} ({fr_tpa} → {fr_tpb}", self.md)
+
+        # Exp 17 verification timings are arithmetic means, never medians.
+        self.assertNotIn("Math median verify", self.md)
+        self.assertIn("mean verification time", self.md)
+
+        # Exp 20 cutoff honesty and vocabulary distinction.
+        self.assertNotIn("248,320-token shortlist", self.md)
+        self.assertIsNone(_re.search(r"Experiment 20[^.\n]*planned", self.md, _re.IGNORECASE))
+
+        # Early 32K repeat spread and exact non-chat turbo control max must appear; rounded-down bound banned.
+        self.assertIn(self.values["sc_early_h32_aa_spread"], self.md)
+        self.assertIn(self.values["e18t_nonchat_ctl_max"], self.md)
+        self.assertNotIn("≤ 0.19%", self.md)
+        self.assertIn(self.values["ch_256_obs_a"], self.md)
+        self.assertIn(self.values["ch_256_obs_b"], self.md)
+
+        # Series II teaser readability budget and explicit geo-mean label.
+        bundle = json.loads(publish.SITE_BUNDLE.read_text(encoding="utf-8"))
+        desc = bundle["parts"][0]["description"]
+        self.assertIn("geo-mean", desc)
+        first_sent = _re.split(r"(?<=[.!?])\s+", desc.strip())[0]
+        self.assertLessEqual(len(first_sent.split()), 25, f"teaser first sentence too long: {first_sent}")
+        self.assertLessEqual(len(desc.split()), 65, f"teaser description too long: {desc}")
 
     def test_honesty_and_rejected_branches_present(self) -> None:
         pdf_text = subprocess.check_output(

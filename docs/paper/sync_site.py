@@ -32,15 +32,37 @@ FORBIDDEN_SITE_PATTERNS = (
     re.compile(r"\bvancouver\b", re.IGNORECASE),
 )
 
-QWEN4_NAV = [
-    ("exp16", "Exp 16"),
-    ("exp17", "Exp 17"),
-    ("exp18", "Exp 18"),
-    ("exp19", "Exp 19"),
-    ("transfer", "Transfer"),
-    ("glossary", "Glossary"),
-    ("appendix-b", "Ledger"),
-]
+QWEN4_NAV_LABELS = {
+    "exp16": "Exp 16: Audit & roofline",
+    "exp17": "Exp 17: Width & shortlists",
+    "exp18": "Exp 18: Fusion & rollback",
+    "exp19": "Exp 19: Ablations & 32K",
+    "champion-qa": "Champion & QA",
+    "transfer": "Transfer ledger",
+    "glossary": "Glossary",
+    "appendix-b": "Evidence ledger",
+}
+
+
+def _nav_from_markdown(md_text: str, short_labels: dict[str, str]) -> list[tuple[str, str]]:
+    """Derive ordered #contents nav items directly from H2 headings in markdown."""
+    items: list[tuple[str, str]] = []
+    sec_num = 0
+    for line in md_text.splitlines():
+        if not line.startswith("## "):
+            continue
+        m = re.fullmatch(r"## .+ \{#([\w-]+)([^}]*)\}", line.strip())
+        _require(m is not None, f"Unexpected H2 heading for nav: {line!r}")
+        assert m is not None
+        hid, attrs = m.groups()
+        _require(hid in short_labels, f"Missing short nav label for H2 #{hid}")
+        label = short_labels[hid]
+        if ".unnumbered" in attrs:
+            items.append((hid, label))
+        else:
+            sec_num += 1
+            items.append((hid, f"{sec_num}. {label}"))
+    return items
 
 
 def _digest_bytes(data: bytes) -> str:
@@ -110,12 +132,28 @@ def _theme_svg_fn() -> str:
 
 def _inline_html(s: str, evidence_path: str) -> str:
     s = escape(s, quote=False)
+    codes: list[str] = []
+
+    def _stash_code(m: re.Match[str]) -> str:
+        codes.append(f"<code>{m.group(1)}</code>")
+        return f"\x00C{len(codes) - 1}\x00"
+
+    # Stash inline code spans before bold/italic so **bold `code`** stays intact
+    # while globs like `experiments/16-*` are never corrupted by italic regexes.
+    s = re.sub(r"`([^`]+)`", _stash_code, s)
     s = re.sub(r"\*T\*~([01])~", r"<i>T</i><sub>\1</sub>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    s = re.sub(r"(?<!\*)\*([^\*\n]+?)\*(?!\*)", r"<em>\1</em>", s)
+    for idx, tag in enumerate(codes):
+        s = s.replace(f"\x00C{idx}\x00", tag)
     s = re.sub(
-        r"\[(.+?)\]\{\.(loss|gain|verdict-fail|verdict-pass|caveat)\}",
+        r"\[([^\[\]]+?)\]\{\.(loss|gain|verdict-fail|verdict-pass|caveat)\}",
         r'<span class="\2">\1</span>',
+        s,
+    )
+    s = re.sub(
+        r"\[([^\]]+)\]\(https://shriramsunder\.com/writing/glossary/#(gloss-[^)]*)\)",
+        r'<a class="term" href="/writing/glossary/#\2">\1</a>',
         s,
     )
     s = re.sub(
@@ -133,44 +171,9 @@ def _inline_html(s: str, evidence_path: str) -> str:
 
 
 def _small_chart_html(ch: dict[str, Any], row_label: str) -> str:
-    head = ch["first"]
-    rows = [f"<span>{escape(row_label)}</span>" + "".join(f"<span>{escape(h)}</span>" for h in head)]
-    ref = float(ch.get("ref", 0))
-    domain = [0.0, ref] + [float(v) for row in ch["data"] for v in row]
-    lo, hi = min(domain), max(domain)
-    span = hi - lo or 1.0
+    import series_engine  # noqa: PLC0415
 
-    def scale(x: float) -> float:
-        return 100.0 * (x - lo) / span
-
-    origin = scale(ref)
-    for label, values in zip(ch["labels"], ch["data"]):
-        formatted = [format(v, ch["fmt"]).replace("-", "−") for v in values]
-        bars = []
-        for value in values:
-            x = scale(float(value))
-            cls = "negative" if x < origin else "positive"
-            bars.append(
-                f'<i style="left:{min(origin, x):.3f}%;width:{abs(x - origin):.3f}%" class="{cls}"></i>'
-            )
-        rows.append(
-            f"<span>{escape(label)}</span>"
-            + "".join(f"<span>{x}</span>" for x in formatted)
-            + f'<b class="measure-line" aria-hidden="true" style="--ref:{origin:.3f}%">{"".join(bars)}</b>'
-        )
-    if ref == 100:
-        scale_label = "Target 100 tok/s"
-    elif lo < 0 or ch.get("kind") == "diverging":
-        scale_label = "Zero"
-    else:
-        scale_label = "0"
-    limits = f"{lo:.2f} to {hi:.2f}".replace("-", "−")
-    return (
-        f'<div class="figure-data"><strong>{escape(ch["title"])}</strong>'
-        + f'<small class="scale-label">{scale_label} · scale {limits}</small>'
-        + "".join(f"<div>{line}</div>" for line in rows)
-        + "</div>"
-    )
+    return series_engine.small_chart_html(ch, row_label)
 
 
 def _render_md_body_to_html(
@@ -181,9 +184,13 @@ def _render_md_body_to_html(
     evidence_path: str,
     row_labels: dict[str, str],
 ) -> str:
+    import series_engine  # noqa: PLC0415
+
     stem_to_key = {stem: key for key, stem in figures_map}
     chunks = md.split("---\n", 2)[2].strip().split("\n\n")
     out: list[str] = []
+    toc_html = series_engine.render_roadmap_toc(md)
+    toc_inserted = False
     sec_num = 0
     fig_num = 0
     in_glossary = False
@@ -194,6 +201,9 @@ def _render_md_body_to_html(
         if chunk.startswith("::: {.pagebreak}"):
             continue
         if chunk.startswith("## "):
+            if toc_html and not toc_inserted:
+                out.append(toc_html)
+                toc_inserted = True
             m = re.fullmatch(r"## (.+) \{#([\w-]+)([^}]*)\}", chunk)
             _require(m is not None, f"Unexpected H2 heading: {chunk!r}")
             assert m is not None
@@ -256,6 +266,9 @@ def _render_md_body_to_html(
                         r'<span class="writing-keep">\g<0></span>',
                         _inline_html(cell.strip(), evidence_path),
                     )
+                    if tag == "th":
+                        # Allow narrow phone table headers like ms/round and Tok/round to wrap after "/".
+                        val = re.sub(r"(?<=[A-Za-z0-9])/(?=[A-Za-z]{2,})", "/<wbr>", val)
                     cells.append(f"<{tag}{attr}>{val}</{tag}>")
                 return "    <tr>" + "".join(cells) + "</tr>"
 
@@ -292,6 +305,20 @@ def _render_md_body_to_html(
             )
             out.append(
                 f'<div class="callout{extra}"><p class="callout__title">{_inline_html(title, evidence_path)}</p>{paras}</div>'
+            )
+        elif re.match(r"^- ", chunk):
+            items = [re.sub(r"^- ", "", line) for line in chunk.splitlines() if line.strip()]
+            out.append(
+                "<ul>\n"
+                + "\n".join(f"  <li>{_inline_html(it, evidence_path)}</li>" for it in items)
+                + "\n</ul>"
+            )
+        elif re.match(r"^\d+\. ", chunk):
+            items = [re.sub(r"^\d+\. ", "", line) for line in chunk.splitlines() if line.strip()]
+            out.append(
+                "<ol>\n"
+                + "\n".join(f"  <li>{_inline_html(it, evidence_path)}</li>" for it in items)
+                + "\n</ol>"
             )
         else:
             if "]{.aside}" in chunk:
@@ -352,7 +379,10 @@ def render_article_astro(
     consts = "\n".join(f"const fig{idx} = themeSvg(fig{idx}Raw);" for idx in range(1, len(figures_map) + 1))
     nav_html = "".join(f'<a href="#{k}">{escape(label)}</a>' for k, label in nav_items)
     series_nav_html = "\n        ".join(
-        f'<a href="{href}">{escape(label)}</a>' for href, label in series_links
+        f'<span class="series-nav__current" aria-current="page">{escape(label)}</span>'
+        if href is None
+        else f'<a href="{href}">{escape(label)}</a>'
+        for href, label in series_links
     )
     body_html = _render_md_body_to_html(
         md,
@@ -360,6 +390,11 @@ def render_article_astro(
         figures_map,
         evidence_path=evidence_path,
         row_labels=row_labels,
+    )
+    toc_back = (
+        '<a href="#roadmap-toc">Full roadmap</a> &middot; <a href="#contents">Contents menu</a>'
+        if 'id="roadmap-toc"' in body_html
+        else '<a href="#contents">Back to the contents</a>'
     )
     result = f"""---
 import Writing from "../../layouts/Writing.astro";
@@ -396,10 +431,10 @@ import Writing from "../../layouts/Writing.astro";
 
       <footer class="essay-colophon">
         <p class="essay-colophon__title">Series</p>
-        <p><a href="#contents">Back to the contents</a></p>
+        <p>{toc_back}</p>
         <div class="essay-actions">
           <a class="pdf-download" href="/papers/{pdf_filename}" download>Download PDF</a>
-          <span class="pdf-download__meta"><a href="/writing/glossary/">Glossary</a> &middot; <a href="/writing/">All writing</a></span>
+          <span class="pdf-download__meta"><a href="/writing/chasing-100-tps-on-metal/">Part I</a> &middot; <a href="/writing/m3max-turbo-v2-v3/">Part II</a> &middot; <a href="/writing/m3max-ceilings-and-shortlists/">Part III</a> &middot; <a href="/writing/glossary/">Glossary</a> &middot; <a href="/writing/">All writing</a></span>
         </div>
       </footer>
     </div>
@@ -458,6 +493,8 @@ import Writing from "../../layouts/Writing.astro";
     <div class="index-list">
 {chr(10).join(sections)}
 
+      <p class="index-methodology">Series I decode rates include the prompt-supplied first token; Series II (Qwen4) rates exclude it. Qwen4 peak GPU memory is reported in binary GiB (1,073,741,824 bytes).</p>
+
       <div class="series-companion">
         <a class="series-companion__link" href="/writing/glossary/">
           Technical glossary
@@ -496,7 +533,7 @@ def build_site_payload(site: Path) -> tuple[dict[Path, bytes], dict[str, Any]]:
         pdf = HERE / f"{slug}.pdf"
         info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
         pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
-        kb = int(pdf.stat().st_size / 1024 + 0.5)
+        kb = int(pdf.stat().st_size / 1000 + 0.5)
         s1_papers.append(
             {
                 "slug": slug,
@@ -521,7 +558,7 @@ def build_site_payload(site: Path) -> tuple[dict[Path, bytes], dict[str, Any]]:
             slug=slug,
             title=part["title"],
             subtitle=part["subtitle"],
-            eyebrow=f'{bundle["series"]["title"]} · Experiments 16–19',
+            eyebrow="Apple Silicon Inference · Series II",
             date_label="December 2026",
             description=part["description"],
             pdf_filename=part["pdf"]["filename"],
@@ -530,11 +567,14 @@ def build_site_payload(site: Path) -> tuple[dict[Path, bytes], dict[str, Any]]:
             md=md_text,
             charts=s2_charts,
             figures_map=s2_publish.FIGURES_MAP,
-            nav_items=QWEN4_NAV,
+            nav_items=_nav_from_markdown(md_text, QWEN4_NAV_LABELS),
             series_links=[
-                ("/writing/", "All writing"),
-                ("/writing/chasing-100-tps-on-metal/", "Series I: Inkling-2-Mini"),
+                ("/writing/chasing-100-tps-on-metal/", "Part I: Chasing 100 TPS"),
+                ("/writing/m3max-turbo-v2-v3/", "Part II: Turbo v2/v3 & 16k Scaling"),
+                ("/writing/m3max-ceilings-and-shortlists/", "Part III: Finding the Ceiling on Metal"),
+                (None, "Series II: Qwen4-35B-A3B on Metal"),
                 ("/writing/glossary/", "Technical Glossary"),
+                ("/writing/", "All writing"),
             ],
             evidence_path=f'/papers/{bundle["evidence_html"]["filename"]}',
             row_labels={"12": "Width", "13": "Context", "11": "Workload", "14": "Workload"},
@@ -569,14 +609,14 @@ def build_site_payload(site: Path) -> tuple[dict[Path, bytes], dict[str, Any]]:
         {
             "id": "inkling-metal",
             "title": "Inkling-2-Mini on an M3 Max",
-            "meta": f"Series I · {len(s1_papers)} papers",
+            "meta": "Apple Silicon Inference · Parts I–III",
             "evidence": "/papers/metal-evidence.html",
             "papers": s1_papers,
         },
         {
             "id": bundle["series"]["id"],
             "title": bundle["series"]["title"],
-            "meta": "Series II · Experiments 16–19",
+            "meta": "Apple Silicon Inference · Series II (Experiments 16–19)",
             "evidence": f"/papers/{ev_name}",
             "papers": s2_papers,
         },
@@ -601,7 +641,6 @@ def build_site_payload(site: Path) -> tuple[dict[Path, bytes], dict[str, Any]]:
     hashes = {
         str(file.relative_to(site)): _digest_bytes(data)
         for file, data in files.items()
-        if file != s1_index_path
     }
     hashes[glossary_rel] = _digest_file(site / glossary_rel)
 

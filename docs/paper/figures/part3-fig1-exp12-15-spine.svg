@@ -1,28 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 169" width="496" height="169" role="img" aria-label="4-bit vs 8-bit experts · speed change (%). Original · greedy — Change −6.13. Original · sampled — Change −3.29. Direct · greedy — Change −3.20. One chat · sampled — Change +6.78.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="4-bit vs 8-bit experts · speed change (%). Original · greedy — Change −6.13. Original · sampled — Change −3.29. Direct · greedy — Change −3.20. One chat · sampled — Change +6.78.">
   <title>4-bit vs 8-bit experts · speed change (%). Original · greedy — Change −6.13. Original · sampled — Change −3.29. Direct · greedy — Change −3.20. One chat · sampled — Change +6.78.</title>
   <desc>Original · greedy — Change −6.13. Original · sampled — Change −3.29. Direct · greedy — Change −3.20. One chat · sampled — Change +6.78.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">4-bit vs 8-bit experts · speed change (%)</text>
-<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Change</text>
-<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
-<path d="M271.59 46 L271.59 167" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
-<text x="271.59" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
-<text x="405.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">+6.78</text>
-<text x="151.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">−6.13</text>
-<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Original · greedy</text>
-<path d="M271.59 62 L151.0 62" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="151.0" cy="62" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">−6.13</text>
-<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Original · sampled</text>
-<path d="M271.59 92 L206.82 92" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="206.82" cy="92" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">−3.29</text>
-<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Direct · greedy</text>
-<path d="M271.59 122 L208.67 122" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="208.67" cy="122" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">−3.20</text>
-<text x="3" y="156" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">One chat · sampled</text>
-<path d="M271.59 152 L405.0 152" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="405.0" cy="152" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+6.78</text>
-<path d="M3 167 L493 167" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Change</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
+<path d="M278.0 46 L278.0 175" stroke="var(--fig-muted, #544562)" stroke-width="1.0" stroke-dasharray="3,2"/>
+<text x="278.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="158.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">−8</text>
+<text x="398.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">+8</text>
+<text x="3" y="67" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="start" font-weight="400">Original · greedy</text>
+<rect x="186.07" y="57.50" width="91.93" height="11.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.90"/>
+<text x="491.0" y="67" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">−6.13</text>
+<text x="3" y="99" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="start" font-weight="400">Original · sampled</text>
+<rect x="228.63" y="89.50" width="49.37" height="11.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.90"/>
+<text x="491.0" y="99" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">−3.29</text>
+<text x="3" y="131" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="start" font-weight="400">Direct · greedy</text>
+<rect x="230.04" y="121.50" width="47.96" height="11.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.90"/>
+<text x="491.0" y="131" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">−3.20</text>
+<text x="3" y="163" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">One chat · sampled</text>
+<rect x="278.00" y="153.50" width="101.70" height="11.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.90"/>
+<text x="491.0" y="163" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">+6.78</text>
+<path d="M3 175 L493 175" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
 </svg>

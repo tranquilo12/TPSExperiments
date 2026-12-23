@@ -3,48 +3,48 @@
   "series": {
     "id": "qwen4-metal",
     "title": "Qwen4-35B-A3B on Metal",
-    "subtitle": "Sequential notes on Experiments 16–19 (M3 Max)",
+    "subtitle": "Carrying Inkling’s fused Metal kernels, DFlash 2 drafting, and shortlisting to a 43 GB hybrid model",
     "writing_style": "riso-reader",
     "writing_scene": "",
     "palette": "riso"
   },
   "evidence_html": {
     "filename": "qwen4-evidence.html",
-    "sha256": "aa28a7d70807a903748652cc6f07507272f026fa0549f750ca9042861b8e61ec"
+    "sha256": "2a0b5f5bf7657d28f8025076c89389ab7c34339b7f7ffe40f909e5f4bf5b408c"
   },
   "parts": [
     {
       "part": 1,
       "slug": "qwen4-35b-a3b-on-metal",
       "title": "Qwen4-35B-A3B on Metal",
-      "subtitle": "Sequential notes on Experiments 16–19 (M3 Max)",
-      "description": "Stacking DFlash 2, FR-Spec, and zero-hook Metal kernels lifted Qwen4-35B-A3B from 42.61 to 98.34 tok/s (2.233× primary geo-mean) with peak GPU memory flat from 45.31 to 45.85 GB up to 32K tokens.",
+      "subtitle": "Carrying Inkling’s fused Metal kernels, DFlash 2 drafting, and shortlisting to a 43 GB hybrid model",
+      "description": "Can Inkling’s fused Metal kernels, DFlash 2 drafting, and shortlisting carry over to a 43.02 GB hybrid model? On Qwen4-35B-A3B, they lifted primary decode from 42.61 to 98.34 tok/s (2.233× geo-mean) with flat 32K memory, though timed math stayed inside reasoning and Tier 3 failed its unrestricted sampling gate.",
       "pdf": {
         "filename": "qwen4-35b-a3b-on-metal.pdf",
-        "pages": 15,
-        "kb": 287,
-        "sha256": "a4a8b120fec8039b76ee4989c56c1d94981f4d7418427b086925dd04e152465b"
+        "pages": 27,
+        "kb": 359,
+        "sha256": "8a4122c081a8b8f577f92f2dc257fbc45174c777772a25944f5b4092df4c0dd7"
       },
       "figures": [
         {
           "key": "12",
           "svg": "figures/qwen4-fig2-moe-and-width.svg",
-          "sha256": "f16bf9c3fd41dbe604ab3bd8907e24c6de621725636efc91ddff5ff00a67ca8d"
+          "sha256": "ece11cdc96bb86c3170fbe2545781d2f10c2a7e973b03f7dedd4cc0cddd034dd"
         },
         {
           "key": "13",
           "svg": "figures/qwen4-fig3-context-scaling.svg",
-          "sha256": "0f121c2d80de37b50b6224588f17ed9d32208912e39b10392158753c07989052"
+          "sha256": "6123a2c226eed10881c67965e868e04fce882537420c75a26ebe84b5e98c69c5"
         },
         {
           "key": "11",
           "svg": "figures/qwen4-fig1-progression.svg",
-          "sha256": "11b87bff14d4d6022032e901ac3e2403f60a91da793ca182b52589d21a198fc3"
+          "sha256": "7c50314b9331a47ba1e3c9a19741efe7ed764fba5abd850d4a6528dc1b6fc5a2"
         },
         {
           "key": "14",
           "svg": "figures/qwen4-fig4-raw-probe.svg",
-          "sha256": "97c84559ac9ed6393ee67b8bc397871ebd585b0cd4971b87f5b81baaf6bd9723"
+          "sha256": "6bae356c8683f4681bde44041b6176729c52c9e945d799c8f56309a1b2dfc8bd"
         }
       ],
       "evidence_anchor": "#part-i"
@@ -72,9 +72,24 @@
       "summary": "Four parallel residual streams mixed and normalized around each block."
     },
     {
+      "id": "gloss-tapa",
+      "term": "Tap A",
+      "summary": "Captures primary attention hyper-connection outputs at 0-indexed layers 20, 24, 28, 32, and 36."
+    },
+    {
+      "id": "gloss-frspec",
+      "term": "Draft-vocabulary shortlist (FR-Spec)",
+      "summary": "65,536-entry drafter token list (26.4% of 248,320) combining merge rank, codebook norm, and anchors."
+    },
+    {
       "id": "gloss-oracle",
-      "term": "Clean-Room Oracle & ABBA",
-      "summary": "Float32 reference scorer and drift-canceling A/B/B/A block ordering."
+      "term": "Clean-room oracle",
+      "summary": "Independent float32 reference scorer auditing candidate token probabilities."
+    },
+    {
+      "id": "gloss-gib-gb",
+      "term": "Gibibytes (GiB) vs gigabytes (GB)",
+      "summary": "Binary 2^30 GiB telemetry units versus decimal 10^9 GB weight sizes."
     }
   ]
 }

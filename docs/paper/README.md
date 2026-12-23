@@ -2,27 +2,30 @@
 title: "How to check the Metal articles"
 ---
 
-The website and the PDFs use the same three manuscripts. The tests read the archive without a model or a GPU.
+The website and the PDFs use the same four manuscripts across both series. The tests read the archive without a model or a GPU.
 
 ## Verify the current edition
 
-Run these commands from the paper directory. Python needs Poppler for the PDF checks.
+Run these commands from the repository root (or `docs/paper` with matching paths). Python needs Poppler for the PDF checks.
 
 ```sh
 site="$HOME/Projects/personal-website/shriramsunder-site"
-python3 publish.py verify --site "$site"
-python3 -m unittest test_publication
-"$HOME/Projects/spice-pdf/.venv/bin/python" pdf_navigation.py --check
-(cd "$site" && node --test scripts/check-writing.test.mjs && pnpm check)
+python3 docs/paper/publish.py verify
+python3 docs/paper/qwen4/publish.py verify
+python3 docs/paper/sync_site.py verify --site "$site"
+PYTHONPATH=docs/paper python3 -m unittest docs/paper/test_publication.py
+PYTHONPATH=docs/paper python3 -m unittest docs/paper/test_site_sync.py
+PYTHONPATH=docs/paper/qwen4 python3 -m unittest docs/paper/qwen4/test_qwen4_publication.py
+(cd "$site" && npm run test:writing && pnpm check)
 ```
 
-The verifier checks the source files, article text, figure values and PDFs against [the reviewed record](publication.lock.json).
-It also compares the local website files with the expected output. Omit `--site` to check only the research checkout.
+Each series verifier checks its source files, article text, figure values, exact PDF figure titles/captions, and lockfile against `publication.lock.json` or `qwen4/publication.lock.json`.
+`sync_site.py verify --site "$site"` verifies all 27 website files across both series (including the 4 PDFs, 15 SVGs, companion evidence pages, index, and glossary).
 
-The website checks file hashes and the three index entries during `pnpm check` and `pnpm build`.
+The website checks file hashes and the four index entries during `pnpm check` and `pnpm build`.
 It uses a copy of the release information in `scripts/writing-evidence.json`. It needs no access to the research checkout.
 
-Each Methods section links to the same evidence index. The site generator places it in `public/papers/metal-evidence.html`.
+Each Methods or Transfer section links to its series evidence index. The site generator places Series I at `public/papers/metal-evidence.html` and Series II at `public/papers/qwen4-evidence.html`.
 It gives aggregate inputs and hashes. The research checkout retains the raw runs.
 The web links use the local site. The PDF links use the public site address and require deployment.
 

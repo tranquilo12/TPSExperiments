@@ -40,7 +40,7 @@ class PublicationTests(unittest.TestCase):
             publish.manuscript(i, name) for i, name in enumerate(publish.SLUGS, 1)
         ]
         lead = first.split("Figure 1.")[0]
-        for term in ("ngram-mod", "repeated text", "without a drafter", "29.82", "30.20"):
+        for term in ("ngram-mod", "repeated text", "with no drafter", "29.82", "30.20"):
             self.assertIn(term, lead)
         self.assertIn("first run", publish.TEASERS[1])
         self.assertEqual(evidence.CHARTS["32"]["labels"][-1], "Chat and short code")
@@ -53,12 +53,14 @@ class PublicationTests(unittest.TestCase):
         first, _, third = [
             publish.manuscript(i, name) for i, name in enumerate(publish.SLUGS, 1)
         ]
-        self.assertIn("scores possible next tokens", first.split("| B | 8-bit")[0])
+        self.assertIn("raw score", first.split("| Candidate B |")[0])
         self.assertNotIn("timed the unchanged program twice", first)
-        self.assertIn("15 blocks", first)
-        cap = first.split("Figure 4.")[1].split("](")[0]
-        for word in ("256", "first token", "4.27", "4.25", "equal weight"):
+        self.assertIn("15 trials", first)
+        cap = first.split("Table 2.")[1].split("Figure 4.")[0]
+        for word in ("4.43", "4.27", "4.25"):
             self.assertIn(word, cap)
+        self.assertIn("exact published mean speed", first.split("Figure 4.")[1].split("](")[0])
+        self.assertIn("weighted equally", first)
         intro = third.split("When we changed the rule")[0].split("**Coverage**")[1]
         for word in ("206,451", "chat and structured tasks", "98.36%", "99.32%"):
             self.assertIn(word, intro)
@@ -74,14 +76,14 @@ class PublicationTests(unittest.TestCase):
         opening, result = intro.strip().split("\n\n")
         for label in ("65,536", "chat mix", "multilingual", "mixed set of code"):
             self.assertIn(label, opening)
-        for label in ("206,451", "old list", "new list", "chat and structured tasks"):
+        for label in ("206,451", "old list", "new 49,152-entry frequency list", "chat and structured tasks"):
             self.assertIn(label, result)
 
     def test_reader_can_interpret_the_control_intervals(self):
         text = publish.manuscript(3, publish.SLUGS[2])
         section = text.split("### Rules and output")[1].split("## Appendix A")[0]
         for phrase in ("95%", "excluded zero", "include zero", "recalculated",
-                       "Uncensored block", "two base blocks", "individual samples"):
+                       "modified-variant block", "two base blocks", "individual samples"):
             self.assertIn(phrase, section)
 
     def test_expert_replay_is_separate_from_target_checks(self):
@@ -121,7 +123,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("chat and structured tasks", chat)
         self.assertNotIn("multilingual", chat)
         self.assertNotIn("mixed set", chat)
-        self.assertIn("coverage after input additions", intro)
+        self.assertIn("after input additions only", intro)
         self.assertNotIn("second rate", intro)
 
     def test_same_list_before_timing_control_intervals(self):
@@ -154,8 +156,8 @@ class PublicationTests(unittest.TestCase):
     def test_fallback_rewrite_keeps_both_requirements(self):
         third = publish.manuscript(3, publish.SLUGS[2])
         note = third.split("When we changed the rule")[1].split(":::")[0]
-        for term in ("failed", "14", "24", "old list", "each prompt",
-                     "mixed set", "code alone", "both coverage rates", "top 16"):
+        for term in ("to fail", "14", "24", "old list", "per prompt",
+                     "mixed set", "code", "both coverage rates", "top-16"):
             self.assertIn(term, note)
 
     def test_fallback_applies_only_to_second_measure(self):
@@ -206,9 +208,9 @@ class PublicationTests(unittest.TestCase):
 
     def test_chat_samples_and_reference_chunk(self):
         second = publish.manuscript(2, publish.SLUGS[1])
-        chat = second.split("## What could a cut save on chat?")[1].split("## Did the answers")[0]
+        chat = second.split("## What could a cut save on chat?")[1].split("## Did the answers change?")[0]
         self.assertIn("11 checks after two warm-ups", chat)
-        self.assertIn("512", second.split("**Output.**")[1].split("## Technical glossary")[0])
+        self.assertIn("512", second.split("**Replay.**")[1].split("]{.aside}")[0])
 
     def test_reject_changed_chat_protocol(self):
         original = evidence.source
@@ -234,17 +236,19 @@ class PublicationTests(unittest.TestCase):
         third = publish.manuscript(3, publish.SLUGS[2])
         replay = third.split("**Clean-cache replay.**")[1].split("**Task grades.**")[0]
         self.assertIn("earlier tokens match", replay)
-        self.assertIn("same stored", replay)
+        self.assertIn("shared cache", replay)
         self.assertNotIn("differences in token history", replay)
 
     def test_control_plan_and_analysis_are_separate(self):
         third = publish.manuscript(3, publish.SLUGS[2])
         note = third.split("**Timing control.**")[1].split("]{.aside}")[0]
-        for text in (note, publish.evidence_index()):
-            for term in ("two base", "Uncensored", "−4.12% to +4.00%", "−0.92% to +1.09%"):
-                self.assertIn(term, text)
-        self.assertIn("f3_analysis.py", publish.evidence_index())
-        self.assertIn("12 greedy and 12 sampled", publish.evidence_index())
+        for term in ("two base", "modified-variant", "−4.12% to +4.00%", "−0.92% to +1.09%"):
+            self.assertIn(term, note)
+        idx = publish.evidence_index()
+        for term in ("two base", "Modified variant", "−4.12% to +4.00%", "−0.92% to +1.09%"):
+            self.assertIn(term, idx)
+        self.assertIn("f3_analysis.py", idx)
+        self.assertIn("12 greedy and 12 sampled", idx)
 
     def test_reject_changed_control_pass_or_plan(self):
         original = evidence.source
@@ -306,9 +310,10 @@ class PublicationTests(unittest.TestCase):
 
     def test_experiment_05_requires_every_prompt_in_one_session(self):
         first = publish.manuscript(1, publish.SLUGS[0])
-        rule = first.split("In Experiment 05")[1].split("| Session")[0]
-        for term in ("at least 3%", "each prompt", "same session", "eight rows"):
+        rule = first.split("**Experiment 05: sharing one input read.**")[1].split("| Session")[0]
+        for term in ("at least 3%", "*every* prompt", "same session"):
             self.assertIn(term, rule)
+        self.assertIn("eight-row", first.split("**Experiment 05: sharing one input read.**")[0].split("## Shortcuts")[1])
 
     def test_reject_averaged_projection_limit(self):
         original = evidence.source
@@ -354,8 +359,8 @@ class PublicationTests(unittest.TestCase):
 
     def test_speed_note_follows_both_token_examples(self):
         third = publish.manuscript(3, publish.SLUGS[2])
-        self.assertLess(third.index("On the memo"), third.index("**Speed requirements.**"))
-        self.assertLess(third.index("“loss”"), third.index("**Speed requirements.**"))
+        self.assertLess(third.index("On the memo prompt"), third.index("**Speed requirements.**"))
+        self.assertLess(third.index("“loss.”"), third.index("**Speed requirements.**"))
 
     def test_mixed_match_rates_for_both_frequency_lists(self):
         third = publish.manuscript(3, publish.SLUGS[2])
@@ -369,12 +374,12 @@ class PublicationTests(unittest.TestCase):
 
     def test_fixed_passage_includes_the_original_model(self):
         first = publish.manuscript(1, publish.SLUGS[0])
-        self.assertIn("All three missed", first)
+        self.assertIn("missed by all four models", first)
 
     def test_replay_index_origin(self):
         second = publish.manuscript(2, publish.SLUGS[1])
-        output = second.split("**Output.**")[1].split("## Technical glossary")[0]
-        self.assertRegex(output, r"replay.json.gz`[^.]*zero")
+        output = second.split("## Methods, evidence")[1].split("## Appendix A: Technical Glossary")[0]
+        self.assertIn("0-indexed splits (182→183, 126→127)", output)
 
     def test_direct_links_to_ledger_tables(self):
         third = publish.web_body(publish.manuscript(3, publish.SLUGS[2]))
@@ -383,26 +388,26 @@ class PublicationTests(unittest.TestCase):
     def test_control_changes_share_the_prompt_headings(self):
         first = publish.manuscript(1, publish.SLUGS[0])
         table = first.split("| Session | Chat | Short code | Water on a cold glass |")[1]
-        table = table.split(": Table 2.")[0]
-        self.assertIn("| Control 2, repeat | −5.28% | −7.87% | +0.49% |", table)
-        self.assertIn("| Control 2, AC power | −0.73% | +2.03% | −0.29% |", table)
+        table = table.split(": Table 1.")[0]
+        self.assertIn("| Control 2, repeat (unchanged) | −5.28% | −7.87% | +0.49% |", table)
+        self.assertIn("| Control 2, AC power (unchanged) | −0.73% | +2.03% | −0.29% |", table)
 
     def test_projection_controls_use_unrounded_times(self):
         first = publish.manuscript(1, publish.SLUGS[0])
-        for term in ("unchanged program", "0.73%", "2.03%", "cold glass"):
+        for term in ("unchanged baseline", "0.73%", "2.03%", "cold glass"):
             self.assertIn(term, first)
         self.assertEqual(evidence.VALUES["acCodeControl"], "+2.03%")
 
     def test_projection_sessions_and_weight_scope(self):
         first = publish.manuscript(1, publish.SLUGS[0])
         for row in (
-            "| Repeat | −11.46% | +11.03% | +16.97% |",
-            "| AC power | +8.09% | +9.98% | +14.75% |",
+            "| Repeat (15 trials, 2 controls) | −11.46% | +11.03% | +16.97% |",
+            "| AC power (10 trials, 2 controls) | +8.09% | +9.98% | +14.75% |",
         ):
             self.assertIn(row, first)
-        self.assertIn("selected weights in each layer", first)
-        self.assertIn("AD-Q4_K", first.split("### Quality and control tests")[0])
-        self.assertIn("GGUF", first.split("### Quality and control tests")[0])
+        self.assertIn("dense attention projections and output layer", first)
+        self.assertIn("AD-Q4_K", first.split("### Quality and control records")[0])
+        self.assertIn("GGUF", first.split("### Quality and control records")[0])
         for name in ("fused_projections_m3max_confirm.json", "fused_projections_m3max_ac.json"):
             self.assertIn(name, first)
 
@@ -410,13 +415,13 @@ class PublicationTests(unittest.TestCase):
         third = publish.manuscript(3, publish.SLUGS[2])
         section = third.split("## How small could the list be?")[1].split("@break")[0]
         self.assertIn("65,536", section.split("When we changed the rule")[0])
-        for text in ("81.85%", "82.30%", "24,576", "Six of those seven", "token order"):
+        for text in ("81.85%", "82.30%", "24,576", "six of those seven"):
             self.assertIn(text, third)
         self.assertIn("256/66", publish.manuscript(2, publish.SLUGS[1]))
 
     def test_all_projection_sessions_and_replay_source(self):
         first = publish.manuscript(1, publish.SLUGS[0])
-        for label in ("+22.85%", "−4.35%", "−41.03%", "one control", "12 blocks",
+        for label in ("+22.85%", "−4.35%", "−41.03%", "1 control", "12 trials",
                       "Experiment 02", "Experiment 03", "Experiment 05"):
             self.assertIn(label, first)
         index = publish.evidence_index()
@@ -443,11 +448,10 @@ class PublicationTests(unittest.TestCase):
     def test_coverage_lists_and_overlap_are_explicit(self):
         third = publish.manuscript(3, publish.SLUGS[2])
         intro = third.split("**Coverage**")[1].split("When we changed the rule")[0]
-        for label in ("new list", "old", "multilingual", "99.32%", "98.36%"):
+        for label in ("49,152-entry frequency list", "old list", "multilingual", "99.32%", "98.36%"):
             self.assertIn(label, intro)
-        appendix = third.split("### List sizes and test inputs")[1].split("### One bf16")[0]
-        for label in ("24,576", "32,768", "49,152", "65,536", "plan", "reference",
-                      "old", "new", "99.174%", "99.711%"):
+        appendix = third.split("### List sizes and test inputs")[1].split("Table B.1")[0]
+        for label in ("24,576", "32,768", "49,152", "65,536", "old", "new", "99.174%", "99.711%"):
             self.assertIn(label, appendix)
         self.assertIn("chat prose", third.split("Why we kept the change")[1].split(":::")[0])
         for row in evidence.VALUES["coverageHits"]:
@@ -456,28 +460,28 @@ class PublicationTests(unittest.TestCase):
 
     def test_split_positions_count_from_zero_in_benchmark(self):
         second = publish.manuscript(2, publish.SLUGS[1])
-        output = second.split("**Output.**")[-1].split("## Technical glossary")[0]
-        for term in ("m3max_turbo3_final.json", "zero", "182", "126"):
+        output = second.split("## Methods, evidence")[-1].split("## Appendix A: Technical Glossary")[0]
+        for term in ("m3max_turbo3_final.json", "0-indexed", "182", "126"):
             self.assertIn(term, output)
 
     def test_selection_roles_and_overlap_at_first_use(self):
         third = publish.manuscript(3, publish.SLUGS[2])
         rules = third.split("When we changed the rule")[1].split(":::")[0]
-        for term in ("three old", "three frequency"):
+        for term in ("three old", "all 24"):
             self.assertIn(term, rules)
         verdict = third.split("Revised coverage and candidate tests")[1].split(":::")[0]
-        for term in ("first choice", "comparison", "failed coverage"):
+        for term in ("first choice", "32,768", "failed coverage"):
             self.assertIn(term, verdict)
         decision = third.split("Why we kept the change")[1].split(":::")[0]
-        for term in ("Six", "one-step test", "memo", "chat prose", "TCP"):
+        for term in ("six", "one bf16 step", "memo", "chat prose", "TCP"):
             self.assertIn(term, decision)
 
     def test_controls_and_split_offsets_in_context(self):
         first = publish.manuscript(1, publish.SLUGS[0])
-        self.assertIn("slower on all three prompts", first)
+        self.assertIn("8.09% to 14.75% slower", first)
         second = publish.manuscript(2, publish.SLUGS[1])
-        output = second.split("**Output.**")[1].split("## Technical glossary")[0]
-        for term in ("183", "127", "182", "126", "starts at one"):
+        output = second.split("## Methods, evidence")[-1].split("## Appendix A: Technical Glossary")[0]
+        for term in ("183", "127", "182", "126", "adds 1"):
             self.assertIn(term, output)
 
     def test_oversized_aside_cannot_turn_into_body_text(self):
@@ -556,7 +560,7 @@ class PublicationTests(unittest.TestCase):
             "## Did the answers change?"
         )[0]
         self.assertNotIn("lower mean", chat)
-        for term in ("33.41", "28.49", "33.27", "median", "mean", "drafter"):
+        for term in ("33.41", "28.49", "33.27", "median", "averaged", "drafter"):
             self.assertIn(term, chat)
 
     def test_reject_wrong_reference_only_list(self):
@@ -577,12 +581,10 @@ class PublicationTests(unittest.TestCase):
         methods = text.split("### Rules and output")[1].split("## Appendix A")[0]
         for phrase in (
             "shortlist_paired_eval.json",
-            "both gaps",
-            "Table 6",
-            "only differences",
-            "lists the memo",
-            "TCP",
-            "old list matched",
+            "Table 6 gaps",
+            "full-vocabulary controls",
+            "omits TCP",
+            "already matched",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, methods)
@@ -591,18 +593,17 @@ class PublicationTests(unittest.TestCase):
     def test_shortlist_reference_and_separate_replay_links(self):
         text = publish.manuscript(3, publish.SLUGS[2])
         verdict = text.split("Revised coverage and candidate tests")[1].split(":::")[0]
-        for label in ("32,768-entry frequency list", "top 16", "81.63%"):
+        for label in ("32,768 entries", "top-16", "81.63%"):
             self.assertIn(label, verdict)
         methods = text.split("### Rules and output")[1].split("## Appendix A")[0]
-        self.assertIn("[Table 6](#tbl-gaps)", methods)
         self.assertIn("[Appendix B](#appendix-b)", methods)
         self.assertNotIn("Table 6 ([Appendix B]", methods)
-        self.assertIn("both speed requirements", text)
+        self.assertIn("Speed requirements", text)
 
     def test_mixed_coverage_and_code_agreement_are_distinct(self):
         text = publish.manuscript(3, publish.SLUGS[2])
         verdict = text.split("Revised coverage and candidate tests")[1].split(":::")[0]
-        counts, rates = verdict.split("top 16", 1)
+        counts, rates = verdict.split("top-16", 1)
         for count in ("19,400", "19,648", "19,427"):
             self.assertIn(count, counts)
             self.assertIn(count, publish.evidence_index())
@@ -611,8 +612,8 @@ class PublicationTests(unittest.TestCase):
 
     def test_quality_gap_uses_both_base_model_scores(self):
         text = publish.manuscript(1, publish.SLUGS[0])
-        quality = text.split("## What we checked")[1].split(": Table 4.")[0]
-        for label in ("base model", "both choices", "subtracted", "0.27"):
+        quality = text.split("## Testing whether speed preserved answer quality")[1].split(": Table 3.")[0]
+        for label in ("reference", "subtracted", "0.27", "0.5"):
             self.assertIn(label, quality)
 
     def test_reject_scores_from_the_wrong_model(self):
@@ -651,7 +652,7 @@ class PublicationTests(unittest.TestCase):
     def test_methods_locate_control_records(self):
         index = publish.evidence_index()
         first = publish.manuscript(1, publish.SLUGS[0])
-        methods = first.split("### Quality and control tests")[1].split("## Technical glossary")[0]
+        methods = first.split("### Quality and control records")[1].split("## Appendix A: Technical Glossary")[0]
         self.assertIn("Experiment 05", methods)
         self.assertIn("[evidence index]", methods)
         for part, files in enumerate(
@@ -677,7 +678,7 @@ class PublicationTests(unittest.TestCase):
         for term in ("before", "after", "input", "Fallback", "top 16"):
             self.assertIn(term, note)
         rule = third.split("When we changed the rule")[1].split(":::", 1)[0]
-        for term in ("coverage", "top 16", "code alone"):
+        for term in ("coverage", "top-16", "code"):
             self.assertIn(term, rule)
         page = publish.evidence_index()
         for term in (
@@ -733,9 +734,9 @@ class PublicationTests(unittest.TestCase):
         third = publish.manuscript(3, publish.SLUGS[2])
         section = third.split("## How small could the list be?")[1]
         before, after = section.split("Figure 3.", 1)
-        for term in ("top 16", "code alone", "mixed set", "65,536"):
+        for term in ("top-16", "code", "mixed set", "65,536"):
             self.assertIn(term, before)
-        self.assertIn("selection method", after.split("12,570")[0])
+        self.assertIn("selection rule", after.split("12,570")[0])
         self.assertIn(
             "4", publish.evidence_index().split("The mixed set")[1].split("</p>")[0]
         )
@@ -823,8 +824,8 @@ class PublicationTests(unittest.TestCase):
         third = publish.manuscript(3, publish.SLUGS[2])
         self.assertNotIn("which token the model preferred", third)
         self.assertIn("4,987", third)
-        self.assertIn("Uncensored", third.split(": Table 1.")[0])
-        self.assertIn("depends only on the input", third)
+        self.assertIn("modified variant", third.split(": Table 1.")[0])
+        self.assertIn("depends purely on the input", third)
 
     def test_reject_overlapping_control_sessions(self):
         original = evidence.source
@@ -889,11 +890,11 @@ class PublicationTests(unittest.TestCase):
         first, second, third = [
             publish.manuscript(i, name) for i, name in enumerate(publish.SLUGS, 1)
         ]
-        self.assertIn("**slot**", first.split("| 03 |")[0])
+        self.assertIn("a slot schedules work", first.split("Experiment 03")[0])
         for value in ("105.59", "111.48", "96.66", "104.91"):
             self.assertIn(value, publish.evidence_index())
         before = second.split("| Setting |")[0]
-        for term in ("D-Cut", "**tree**", "**depth**"):
+        for term in ("D-Cut", "a tree explores", "Depth counts"):
             self.assertIn(term, before)
         self.assertIn("target alone", second)
         self.assertIn("modified", third.split(": Table 1.")[0])
@@ -976,8 +977,8 @@ class PublicationTests(unittest.TestCase):
         first, _, third = [
             publish.manuscript(i, name) for i, name in enumerate(publish.SLUGS, 1)
         ]
-        self.assertIn("A, B and C each allowed seven draft tokens", first)
-        self.assertIn("timing variation", third.split("## Why did four bits")[0])
+        self.assertIn("Every candidate allowed 7 draft tokens", first)
+        self.assertIn("unresolved rather than a proven regression", third.split("## Why did four bits")[0])
         index = publish.evidence_index()
         for speed in (
             "109.98",
@@ -1021,8 +1022,8 @@ class PublicationTests(unittest.TestCase):
     def test_distinguish_list_size_and_selection_controls(self):
         third = publish.manuscript(3, publish.SLUGS[2])
         first = third.split(": Table 1.")[1].split("{#")[0]
-        self.assertIn("Version A used the old 65,536", first)
-        self.assertIn("Version B used the 49,152", first)
+        self.assertIn("A: old 65,536 list", first)
+        self.assertIn("B: new 49,152 frequency list", first)
         verdict = third.split("Revised coverage and candidate tests")[1].split(":::")[0]
         for label in ("65,536", "83.46%", "81.63%", "mixed"):
             self.assertIn(label, verdict)
@@ -1063,7 +1064,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("99.70", first.split("Figure 2.")[0])
         self.assertIn("99.72", first)
         self.assertIn("255/66", second)
-        self.assertIn("first token", third.split(": Table 2.")[1].split("\n")[0])
+        self.assertIn("first prompt-supplied token", third.split(": Table 2.")[1].split("\n")[0])
 
     def test_reject_inconsistent_token_and_coverage_counts(self):
         original = evidence.source
@@ -1171,7 +1172,7 @@ class PublicationTests(unittest.TestCase):
         ]
         self.assertNotIn("Pack active rows", part1)
         self.assertIn("slots", part1)
-        self.assertIn("shared reference", part3)
+        self.assertIn("shared cache", part3)
         self.assertIn("coverage", part3)
         self.assertIn("before the candidate test", part3)
 
@@ -1265,17 +1266,17 @@ class PublicationTests(unittest.TestCase):
         body = publish.manuscript(2, publish.SLUGS[1])
         times = body.split(": Table 2.")[1].split("\n")[0]
         split = body.split(": Table 5.")[1].split("\n")[0]
-        self.assertIn("both runs", times)
+        self.assertIn("both November 29 runs", times)
         self.assertIn("first run", times)
-        self.assertIn("first token", times)
-        self.assertIn("29 November", split)
-        self.assertIn("30 November", split)
+        self.assertIn("first prompt-supplied token", times)
+        self.assertIn("November 29", split)
+        self.assertIn("November 30", split)
         self.assertIn("replay", split)
 
     def test_guide_to_the_three_settings(self):
         text = publish.manuscript(2, publish.SLUGS[1])
         self.assertIn("D-Cut", text.split(": Table 3.")[1].split("\n")[0])
-        self.assertIn("Section 3 of the archived report", text)
+        self.assertIn("m3max_optimization_roadmap_graph.html` §3", text)
         self.assertNotIn("Table 6 in section 3", text)
         self.assertIn("more than 5%", publish.manuscript(3, publish.SLUGS[2]))
 

@@ -36,7 +36,7 @@ from series_engine import (  # noqa: E402
 SLUG = "qwen4-35b-a3b-on-metal"
 SERIES_ID = "qwen4-metal"
 SERIES_TITLE = "Qwen4-35B-A3B on Metal"
-SERIES_SUBTITLE = "Sequential notes on Experiments 16–19 (M3 Max)"
+SERIES_SUBTITLE = "Carrying Inkling’s fused Metal kernels, DFlash 2 drafting, and shortlisting to a 43 GB hybrid model"
 WRITING_STYLE = "riso-reader"
 WRITING_SCENE = ""
 EXPECTED_FOOTER = "Qwen4-35B-A3B on Metal — Experiments 16–19"
@@ -64,7 +64,10 @@ GLOSSARY_TERMS = [
     {"id": "gloss-qsa", "term": "Sparse Attention (QSA)", "summary": "Block-selected sparse attention placed every fourth layer (10 of 40 layers)."},
     {"id": "gloss-ple", "term": "Per-Layer Embeddings (PLE)", "summary": "N-gram lookup embedding at layer 2 requiring exact rollback on rejected tokens."},
     {"id": "gloss-hc", "term": "Hyper-Connections (HC=4)", "summary": "Four parallel residual streams mixed and normalized around each block."},
-    {"id": "gloss-oracle", "term": "Clean-Room Oracle & ABBA", "summary": "Float32 reference scorer and drift-canceling A/B/B/A block ordering."},
+    {"id": "gloss-tapa", "term": "Tap A", "summary": "Captures primary attention hyper-connection outputs at 0-indexed layers 20, 24, 28, 32, and 36."},
+    {"id": "gloss-frspec", "term": "Draft-vocabulary shortlist (FR-Spec)", "summary": "65,536-entry drafter token list (26.4% of 248,320) combining merge rank, codebook norm, and anchors."},
+    {"id": "gloss-oracle", "term": "Clean-room oracle", "summary": "Independent float32 reference scorer auditing candidate token probabilities."},
+    {"id": "gloss-gib-gb", "term": "Gibibytes (GiB) vs gigabytes (GB)", "summary": "Binary 2^30 GiB telemetry units versus decimal 10^9 GB weight sizes."},
 ]
 
 
@@ -77,7 +80,7 @@ def render_evidence_html(sources: dict[str, dict[str, str]], v: dict[str, str]) 
         for row_head, *vals in rows:
             cells = "".join(f"<td>{escape(str(val))}</td>" for val in vals)
             body.append(f'<tr><th scope="row">{escape(row_head)}</th>{cells}</tr>')
-        return f"<table><caption>{escape(caption)}</caption><thead><tr>{th}</tr></thead><tbody>{''.join(body)}</tbody></table>"
+        return f'<div class="table-wrap"><table><caption>{escape(caption)}</caption><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
     def hash_rows() -> str:
         parts = []
@@ -89,12 +92,14 @@ def render_evidence_html(sources: dict[str, dict[str, str]], v: dict[str, str]) 
         return "<dl>" + "".join(parts) + "</dl>"
 
     stages = table(
-        "Guarded 35-block ABBA progression (primary pool n = 20, T=1)",
-        ["Stage", "Reference", "Candidate", "Ref tok/s", "Cand tok/s", "Geo-mean", "95% CI", "Noise"],
+        "Guarded 35-block ABBA progression (primary mean n = 20, T=1; champion token-weighted pooled: "
+        f"{v['ch_tok_pool_a']} → {v['ch_tok_pool_b']} tok/s, {v['ch_tok_pool_ratio']}; arm IDs: stock-m1, bf16-m6, bf16-frspec-m6, turbo-bf16-m6, turbo-bf16-frspec-m6; "
+        "Max A/A offset is the largest between-arm mean gap across retained controls)",
+        ["Stage", "Ref", "Cand", "Geo (95% CI)", "Max A/A offset"],
         [
-            ("Exp 18 confirm", "stock-m1", "bf16-frspec-m6", v["e18c_a"], v["e18c_b"], v["e18c_geo"], v["e18c_ci"], v["e18c_noise"]),
-            ("Exp 18 turbo", "bf16-m6", "turbo-bf16-m6", v["e18t_a"], v["e18t_b"], v["e18t_geo"], v["e18t_ci"], v["e18t_noise"]),
-            ("Exp 19 champion", "stock-m1", "turbo-bf16-frspec-m6", v["ch_a"], v["ch_b"], v["ch_geo"], v["ch_ci"], v["ch_noise"]),
+            ("Exp 18 confirm", v["e18c_a"], v["e18c_b"], f"{v['e18c_geo']} {v['e18c_ci']}", v["e18c_noise"]),
+            ("Exp 18 turbo", v["e18t_a"], v["e18t_b"], f"{v['e18t_geo']} {v['e18t_ci']}", v["e18t_noise"]),
+            ("Exp 19 champion", v["ch_a"], v["ch_b"], f"{v['ch_geo']} {v['ch_ci']}", v["ch_noise"]),
         ],
     )
     workloads = table(
@@ -110,7 +115,7 @@ def render_evidence_html(sources: dict[str, dict[str, str]], v: dict[str, str]) 
     )
     scaling = table(
         "Exp 19 context scaling (seed 42, 512 to 32,768 tokens)",
-        ["Context", "Stock T1", "Champion T1", "Ratio", "Champion T0", "Peak GPU GB"],
+        ["Context", "Stock T1", "Champion T1", "Ratio", "Champion T0", "Peak GPU GiB"],
         [
             ("512", v["sc_512_s"], v["sc_512_c"], v["sc_512_x"], v["sc_512_g"], v["sc_512_m"]),
             ("4,096", v["sc_4K_s"], v["sc_4K_c"], v["sc_4K_x"], v["sc_4K_g"], v["sc_4K_m"]),
@@ -140,21 +145,27 @@ body {{max-width:52rem;margin:auto;padding:2rem 5vw 5rem;font:1.0625rem/1.5 Geor
 h1,h2 {{font-size:1.35rem;line-height:1.25}} h2 {{margin:2.2rem 0 .6rem}}
 p {{margin:.6rem 0}} a,summary {{color:var(--link);text-underline-offset:.2em}}
 details,table {{font:normal .88rem/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}}
+.table-wrap {{overflow-x:auto;max-width:100%}}
 table {{border-collapse:collapse;width:100%;margin:1rem 0}}
+@media (max-width:430px) {{ table {{font-size:.8rem}} td,th {{padding-inline:.25em}} }}
+.scroll-cue {{font:italic .82rem/1.35 system-ui,sans-serif;opacity:.78;margin:.3rem 0 .2rem}}
+@media (min-width:601px) {{ .scroll-cue {{display:none}} }}
 caption {{text-align:left;padding-bottom:.45em}}
 td,th {{border-block:1px solid var(--line);text-align:right;padding:.35em .2em .35em .55em}}
 th:first-child {{text-align:left;padding-left:0}} tbody th {{font-weight:400}} td {{white-space:nowrap}}
-code,dt {{overflow-wrap:anywhere}} dd {{margin:0 0 .75em}}
+code,dt,dd {{overflow-wrap:anywhere}} dd {{margin:0 0 .75em}}
 </style></head><body><main>
 <h1>Qwen4-35B-A3B on Metal · Evidence index</h1>
-<p>Aggregate inputs and SHA-256 fingerprints for Series 2, Part I (Experiments 16–19). No raw trial transcripts or machine-specific paths are published here.</p>
-<h2 id="part-i"><a href="/writing/qwen4-35b-a3b-on-metal/">Part I · Qwen4-35B-A3B on Metal</a></h2>
+<p>Aggregate inputs and SHA-256 fingerprints for Series II (Experiments 16–19). GPU memory peaks are binary GiB (1 GiB = 1,073,741,824 bytes); model weights are {escape(v["tgt_disk_gb"])} GB decimal ({escape(v["tgt_disk_gib"])} GiB binary). No raw trial transcripts or machine-specific paths are published here.</p>
+<h2 id="part-i"><a href="/writing/qwen4-35b-a3b-on-metal/">Series II · Qwen4-35B-A3B on Metal</a></h2>
+<p class="scroll-cue">Scroll tables horizontally on narrow screens.</p>
 {stages}
 {workloads}
 {scaling}
+<p><strong>Locked quality contract (<code>quality.json</code>):</strong> Tier 1 GPU parity, Tier 2 float32 oracle fidelity through 16K, Tier 3 greedy/primary checks, and Tier 4 McNemar’s test passed, while <strong>Tier 3 failed in the locked record</strong> (<code>tier3.passed = false</code>, <code>all_tiers_passed = false</code>; unrestricted <code>n = 5</code> lower bound {escape(v["q_t3_raw5_lo"])} &gt; +0.05 nats). The expanded <code>n = 25</code> probe below spans zero yet fails +0.05 non-inferiority; Tier 4 QA missed its separate −2 pp non-inferiority bound ({escape(v["q_t4_ci_pp"])}).</p>
 {raw}
 <p>Tier 4 discordant item (36-item visible QA, 29 → 28, McNemar two-sided p = {escape(v["q_t4_p2"])}): <code>{escape(v["q_t4_disc_id"])}</code>.</p>
-<details open><summary>Source files and SHA-256 hashes ({len(sources)} files)</summary>{hash_rows()}</details>
+<details><summary>Source files and SHA-256 hashes ({len(sources)} files)</summary>{hash_rows()}</details>
 </main></body></html>
 """
 
@@ -185,9 +196,9 @@ def _write_bundle(v: dict[str, str]) -> dict:
             "title": SERIES_TITLE,
             "subtitle": SERIES_SUBTITLE,
             "description": (
-                f"Stacking DFlash 2, FR-Spec, and zero-hook Metal kernels lifted Qwen4-35B-A3B "
-                f"from {v['ch_a']} to {v['ch_b']} tok/s ({v['ch_geo']} primary geo-mean) "
-                f"with peak GPU memory flat from {v['sc_mem_lo']} to {v['sc_mem_hi']} GB up to 32K tokens."
+                f"Can Inkling’s fused Metal kernels, DFlash 2 drafting, and shortlisting carry over to a {v['tgt_disk_gb']} GB hybrid model? "
+                f"On Qwen4-35B-A3B, they lifted primary decode from {v['ch_a']} to {v['ch_b']} tok/s ({v['ch_geo']} geo-mean) with flat 32K memory, "
+                f"though timed math stayed inside reasoning and Tier 3 failed its unrestricted sampling gate."
             ),
             "pdf": {
                 "filename": PDF_OUT.name,
@@ -238,7 +249,13 @@ def build() -> None:
     )
     build_html_preview(MD_OUT, PREVIEW_HTML)
     md = MD_OUT.read_text(encoding="utf-8")
-    check_pdf_numbers(md, PDF_OUT, charts, label=SLUG)
+    check_pdf_numbers(
+        md,
+        PDF_OUT,
+        charts,
+        label=SLUG,
+        ordered_charts=[charts[k] for k, _ in FIGURES_MAP],
+    )
     _write_bundle(values)
     pages, kb = pdf_meta(PDF_OUT)
     print(f"Built {PDF_OUT.name}: {pages} pages, {kb} KB.")
@@ -286,7 +303,13 @@ def verify() -> None:
         contact_urls=["shriramsunder.com", "github.com/tranquilo12/mlx-dspark"],
         check_only=True,
     )
-    check_pdf_numbers(expected_md, PDF_OUT, charts, label=SLUG)
+    check_pdf_numbers(
+        expected_md,
+        PDF_OUT,
+        charts,
+        label=SLUG,
+        ordered_charts=[charts[k] for k, _ in FIGURES_MAP],
+    )
     pages, kb = pdf_meta(PDF_OUT)
     print(
         f"Verified {len(sources)} evidence files, 1 Two-Ink Riso Reader article/PDF ({pages} pp, {kb} KB), "

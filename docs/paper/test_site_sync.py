@@ -36,7 +36,7 @@ class SiteSyncTests(unittest.TestCase):
         html = self.files[astro_path].decode("utf-8")
         self.assertEqual(html.count('class="pdf-download"'), 2)
         self.assertEqual(html.count('<figure class="essay-figure"'), 4)
-        self.assertEqual(html.count('<b class="measure-line"'), 21)
+        self.assertEqual(len(re.findall(r'<b class="measure-line(?:\s|")', html)), 26)
         self.assertIn('id="appendix-b"', html)
         self.assertIn('href="/papers/qwen4-evidence.html#part-i"', html)
         for pat in sync_site.FORBIDDEN_SITE_PATTERNS:
@@ -58,16 +58,86 @@ class SiteSyncTests(unittest.TestCase):
             sync_site._check_forbidden("sample.astro", "/Users/alice/test")
 
     def test_site_hashes_match_generated_payload(self) -> None:
-        index_path = SITE / "src/pages/writing/index.astro"
         for path, data in self.files.items():
-            if path == index_path:
-                continue
             rel = str(path.relative_to(SITE))
             self.assertEqual(self.receipt["files"][rel], sha256(data).hexdigest(), rel)
         self.assertEqual(
             self.receipt["files"]["src/pages/writing/glossary.astro"],
             sha256((SITE / "src/pages/writing/glossary.astro").read_bytes()).hexdigest(),
         )
+
+    def test_contents_nav_matches_roadmap_toc_for_all_papers(self) -> None:
+        slugs = [
+            "chasing-100-tps-on-metal",
+            "m3max-turbo-v2-v3",
+            "m3max-ceilings-and-shortlists",
+            "qwen4-35b-a3b-on-metal",
+        ]
+        for slug in slugs:
+            html = self.files[SITE / "src/pages/writing" / f"{slug}.astro"].decode("utf-8")
+            m_contents = re.search(r'<nav\b[^>]*id="contents"[^>]*>([\s\S]*?)</nav>', html)
+            m_roadmap = re.search(r'<nav\b[^>]*id="roadmap-toc"[^>]*>([\s\S]*?)</nav>', html)
+            self.assertIsNotNone(m_contents, f"missing #contents in {slug}")
+            self.assertIsNotNone(m_roadmap, f"missing #roadmap-toc in {slug}")
+            c_hrefs = re.findall(r'href="#([^"]+)"', m_contents.group(1))
+            r_hrefs = re.findall(r'href="#([^"]+)"', m_roadmap.group(1))
+            self.assertEqual(c_hrefs, r_hrefs, f"#contents != #roadmap-toc in {slug}")
+
+    def test_glossary_backlinks_match_article_sections(self) -> None:
+        glossary = (SITE / "src/pages/writing/glossary.astro").read_text(encoding="utf-8")
+        items = re.findall(
+            r'<div class="glossary-item" id="(gloss-[^"]+)">([\s\S]*?)</div>', glossary
+        )
+        self.assertGreaterEqual(len(items), 49)
+        for gid, body in items:
+            links = re.findall(r'href="/writing/([^/#"]+)/?(?:#([^"]+))?"', body)
+            self.assertTrue(links, f"orphan glossary term #{gid} has no backlinks")
+            for slug, sec in links:
+                html = self.files[SITE / "src/pages/writing" / f"{slug}.astro"].decode("utf-8")
+                if not sec:
+                    # Intro region before the first H2
+                    intro = html.split("<h2 ", 1)[0]
+                    self.assertIn(
+                        f'href="/writing/glossary/#{gid}"',
+                        intro,
+                        f"#{gid} backlink to {slug} (intro) not referenced before first H2",
+                    )
+                else:
+                    m_sec = re.search(rf'<(?:h2|details)[^>]*id="{re.escape(sec)}"[^>]*>', html)
+                    self.assertIsNotNone(m_sec, f"missing #{sec} in {slug} for #{gid}")
+                    tail = html[m_sec.start():]
+                    next_h2 = re.search(r'<(?:h2|details)\s', tail[1:])
+                    region = tail[: next_h2.start() + 1] if next_h2 else tail
+                    self.assertIn(
+                        f'href="/writing/glossary/#{gid}"',
+                        region,
+                        f"#{gid} backlink to {slug}#{sec} not referenced inside #{sec}",
+                    )
+
+    def test_glossary_definitions_verbatim_parity(self) -> None:
+        from html import unescape
+
+        glossary = (SITE / "src/pages/writing/glossary.astro").read_text(encoding="utf-8")
+        web_defs: dict[str, str] = {}
+        for gid, dd_html in re.findall(
+            r'<div class="glossary-item" id="(gloss-[^"]+)">\s*<dt>[^<]+</dt>\s*<dd>([\s\S]*?)\s*<span class="glossary-refs">',
+            glossary,
+        ):
+            txt = re.sub(r"<[^>]+>", "", dd_html)
+            web_defs[gid] = re.sub(r"\s+", " ", unescape(txt)).strip()
+        md_paths = [
+            HERE / "chasing-100-tps-on-metal.md",
+            HERE / "m3max-turbo-v2-v3.md",
+            HERE / "m3max-ceilings-and-shortlists.md",
+            HERE / "qwen4/qwen4-35b-a3b-on-metal.md",
+        ]
+        for mp in md_paths:
+            md = mp.read_text(encoding="utf-8")
+            for gid, para in re.findall(r"### [^\n]+ \{#(gloss-[^}]+)\}\n\n([^\n]+)", md):
+                clean_md = re.sub(r"`([^`]+)`", r"\1", para)
+                clean_md = re.sub(r"\s+", " ", clean_md).strip()
+                self.assertIn(gid, web_defs, f"missing #{gid} in glossary.astro (from {mp.name})")
+                self.assertEqual(clean_md, web_defs[gid], f"glossary drift for #{gid} in {mp.name}")
 
 
 if __name__ == "__main__":

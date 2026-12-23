@@ -2,7 +2,7 @@
 
 This directory holds **Series 2** (`qwen4-35b-a3b-on-metal`), a chronological Two-Ink Riso Tufte Reader monograph covering **Experiments 16–19** sequentially, compiled with **Next Chapter v1.0.0** (`palette: riso`, `edition: reader`, `paper: letter`, `tables: flow`, `--profile digital`, no `NC_WRITING_STYLE`).
 
-It is intentionally isolated from Series 1 (Inkling-2-Mini Parts I–III in `docs/paper/`) so all existing `publication.lock.json`, `publish.py`, `pdf_navigation.py`, and `shriramsunder-site` checks remain untouched until the multi-series site upgrade runs.
+It syncs into `shriramsunder-site` alongside Series 1 (Inkling-2-Mini Parts I–III in `docs/paper/`) through the unified multi-series publisher `docs/paper/sync_site.py`.
 
 ## Commands
 

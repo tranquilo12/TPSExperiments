@@ -1,40 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 169" width="496" height="169" role="img" aria-label="Candidate C · output tokens per second. Short code — Greedy 100.09, Sampled 82.34. Long code — Greedy 105.22, Sampled 93.93. Math — Greedy 134.00, Sampled 129.53. Chat — Greedy 84.63, Sampled 64.14.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 177" width="496" height="177" role="img" aria-label="Candidate C · output tokens per second. Short code — Greedy 100.09, Sampled 82.34. Long code — Greedy 105.22, Sampled 93.93. Math — Greedy 134.00, Sampled 129.53. Chat — Greedy 84.63, Sampled 64.14.">
   <title>Candidate C · output tokens per second. Short code — Greedy 100.09, Sampled 82.34. Long code — Greedy 105.22, Sampled 93.93. Math — Greedy 134.00, Sampled 129.53. Chat — Greedy 84.63, Sampled 64.14.</title>
   <desc>Short code — Greedy 100.09, Sampled 82.34. Long code — Greedy 105.22, Sampled 93.93. Math — Greedy 134.00, Sampled 129.53. Chat — Greedy 84.63, Sampled 64.14.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Candidate C · output tokens per second</text>
-<text x="408" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Greedy</text>
-<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Sampled</text>
-<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
-<path d="M278.61 46 L278.61 167" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
-<text x="278.61" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">100</text>
-<text x="151.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
-<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Short code</text>
-<path d="M278.61 59 L278.73 59" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
-<circle cx="278.73" cy="59" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
-<text x="408" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">100.09</text>
-<path d="M278.61 65 L256.08 65" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="256.08" cy="65" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">82.34</text>
-<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Long code</text>
-<path d="M278.61 89 L285.27 89" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
-<circle cx="285.27" cy="89" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
-<text x="408" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">105.22</text>
-<path d="M278.61 95 L270.87 95" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="270.87" cy="95" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">93.93</text>
-<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Math</text>
-<path d="M278.61 119 L322.0 119" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
-<circle cx="322.0" cy="119" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
-<text x="408" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">134.00</text>
-<path d="M278.61 125 L316.3 125" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="316.3" cy="125" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">129.53</text>
-<text x="3" y="156" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Chat</text>
-<path d="M278.61 149 L259.0 149" stroke="var(--fig-ink, #352541)" stroke-width="1"/>
-<circle cx="259.0" cy="149" r="2.7" fill="none" stroke="var(--fig-ink, #352541)" stroke-width="1.2"/>
-<text x="408" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">84.63</text>
-<path d="M278.61 155 L232.85 155" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="232.85" cy="155" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">64.14</text>
-<path d="M3 167 L493 167" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<text x="408.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Greedy</text>
+<text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="600">Sampled</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
+<path d="M158.0 46 L158.0 175" stroke="var(--fig-muted, #544562)" stroke-width="1.0"/>
+<text x="158.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<path d="M270.68 46 L270.68 175" stroke="var(--fig-muted, #544562)" stroke-width="1.0" stroke-dasharray="3,2"/>
+<text x="270.68" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">100</text>
+<text x="214.34" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">50</text>
+<text x="3" y="67" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Short code</text>
+<rect x="158.00" y="53.50" width="112.78" height="8.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.92"/>
+<text x="408.0" y="67" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">100.09</text>
+<rect x="158.00" y="64.50" width="92.78" height="8.00" rx="1.2" fill="var(--fig-ink, #352541)" fill-opacity="0.38"/>
+<text x="491.0" y="67" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">82.34</text>
+<text x="3" y="99" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Long code</text>
+<rect x="158.00" y="85.50" width="118.56" height="8.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.92"/>
+<text x="408.0" y="99" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">105.22</text>
+<rect x="158.00" y="96.50" width="105.84" height="8.00" rx="1.2" fill="var(--fig-ink, #352541)" fill-opacity="0.38"/>
+<text x="491.0" y="99" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">93.93</text>
+<text x="3" y="131" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Math</text>
+<rect x="158.00" y="117.50" width="150.99" height="8.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.92"/>
+<text x="408.0" y="131" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">134.00</text>
+<rect x="158.00" y="128.50" width="145.95" height="8.00" rx="1.2" fill="var(--fig-ink, #352541)" fill-opacity="0.38"/>
+<text x="491.0" y="131" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">129.53</text>
+<text x="3" y="163" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Chat</text>
+<rect x="158.00" y="149.50" width="95.36" height="8.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.92"/>
+<text x="408.0" y="163" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">84.63</text>
+<rect x="158.00" y="160.50" width="72.27" height="8.00" rx="1.2" fill="var(--fig-ink, #352541)" fill-opacity="0.38"/>
+<text x="491.0" y="163" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="end" font-weight="400">64.14</text>
+<path d="M270.68 46 L270.68 175" stroke="var(--fig-paper, #F8F4E9)" stroke-width="1.2" stroke-dasharray="3,2"/>
+<path d="M270.68 46 L270.68 175" stroke="var(--fig-muted, #544562)" stroke-width="0.9" stroke-dasharray="3,2"/>
+<path d="M3 175 L493 175" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
 </svg>

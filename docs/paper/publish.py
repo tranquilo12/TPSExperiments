@@ -35,7 +35,7 @@ SLUGS = [
     "m3max-turbo-v2-v3",
     "m3max-ceilings-and-shortlists",
 ]
-PLANNED_PAGES = {1: 8, 2: 9, 3: 13}
+PLANNED_PAGES = {1: 17, 2: 11, 3: 16}
 NAMES = [
     ["spine", "ablation", "kl", "roofline"],
     ["roadmap-spine", "dcut-ladder", "context-scaling"],
@@ -80,81 +80,7 @@ def tick_label(value, chart):
 
 
 def draw(chart, *, themed):
-    sans = (
-        "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif"
-        if themed
-        else "'Libertinus Sans', sans-serif"
-    )
-    mono = FONT_MONO_WEB if themed else FONT_MONO_PDF
-    items = []
-    labels, data, heads = (chart[k] for k in ("labels", "data", "first"))
-
-    def text(x, y, s, anchor="start", tone="ink", num=False, head=False):
-        items.append(
-            f'<text x="{x}" y="{y}" font-family="{mono if num else sans}" font-size="{14 if head else 13}" fill="{c(tone, themed)}" text-anchor="{anchor}" font-weight="{600 if head else 400}">{escape(s)}</text>'
-        )
-
-    def line(x, y, u, v, tone="rule"):
-        items.append(
-            f'<path d="M{x} {y} L{u} {v}" stroke="{c(tone, themed)}" stroke-width="1"/>'
-        )
-
-    text(3, 17, chart["title"], head=True)
-    cols = [491] if len(heads) == 1 else [408, 491]
-
-    def fmt(z):
-        return format(z, chart["fmt"]).replace("-", "−")
-
-    for pos, h in zip(cols, heads):
-        text(pos, 39, h, "end", "teal" if pos == 491 else "ink", head=True)
-    ref = chart["ref"]
-    scale, marks = axis_ends(chart)
-    start = scale(ref)
-    # Keep the type size constant when a fifth row shares a printed page.
-    pitch = 20 if not themed and len(labels) >= 5 else 30
-    end = 47 + len(labels) * pitch
-    line(3, 46, 493, 46)
-    line(start, 46, start, end, "muted")
-    text(start, 39, str(ref), "middle", "muted")
-    for value in marks:
-        text(
-            scale(value),
-            39,
-            tick_label(value, chart),
-            "middle",
-            "muted",
-            num=True,
-        )
-    desc = []
-    for i, (label, row) in enumerate(zip(labels, data)):
-        y = 47 + pitch // 2 + i * pitch
-        text(3, y + 4, label)
-        desc.append(
-            label + " — " + ", ".join(h + " " + fmt(x) for h, x in zip(heads, row))
-        )
-        for j, (pos, value) in enumerate(zip(cols, row)):
-            a = y if len(row) == 1 else y - 3 + 6 * j
-            x = scale(value)
-            tone = "teal" if pos == 491 else "ink"
-            line(start, a, x, a, tone)
-            if len(row) > 1 and j == 0:
-                items.append(
-                    f'<circle cx="{x}" cy="{a}" r="2.7" fill="none" stroke="{c(tone, themed)}" stroke-width="1.2"/>'
-                )
-            else:
-                items.append(
-                    f'<circle cx="{x}" cy="{a}" r="2.8" fill="{c(tone, themed)}"/>'
-                )
-            text(pos, y + 4, fmt(value), "end", tone, num=True)
-    line(3, end, 493, end)
-    detail = ". ".join(desc) + "."
-    return svg_wrap(
-        496,
-        end + 2,
-        "\n".join(items),
-        title=chart["title"] + ". " + detail,
-        desc=detail,
-    )
+    return series_engine.draw_chart(chart, themed=themed)
 
 
 def resolve(text):
@@ -186,12 +112,25 @@ def manuscript(part, slug):
 
 def inline(s):
     s = escape(s, quote=False)
-    s = re.sub(r"\*T\*~([01])~", r"<i>T</i><sub>\1</sub>", s)
-    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    parts = re.split(r"(`[^`]+`)", s)
+    chunks = []
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            chunks.append(f"<code>{part[1:-1]}</code>")
+        else:
+            part = re.sub(r"\*T\*~([01])~", r"<i>T</i><sub>\1</sub>", part)
+            part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part)
+            part = re.sub(r"(?<!\*)\*([^\*\n]+?)\*(?!\*)", r"<em>\1</em>", part)
+            chunks.append(part)
+    s = "".join(chunks)
     s = re.sub(
-        r"\[(.+?)\]\{\.(loss|gain|verdict-fail|verdict-pass)\}",
+        r"\[([^\[\]]+?)\]\{\.(loss|gain|verdict-fail|verdict-pass|caveat)\}",
         r'<span class="\2">\1</span>',
+        s,
+    )
+    s = re.sub(
+        r"\[([^\]]+)\]\(https://shriramsunder\.com/writing/glossary/#(gloss-[^)]*)\)",
+        r'<a class="term" href="/writing/glossary/#\2">\1</a>',
         s,
     )
     s = re.sub(
@@ -204,8 +143,6 @@ def inline(s):
 
 
 def small_chart(k):
-    ch = CHARTS[k]
-    head = ch["first"]
     label = {
         "11": "Prompt",
         "12": "Engine",
@@ -219,50 +156,28 @@ def small_chart(k):
         "33": "Prompt set",
         "34": "Block",
     }[k]
-    rows = [f"<span>{label}</span>" + "".join(f"<span>{h}</span>" for h in head)]
-    domain = [0, ch["ref"]] + [v for row in ch["data"] for v in row]
-
-    def scale(x):
-        return 100 * (x - min(domain)) / (max(domain) - min(domain))
-
-    origin = scale(ch["ref"])
-    for label, values in zip(ch["labels"], ch["data"]):
-        formatted = [format(v, ch["fmt"]).replace("-", "−") for v in values]
-        bars = []
-        for value in values:
-            x = scale(value)
-            bars.append(
-                f'<i style="left:{min(origin, x):.3f}%;width:{abs(x - origin):.3f}%" class="{"negative" if x < origin else "positive"}"></i>'
-            )
-        rows.append(
-            f"<span>{escape(label)}</span>"
-            + "".join(f"<span>{x}</span>" for x in formatted)
-            + f'<b class="measure-line" aria-hidden="true" style="--ref:{origin:.3f}%">{"".join(bars)}</b>'
-        )
-    scale_label = "Target 100 tok/s" if ch["ref"] else "Zero"
-    if min(domain) >= 0 and not ch["ref"]:
-        scale_label = "0"
-    limits = f"{min(domain):.2f} to {max(domain):.2f}".replace("-", "−")
-    return (
-        f'<div class="figure-data"><strong>{escape(ch["title"])}</strong>'
-        + f'<small class="scale-label">{scale_label} · scale {limits}</small>'
-        + "".join(f"<div>{line}</div>" for line in rows)
-        + "</div>"
-    )
+    return series_engine.small_chart_html(CHARTS[k], label)
 
 
 def web_body(md):
     chunks = md.split("---\n", 2)[2].strip().split("\n\n")
     out = []
+    toc_html = series_engine.render_roadmap_toc(md)
+    toc_inserted = False
     n = fig = 0
+    in_glossary = False
     ledger = False
     for chunk in chunks:
         if chunk.startswith("::: {.pagebreak}"):
             continue
         if chunk.startswith("## "):
+            if toc_html and not toc_inserted:
+                out.append(toc_html)
+                toc_inserted = True
             title, id, attrs = re.fullmatch(
                 r"## (.+) \{#([\w-]+)([^}]*)\}", chunk
             ).groups()
+            in_glossary = id == "glossary"
             if id == "appendix-b":
                 ledger = True
                 out.append(
@@ -279,8 +194,14 @@ def web_body(md):
                 )
         elif chunk.startswith("###"):
             title, _, anchor = chunk.lstrip("# ").partition(" {#")
-            attr = f' id="{anchor[:-1]}"' if anchor else ""
-            out.append(f"<h3{attr}>{inline(title)}</h3>")
+            hid = anchor[:-1] if anchor.endswith("}") else ""
+            attr = f' id="{hid}"' if hid else ""
+            if in_glossary and hid.startswith("gloss-"):
+                out.append(
+                    f'<h3{attr}><a class="term" href="/writing/glossary/#{hid}">{inline(title)}</a></h3>'
+                )
+            else:
+                out.append(f"<h3{attr}>{inline(title)}</h3>")
         elif chunk.startswith("!["):
             fig += 1
             caption = chunk[2:].split("](figures/")[0]
@@ -309,6 +230,9 @@ def web_body(md):
                         r'<span class="writing-keep">\g<0></span>',
                         inline(cell.strip()),
                     )
+                    if tag == "th":
+                        # Allow narrow phone table headers like ms/round and Tok/round to wrap after "/".
+                        value = re.sub(r"(?<=[A-Za-z0-9])/(?=[A-Za-z]{2,})", "/<wbr>", value)
                     cells.append(f"<{tag}{attr}>{value}</{tag}>")
                 return "    <tr>" + "".join(cells) + "</tr>"
 
@@ -324,13 +248,20 @@ def web_body(md):
             )
         elif chunk.startswith(":::"):
             tone, title, body = re.fullmatch(
-                r'::: \{.callout(.*?) title="([^"]+)"\}\n(.+)\n:::', chunk
+                r'::: \{.callout(.*?) title="([^"]+)"\}\n([\s\S]+?)\n:::', chunk
             ).groups()
             kind = tone.strip().lstrip(".").replace("verdict-", "")
             extra = " callout--" + kind if kind else ""
+            paras = "".join(f"<p>{inline(p.strip())}</p>" for p in body.strip().split("\n\n"))
             out.append(
-                f'<div class="callout{extra}"><p class="callout__title">{inline(title)}</p><p>{inline(body)}</p></div>'
+                f'<div class="callout{extra}"><p class="callout__title">{inline(title)}</p>{paras}</div>'
             )
+        elif re.match(r"^- ", chunk):
+            items = [re.sub(r"^- ", "", line) for line in chunk.splitlines() if line.strip()]
+            out.append("<ul>\n" + "\n".join(f"  <li>{inline(it)}</li>" for it in items) + "\n</ul>")
+        elif re.match(r"^\d+\. ", chunk):
+            items = [re.sub(r"^\d+\. ", "", line) for line in chunk.splitlines() if line.strip()]
+            out.append("<ol>\n" + "\n".join(f"  <li>{inline(it)}</li>" for it in items) + "\n</ol>")
         else:
             if "]{.aside}" in chunk:
                 note, chunk = chunk[1:].split("]{.aside}")
@@ -404,38 +335,38 @@ def check_inputs(lock):
 
 
 TEASERS = [
-    "Two setups averaged @{l0} and @{C0} tokens per second during decoding. The faster one reached @{chat} on chat.",
-    "Turbo v3 averaged @{turbo3_tps0} tokens per second. On short code, its first run gave more tokens per round than v2.",
-    "We changed how we chose the tokens and kept fewer of them. Mean speed rose in both tests. Greedy output changed in @{diffs} of @{total} comparisons.",
+    "Starting from @{s0} tok/s in stock MLX on one M3 Max, fused Metal GPU kernels, a block-diffusion drafter, and selective 8-bit weights lift greedy decode to @{C0} tok/s—leaving the Chat benchmark at @{chat} tok/s (later reproduced inside internal reasoning).",
+    "Returning to that @{chat} tok/s Chat holdout in a paired November 29 benchmark (with token ratios from the first run), Turbo v3 adds a GPU tree builder, a @{vocab}-token draft shortlist, and depth-scaled D-Cut. It lifts the Chat benchmark from @{v2_chat_prose} to @{v3_chat_prose} tok/s and averages @{turbo3_tps0} tok/s greedy, while separate November 30 tests stayed inside reasoning and direct visible prose ran @{directMinT0}–@{directMaxT0} tok/s (mean @{directMeanT0} greedy; @{directChatT1} sampled).",
+    "Testing four bets against the M3 Max ceiling—4-bit experts, four-user batching, drafter distillation, and a 49,152-token frequency shortlist—only the shortlist cleared paired speed checks (@{proc} in-process, @{branch} across builds), though @{diffs} of @{total} greedy runs diverged.",
 ]
 NAV = [
     [
-        ("unified-baseline", "Results"),
-        ("mechanism", "Drafters"),
-        ("dead-ends", "Shortcuts"),
-        ("scrape-through", "Precision"),
-        ("quality-contract", "Quality"),
-        ("pareto-unsloth", "Methods"),
+        ("unified-baseline", "1. Starting line"),
+        ("mechanism", "2. Fusion & drafters"),
+        ("dead-ends", "3. Failed shortcuts"),
+        ("building-candidate-c", "4. Building Candidate C"),
+        ("quality-contract", "5. Quality & limits"),
+        ("methods-and-next", "6. Methods & next"),
         ("glossary", "Glossary"),
     ],
     [
-        ("roadmap", "Results"),
-        ("veins-1-2", "Round times"),
-        ("changes", "Changes"),
-        ("vein-3", "D-Cut"),
-        ("rejected", "Answers"),
-        ("vein-4", "Long inputs"),
-        ("methods", "Methods"),
+        ("roadmap", "1. Results"),
+        ("veins-1-2", "2. Round times"),
+        ("changes", "3. What changed"),
+        ("vein-3", "4. D-Cut savings"),
+        ("rejected", "5. Answer checks"),
+        ("vein-4", "6. Long inputs & KV8"),
+        ("methods", "7. Methods & next"),
         ("glossary", "Glossary"),
     ],
     [
-        ("roadmap", "Results"),
-        ("exp12-nvfp4-floor", "Four bits"),
-        ("exp13-batched-moe", "Batches"),
-        ("exp14-distill", "Training"),
-        ("exp15-shortlist", "Shortlist"),
-        ("losslessness-gate", "Differences"),
-        ("next", "Methods"),
+        ("roadmap", "1. Results"),
+        ("exp12-nvfp4-floor", "2. Four-bit experts"),
+        ("exp13-batched-moe", "3. Four-user batching"),
+        ("exp14-distill", "4. Drafter training"),
+        ("exp15-shortlist", "5. 49k shortlist"),
+        ("losslessness-gate", "6. Output checks"),
+        ("next", "7. Methods & next"),
         ("glossary", "Glossary"),
         ("appendix-b", "Ledger"),
     ],
@@ -455,8 +386,11 @@ def replace_once(pattern, replacement, s):
 ANCHORS = [
     {
         "tbl-unified": "unified-baseline",
+        "tbl-ablation": "fig-ablation",
         "tbl-dead-ends": "dead-ends",
-        "tbl-pareto": "scrape-through",
+        "tbl-pareto": "building-candidate-c",
+        "scrape-through": "building-candidate-c",
+        "pareto-unsloth": "methods-and-next",
     },
     {
         "fig-roadmap": "fig-roadmap-spine",
@@ -464,6 +398,7 @@ ANCHORS = [
         "fig-dcut": "fig-dcut-ladder",
         "tbl-rejected-exp11": "rejected",
         "fig-ctx": "fig-context-scaling",
+        "tbl-cache-times": "fig-context-scaling",
         "tbl-ctx": "vein-4",
     },
     {
@@ -500,7 +435,7 @@ def evidence_index():
             require(len(values) + 1 == len(headers), caption)
             cells = "".join(f"<td>{escape(str(v))}</td>" for v in values)
             body.append(f'<tr><th scope="row">{escape(label)}</th>{cells}</tr>')
-        return f"<table><caption>{caption}</caption><thead><tr>{cols}</tr></thead><tbody>{''.join(body)}</tbody></table>"
+        return f'<div class="table-wrap"><table><caption>{caption}</caption><thead><tr>{cols}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
     def records(*suffixes):
         parts = []
@@ -541,7 +476,8 @@ body {{max-width:42rem;margin:auto;padding:2rem 5vw 5rem;font:1.0625rem/1.5 Geor
 h1,h2 {{font-size:1.4rem;line-height:1.25}} h2 {{margin:2.25rem 0 .6rem;scroll-margin-top:1rem}}
 p {{margin:.6rem 0}} a,summary {{color:var(--link);text-underline-offset:.2em}}
 nav {{display:flex;gap:1.4em}} details,nav,table {{font:normal .9rem/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}}
-summary {{cursor:pointer}} dd {{margin:0 0 .8em}} code,dt {{font-size:inherit;overflow-wrap:anywhere}}
+summary {{cursor:pointer}} dd {{margin:0 0 .8em}} code,dt,dd {{font-size:inherit;overflow-wrap:anywhere}}
+.table-wrap {{overflow-x:auto;max-width:100%}}
 table {{border-collapse:collapse;width:100%;margin:1rem 0}}
 @media (max-width:430px) {{ table {{font-size:.8125rem}} td,th {{padding-inline:.12em}} }} caption {{text-align:left;padding-bottom:.45em}}
 td,th {{border-block:1px solid var(--line);text-align:right;padding:.35em .15em .35em .45em}}
@@ -561,10 +497,11 @@ th:first-child {{text-align:left;padding-left:0}} tbody th {{font-weight:400}} t
 {table(f"Initial · {v['initialBlocks']} blocks per prompt", ["Prompt", "Control 1", "Control 2", "Shared", "Change"], v["initialRows"])}
 {table(f"Repeat · {v['controlBlocks']} blocks per prompt", ["Prompt", "Control 1", "Control 2", "Shared", "Change"], v["joinRows"])}
 {table(f"AC power · {v['acBlocks']} blocks per prompt", ["Prompt", "Control 1", "Control 2", "Shared", "Change"], v["acRows"])}
-{records("/unified_m3max.json", "/turbo_quality_gates.json", "/turbo_tier4_results.json", "/council_stock_oracle.json", "/fixed_grid_m3max_confirm.json", "/fused_projections_m3max.json", "/fused_projections_m3max_confirm.json", "/fused_projections_m3max_ac.json")}
+{records("/unified_m3max.json", "/bench_bf16_dflash2_t0.json", "/bench_tb8_dflash2_t0.json", "/selector_width_summary.json", "/turbo_quality_gates.json", "/turbo_tier4_results.json", "/council_stock_oracle.json", "/fixed_grid_m3max_confirm.json", "/fused_projections_m3max.json", "/fused_projections_m3max_confirm.json", "/fused_projections_m3max_ac.json")}
 {heading(2, "II · Where did v3 save time?")}
 <p>Experiment 11 used the same inputs for both versions on 29 November. The long code prompt differs from Part I. Average the four prompt rates for each version.</p>
 {table("Greedy output in tok/s", ["Prompt", "Turbo v2", "Turbo v3"], paper2)}
+<p>Channel audit (30 November separate reproduction): all {v["diagReasoningRuns"]} baseline runs stayed inside internal reasoning before visible prose. Longer 768-token runs pooled visible prose at {v["phaseVisible"]} tok/s; four direct visible-prose prompts ran {v["directMinT0"]}–{v["directMaxT0"]} tok/s greedy (mean {v["directMeanT0"]}, {v["directChatT0"]} tok/s on <code>chat_prose</code>, and {v["directChatT1"]} tok/s sampled across five seeds).</p>
 <p>On short code, the first v3 run gives {v["tokens3"]} tokens per round. At 256 tokens this corresponds to {v["shortRounds"]} rounds. Exclude the first token and the ratio falls to {v["shortRatioOnly"]}.</p>
 <p>Figure 2 times the target alone after 128 input tokens. For each chain and tree size, the benchmark discards three warm-ups and takes the median of the next seven checks.</p>
 <p>At 198 tokens, each active row count used two warm-ups for each timing test. The target median uses 11 checks. The separate expert median uses nine replays. These timings cannot be added.</p>
@@ -579,11 +516,11 @@ th:first-child {{text-align:left;padding-left:0}} tbody th {{font-weight:400}} t
 {table("Individual samples cited in the amendment · 95% intervals for speed change", ["Control sample", "Interval"], [
     ("Base · 4 greedy prompts", v["firstGreedy"]),
     ("Base · 4 prompts with sampling", v["firstSampled"]),
-    ("Uncensored · 12 prompts with sampling", v["uncensoredSampled"]),
+    ("Modified variant · 12 prompts with sampling", v["uncensoredSampled"]),
 ])}
 <p>We wrote the amendment at {v["amendmentTime"]} UTC on 10 December, during the second base model block. The last pass ended at {v["controlEnd"]} UTC. The eight passes then gave a greedy interval of {v["controlSamples"]} across all 12 prompts. It rounds to the same limits as the first four-prompt result.</p>
-<p>Each control pass supplied 12 greedy and 12 sampled runs. The base model sampled four prompts with three seeds each. Uncensored sampled all 12 prompts with one seed. The block calculation uses both modes.</p>
-<p>The amendment specified two base model blocks for this control. We recalculated their 95% interval as {v["controlBaseCI"]}. The saved analysis added one Uncensored pass per version as a third block. It reported {v["controlBlocksCI"]}. Both block intervals include zero.</p>
+<p>Each control pass supplied 12 greedy and 12 sampled runs. The base model sampled four prompts with three seeds each. The modified variant sampled all 12 prompts with one seed. The block calculation uses both modes.</p>
+<p>The amendment specified two base model blocks for this control. We recalculated their 95% interval as {v["controlBaseCI"]}. The saved analysis added one modified-variant pass per version as a third block. It reported {v["controlBlocksCI"]}. Both block intervals include zero.</p>
 {table("Base model on the four original prompts · tok/s", ["Test", "Lowest", "Highest", "Pooled"], v["originalRanges"])}
 <p>Version A used the old 65,536-entry list. Version B used the 49,152-entry frequency list. The first two rates show the range across four passes per version. The pooled rate divides total tokens by total decode time. The observed changes of {v["exp11_anchor_t0_base"]} and {v["exp11_anchor_t1_base"]} could reflect timing variation.</p>
 {table("Generated tokens present in each list before adding prompt tokens", ["Sample", "Total", "Old", "New"], v["coverageRows"])}
@@ -616,7 +553,7 @@ def site_files(site):
         pdf = HERE / (slug + ".pdf")
         info = subprocess.check_output(["pdfinfo", pdf], text=True)
         pages = int(re.search(r"Pages:\s+(\d+)", info)[1])
-        kb = int(pdf.stat().st_size / 1024 + 0.5)
+        kb = int(pdf.stat().st_size / 1000 + 0.5)
         desc = escape(resolve(TEASERS[p - 1]))
         title = re.search(r'^subtitle: "(.+)"', md, re.M)[1]
         idx = replace_once(
@@ -640,7 +577,29 @@ def site_files(site):
         )
         top = replace_once(
             r'(<p class="essay-eyebrow">).*?</p>',
-            f'<p class="essay-eyebrow">Part {"I" * p} &middot; Apple Silicon Inference</p>',
+            f'<p class="essay-eyebrow">Apple Silicon Inference &middot; Part {"I" * p}</p>',
+            top,
+        )
+        series_items = [
+            (1, "/writing/chasing-100-tps-on-metal/", "Part I: Chasing 100 TPS"),
+            (2, "/writing/m3max-turbo-v2-v3/", "Part II: Turbo v2/v3 & 16k Scaling"),
+            (3, "/writing/m3max-ceilings-and-shortlists/", "Part III: Finding the Ceiling on Metal"),
+            (4, "/writing/qwen4-35b-a3b-on-metal/", "Series II: Qwen4-35B-A3B on Metal"),
+        ]
+        series_links_html = [
+            f'<span class="series-nav__current" aria-current="page">{escape(lbl)}</span>'
+            if idx == p
+            else f'<a href="{href}">{escape(lbl)}</a>'
+            for idx, href, lbl in series_items
+        ]
+        series_links_html.append('<a href="/writing/glossary/">Technical Glossary</a>')
+        series_links_html.append('<a href="/writing/">All writing</a>')
+        top = replace_once(
+            r'<nav aria-label="Series navigation" class="series-nav">[\s\S]*?</nav>',
+            '<nav aria-label="Series navigation" class="series-nav">\n'
+            '        <span class="series-nav__label">Series:</span>\n        '
+            + "\n        ".join(series_links_html)
+            + "\n      </nav>",
             top,
         )
         top = replace_once(r'description="[^"]*"', f'description="{desc}"', top)
@@ -653,20 +612,43 @@ def site_files(site):
             r"\d+ pages &middot; \d+ KB", f"{pages} pages &middot; {kb} KB", top
         )
         top = re.sub(r" \([\d.]+ tok/s\)", "", top)
+        body_html = keep_anchors(web_body(md), p)
+        toc_back = (
+            '<a href="#roadmap-toc">Full roadmap</a> &middot; <a href="#contents">Contents menu</a>'
+            if 'id="roadmap-toc"' in body_html
+            else '<a href="#contents">Back to the contents</a>'
+        )
         bottom = current[current.index('<footer class="essay-colophon">') :]
         bottom = replace_once(
             r'(<p class="essay-colophon__title">).*?</p>\s*<p>.*?</p>',
-            lambda m: m[1]
-            + 'Series</p>\n        <p><a href="#contents">Back to the contents</a></p>',
+            lambda m: m[1] + f"Series</p>\n        <p>{toc_back}</p>",
             bottom,
         )
-        links = "".join(f'<a href="#{k}">{label}</a>' for k, label in NAV[p - 1])
+        bottom = replace_once(
+            r'<span class="pdf-download__meta">.*?</span>',
+            lambda _: (
+                '<span class="pdf-download__meta">'
+                + " &middot; ".join(
+                    f'<a href="{href}">{escape(short)}</a>'
+                    for idx, href, short in [
+                        (1, "/writing/chasing-100-tps-on-metal/", "Part I"),
+                        (2, "/writing/m3max-turbo-v2-v3/", "Part II"),
+                        (3, "/writing/m3max-ceilings-and-shortlists/", "Part III"),
+                        (4, "/writing/qwen4-35b-a3b-on-metal/", "Qwen4-35B-A3B"),
+                    ]
+                    if idx != p
+                )
+                + ' &middot; <a href="/writing/glossary/">Glossary</a> &middot; <a href="/writing/">All writing</a></span>'
+            ),
+            bottom,
+        )
+        links = "".join(f'<a href="#{k}">{escape(label)}</a>' for k, label in NAV[p - 1])
         nav = f'<nav id="contents" class="essay-contents" aria-label="In this article">{links}</nav>'
         result = (
             top
             + nav
             + '\n    <div class="essay-body">\n'
-            + keep_anchors(web_body(md), p)
+            + body_html
             + "\n\n      "
             + bottom
         )
@@ -733,19 +715,50 @@ def numbers(text):
 
 def check_pdf(part, md, text):
     body = md.split("---\n", 2)[2]
+    front = md.split("---\n", 2)[1] if md.count("---\n") >= 2 else ""
+    front_text = " ".join(re.findall(r'^(?:subtitle|contentsintro):\s*"([^"]*)"', front, re.M))
     for filename in re.findall(r"`([\w.-]+\.(?:json(?:\.gz)?|html))`", body):
         require(filename in text, f"Part {part} split or missing filename: {filename}")
-    # Strip paths, links and figure attributes before comparing visible quantities.
-    body = re.sub(
-        r"\([^)]*\)\{#fig[^}]+\}|\[[^\]]*\]\(http[^)]+\)|\{#[^}]+\}", "", body
-    )
-    expected = numbers(body)
+    # Include heading desc="..." teasers because Next Chapter prints them on Page 1 TOC.
+    desc_text = " ".join(re.findall(r'desc="([^"]*)"', body))
+    # Strip figure paths, URL targets and attributes before comparing visible quantities.
+    body = re.sub(r"\[([^\]]*)\]\(http[^)]+\)", r"\1", body)
+    body = re.sub(r"\([^)]*\)\{#fig[^}]+\}|\{#[^}]+\}", "", body)
+    expected = numbers(front_text + " " + body + " " + desc_text)
     for k, ch in CHARTS.items():
-        if int(k[0]) == part:
-            _, marks = axis_ends(ch)
-            expected.update(tick_label(v, ch).replace("−", "-") for v in marks)
-            for row in ch["data"]:
-                expected.update(format(v, ch["fmt"]) for v in row)
+        if int(k[0]) != part:
+            continue
+        if ch.get("kind") in ("scatter_climb", "roofline"):
+            for panel in ch["panels"]:
+                if panel.get("subtitle"):
+                    expected.update(numbers(panel["subtitle"]))
+                for tx in panel["x_ticks"]:
+                    expected[series_engine._clean_scale(float(tx)).replace("−", "-")] += 1
+                for ty in panel["y_ticks"]:
+                    expected[series_engine._clean_scale(float(ty)).replace("−", "-")] += 1
+                for h_spec in panel.get("h_lines", []):
+                    expected.update(numbers(h_spec["label"]))
+                for p_spec in panel["plot_points"]:
+                    if p_spec.get("text"):
+                        expected.update(numbers(p_spec["text"].replace("|", "").replace("\u00a0", " ")))
+            continue
+        if ch.get("kind") == "split_bar":
+            for panel in ch["panels"]:
+                _, marks, ref = series_engine._axis_bounds(panel)
+                expected.update(series_engine._tick_label(m, panel["fmt"]).replace("−", "-") for m in marks)
+                if ref != 0:
+                    ref_lbl = str(panel.get("ref_label", series_engine._tick_label(ref, panel["fmt"]))).replace("−", "-")
+                    expected[ref_lbl] += 1
+                for row in panel["data"]:
+                    expected.update(format(v, panel["fmt"]).replace("-", "-") for v in row)
+            continue
+        _, marks, ref = series_engine._axis_bounds(ch)
+        expected.update(series_engine._tick_label(m, ch["fmt"]).replace("−", "-") for m in marks)
+        if ref != 0:
+            ref_lbl = str(ch.get("ref_label", series_engine._tick_label(ref, ch["fmt"]))).replace("−", "-")
+            expected[ref_lbl] += 1
+        for row in ch["data"]:
+            expected.update(format(v, ch["fmt"]).replace("-", "-") for v in row)
     actual = numbers(text)
     require(not expected - actual, f"Part {part} missing numbers: {expected - actual}")
     extra = [x for x in actual - expected if "." in x or "%" in x]
@@ -754,6 +767,8 @@ def check_pdf(part, md, text):
     planned = PLANNED_PAGES[part]
     pages = text.count("\f")
     require(pages == planned, f"Part {part} unplanned page count: {pages} vs {planned}")
+    part_charts = [CHARTS[k] for k in sorted(CHARTS) if int(k[0]) == part]
+    series_engine.check_pdf_figures(md, text, part_charts, label=f"Part {part}")
 
 
 def candidate(site=None):

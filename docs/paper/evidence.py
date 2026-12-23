@@ -53,10 +53,10 @@ def ratio(a, b):
     return 100 * (b / a - 1)
 
 
-def chart(key, title, labels, data, fmt, first, ref=0, mark=None):
+def chart(key, title, labels, data, fmt, first, ref=0, mark=None, **extra):
     require(len(labels) == len(data), key)
     CHARTS[key] = dict(
-        title=title, labels=labels, data=data, fmt=fmt, first=first, ref=ref, mark=mark
+        title=title, labels=labels, data=data, fmt=fmt, first=first, ref=ref, mark=mark, **extra
     )
 
 
@@ -333,7 +333,7 @@ def part1():
         short2=f"{short[1]['tps']:.2f}",
         longPartI=f"{counts['long_code']:,}",
         promptLengths=", ".join(
-            ("and " if p == PROMPTS[-1] else "") + f"{label.lower()} {counts[p]:,}"
+            ("and " if p == PROMPTS[-1] else "") + f"{counts[p]:,} tokens ({label.lower()})"
             for label, p in zip(LABELS, PROMPTS)
         ),
         chainA=f"{chain['mean_tps']:.2f}",
@@ -349,6 +349,52 @@ def part1():
     ):
         VALUES[result] = f"{float(VALUES[key]) * 255 / 256:.2f}"
     VALUES["chat"] = f"{top['t0']['chat_prose']['tps']:.2f}"
+    e2e_waits = [
+        run["tokens"] / run["e2e_tps"]
+        for p in PROMPTS
+        for run in top["t0"][p]["runs"]
+    ]
+    dec_waits = [
+        run["tokens"] / run["tps"]
+        for p in PROMPTS
+        for run in top["t0"][p]["runs"]
+    ]
+    base_waits = [
+        run["tokens"] / run["tps"]
+        for p in PROMPTS
+        for run in arms[keys[1]]["t0"][p]["runs"]
+    ]
+    long_e2e_waits = [
+        run["tokens"] / run["e2e_tps"] for run in top["t0"]["long_code"]["runs"]
+    ]
+    stock_runs = [run for p in PROMPTS for run in arms[keys[2]]["t0"][p]["runs"]]
+    fused_runs = [run for p in PROMPTS for run in arms[keys[4]]["t0"][p]["runs"]]
+    stock_tot_s = sum(run["tokens"] / run["tps"] for run in stock_runs)
+    stock_tot_t = sum(run["tokens"] for run in stock_runs)
+    fused_tot_s = sum(run["tokens"] / run["tps"] for run in fused_runs)
+    fused_tot_t = sum(run["tokens"] for run in fused_runs)
+    VALUES.update(
+        dflashAccept=f"{arms[keys[5]]['t0']['mean_accept']:.2f}",
+        aAccept=f"{arms[keys[6]]['t0']['mean_accept']:.2f}",
+        bAccept=f"{arms[keys[7]]['t0']['mean_accept']:.2f}",
+        cRoundDrop=f"{float(VALUES['cms0']) - float(VALUES['Cms0']):.2f}",
+        cOverBGain=f"{float(VALUES['C0']) - float(VALUES['B0']):.2f}",
+        dsparkStockAccept=f"{arms[keys[2]]['t0']['mean_accept']:.2f}",
+        dsparkFusedAccept=f"{arms[keys[4]]['t0']['mean_accept']:.2f}",
+        stockEffMs=f"{arms[keys[2]]['t0']['mean_ms_per_round'] / arms[keys[2]]['t0']['mean_accept']:.1f}",
+        fusedEffMs=f"{arms[keys[4]]['t0']['mean_ms_per_round'] / arms[keys[4]]['t0']['mean_accept']:.1f}",
+        stockPooledSec=f"{stock_tot_s:.2f}",
+        stockPooledMs=f"{stock_tot_s * 1000 / stock_tot_t:.2f}",
+        fusedPooledSec=f"{fused_tot_s:.2f}",
+        fusedPooledMs=f"{fused_tot_s * 1000 / fused_tot_t:.2f}",
+        waitBaseline=f"{mean(base_waits):.1f}",
+        waitFinal=f"{mean(dec_waits):.2f}",
+        e2eWait=f"{mean(e2e_waits):.2f}",
+        e2eWaitMin=f"{min(e2e_waits):.2f}",
+        e2eWaitMax=f"{max(e2e_waits):.2f}",
+        e2eLongWait=f"{mean(long_e2e_waits):.2f}",
+        shortSpreadPct=f"{100 * abs(short[1]['tps'] - short[0]['tps']) / top['t0']['short_code']['tps']:.1f}%",
+    )
     chart(
         "11",
         "Candidate C · output tokens per second",
@@ -357,10 +403,17 @@ def part1():
         ".2f",
         ["Greedy", "Sampled"],
         100,
+        kind="bar",
+        focal_idx=0,
+        cell_tones=[["", ""], ["", ""], ["", ""], ["crimson", ""]],
+        ref_label="100",
+        ref_dashed=True,
+        domain=[0, 142],
+        ticks=[50],
     )
     chart(
         "12",
-        "Time per greedy round · ms",
+        "2×2 ablation · MLX kernels vs DSpark drafter",
         ["Stock MLX", "Fused Metal"],
         [
             [arms[keys[i]]["t0"]["mean_ms_per_round"] for i in pair]
@@ -368,6 +421,33 @@ def part1():
         ],
         ".2f",
         ["Alone", "DSpark"],
+        kind="split_bar",
+        panels=[
+            {
+                "title": "Greedy speed (tok/s)",
+                "first": ["Alone", "DSpark"],
+                "data": [
+                    [arms[keys[i]]["t0"]["mean_tps"] for i in pair]
+                    for pair in [(1, 2), (3, 4)]
+                ],
+                "fmt": ".2f",
+                "ref": 0,
+                "domain": [0, 82],
+                "ticks": [40, 80],
+            },
+            {
+                "title": "Time per round (ms)",
+                "first": ["Alone", "DSpark"],
+                "data": [
+                    [arms[keys[i]]["t0"]["mean_ms_per_round"] for i in pair]
+                    for pair in [(1, 2), (3, 4)]
+                ],
+                "fmt": ".2f",
+                "ref": 0,
+                "domain": [0, 92],
+                "ticks": [40, 80],
+            },
+        ],
     )
     spot = a["kl_visual"]["spotlights"][0]
     require(
@@ -380,24 +460,87 @@ def part1():
         ("stock_bf16", "compose"),
         ("naive_tb8", "coding"),
         ("cand_c_qvgo8", "compose"),
+        ("cand_c_plus_kproj8", "compose"),
     ):
         require(
             max(dist[model], key=lambda row: row["prob"])["text"] == word,
             f"first choice in fixed passage for {model}",
         )
+    profs = a["kl_visual"]["profiles"]
+    VALUES.update(
+        klPositions=a["kl_visual"]["num_positions"],
+        naiveKlPos4=f"{spot['kl']['naive_tb8']:.5f}",
+        naiveKlMean=f"{profs['naive_tb8']['kl_mean']:.5f}",
+        naiveMaxMargin=f"{profs['naive_tb8']['max_margin']:.3f}",
+        naiveFlips=profs["naive_tb8"]["top1_mismatches"],
+        naiveLargeFlips=profs["naive_tb8"]["large_margin_mismatches"],
+        kprojKlPos4=f"{spot['kl']['cand_c_plus_kproj8']:.5f}",
+        kprojKlMean=f"{profs['cand_c_plus_kproj8']['kl_mean']:.5f}",
+        cKlPos4=f"{spot['kl']['cand_c_qvgo8']:.5f}",
+        cKlMean127=f"{profs['cand_c_qvgo8']['kl_mean']:.5f}",
+        cKlMax127=f"{profs['cand_c_qvgo8']['kl_max']:.5f}",
+        kprojFactor=round(spot["kl"]["cand_c_plus_kproj8"] / spot["kl"]["cand_c_qvgo8"]),
+        kprojMeanFactor=f"{profs['cand_c_plus_kproj8']['kl_mean'] / profs['cand_c_qvgo8']['kl_mean']:.1f}",
+        kprojFlips=profs["cand_c_plus_kproj8"]["top1_mismatches"],
+        kprojLargeFlips=profs["cand_c_plus_kproj8"]["large_margin_mismatches"],
+        kprojMaxMargin=f"{profs['cand_c_plus_kproj8']['max_margin']:.3f}",
+        cFlips127=profs["cand_c_qvgo8"]["top1_mismatches"],
+        cLargeFlips127=profs["cand_c_qvgo8"]["large_margin_mismatches"],
+        cMaxMargin127=f"{profs['cand_c_qvgo8']['max_margin']:.3f}",
+        kprojCompose=f"{100 * next(x['prob'] for x in dist['cand_c_plus_kproj8'] if x['text'] == 'compose'):.2f}%",
+        kprojCoding=f"{100 * next(x['prob'] for x in dist['cand_c_plus_kproj8'] if x['text'] == 'coding'):.2f}%",
+    )
     chart(
         "13",
-        "Next token · probability (%)",
-        ["Stock bf16", "Broad 8-bit", "Candidate C"],
+        "Next-token probability and KL shift · “Looped transformers de”",
+        ["Stock bf16", "Candidate C", "C + 8-bit keys", "Broad 8-bit"],
         [
             [
                 100 * next(x["prob"] for x in dist[k] if x["text"] == word)
                 for word in ("compose", "coding")
             ]
-            for k in ("stock_bf16", "naive_tb8", "cand_c_qvgo8")
+            for k in ("stock_bf16", "cand_c_qvgo8", "cand_c_plus_kproj8", "naive_tb8")
         ],
         ".2f",
         ["compose", "coding"],
+        kind="split_bar",
+        left_x=118,
+        divider_x=438,
+        panels=[
+            {
+                "title": "Top-2 probability (%)",
+                "first": ["compose", "coding"],
+                "focal_idx": 0,
+                "data": [
+                    [
+                        100 * next(x["prob"] for x in dist[k] if x["text"] == word)
+                        for word in ("compose", "coding")
+                    ]
+                    for k in ("stock_bf16", "cand_c_qvgo8", "cand_c_plus_kproj8", "naive_tb8")
+                ],
+                "fmt": ".2f",
+                "ref": 0,
+                "domain": [0, 25],
+                "ticks": [10, 20],
+                "cell_tones": [["", ""], ["", ""], ["", ""], ["", "crimson"]],
+            },
+            {
+                "title": "Pos-4 KL (nats)",
+                "first": ["KL"],
+                "val_w": 58,
+                "data": [
+                    [0.0],
+                    [spot["kl"]["cand_c_qvgo8"]],
+                    [spot["kl"]["cand_c_plus_kproj8"]],
+                    [spot["kl"]["naive_tb8"]],
+                ],
+                "fmt": ".4f",
+                "ref": 0,
+                "domain": [0, 0.21],
+                "ticks": [0.1, 0.2],
+                "row_tones": ["ink", "teal", "crimson", "crimson"],
+            },
+        ],
     )
     # Figure 4 gives each prompt equal weight. Each prompt has two greedy runs.
     rounds_only = mean(
@@ -408,32 +551,185 @@ def part1():
     VALUES.update(
         cPerRound=f"{top['t0']['mean_accept']:.2f}", cPerRoundOnly=f"{rounds_only:.2f}"
     )
+
+    def _pt(pid, lbl, key, acc_override=None):
+        t0 = arms[key]["t0"]
+        ms = float(t0["mean_ms_per_round"])
+        acc = float(acc_override if acc_override is not None else t0["mean_accept"])
+        tps = float(t0["mean_tps"])
+        return dict(id=pid, label=lbl, ms=ms, acc=acc, tps=tps)
+
+    roof_pts = [
+        _pt("stock", "Stock MLX", keys[1], 1.0),
+        _pt("stock_ds", "Stock + DSpark", keys[2]),
+        _pt("fused", "Fused Metal", keys[3], 1.0),
+        _pt("fused_ds", "Fused + DSpark", keys[4]),
+        _pt("dflash2", "DFlash 2", keys[5]),
+        _pt("cand_a", "Candidate A", keys[6]),
+        _pt("cand_b", "Candidate B", keys[7]),
+        _pt("cand_c", "Candidate C", keys[8]),
+    ]
     chart(
         "14",
-        "Greedy output · tokens per round",
-        ["DFlash 2", "A · Turbo", "B · Output layer", "C · Attention"],
-        [[arms[keys[i]]["t0"]["mean_accept"]] for i in [5, 6, 7, 8]],
+        "Greedy speed vs time per round · full climb and 100 tok/s crossing",
+        [p["label"] for p in roof_pts],
+        [[p["tps"]] for p in roof_pts],
         ".2f",
-        ["Tokens"],
+        ["tok/s"],
+        100,
+        kind="scatter_climb",
+        points=roof_pts,
+        panels=[
+            {
+                "subtitle": f"Full climb · {VALUES['s0']} to {VALUES['C0']} tok/s",
+                "px": [48, 326],
+                "py": [62, 234],
+                "x_domain": [8, 90],
+                "y_domain": [20, 114],
+                "x_ticks": [20, 40, 60, 80],
+                "y_ticks": [30, 60, 100],
+                "x_label": "Time per greedy round (ms)",
+                "y_label": "tok/s",
+                "h_lines": [
+                    {"value": 100, "label": "100 tok/s", "lx": 64, "ly": 103.5, "anchor": "start", "tone": "teal"},
+                ],
+                "zoom_box": {"x": [38.5, 47.5], "y": [94, 109]},
+                "paths": [
+                    {"ids": ["stock", "fused", "fused_ds", "dflash2", "cand_c"], "tone": "muted", "width": 1.2},
+                    {"ids": ["stock", "stock_ds"], "tone": "muted", "dash": "2,2", "width": 1.0},
+                ],
+                "plot_points": [
+                    {"id": "stock", "tone": "ink", "r": 3.0, "text": f"Stock ·\u00a0|{VALUES['s0']}", "dx": 0, "dy": 15, "anchor": "middle"},
+                    {"id": "fused", "tone": "ink", "r": 3.0, "text": f"Fused\n{VALUES['f0']}", "dx": -6, "dy": -3, "anchor": "end"},
+                    {"id": "stock_ds", "tone": "ink", "r": 3.2, "hollow": True, "text": f"Stock+DSpark ·\u00a0|{VALUES['d0']}", "dx": 4, "dy": -12, "anchor": "end"},
+                    {"id": "fused_ds", "tone": "ink", "r": 3.0, "text": f"+DSpark ·\u00a0|{VALUES['x0']}", "dx": 9, "dy": 4, "anchor": "start"},
+                    {"id": "dflash2", "tone": "ink", "r": 2.5},
+                    {"id": "cand_c", "tone": "teal", "r": 3.2},
+                ],
+            },
+            {
+                "subtitle": "Crossing 100 tok/s · DFlash 2 to C",
+                "px": [388, 624],
+                "py": [62, 234],
+                "x_domain": [39, 47.2],
+                "y_domain": [94, 109],
+                "x_ticks": [40, 42, 44, 46],
+                "y_ticks": [95, 100, 105],
+                "x_label": "Time per greedy round (ms)",
+                "h_lines": [
+                    {"value": 100, "label": "100 tok/s", "lx": 39.25, "ly": 100.7, "anchor": "start", "tone": "teal"},
+                ],
+                "paths": [
+                    {"ids": ["dflash2", "cand_a", "cand_b", "cand_c"], "tone": "muted", "width": 1.3},
+                ],
+                "plot_points": [
+                    {"id": "dflash2", "tone": "ink", "r": 3.3, "text": f"DFlash 2 ·\u00a0|{VALUES['c0']}", "dx": 4, "dy": 16, "anchor": "end"},
+                    {"id": "cand_a", "tone": "ink", "r": 3.3, "text": f"A ·\u00a0|{VALUES['A0']}", "dx": -9, "dy": 12, "anchor": "end"},
+                    {"id": "cand_b", "tone": "ink", "r": 3.3, "text": f"B ·\u00a0|{VALUES['B0']}", "dx": 8, "dy": -9, "anchor": "start"},
+                    {"id": "cand_c", "tone": "teal", "r": 4.4, "text": f"C ·\u00a0|{VALUES['C0']}", "dx": 9, "dy": 4, "anchor": "start"},
+                ],
+            },
+        ],
     )
     q = source(
         "06*/runs/turbo_quality*.json",
         "I · candidates.C_head_qvgo8_gs32_turbo.tier2.by_width.M=8",
     )
     w = q["candidates"]["C_head_qvgo8_gs32_turbo"]["tier2"]["by_width"]["M=8"]
+    a_m8 = q["candidates"]["A_bf16_turbo"]["tier2"]["by_width"]["M=8"]
+    t3b = q["tier3b_sampled_tree_nll"]
+    t3a = q["candidates"]["C_head_qvgo8_gs32_turbo"]["tier3_token_force"]
+    t3a_ref, t3a_cand = t3a["reference"], t3a["candidate"]
+    t3a_diff_pp = 100 * (t3a_cand["mismatch_rate"] - t3a_ref["mismatch_rate"])
+    t3a_lb_pp = 100 * t3a["verdict"]["rate"]["observed"]
+    t3a_tol_pp = 100 * t3a["verdict"]["rate"]["threshold"]
     VALUES.update(
         positions=w["positions"],
         flips=w["top1_mismatches"],
+        aFlips=a_m8["top1_mismatches"],
         large=w["large_margin_mismatches"],
         kl=f"{w['kl_mean']:.6f}",
         klMax=f"{w['kl_max']:.6f}",
         largest=f"{w['max_disagree_margin']:.2f}",
+        cTop1Agree=f"{100 * (w['positions'] - w['top1_mismatches']) / w['positions']:.2f}%",
+        cPplDelta=pct(w["rel_ppl_delta_pct"]),
+        treeRollouts=t3b["n_rollouts"],
+        treeDeltaNll=f"{t3b['delta_nll']:.4f}",
+        treeSeNll=f"{t3b['se_delta']:.4f}",
+        t3aPos=t3a_cand["positions"],
+        t3aCandMis=t3a_cand["mismatches"],
+        t3aRefMis=t3a_ref["mismatches"],
+        t3aDiffPp=f"{t3a_diff_pp:+.2f} pp".replace("-", "−"),
+        t3aLbPp=f"{t3a_lb_pp:+.2f} pp".replace("-", "−"),
+        t3aTolPp=f"{t3a_tol_pp:.2f} pp",
+        t3aMaxMargin=f"{t3a_cand['max_margin']:.3f}",
+        t3aLarge=t3a_cand["large_events"],
     )
-    t = source("06*/runs/turbo_tier4*.json", "I · arms.C.capability.tasks")["arms"][
-        "C"
-    ]["capability"]
+    e01_bf16 = source(
+        "01*/runs/bench_bf16_dflash2_t0.json",
+        "I · early Nov 25 bf16 DFlash 2 run (192 tokens, mean_median_decode_tps)",
+    )
+    e01_tb8 = source(
+        "01*/runs/bench_tb8_dflash2_t0.json",
+        "I · early Nov 25 broad 8-bit DFlash 2 run (192 tokens, max_draft=3, mean_median_decode_tps)",
+    )
+    e01_tokens = next(iter(e01_bf16["prompts"].values()))["trials"][0]["tokens"]
+    require(e01_tokens == next(iter(e01_tb8["prompts"].values()))["trials"][0]["tokens"], "Exp 01 tokens")
+    VALUES.update(
+        exp01Bf16=f"{e01_bf16['mean_median_decode_tps']:.2f}",
+        exp01Tb8=f"{e01_tb8['mean_median_decode_tps']:.2f}",
+        exp01Tokens=e01_tokens,
+    )
+    t4_raw = source("06*/runs/turbo_tier4*.json", "I · arms.base/A/B/C.capability.tasks")
+    t4_arms = t4_raw["arms"]
+    t = t4_arms["C"]["capability"]
     VALUES["tasks"] = f"{sum(x['passed'] for x in t['tasks'])}/{len(t['tasks'])}"
+    VALUES["baseTasks"] = f"{sum(x['passed'] for x in t4_arms['base']['capability']['tasks'])}/{len(t4_arms['base']['capability']['tasks'])}"
+    a_tasks = f"{sum(x['passed'] for x in t4_arms['A']['capability']['tasks'])}/{len(t4_arms['A']['capability']['tasks'])}"
+    b_tasks = f"{sum(x['passed'] for x in t4_arms['B']['capability']['tasks'])}/{len(t4_arms['B']['capability']['tasks'])}"
     require(VALUES["tasks"] == t["score"] == "22/22", "C tasks")
+    require(VALUES["baseTasks"] == "20/22" and a_tasks == b_tasks == "21/22", "base/A/B tasks")
+    VALUES["abTasks"] = a_tasks
+    e04_readme = source("04*/README.md", "I · Experiment 04 K=16 vs K=32 verdict")
+    e04_sum = source("04*/runs/selector_width_summary.json", "I · Experiment 04 K=32 stock-oracle NLL delta")
+    require("KEEP `K=16`" in e04_readme and "REJECT `K=32`" in e04_readme, "Exp 04 K=16/K=32 verdict")
+    VALUES["exp04NllDelta"] = f"{e04_sum['sampled_stock_screen']['delta_nats']:+.5f}"
+    VALUES["exp04NllUb"] = f"{e04_sum['sampled_stock_screen']['upper_95']:+.4f}"
+    require("0.05" in e04_readme, "Exp 04 NLL limit in README")
+    VALUES["exp04NllLimit"] = "+0.05"
+    e04_k16_s = [val["tps"] for key, val in e04_sum["cells"].items() if "/K16/short" in key]
+    e04_k32_s = [val["tps"] for key, val in e04_sum["cells"].items() if "/K32/short" in key]
+    e04_k16_v_whole = [val["tps"] for key, val in e04_sum["cells"].items() if "/K16/visible" in key]
+    e04_k32_v_whole = [val["tps"] for key, val in e04_sum["cells"].items() if "/K32/visible" in key]
+    e04_k16_v_vis = [val["visible_tps"] for key, val in e04_sum["cells"].items() if "/K16/visible" in key]
+    e04_k32_v_vis = [val["visible_tps"] for key, val in e04_sum["cells"].items() if "/K32/visible" in key]
+    e04_s_prompts = {key.split("/")[0] for key in e04_sum["cells"] if "/short" in key}
+    e04_v_prompts = {key.split("/")[0] for key in e04_sum["cells"] if "/visible" in key}
+    require(
+        len(e04_k16_s) == len(e04_k32_s) == 10
+        and len(e04_k16_v_whole) == len(e04_k32_v_whole) == 4
+        and len(e04_k16_v_vis) == len(e04_k32_v_vis) == 4
+        and len(e04_s_prompts) == 5
+        and len(e04_v_prompts) == 2,
+        "Exp 04 cell counts",
+    )
+    VALUES["exp04K16Range"] = f"{min(e04_k16_s):.1f}–{max(e04_k16_s):.1f}"
+    VALUES["exp04K32Range"] = f"{min(e04_k32_s):.1f}–{max(e04_k32_s):.1f}"
+    VALUES["exp04K16VisRange"] = f"{min(e04_k16_v_vis):.1f}–{max(e04_k16_v_vis):.1f}"
+    VALUES["exp04K32VisRange"] = f"{min(e04_k32_v_vis):.1f}–{max(e04_k32_v_vis):.1f}"
+    VALUES["exp04K16VisWhole"] = f"{min(e04_k16_v_whole):.1f}–{max(e04_k16_v_whole):.1f}"
+    VALUES["exp04K32VisWhole"] = f"{min(e04_k32_v_whole):.1f}–{max(e04_k32_v_whole):.1f}"
+    s1 = e04_sum["slots"]["1"]
+    VALUES["exp04Slot1O16"] = f"{100 * s1['overlap16']:.1f}%"
+    VALUES["exp04Slot1O32"] = f"{100 * s1['overlap32']:.1f}%"
+    deltas_2_7 = [
+        100 * (s["overlap32"] - s["overlap16"])
+        for k, s in e04_sum["slots"].items()
+        if int(k) >= 2
+    ]
+    require(len(deltas_2_7) == 6, "Exp 04 slots 2–7 count")
+    VALUES["exp04Slots2to7Min"] = f"+{min(deltas_2_7):.1f}"
+    VALUES["exp04Slots2to7Max"] = f"+{max(deltas_2_7):.1f}"
     config = source("06*/README.md", "I · A/B/C configurations and quality limits")
     require(
         "Candidate B + 8-bit" in config
@@ -534,6 +830,21 @@ def part1():
         joinChatCut=VALUES["joinChat"].removeprefix("−"),
         acChatSpread=VALUES["acChatControl"].removeprefix("−"),
         acCodeSpread=VALUES["acCodeControl"].lstrip("+−"),
+    )
+    ac_vals = [
+        ratio(ac["median_ms"][p + "/w8"]["installed"], ac["median_ms"][p + "/w8"]["shared_input"])
+        for p in ("chat_prose", "short_code", "cold_glass")
+    ]
+    ac_ctrl_vals = [
+        abs(ratio(ac["median_ms"][p + "/w8"]["installed"], ac["median_ms"][p + "/w8"]["control_twin"]))
+        for p in ("chat_prose", "short_code", "cold_glass")
+    ]
+    VALUES.update(
+        acMinSlow=pct(min(ac_vals)),
+        acMaxSlow=pct(max(ac_vals)),
+        acMinSlowMag=pct(min(ac_vals)).lstrip("+"),
+        acMaxSlowMag=pct(max(ac_vals)).lstrip("+"),
+        acControlMax=f"{max(ac_ctrl_vals):.2f}%",
     )
     schedule = source("03*/README.md", "I · width, route slots per tile and speed rule")
     require(
@@ -740,6 +1051,7 @@ def part2():
             0.015,
         )
         VALUES["gain" + str(t)] = pct(s["gain_pct"])
+    VALUES["v2DayDrift"] = f"{ratio(v['t0_summary']['turbo2_tps'], old['t0']['turbo2_mean_tps']):.1f}%"
     for key, prompt in [("Chat", "chat_prose"), ("Code", "long_code")]:
         row = v["t1_summary"]["per_workload"][prompt]
         near(
@@ -769,6 +1081,12 @@ def part2():
         ],
         "+.2f",
         ["Greedy", "Sampled"],
+        kind="bar",
+        focal_idx=0,
+        cell_tones=[["", ""], ["", ""], ["", "crimson"], ["", ""]],
+        ref_dashed=True,
+        domain=[-2, 12],
+        ticks=[6, 12],
     )
     for p in PROMPTS:
         z = v["t0_summary"]["per_workload"][p]
@@ -903,19 +1221,45 @@ def part2():
         [[d[k + "_ms"][str(x)] for k in ("chain", "tree")] for x in (2, 4, 6, 8)],
         ".2f",
         ["Chain", "Tree"],
+        kind="bar",
+        focal_idx=1,
+        domain=[0, 32],
+        ticks=[10, 20, 30],
+        pdf_pitch=22,
     )
     for i in [1, 8]:
         for short, key in (("expert", "moe48_extrouter"), ("head", "lm_head")):
             VALUES[short + str(i)] = f"{d['components_m8_ms'][f'{key}_M{i}']:.3f}"
     probe = source(
         "11*/runs/*chat-diagnosis/summary.json",
-        "II · ladder_medians_ms.masked and component_medians_ms",
+        "II · ladder_medians_ms.masked, component_medians_ms and channel_counts",
     )
-    stops = source(
-        "11*/runs/*chat-followup/summary.json", "II · funnel.greedy_archive.chat_prose"
-    )["funnel"]["greedy_archive"]["chat_prose"]
+    cc = probe["channel_counts"]
+    require(all(set(x.keys()) == {"reasoning_only"} for x in cc.values()), "Exp 11 reasoning_only counts")
+    diag_total = sum(x["reasoning_only"] for x in cc.values())
+    require(diag_total == 28, "Exp 11 28 reasoning_only runs")
+    followup = source(
+        "11*/runs/*chat-followup/summary.json", "II · funnel.greedy_archive.chat_prose and channels"
+    )
+    stops = followup["funnel"]["greedy_archive"]["chat_prose"]
     check_chat(stops)
+    long_p0 = followup["channels"]["pooled_long_phases"]["0"]
+    direct_cp = [r for r in followup["channels"]["direct"] if r["workload"] == "chat_prose"]
+    direct_all_t0 = [r for r in followup["channels"]["direct"] if r.get("seed") is None]
+    require(len(direct_all_t0) == 4, "direct T0 four prompts")
+    (direct_t0,) = [r for r in direct_cp if r.get("seed") is None]
+    direct_t1 = [r for r in direct_cp if r.get("seed") is not None]
+    require(len(direct_t1) == 5, "direct chat_prose T1 seeds")
     VALUES.update(
+        diagReasoningRuns=str(diag_total),
+        phaseEcho=f"{long_p0['prompt_echo']['tps']:.2f}",
+        phaseThink=f"{long_p0['steady_thinking']['tps']:.2f}",
+        phaseVisible=f"{long_p0['visible_answer']['tps']:.2f}",
+        directMinT0=f"{min(r['decode_tps'] for r in direct_all_t0):.2f}",
+        directMaxT0=f"{max(r['decode_tps'] for r in direct_all_t0):.2f}",
+        directMeanT0=f"{mean(r['decode_tps'] for r in direct_all_t0):.2f}",
+        directChatT0=f"{direct_t0['decode_tps']:.2f}",
+        directChatT1=f"{mean(r['decode_tps'] for r in direct_t1):.2f}",
         chatRounds=sum(stops.values()),
         masked=stops["matching_child_masked"],
         early=sum(stops.values()) - stops["full_depth_bonus"],
@@ -943,11 +1287,32 @@ def part2():
     require(len(rows) == 5 and all(len(x) == 7 for x in rows), "context report shape")
     chart(
         "23",
-        "Cache size · MB at each context length",
+        "Context scaling · KV cache size and 8-row check time",
         [x[0].split()[0] + " tokens" for x in rows],
         [[int(x[k].split()[0]) for k in (2, 4)] for x in rows],
         ".0f",
         ["bf16", "KV8"],
+        kind="split_bar",
+        panels=[
+            {
+                "title": "KV cache size (MB)",
+                "first": ["bf16", "KV8"],
+                "data": [[int(x[k].split()[0]) for k in (2, 4)] for x in rows],
+                "fmt": ".0f",
+                "ref": 0,
+                "domain": [0, 860],
+                "ticks": [400, 800],
+            },
+            {
+                "title": "8-row check time (ms)",
+                "first": ["bf16", "KV8"],
+                "data": [[float(x[1]), float(x[3])] for x in rows],
+                "fmt": ".2f",
+                "ref": 0,
+                "domain": [0, 44],
+                "ticks": [20, 40],
+            },
+        ],
     )
     for i, row in enumerate(rows):
         VALUES[f"context{i}"] = " | ".join([row[0].split()[0], row[1], row[3]])
@@ -958,6 +1323,8 @@ def part2():
         ctx0=rows[0][1],
         ctx1=rows[-1][1],
         ctx8=rows[-1][3],
+        ctx1Mb=rows[-1][2],
+        ctx8Mb=rows[-1][4],
         cachepct=f"{-ratio(*CHARTS['23']['data'][-1]):.0f}%",
     )
 
@@ -1405,6 +1772,12 @@ def part3():
         diffs,
         "+.2f",
         ["Change"],
+        kind="bar",
+        focal_idx=0,
+        row_tones=["crimson", "crimson", "crimson", "teal"],
+        ref_dashed=True,
+        domain=[-8, 8],
+        ticks=[-8, 8],
     )
     check_perplexity(e["tier2_by_width"])
     visible = source(
@@ -1469,12 +1842,20 @@ def part3():
         rows,
         ".2f",
         ["Mean"],
+        kind="bar",
+        focal_idx=0,
+        row_tones=["muted", "teal", "crimson"],
+        domain=[0, 35],
+        ticks=[10, 20, 30],
     )
     h = source(
         "14*/runs/*run3/summary.json",
-        "III · evaluations excluding step 0, gate, stage_5, paired_delta_against_stock",
+        "III · evaluations excluding step 0, gate, stage_5, paired_delta_against_stock, stock_score_scale_control",
     )
     source("14*/README.md", "III · selection score definition and test design")
+    scale_ctrl = h["stock_score_scale_control"]["1.15"]["selection_score"]
+    require(scale_ctrl > h["gate"]["threshold"], "Exp 14 scale=1.15 control")
+    VALUES["scaleControl"] = f"{scale_ctrl:.4f}"
     candidates = [x for ev in h["evaluations"].values() for x in ev if x["step"]]
     for k, ev in h["evaluations"].items():
         top = max(ev[1:], key=lambda x: x["selection_score"])
@@ -1574,6 +1955,10 @@ def part3():
         ],
         ".2f",
         ["Old", "Frequency"],
+        kind="bar",
+        focal_idx=1,
+        domain=[0, 100],
+        ticks=[50, 100],
     )
     metrics = ("chat_S1", "code_S2", "code_math_S2")
     reference = i["table"]["stock_frspec_65536"]
@@ -1753,6 +2138,12 @@ def timing_control(paired_run):
         "sample control",
     )
     VALUES["controlSamples"] = f"{pct(lo)} to {pct(hi)}"
+    VALUES["exp15IdenticalControl"] = pct(control["suites"]["exp11_anchor_t0"]["gain_pct"])
+    VALUES["exp15ControlT0"] = pct(control["suites"]["exp11_anchor_t0"]["gain_pct"])
+    VALUES["exp15ControlT1"] = pct(control["suites"]["exp11_anchor_t1"]["gain_pct"])
+    aa_null = paired_run["in_process"]["aa_null_stock"]
+    VALUES["exp15InProcNull"] = pct(aa_null["mean"])
+    VALUES["exp15InProcNullCI"] = f"{pct(aa_null['lo'])} to {pct(aa_null['hi'])}"
     blocks = paired_run["g1_null_calibration"]
     require(
         "base blocks 1 and 2" in paired_run["rule"]["branch_ABBA"],
@@ -1932,6 +2323,21 @@ def paired(rule=None):
         list(zip(VALUES["procBlocks"], VALUES["branchBlocks"])),
         "+.2f",
         ["Lists", "Versions"],
+        kind="bar",
+        focal_idx=1,
+        ref_dashed=True,
+        domain=[0, 2.5],
+        ticks=[1, 2],
+    )
+    common_py = source("15*/scripts/exp15f_common.py", "III · exact target and drafter checkpoint IDs and commits")
+    require(
+        "thinkingmachines/Inkling-2-Mini" in common_py
+        and "c9d028302cd0f035fdf8e7e91f089a4ce94d2195" in common_py
+        and "OpenUncensored/Inkling-2-Mini-Uncensored" in common_py
+        and "4e5f06d72b5a70c9dcd5e8046aea576eb3ee8487" in common_py
+        and "incoai/Inkling-2-Mini-DFlash2" in common_py
+        and "4f9088ea66c21f2b99ed657d1941c306b03e84d2" in common_py,
+        "Exp 15F checkpoint IDs",
     )
     for key in (
         "exp11_anchor_t0",
@@ -1964,6 +2370,8 @@ def paired(rule=None):
     # Use the verified rates before rounding to test all three speed cutoffs.
     decision = j["decision"]
     proc_summary = j["in_process"]["across_blocks"]
+    VALUES["exp15AnchorInProcT1"] = pct(j["in_process"]["suites"]["exp11_anchor_t1"]["gain_pct"])
+    VALUES["exp15AnchorInProcT1Mag"] = f"{abs(j['in_process']['suites']['exp11_anchor_t1']['gain_pct']):.2f}%"
     versions_summary = j["branch_abba"]
     worst = min(
         suite["gain_pct"]
@@ -2018,6 +2426,20 @@ def paired(rule=None):
         require(
             diff == {tuple(x["unit"]) for x in audit["differences"]}, "difference list"
         )
+        if target == "base":
+            sc_diff = next(x for x in audit["differences"] if tuple(x["unit"]) == ("anchor", "short_code"))
+            require(
+                sc_diff["position"] == 182
+                and sc_diff["stock_text"] == " key"
+                and sc_diff["emp_text"] == " mapping"
+                and sc_diff["S"]["within_one_bf16_ulp"] is True
+                and sc_diff["E"]["within_one_bf16_ulp"] is True,
+                "Part III base short_code split mismatch",
+            )
+            VALUES["p3ShortSplitIdx"] = str(sc_diff["position"])
+            VALUES["p3ShortSplitPos"] = str(sc_diff["position"] + 1)
+            VALUES["p3ShortOldTok"] = sc_diff["stock_text"].strip()
+            VALUES["p3ShortNewTok"] = sc_diff["emp_text"].strip()
         control = j["fullhead_control"][target]
         raw_control = source(
             prefix + f"fullhead-control-{target}.json",

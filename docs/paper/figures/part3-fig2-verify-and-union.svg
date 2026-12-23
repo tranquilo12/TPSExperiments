@@ -1,23 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 139" width="496" height="139" role="img" aria-label="Distinct experts per layer visit · eight rows. One chat — Mean 25.31. Two chats — Mean 28.10. Chat and short code — Mean 31.85.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 145" width="496" height="145" role="img" aria-label="Distinct experts per layer visit · eight rows. One chat — Mean 25.31. Two chats — Mean 28.10. Chat and short code — Mean 31.85.">
   <title>Distinct experts per layer visit · eight rows. One chat — Mean 25.31. Two chats — Mean 28.10. Chat and short code — Mean 31.85.</title>
   <desc>One chat — Mean 25.31. Two chats — Mean 28.10. Chat and short code — Mean 31.85.</desc>
 <text x="3" y="17" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="600">Distinct experts per layer visit · eight rows</text>
-<text x="491" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Mean</text>
-<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
-<path d="M151.0 46 L151.0 137" stroke="var(--fig-muted, #544562)" stroke-width="1"/>
-<text x="151.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
-<text x="405.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">31.85</text>
-<text x="3" y="66" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">One chat</text>
-<path d="M151.0 62 L352.84 62" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="352.84" cy="62" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="66" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">25.31</text>
-<text x="3" y="96" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Two chats</text>
-<path d="M151.0 92 L375.1 92" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="375.1" cy="92" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">28.10</text>
-<text x="3" y="126" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Chat and short code</text>
-<path d="M151.0 122 L405.0 122" stroke="var(--fig-teal, #245A48)" stroke-width="1"/>
-<circle cx="405.0" cy="122" r="2.8" fill="var(--fig-teal, #245A48)"/>
-<text x="491" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">31.85</text>
-<path d="M3 137 L493 137" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1"/>
+<text x="491.0" y="39" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="600">Mean</text>
+<path d="M3 46 L493 46" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
+<path d="M158.0 46 L158.0 143" stroke="var(--fig-muted, #544562)" stroke-width="1.0"/>
+<text x="158.0" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">0</text>
+<text x="226.57" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">10</text>
+<text x="295.14" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">20</text>
+<text x="363.71" y="39" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="middle" font-weight="400">30</text>
+<text x="3" y="67" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">One chat</text>
+<rect x="158.00" y="57.50" width="173.57" height="11.00" rx="1.2" fill="var(--fig-muted, #544562)" fill-opacity="0.90"/>
+<text x="491.0" y="67" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-muted, #544562)" text-anchor="end" font-weight="400">25.31</text>
+<text x="3" y="99" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-ink, #352541)" text-anchor="start" font-weight="400">Two chats</text>
+<rect x="158.00" y="89.50" width="192.71" height="11.00" rx="1.2" fill="var(--fig-teal, #245A48)" fill-opacity="0.90"/>
+<text x="491.0" y="99" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-teal, #245A48)" text-anchor="end" font-weight="400">28.10</text>
+<text x="3" y="131" font-family="'Instrument Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="start" font-weight="400">Chat and short code</text>
+<rect x="158.00" y="121.50" width="218.43" height="11.00" rx="1.2" fill="var(--fig-crimson, #9C4723)" fill-opacity="0.90"/>
+<text x="491.0" y="131" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="13" fill="var(--fig-crimson, #9C4723)" text-anchor="end" font-weight="400">31.85</text>
+<path d="M3 143 L493 143" stroke="var(--fig-rule, #D6CEBE)" stroke-width="1.0"/>
 </svg>

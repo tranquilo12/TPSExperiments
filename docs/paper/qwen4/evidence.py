@@ -122,6 +122,13 @@ def _collect_exp16(v: dict[str, Any]) -> dict[str, Any]:
     v["p0_m6_moe_mult"] = _ratio_fmt(
         chat["6"]["profile"]["component_ms"]["routed_moe"] / chat["1"]["profile"]["component_ms"]["routed_moe"], 2
     )
+    moe6 = float(chat["6"]["profile"]["component_ms"]["routed_moe"])
+    floor6 = float(chat["6"]["union_moe_floor_ms"])
+    moe16 = float(chat["16"]["profile"]["component_ms"]["routed_moe"])
+    floor16 = float(chat["16"]["union_moe_floor_ms"])
+    v["p0_m6_moe_gap"] = fmt_num(moe6 - floor6, 2)
+    v["p0_m6_moe_ratio"] = _ratio_fmt(moe6 / floor6, 2)
+    v["p0_m16_moe_ratio"] = _ratio_fmt(moe16 / floor16, 2)
 
     m1_steps = [e16["p0"][w]["1"]["profile"]["step_ms"] for w in ("math_reasoning-512", "short_code-512", "chat_prose-512", "long_code-4096", "long_code-16384")]
     v["p0_m1_min"] = fmt_num(min(m1_steps), 2)
@@ -634,6 +641,7 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     math_tot = math_unclosed = math_fair = 0
     fair_trials = tot_trials = 0
     math_a_s: list[float] = []
+    math_b_s: list[float] = []
     tp_a_tok = tp_b_tok = 0
     tp_a_s = tp_b_s = 0.0
     tp25_a_tok = tp25_b_tok = 0
@@ -689,6 +697,8 @@ def _collect_exp19(v: dict[str, Any]) -> None:
                     math_fair += 1
                 if sl.startswith("A"):
                     math_a_s.append(float(run["decode_s"]))
+                elif sl.startswith("B"):
+                    math_b_s.append(float(run["decode_s"]))
                 if run["emitted_tokens"] == 1024 and 248069 not in run["token_ids"]:
                     math_unclosed += 1
         if mode == "primary":
@@ -705,7 +715,11 @@ def _collect_exp19(v: dict[str, Any]) -> None:
                 if a_len < 256:
                     require(
                         blk["runs"]["A2"]["emitted_tokens"] == a_len
-                        and blk["runs"]["B2"]["emitted_tokens"] == b_len == 256,
+                        and blk["runs"]["B2"]["emitted_tokens"] == b_len == 256
+                        and blk["runs"]["A1"]["token_ids"][-1] == 248046
+                        and blk["runs"]["A2"]["token_ids"][-1] == 248046
+                        and blk["runs"]["B1"]["token_ids"][-1] != 248046
+                        and blk["runs"]["B2"]["token_ids"][-1] != 248046,
                         f"unexpected short_code early-stop symmetry on {bf.name}",
                     )
                     sc_early.append((int(blk["seed"]), int(a_len)))
@@ -762,8 +776,11 @@ def _collect_exp19(v: dict[str, Any]) -> None:
     v["ch_fair_trials"] = f"{fair_trials}/{tot_trials}"
     v["ch_math_fair_n"] = f"{math_fair}/{math_tot}"
     v["ch_math_stock_s"] = fmt_num(sum(math_a_s) / len(math_a_s), 1)
-    v["ch_256_wait_a"] = fmt_num(256.0 / st["primary"]["a_pooled_decode_tps"], 1)
-    v["ch_256_wait_b"] = fmt_num(256.0 / st["primary"]["b_pooled_decode_tps"], 1)
+    math_b_mean = sum(math_b_s) / len(math_b_s)
+    require(abs(math_b_mean - 7.2244) < 0.02, f"unexpected math champion mean {math_b_mean:.4f}")
+    v["ch_math_champ_s"] = fmt_num(math_b_mean, 1)
+    v["ch_256_wait_a"] = fmt_num(255.0 / st["primary"]["a_pooled_decode_tps"], 1)
+    v["ch_256_wait_b"] = fmt_num(255.0 / st["primary"]["b_pooled_decode_tps"], 1)
     tp_a_tps = tp_a_tok / tp_a_s
     tp_b_tps = tp_b_tok / tp_b_s
     tp_ratio = tp_b_tps / tp_a_tps

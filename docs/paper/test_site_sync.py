@@ -141,6 +141,7 @@ class SiteSyncTests(unittest.TestCase):
 
     def test_zero_em_dashes_across_all_site_outputs(self) -> None:
         check_paths = [
+            SITE / "src/layouts/Writing.astro",
             SITE / "src/pages/writing/chasing-100-tps-on-metal.astro",
             SITE / "src/pages/writing/m3max-turbo-v2-v3.astro",
             SITE / "src/pages/writing/m3max-ceilings-and-shortlists.astro",

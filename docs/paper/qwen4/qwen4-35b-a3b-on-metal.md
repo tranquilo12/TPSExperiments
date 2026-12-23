@@ -16,7 +16,7 @@ contentsintro: "A 43 GB hybrid model on one M3 Max: audit, width sweep, Metal fu
 ::: {.pagebreak}
 :::
 
-On a MacBook Pro M3 Max running a **43.02 GB** hybrid model, observed 256-token code decode fell from **6.16 to 3.21 seconds**. Across the broader benchmark mean, lifting decode from **42.61** to **98.34 tok/s** projects a 256-token decode dropping from about 6.0 to **2.6 seconds**, excluding prompt reading. Longer 1,024-token stock math traces averaged 23.1 seconds of decode, a pause that breaks your train of thought during debugging.
+On a MacBook Pro M3 Max running a **43.02 GB** hybrid model, fused Metal kernels and block drafting cut observed 256-token code decode from **6.16 to 3.21 seconds**. Across the broader benchmark mean, lifting decode from **42.61** to **98.34 tok/s** projects a 256-token reply dropping from about 6.0 to **2.6 seconds** (excluding prompt reading). Longer 1,024-token math traces fell from 23.1 to **7.2 seconds**, turning a focus-breaking pause into a brief wait.
 
 In Series I ([Part I](https://shriramsunder.com/writing/chasing-100-tps-on-metal/), [Part II](https://shriramsunder.com/writing/m3max-turbo-v2-v3/), and [Part III](https://shriramsunder.com/writing/m3max-ceilings-and-shortlists/)), we pushed `Inkling-2-Mini`, a 21 GB [looped](https://shriramsunder.com/writing/glossary/#gloss-looped-transformer) model, past 100 tok/s on one M3 Max. Visible technical prose stayed below that mark. Here weights double to **43.02 GB** decimal (40.07 [GiB](https://shriramsunder.com/writing/glossary/#gloss-gib-gb) binary), and sliding-window attention becomes a 3:1 hybrid stack. This paper tests whether fused [Metal](https://shriramsunder.com/writing/glossary/#gloss-metal) kernels, [DFlash 2](https://shriramsunder.com/writing/glossary/#gloss-block-diffusion) block drafting, and [draft-vocabulary shortlisting](https://shriramsunder.com/writing/glossary/#gloss-frspec) still pay off on a community-modified MLX conversion of **Qwen4-35B-A3B**. Exact checkpoint IDs appear in Appendix B.
 
@@ -29,12 +29,12 @@ Think of Qwen4’s **3:1 hybrid stack** as four parts:
 
 Two measurement conventions separate Series II from Series I before reading the headlines. First, [decode speed](https://shriramsunder.com/writing/glossary/#gloss-tok-per-sec) here **excludes** the prompt-supplied first token, whereas Series I headline rates include it. GPU memory telemetry uses binary **[gibibytes (`GiB`)](https://shriramsunder.com/writing/glossary/#gloss-gib-gb)** of 1,073,741,824 bytes each, so 43.02 GB of weights equal 40.07 GiB. Second, all 20/20 primary timed math runs spent their 1,024-token budget inside the [reasoning channel](https://shriramsunder.com/writing/glossary/#gloss-reasoning-channel) without closing `</think>` to emit a visible answer.
 
-::: {.callout title="Summary of results · Speed and memory"}
-We combined a 16-bit [bf16](https://shriramsunder.com/writing/glossary/#gloss-bf16) block drafter, a smaller draft shortlist, and fused Metal kernels on Qwen4-35B-A3B. Primary sampled mean decode rose from **42.61 to 98.34 tok/s** (**2.31×** arithmetic ratio; **2.233×** geometric mean of paired block ratios, 95% CI [2.038, 2.468]). Timed math stayed inside reasoning. Peak GPU memory stayed nearly flat within roughly 2 GiB up to 32,768 tokens. Experiment 19 breaks down exact per-workload gains, pooled token-weighted rates, and memory noise.
+::: {.callout title="Summary of results: Speed and memory"}
+We combined a 16-bit [bf16](https://shriramsunder.com/writing/glossary/#gloss-bf16) block drafter, a smaller draft shortlist, and fused Metal kernels on Qwen4-35B-A3B. Primary sampled mean decode rose from **42.61 to 98.34 tok/s** (**2.31×** arithmetic ratio; **2.233×** geometric mean of paired block ratios, 95% confidence interval (CI) [2.038, 2.468]). Timed math stayed inside reasoning. Peak GPU memory stayed nearly flat within roughly 2 GiB up to 32,768 tokens. Experiment 19 breaks down exact per-workload gains, pooled token-weighted rates, and memory noise.
 :::
 
-::: {.callout .caveat title="Summary of results · Quality contract"}
-Low-level GPU parity, float32 reference scoring, and primary sampled likelihood all passed. Paired 36-item QA passed McNemar’s test yet missed its separate −2 percentage-point **non-inferiority** bound, so its worst plausible drop could not be ruled out. Most importantly, **the locked quality contract failed its unrestricted sampling gate**. Over five unrestricted pairs, the lower confidence bound (+0.0540) exceeded our +0.05-nat loss limit (nats measure surprise via natural logarithms). A 25-pair follow-up probe spanned zero yet could not rule out a +0.05-nat drop, and greedy output differed from stock on all five workloads.
+::: {.callout .caveat title="Summary of results: Quality contract"}
+Low-level GPU parity, float32 reference scoring, and primary sampled likelihood all passed. On 36 paired question-answering (QA) items, the champion slipped by one item (29 to 28); the small sample passed [McNemar’s test](https://shriramsunder.com/writing/glossary/#gloss-mcnemar) yet could not rule out an unacceptable −2 percentage-point drop ([non-inferiority](https://shriramsunder.com/writing/glossary/#gloss-mcnemar)). Most importantly, **the locked quality contract failed its unrestricted sampling gate**. Over five unrestricted pairs, the worst plausible surprise loss (+0.0540 nats, where nats measure surprise via natural logarithms) exceeded our +0.05-nat ceiling. A 25-pair follow-up probe spanned zero yet still could not rule out a +0.05-nat drop, and greedy output differed from stock on all five workloads.
 :::
 
 ## Experiment 16: Where does time go, and which tap wins? {#exp16 desc="Protocol, weight audit, component roofline, and Tap A."}
@@ -55,7 +55,6 @@ Before timing a single token, Experiment 16 checked every weight shard and rollb
 | :--- | ---: | ---: | ---: |
 | Mean distinct experts/layer (count) | 8.0 | 28.1 | 48.7 |
 | Routed experts (`routed_moe`, ms) | 3.34 | 11.95 | 25.50 |
-| Routed experts bandwidth floor (ms) | 2.49 | 8.70 | 15.22 |
 | Gated DeltaNet (`gdn`, ms) | 5.47 | 6.01 | 8.05 |
 | Hyper-connections (`hc`, ms) | 5.44 | 7.04 | 8.54 |
 | Sparse attention (`qsa`, ms) | 1.77 | 1.93 | 2.57 |
@@ -63,14 +62,15 @@ Before timing a single token, Experiment 16 checked every weight shard and rollb
 | Per-layer embeddings (`ple`, ms) | 1.18 | 1.38 | 1.08 |
 | Router, shared MoE, embedding, glue (ms) | 4.82 | 5.52 | 5.32 |
 | **Measured step total (ms)** | **23.29** | **35.54** | **52.08** |
+| Routed experts bandwidth floor (ms, ref.) | 2.49 | 8.70 | 15.22 |
 
-: Table 1. Experiment 16 component timings (`exp16_summary.json`). Measured step totals minus component sums equal +0.32 ms (m=1), +0.57 ms (m=6), and −0.58 ms (m=16), within 1.6% unaccounted time. At width 6, `routed_moe` grows 3.58× as distinct experts climb from 8.0 to 28.1. {#tbl-p0 layout="full"}
+: Table 1. Experiment 16 component timings (`exp16_summary.json`). Measured step totals minus component sums equal +0.32 ms (m=1), +0.57 ms (m=6), and −0.58 ms (m=16), within 1.6% unaccounted time. At width 6, `routed_moe` grows 3.58× as distinct experts climb from 8.0 to 28.1. The final bandwidth-floor row is a hardware reference excluded from component sums. {#tbl-p0 layout="full"}
 
-That [roofline](https://shriramsunder.com/writing/glossary/#gloss-roofline) compares measured step times against the device’s memory-bandwidth ceiling. At `m = 1`, `gdn` and `hc` take nearly half the step (Table 1), so tuning attention or the output head alone would miss the bottleneck. At `m = 6`, routed experts take 11.95 ms against a **8.70 ms** bandwidth floor on 329.1 GB/s DRAM. By `m = 16`, distinct experts climb steeply and routed MoE hits 25.50 ms (versus a 15.22 ms floor), warning us to keep draft chains narrow.
+That [roofline](https://shriramsunder.com/writing/glossary/#gloss-roofline) compares measured step times against Apple Silicon’s hardware ceilings, where memory bandwidth dominates single-stream decode. At `m = 1`, `gdn` and `hc` take nearly half the step (Table 1), so tuning attention or the output head alone misses the bottleneck. At `m = 6`, routed experts take 11.95 ms against an **8.70 ms** bandwidth floor on 329.1 GB/s DRAM (1.37× the floor, leaving 3.25 ms of kernel overhead for fusion to recover). By `m = 16`, distinct experts climb steeply and routed MoE hits 25.50 ms (1.68× its 15.22 ms floor), warning us to keep draft chains narrow.
 
 ### Picking the right drafter tap (and testing a bad one)
 
-[**Tap control.** `A`–`E` compare five multi-layer feature sets feeding the drafter. The `wrong` control reverses those five projector inputs.]{.aside}[Speculative decoding](https://shriramsunder.com/writing/glossary/#gloss-speculative-decoding) only works when the drafter reads informative hidden states from the target. At width 8, we ran 8 fixed-prefix greedy rounds per workload (unlike Experiment 17’s sampled sweep). We compared five feature-capture schemes plus the reversed `wrong` control. **[Tap A](https://shriramsunder.com/writing/glossary/#gloss-tapa)** pulled attention hyper-connection outputs from layers 20, 24, 28, 32, and 36. It led at **4.92** emitted tokens per round (6.50 math, 3.33 code), a **19.8%** relative lead over E (4.10). Schemes D (3.52), B (2.96), C (2.40), and `wrong` (1.35) trailed behind.
+[**Tap control.** `A`–`E` compare five feature sets; `wrong` reverses those inputs.]{.aside}[Speculative decoding](https://shriramsunder.com/writing/glossary/#gloss-speculative-decoding) only works when the drafter reads informative hidden states from the target. At width 8, we ran 8 fixed-prefix greedy rounds per workload (unlike Experiment 17’s sampled sweep). We compared five feature-capture schemes plus the reversed `wrong` control. **[Tap A](https://shriramsunder.com/writing/glossary/#gloss-tapa)** pulled attention hyper-connection outputs from layers 20, 24, 28, 32, and 36. It led at **4.92** emitted tokens per round (6.50 math, 3.33 code), a **19.8%** relative lead over E (4.10). Schemes D (3.52), B (2.96), C (2.40), and `wrong` (1.35) trailed behind.
 
 ::: {.callout .verdict-pass title="Experiment 16 decision"}
 The checkpoint audit, component roofline, and negative-control tap screen all passed. **Tap A** unlocked Experiment 17, focusing fusion on routed experts, hyper-connections, and Gated DeltaNet.
@@ -86,11 +86,11 @@ Sweeping widths `m = 2, 4, 6, 8` on one sampled seed (`seed 42`) exposed a class
 
 Two isolated paired A/B tests then separated drafter precision from shortlisting. The drafter speed rule required geo-mean ≥ 0.99× and minimum ratio ≥ 0.97×. The 8-bit drafter **passed** the geometric-mean threshold at 0.995× (95% CI [0.943, 1.049]; 73.70 → 73.60 tok/s). It **failed** the 0.97× minimum ratio (0.788×). It also independently failed its stock-referenced Tier 3 quality check: primary excess [negative log-likelihood (NLL)](https://shriramsunder.com/writing/glossary/#gloss-nll) hit +0.0449 (95% CI [−0.0107, +0.1069], past +0.05 nats), keeping bf16 locked.
 
-Enabling [`FR-Spec`](https://shriramsunder.com/writing/glossary/#gloss-frspec) shortlisting shrinks the drafter’s scoring table to **65,536 tokens**, just 26.4% of Qwen4’s 248,320 vocabulary. Unlike Part III’s empirical corpus frequency list, Qwen4 sums tokenizer merge rank and descending codebook-norm rank. It also reserves fixed anchors such as special tokens, punctuation, digits, and keywords like `def` and `return`. Shortlisting used a separate primary-mean promotion rule rather than the 0.97× floor. Primary mean rose to 76.39 tok/s, a **+3.47%** geometric-mean gain (1.035×, 95% CI [1.004, 1.066]; token-weighted pooled +3.53%). Gains were uneven: `chat_prose-512` (0.997×) and `long_code-16384` (0.995×) stayed flat. Across all 25 blocks, the interval included no change (1.027×, 95% CI [0.998, 1.056]). Exact paired ratios and legacy drift exceptions appear in Appendix B.
+Enabling [`FR-Spec`](https://shriramsunder.com/writing/glossary/#gloss-frspec) shortlisting shrinks the drafter’s scoring table to **65,536 tokens**, just 26.4% of Qwen4’s 248,320 vocabulary. Unlike Part III’s empirical corpus frequency list, Qwen4 sums tokenizer merge rank and descending codebook-norm rank (sorting tokens by embedding-vector magnitude). It also reserves fixed anchors such as special tokens, punctuation, digits, and keywords like `def` and `return`. Shortlisting used a separate primary-mean promotion rule rather than the 0.97× floor. Primary mean rose to 76.39 tok/s, a **+3.47%** geometric-mean gain (1.035×, 95% CI [1.004, 1.066]; token-weighted pooled +3.53%). Gains were uneven: `chat_prose-512` (0.997×) and `long_code-16384` (0.995×) stayed flat. Across all 25 blocks, the interval included no change (1.027×, 95% CI [0.998, 1.056]). Exact paired ratios and legacy drift exceptions appear in Appendix B.
 
 ### Calibrating the clean-room oracle baseline
 
-[**Why calibrate?** Stock width-6 isolates real bugs from bf16 rounding.]{.aside}Before writing fused kernels, we measured unmodified stock width-6 against an independent float32 [clean-room oracle](https://shriramsunder.com/writing/glossary/#gloss-oracle). Across 5,632 positions, mean [KL divergence](https://shriramsunder.com/writing/glossary/#gloss-kl-divergence) was **0.01189**, margin > 0.50 flip rate **0.515%**, and greedy mismatch **5.10%**. Later excess KL and flip checks in Experiment 19 subtract this baseline rather than zero.
+[**Why calibrate?** Stock width-6 isolates real bugs from bf16 rounding.]{.aside}Before writing fused kernels, we measured unmodified stock width-6 against an independent float32 [clean-room oracle](https://shriramsunder.com/writing/glossary/#gloss-oracle). Across 5,632 positions, mean [KL divergence](https://shriramsunder.com/writing/glossary/#gloss-kl-divergence) was **0.01189**, high-confidence flip rate (margin > 0.50, where a runner-up overtook a token leading by over 0.50 logit points) **0.515%**, and greedy mismatch **5.10%**. Later excess KL and flip checks in Experiment 19 subtract this baseline rather than zero.
 
 ::: {.callout .verdict-pass title="Experiment 17 decision"}
 All 35 direct comparison blocks against stock `m = 1` tested **width-6 bf16 without shortlisting** (41.71 → 73.83 tok/s, 1.714×). Separately, the shortlist A/B timed **width-6 bf16 plus shortlist against width-6 bf16** (+3.47% geo-mean, 1.035×). Experiment 17 therefore picked **width 6 + bf16 drafter + shortlist**. Experiment 18 supplied the missing direct comparison against stock `m = 1`.
@@ -104,11 +104,14 @@ All 35 direct comparison blocks against stock `m = 1` tested **width-6 bf16 with
 
 On the unmodified MLX path, all 38 parity checks passed. **Width-6 + shortlist** raised primary mean decode from **43.43 to 76.95 tok/s** (**1.704×**). The retry gate checks *within-arm* drift (`A1` vs `A2` and `B1` vs `B2` ≤ 2.00%) and discarded 11 of 51 attempts. Separately, Table 2 reports **max A/A offset**, the largest *between-arm* mean gap across the five retained controls (1.03%).
 
+::: {.pagebreak}
+:::
+
 ### Direct fused Metal kernels and constant-time rollback
 
-[**O(1) rollback.** Rewinds `GDN`, `QSA`, and `PLE` state in constant time without copying full KV caches.]{.aside}Python hook dispatch and separate layer launches left M3 Max bandwidth unused. Our fused runtime replaced hooked execution with direct [kernel fusion](https://shriramsunder.com/writing/glossary/#gloss-kernel-fusion) primitives. These fuse hyper-connections, Gated DeltaNet norms and recurrence, sparse MoE routing, concatenated 8-bit projections, and the sparse attention selector. They pair with constant-time rollback across all three stateful subsystems.
+[**O(1) rollback.** Rewinds `GDN`, `QSA`, `PLE` state in place without KV copies.]{.aside}Python hook dispatch and separate layer launches left M3 Max bandwidth unused. Our fused runtime replaced hooked execution with direct [kernel fusion](https://shriramsunder.com/writing/glossary/#gloss-kernel-fusion) primitives. These fuse hyper-connections, Gated DeltaNet norms and recurrence, sparse MoE routing, concatenated 8-bit projections, and the sparse attention selector. They pair with constant-time rollback across all three stateful subsystems.
 
-Before timing, all **42** GPU parity and rollback tests passed. Forty-layer checks at widths 6 and 8 cleared test tolerances (relative L2 ≤ 0.015 and max absolute error ≤ 0.4; per-layer errors were not archived in `parity.log`). Negative controls verified offset corruption and skipped rewinds fail. Holding `FR-Spec` off on both arms isolated kernel speed alone. Fusion lifted **width-6 without shortlisting** from **76.03 to 99.32 tok/s** (**1.295×**). Its retry loop discarded 15 of 55 attempts. Max between-arm A/A offset reached **3.24%** after one width-6 chat control passed the 2.00% within-arm gate yet drifted between arms, motivating explicit cooldowns in Experiment 19. Tables 2 and 3 summarize both stages.
+Before timing, all **42** GPU parity and rollback tests passed. Forty-layer checks at widths 6 and 8 cleared test tolerances (relative L2 error, or root-mean-square drift over reference norm, ≤ 0.015; max absolute error ≤ 0.4; per-layer logs absent from `parity.log`). Negative controls confirmed that deliberate offset corruption and skipped rewinds trigger immediate failures. Holding `FR-Spec` off on both arms isolated kernel speed alone. Fusion lifted **width-6 without shortlisting** from **76.03 to 99.32 tok/s** (**1.295×**). Its retry loop discarded 15 of 55 attempts. Max between-arm A/A offset reached **3.24%** after one width-6 chat control passed the 2.00% within-arm gate yet drifted between arms, motivating explicit cooldowns in Experiment 19. Tables 2 and 3 summarize both stages.
 
 | Stage | Reference | Candidate | Ref | Cand | Geo-mean (95% CI) | Max A/A offset |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -163,7 +166,7 @@ Both speed probes missed the 1.03× promotion rule and fell slightly below basel
 
 At 16K and 32K, both phases fed identical untruncated prompts. Comparing only hygiene-enabled greedy champion runs (16-token cap in hygiene vs 128-token cap in scaling) shows peak memory moving with decode budget and repeat noise (Appendix B). Note that scaling also timed stock and sampled arms.
 
-Figure 2 plots the latest valid run (`20261220T113610Z-scaling`, n = 1 per context; clocks **1341–1373 MHz**). An earlier guarded run (`20261220T112331Z-scaling`) held lower GPU clocks (`nominal` vs `fair` at 32K) and stopped early on short budgets. It saw a 0.94 GiB span and slower 32K hygiene (Appendix B). Because the 1.76 GiB repeat spread exceeds both the 0.46 GiB champion span and +1.48 GiB stock shift, treat memory as flat within roughly 2 GiB.
+Figure 2 plots the latest valid run (`20261220T113610Z-scaling`, n = 1 per context; sampled champion clocks **1341–1373 MHz**). An earlier guarded run (`20261220T112331Z-scaling`) held lower GPU clocks (`nominal` vs `fair` at 32K) and stopped early on short budgets. That earlier run showed a narrower 0.94 GiB memory span and slower 32K prefill hygiene (Appendix B). Because the 1.76 GiB repeat spread exceeds both the 0.46 GiB champion span and +1.48 GiB stock shift, treat memory as flat within roughly 2 GiB.
 
 ![Figure 2. Side-by-side context scaling from 512 to 32,768 tokens (T=1, seed 42, n=1 per row): decode speed stays 1.65× to 2.42× faster than stock. The 0–52 GiB memory axis preserves the ~45 GiB footprint and <3 GiB overhead; champion varied only 45.33–45.79 GiB (0.46 GiB span; +0.32 GiB net), inside both the 0.86 GiB published and 1.76 GiB earlier 32K repeat spreads. Stock grew +1.48 GiB; greedy scaling peaked at 45.85 GiB.](figures/qwen4-fig3-context-scaling.pdf){#fig-qwen4-fig3-context-scaling alt="Context scaling · T=1, seed 42 (tok/s and peak GPU memory)" layout="portrait" width="full"}
 
@@ -191,7 +194,7 @@ Because different averaging rules emphasize different workloads, we report three
 Four limits keep those headline numbers honest:
 
 - **Math stayed inside reasoning and thermals reached `fair`.** All 20/20 primary timed math runs hit the token cap inside `<think>` with zero closing tags, measuring reasoning throughput rather than visible answers. Across all 35 champion blocks, 32/140 trials recorded `fair` thermals, including all 20/20 primary math trials (both arms ran `fair` in those blocks; all 280 Experiment 18 trials stayed `nominal`).
-- **Stock stopped early on three sampled short-code seeds.** On seeds 42, 999, and 7777, stock ended at 233, 163, and 250 tokens while the champion ran to the 256-token cap. Greedy short-code lengths appear in Table 6a.
+- **Stock finished cleanly on three sampled short-code seeds while the champion hit the cap.** On seeds 42, 999, and 7777, both stock repeats ended on the end-of-sequence token at 233, 163, and 250 tokens, whereas the champion ran to the 256-token cap mid-answer. Raw tok/s hides this completion difference; greedy short-code lengths appear in Table 6.
 - **Shortlisting was not re-isolated.** `FR-Spec` was measured alone only on the unfused path in Experiment 17, and the turbo and champion stages ran in separate sessions.
 - **Cross-series chat order is unresolved.** Qwen4’s primary `chat_prose-512` run hit 82.96 tok/s with tighter sampling (`top_p = 0.95, top_k = 20`) than Inkling’s 74.10 tok/s (`top_p = 1.0, top_k = 0`), alongside different prompts and first-token rules. On matched unrestricted settings, one guarded seed (`block-035.json`) averaged **79.37 tok/s** (stock 44.94). The five-seed GPU-guarded probe without ABBA timing controls (`raw_probe.json`) averaged **67.04 tok/s** (range 56.53–71.81, stock 41.90), despite identical seed-42 tokens at 67.12 tok/s. Between-session drift dwarfs the gap against Inkling.
 
@@ -203,9 +206,9 @@ Four limits keep those headline numbers honest:
 
 In **Tier 2**, fixed-text scoring matched the reference closely. Across 5,632 positions, overall [perplexity](https://shriramsunder.com/writing/glossary/#gloss-perplexity) barely moved (**+0.002%**), while large-margin flips dropped slightly relative to stock width-6 (per-span shifts appear in Appendix B).
 
-**Tier 3 failed in the locked record.** On the matched fixed-text baseline, champion greedy mismatch beat stock width-6 (**4.15%** vs **5.10%**). Separate self-output checks scored each unique champion greedy trace once (1,952 distinct positions). Aggregating those cached margins across both identical `B1`/`B2` runs (3,904 entries) yielded 1.54% mismatch. Primary sampled NLL passed safely, yet the five-pair unrestricted lower bound rose past our +0.05-nat limit (Table 6).
+**Tier 3 failed in the locked record.** On the matched fixed-text baseline, champion greedy mismatch beat stock width-6 (**4.15%** vs **5.10%**). Separate self-output checks scored each unique champion greedy trace once (1,952 distinct positions). Aggregating those cached margins across both identical `B1`/`B2` runs (3,904 entries) yielded 1.54% mismatch. Primary sampled NLL passed safely, yet the five-pair unrestricted lower bound rose past our +0.05-nat limit (Table 7).
 
-Checking Part III’s [F3 shortlist gate](https://shriramsunder.com/writing/glossary/#gloss-f1-f2-f3) also shows **Qwen4 misses exact greedy identity**. Champion greedy outputs diverged from stock on **all five workloads** (Table 6a; paired runs matched identically within every block).
+Checking Part III’s [F3 shortlist gate](https://shriramsunder.com/writing/glossary/#gloss-f1-f2-f3) also shows **Qwen4 misses exact greedy identity**. Champion greedy outputs diverged from stock on **all five workloads** (Table 6; paired runs matched identically within every block).
 
 | Workload (`block-*.json`) | First diff (1-idx) | Overlap diffs | Stock / Champ len |
 | :--- | ---: | ---: | ---: |
@@ -215,7 +218,7 @@ Checking Part III’s [F3 shortlist gate](https://shriramsunder.com/writing/glos
 | `math_reasoning-512` (`block-022`) | 187 | 799 / 1024 | 1024 / 1024 |
 | `chat_prose-512` (`block-029`) | 79 | 176 / 256 | 256 / 256 |
 
-: Table 6a. Greedy output divergences across all five champion blocks (`20261220T114814Z-champion`). `short_code-512` also ended 18 tokens earlier on the champion. {#tbl-grd-div layout="full"}
+: Table 6. Greedy output divergences across all five champion blocks (`20261220T114814Z-champion`). `short_code-512` also ended 18 tokens earlier on the champion. {#tbl-grd-div layout="full"}
 
 In **Tier 4**, visible math ran under a separate greedy low-reasoning protocol (2,048-token cap) to verify visible answers alongside speed. Both arms answered **208** (145.98 vs 44.51 tok/s, 3.28× faster; 570 vs 487 tokens).
 
@@ -232,12 +235,12 @@ The lone discordant coding item, `mbppplus_462`, shows how small QA sets remain 
 | Tier 3 (all) | Locked gate incl. raw (n = 5) | n=5 lower +0.0540; n=25 +0.0754, [−0.0436, +0.1957] | [✗ Fail / Caveat]{.verdict-fail} |
 | Tier 4 | Math + 36-item QA (McNemar) | 208=208; QA 29→28, missed −2 pp bound [−8.33 pp, 0.00 pp] | [Caveat]{.caveat} |
 
-: Table 6. Experiment 19 four-tier contract (`quality.json`, `raw_probe.json`). Visible math speeds and per-category QA counts appear in the Tier 4 paragraph above. {#tbl-quality layout="full"}
+: Table 7. Experiment 19 four-tier contract (`quality.json`, `raw_probe.json`). Visible math speeds and per-category QA counts appear in the Tier 4 paragraph above. {#tbl-quality layout="full"}
+
+In `quality.json`, the unrestricted `raw` check (`T=1, top_p=1, top_k=0`) averaged +0.3464 with lower bound [+0.0540]{.loss}, above our limit. Figure 4 plots the expanded five-seed probe (`n = 25`, `raw_probe.json`) against the dashed +0.05-nat threshold.
 
 ::: {.pagebreak}
 :::
-
-In `quality.json`, the unrestricted `raw` check (`T=1, top_p=1, top_k=0`) averaged +0.3464 with lower bound [+0.0540]{.loss}, above our limit. Figure 4 plots the expanded five-seed probe (`n = 25`, `raw_probe.json`) against the dashed +0.05-nat threshold.
 
 ![Figure 4. Paired excess negative log-likelihood (95% confidence intervals) across 25 unrestricted pairs against the float32 oracle, with the dashed +0.05-nat limit. Only `math_reasoning-512` (highlighted) stays wholly below +0.05; three workloads and overall (neutral) cross the limit, and `long_code-4096` (crimson) shifts systematically positive.](figures/qwen4-fig4-raw-probe.pdf){#fig-qwen4-fig4-raw-probe alt="Raw verification probe · excess NLL (n=25, T=1, top_p=1)" layout="portrait" width="full"}
 
@@ -250,11 +253,11 @@ Across all 25 pairs, excess NLL averaged +0.0754 (moving from 0.5867 to 0.6621).
 
 ## Transfer ledger and measurement discipline {#transfer desc="What transferred from Inkling, and what flipped."}
 
-[**Hardware guard.** In Experiments 18–19, checks verified idle GPU ≤ 5%, within-arm drift ≤ 2.00%, and nominal starting thermals (allowing `fair` under load; 32/140 champion trials).]{.aside}Table 7 compares Series I’s 21 GB looped model (`Inkling-2-Mini`) against the 43.02 GB (40.07 GiB) hybrid MoE (`Qwen4-35B-A3B`), keeping each algorithm and verdict distinct. Do not subtract raw tok/s across columns without adjusting for the first-token denominator: Series I includes token 1, whereas Qwen4 excludes it.
+[**Hardware guard.** In Experiments 18–19, checks verified idle GPU ≤ 5%, within-arm drift ≤ 2.00%, and nominal starting thermals (allowing `fair` under load; 32/140 champion trials).]{.aside}Table 8 compares Series I’s 21 GB looped model (`Inkling-2-Mini`) against the 43.02 GB (40.07 GiB) hybrid MoE (`Qwen4-35B-A3B`), keeping each algorithm and verdict distinct. Do not subtract raw tok/s across columns without adjusting for the first-token denominator: Series I includes token 1, whereas Qwen4 excludes it.
 
 | Technique | Inkling-2-Mini (21 GB, looped) | Qwen4-35B-A3B (43.02 GB, hybrid MoE) |
 | :--- | :--- | :--- |
-| Measurement protocol | Token 1 included; `top_p = 1.0, top_k = 0` | Token 1 excluded; `top_p = 0.95, top_k = 20` |
+| Measurement protocol | Token 1 included; top_p 1.0, top_k 0 | Token 1 excluded; top_p 0.95, top_k 20 |
 | DFlash 2 + tap screen | Native DFlash 2 (no tap screen) | Required tap screen (Tap A won) |
 | Direct fused Metal kernels | Core win (Candidate C / Turbo v2–v3) | 1.295× isolated; 2.233× full stack vs stock |
 | Draft shortlisting | Norm 65K → empirical 49K (F3 NOT MET; local use) | Merge/norm 65K list (+3.47% unfused Exp 17) |
@@ -263,15 +266,17 @@ Across all 25 pairs, excess NLL averaged +0.0754 (moving from 0.5867 to 0.6621).
 | Long-context memory | 40 window + 8 global visits (opt-in KV8) | 45.33–45.79 GiB to 32K (T=1) |
 | 4-tier + oracle contract | Flagged NVFP4 & `k_proj` KL shift | Flagged raw n=5 & `mbppplus_462` |
 
-: Table 7. Transfer matrix comparing Series I (`Inkling-2-Mini`) against Experiments 16–19 (`Qwen4-35B-A3B`). {#tbl-transfer layout="full"}
+: Table 8. Transfer matrix comparing Series I (`Inkling-2-Mini`) against Experiments 16–19 (`Qwen4-35B-A3B`). {#tbl-transfer layout="full"}
 
 Aggregate inputs, guard verdicts, and SHA-256 hashes for all 77 source files live in the [evidence index](https://shriramsunder.com/papers/qwen4-evidence.html) (`experiments/16-*` to `experiments/19-*`).
 
 ### Where the two-series investigation stands
 
-Returning to our opening question, DFlash 2 drafting and direct fused Metal kernels transferred clearly to a 43.02 GB hybrid model. `FR-Spec` shortlisting added a small gain (+3.47%) on unfused Experiment 17 primary workloads only. Together they lifted primary decode from 42.61 to 98.34 tok/s (2.233× geo-mean). Observed decode on matched 256-token code blocks fell from 6.16 to 3.21 s, and memory stayed flat within roughly 2 GiB through 32K. Exact greedy identity and the unrestricted Tier 3 non-inferiority gate remain unmet.
+Answering our opening question, we found that DFlash 2 drafting and direct fused Metal kernels transferred clearly to a 43.02 GB hybrid model. `FR-Spec` shortlisting added a small gain (+3.47%) on unfused Experiment 17 primary workloads only. Together they lifted primary decode from 42.61 to 98.34 tok/s (2.233× geo-mean). Observed decode on matched 256-token code blocks fell from 6.16 to 3.21 s, and memory stayed flat within roughly 2 GiB through 32K. Exact greedy identity and the unrestricted Tier 3 non-inferiority gate remain unmet.
 
-This paper’s SHA-256 lock closes at Experiment 19. Outside this lock, follow-up Experiment 20 (`experiments/20-qwen4-drafter-alignment-and-gguf/`) remains unresolved as of December 23. Initial 32,768–65,536 empirical shortlists from Qwen4’s 248,320-token vocabulary missed F1. The completed 300-item paired QA run missed the −2 pp bound (−0.67 pp, 95% CI [−3.33, +2.00] pp). The completed 2,423-item full QA run passed overall (+1.16 pp, 95% CI [+0.17, +2.10] pp; 1,865 vs 1,893 passes). Yet it missed −2 pp on content overlap (n = 204; −0.98 pp, CI [−3.92, +1.96] pp), coding (−0.55 pp, CI [−2.03, +0.92] pp), and instruction (0.00 pp, CI [−2.22, +2.40] pp).
+This paper’s SHA-256 lock closes at Experiment 19. An unpublished local Experiment 20 follow-up (not included in this pinned repository snapshot) remains unresolved as of December 23 under four open freeze blockers. Core quality tiers failed, the timing set lost completed visible answers, the same-session speedup gate missed, and timing retries hit their cap. Initial 32,768–65,536 empirical shortlists from Qwen4’s 248,320-token vocabulary missed F1. A repeated 25-pair unrestricted probe again missed +0.05-nat non-inferiority (+0.0900 nats, 95% CI [−0.0313, +0.2200]). The completed 300-item paired QA run missed the −2 pp bound (−0.67 pp, 95% CI [−3.33, +2.00] pp). The completed 2,423-item run passed overall (+1.16 pp, 95% CI [+0.17, +2.10] pp; 1,865 vs 1,893 passes). Yet it missed −2 pp on items overlapping the earlier smoke and 300-item sets (n = 204; −0.98 pp, CI [−3.92, +1.96] pp), coding (−0.55 pp, CI [−2.03, +0.92] pp), and instruction (0.00 pp, CI [−2.22, +2.40] pp).
+
+For engineers running large open-weight models on a laptop, both series leave one practical lesson. Fused Metal kernels and DFlash 2 block drafting deliver repeatable speedups across very different model families, while matched controls and strict quality gates remain essential to catch silent truncation and tail distribution drift before deployment.
 
 ::: {.pagebreak}
 :::
@@ -300,7 +305,7 @@ Captures the primary attention hyper-connection outputs at 0-indexed target laye
 
 ### Draft-vocabulary shortlist (FR-Spec) {#gloss-frspec}
 
-A compact list of 65,536 tokens (26.4% of Qwen4’s 248,320 vocabulary) scored by the drafter while the target keeps the full vocabulary. Qwen4 adds tokenizer merge rank to descending codebook-norm rank and reserves fixed anchors such as special tokens, punctuation, digits, and keywords like `def` and `return`.
+A compact list of 65,536 tokens (26.4% of Qwen4’s 248,320 vocabulary) scored by the drafter while the target keeps the full vocabulary. Qwen4 adds tokenizer merge rank to descending codebook-norm rank (sorting tokens by embedding-vector magnitude) and reserves fixed anchors such as special tokens, punctuation, digits, and keywords like `def` and `return`.
 
 ### Clean-room oracle {#gloss-oracle}
 
@@ -372,7 +377,7 @@ Timing the exact same configuration against itself (A against A) in a counterbal
 
 ### Roofline {#gloss-roofline}
 
-A performance model comparing a device’s memory-bandwidth ceiling against its compute ceiling to identify which bottleneck limits a given layer or step.
+A performance model comparing measured layer or step times against a chip’s memory-bandwidth and compute ceilings to show which hardware limit dominates and how much overhead optimization can recover.
 
 ### Kullback–Leibler divergence (KL) {#gloss-kl-divergence}
 
@@ -426,7 +431,7 @@ Checkpoints evaluated throughout Experiments 16–19: target `orcarouter/Qwen4-3
 ### Scaling runs and hygiene telemetry
 
 - **32K hygiene spread:** Legacy slots spanned 45.35–46.22 GiB (A) and 0.33 GiB (B), moving peaks from 45.05 → 45.21 GiB (16K) and 46.22 → 46.02 GiB (32K). Greedy 128-token peaks hit 45.81 and 45.85 GiB.
-- **Published scaling (`20261220T113610Z-scaling`):** Clocks spanned 1330–1376 MHz; verify rose 27.58 → 32.01 ms; stock grew 42.61 → 44.08 GiB; overhead sat at +2.86 GiB (512) and +1.70 GiB (32K).
+- **Published scaling (`20261220T113610Z-scaling`):** Champion clocks across sampled and greedy modes spanned 1330–1376 MHz; verify rose 27.58 → 32.01 ms; stock grew 42.61 → 44.08 GiB; overhead sat at +2.86 GiB (512) and +1.70 GiB (32K).
 - **Earlier scaling (`20261220T112331Z-scaling`):** Ran at 823–1277 MHz (`nominal` thermals) and spanned 45.01–45.96 GiB sampled. It stopped early at 512 (8 tokens), 8K greedy (3 tokens), and 8K sampled (6 champion tokens vs 59 stock rounds, 0.35×). Identical legacy 32K slots differed by 1.76 GiB (46.45 vs 44.69 GiB; TTFT 31.1 vs 48.6 s). Full-length ratios were 1.52×, 1.69×, and 1.66× on 4K/16K/32K (published 4K: 1.68×); 32K hygiene logged 0.963× vs 1.010×.
 
 ### Retry counts, arm IDs, and locked flags

@@ -36,13 +36,14 @@ class PublicationTests(unittest.TestCase):
             evidence.part1()
 
     def test_scope_in_headlines_and_comparisons(self):
-        first, _, third = [
+        first, second, third = [
             publish.manuscript(i, name) for i, name in enumerate(publish.SLUGS, 1)
         ]
         lead = first.split("Figure 1.")[0]
         for term in ("ngram-mod", "repeated text", "with no drafter", "29.82", "30.20"):
             self.assertIn(term, lead)
-        self.assertIn("first run", publish.TEASERS[1])
+        self.assertIn("first run", second)
+        self.assertNotIn("first run", publish.TEASERS[1])
         self.assertEqual(evidence.CHARTS["32"]["labels"][-1], "Chat and short code")
         self.assertIn("9,957 multilingual positions", third)
         self.assertLess(
@@ -50,7 +51,7 @@ class PublicationTests(unittest.TestCase):
         )
 
     def test_first_use_and_measurement_populations(self):
-        first, _, third = [
+        first, second, third = [
             publish.manuscript(i, name) for i, name in enumerate(publish.SLUGS, 1)
         ]
         self.assertIn("raw score", first.split("| Candidate B |")[0])
@@ -89,6 +90,21 @@ class PublicationTests(unittest.TestCase):
                         long_sents.append(sent[:80])
             self.assertLessEqual(len(long_sents), 3, f"{slug} >35w sentences: {long_sents}")
         self.assertNotIn("\u2014", publish.evidence_index(), "em dash found in metal-evidence.html")
+        for slug in publish.SLUGS:
+            prev = (publish.HERE / f"{slug}.preview.html").read_text(encoding="utf-8")
+            self.assertNotIn("\u2014", prev, f"em dash found in {slug}.preview.html")
+        self.assertNotIn(
+            "\u2014",
+            (publish.HERE / "pdf_navigation.py").read_text(encoding="utf-8"),
+            "em dash found in pdf_navigation.py",
+        )
+        p3_pdf = subprocess.check_output(
+            ["pdftotext", "-layout", str(publish.HERE / f"{publish.SLUGS[2]}.pdf"), "-"],
+            text=True,
+        )
+        self.assertNotIn("\u22c5", p3_pdf.split("When we changed the rule")[1].splitlines()[0])
+        self.assertIn("When we changed the rule: After coverage", p3_pdf)
+        self.assertIn("Revised coverage and candidate tests: Only the 49,152-entry", p3_pdf)
 
     def test_coverage_sets_precede_chat_result(self):
         doc = publish.manuscript(3, publish.SLUGS[2])
@@ -971,7 +987,7 @@ class PublicationTests(unittest.TestCase):
             )
 
     def test_keep_precision_labels_and_verdict(self):
-        first, _, third = [
+        first, second, third = [
             publish.web_body(publish.manuscript(i, name))
             for i, name in enumerate(publish.SLUGS, 1)
         ]
@@ -994,7 +1010,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("| Per round | v2 ms | v3 ms | v2 tokens | v3 tokens |", second)
 
     def test_draft_limit_and_small_speed_changes(self):
-        first, _, third = [
+        first, second, third = [
             publish.manuscript(i, name) for i, name in enumerate(publish.SLUGS, 1)
         ]
         self.assertIn("Every candidate allowed 7 draft tokens", first)

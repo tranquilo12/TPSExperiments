@@ -246,7 +246,7 @@ span.label { color: var(--nc-ink); }
 </style>
 </head>
 <body>
-<div class="nc-preview-banner">Next Chapter HTML preview — the PDF is the primary deliverable.</div>
+<div class="nc-preview-banner">Next Chapter HTML preview · the PDF is the primary deliverable.</div>
 <header id="title-block-header">
 <h1 class="title">Qwen4-35B-A3B on Metal</h1>
 <p class="subtitle">Carrying Inkling’s fused Metal kernels, DFlash 2
@@ -258,13 +258,13 @@ drafting, and shortlisting to a 43 GB hybrid model</p>
 
 </div>
 <p>On a MacBook Pro M3 Max running a <strong>43.02 GB</strong> hybrid
-model, observed 256-token code decode fell from <strong>6.16 to 3.21
-seconds</strong>. Across the broader benchmark mean, lifting decode from
-<strong>42.61</strong> to <strong>98.34 tok/s</strong> projects a
-256-token decode dropping from about 6.0 to <strong>2.6
-seconds</strong>, excluding prompt reading. Longer 1,024-token stock
-math traces averaged 23.1 seconds of decode, a pause that breaks your
-train of thought during debugging.</p>
+model, fused Metal kernels and block drafting cut observed 256-token
+code decode from <strong>6.16 to 3.21 seconds</strong>. Across the
+broader benchmark mean, lifting decode from <strong>42.61</strong> to
+<strong>98.34 tok/s</strong> projects a 256-token reply dropping from
+about 6.0 to <strong>2.6 seconds</strong> (excluding prompt reading).
+Longer 1,024-token math traces fell from 23.1 to <strong>7.2
+seconds</strong>, turning a focus-breaking pause into a brief wait.</p>
 <p>In Series I (<a href="https://shriramsunder.com/writing/chasing-100-tps-on-metal/">Part
 I</a>, <a href="https://shriramsunder.com/writing/m3max-turbo-v2-v3/">Part II</a>,
 and <a href="https://shriramsunder.com/writing/m3max-ceilings-and-shortlists/">Part
@@ -305,28 +305,29 @@ of weights equal 40.07 GiB. Second, all 20/20 primary timed math runs
 spent their 1,024-token budget inside the <a href="https://shriramsunder.com/writing/glossary/#gloss-reasoning-channel">reasoning
 channel</a> without closing <code>&lt;/think&gt;</code> to emit a
 visible answer.</p>
-<div class="callout" title="Summary of results · Speed and memory">
+<div class="callout" title="Summary of results: Speed and memory">
 <p>We combined a 16-bit <a href="https://shriramsunder.com/writing/glossary/#gloss-bf16">bf16</a>
 block drafter, a smaller draft shortlist, and fused Metal kernels on
 Qwen4-35B-A3B. Primary sampled mean decode rose from <strong>42.61 to
 98.34 tok/s</strong> (<strong>2.31×</strong> arithmetic ratio;
-<strong>2.233×</strong> geometric mean of paired block ratios, 95% CI
-[2.038, 2.468]). Timed math stayed inside reasoning. Peak GPU memory
-stayed nearly flat within roughly 2 GiB up to 32,768 tokens. Experiment
-19 breaks down exact per-workload gains, pooled token-weighted rates,
-and memory noise.</p>
+<strong>2.233×</strong> geometric mean of paired block ratios, 95%
+confidence interval (CI) [2.038, 2.468]). Timed math stayed inside
+reasoning. Peak GPU memory stayed nearly flat within roughly 2 GiB up to
+32,768 tokens. Experiment 19 breaks down exact per-workload gains,
+pooled token-weighted rates, and memory noise.</p>
 </div>
-<div class="callout caveat" title="Summary of results · Quality contract">
+<div class="callout caveat" title="Summary of results: Quality contract">
 <p>Low-level GPU parity, float32 reference scoring, and primary sampled
-likelihood all passed. Paired 36-item QA passed McNemar’s test yet
-missed its separate −2 percentage-point <strong>non-inferiority</strong>
-bound, so its worst plausible drop could not be ruled out. Most
-importantly, <strong>the locked quality contract failed its unrestricted
-sampling gate</strong>. Over five unrestricted pairs, the lower
-confidence bound (+0.0540) exceeded our +0.05-nat loss limit (nats
-measure surprise via natural logarithms). A 25-pair follow-up probe
-spanned zero yet could not rule out a +0.05-nat drop, and greedy output
-differed from stock on all five workloads.</p>
+likelihood all passed. On 36 paired question-answering (QA) items, the
+champion slipped by one item (29 to 28); the small sample passed <a href="https://shriramsunder.com/writing/glossary/#gloss-mcnemar">McNemar’s
+test</a> yet could not rule out an unacceptable −2 percentage-point drop
+(<a href="https://shriramsunder.com/writing/glossary/#gloss-mcnemar">non-inferiority</a>).
+Most importantly, <strong>the locked quality contract failed its
+unrestricted sampling gate</strong>. Over five unrestricted pairs, the
+worst plausible surprise loss (+0.0540 nats, where nats measure surprise
+via natural logarithms) exceeded our +0.05-nat ceiling. A 25-pair
+follow-up probe spanned zero yet still could not rule out a +0.05-nat
+drop, and greedy output differed from stock on all five workloads.</p>
 </div>
 <h2 data-number="1" data-desc="Protocol, weight audit, component roofline, and Tap A." id="exp16"><span class="header-section-number">1</span> Experiment 16:
 Where does time go, and which tap wins?</h2>
@@ -387,7 +388,8 @@ routing growth.</p>
 (<code>exp16_summary.json</code>). Measured step totals minus component
 sums equal +0.32 ms (m=1), +0.57 ms (m=6), and −0.58 ms (m=16), within
 1.6% unaccounted time. At width 6, <code>routed_moe</code> grows 3.58×
-as distinct experts climb from 8.0 to 28.1.</caption>
+as distinct experts climb from 8.0 to 28.1. The final bandwidth-floor
+row is a hardware reference excluded from component sums.</caption>
 <thead>
 <tr>
 <th style="text-align: left;">Component
@@ -410,12 +412,6 @@ ms)</td>
 <td style="text-align: right;">3.34</td>
 <td style="text-align: right;">11.95</td>
 <td style="text-align: right;">25.50</td>
-</tr>
-<tr>
-<td style="text-align: left;">Routed experts bandwidth floor (ms)</td>
-<td style="text-align: right;">2.49</td>
-<td style="text-align: right;">8.70</td>
-<td style="text-align: right;">15.22</td>
 </tr>
 <tr>
 <td style="text-align: left;">Gated DeltaNet (<code>gdn</code>, ms)</td>
@@ -465,23 +461,31 @@ ms)</td>
 <td style="text-align: right;"><strong>35.54</strong></td>
 <td style="text-align: right;"><strong>52.08</strong></td>
 </tr>
+<tr>
+<td style="text-align: left;">Routed experts bandwidth floor (ms,
+ref.)</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">8.70</td>
+<td style="text-align: right;">15.22</td>
+</tr>
 </tbody>
 </table>
 <p>That <a href="https://shriramsunder.com/writing/glossary/#gloss-roofline">roofline</a>
-compares measured step times against the device’s memory-bandwidth
-ceiling. At <code>m = 1</code>, <code>gdn</code> and <code>hc</code>
-take nearly half the step (Table 1), so tuning attention or the output
-head alone would miss the bottleneck. At <code>m = 6</code>, routed
-experts take 11.95 ms against a <strong>8.70 ms</strong> bandwidth floor
-on 329.1 GB/s DRAM. By <code>m = 16</code>, distinct experts climb
-steeply and routed MoE hits 25.50 ms (versus a 15.22 ms floor), warning
-us to keep draft chains narrow.</p>
+compares measured step times against Apple Silicon’s hardware ceilings,
+where memory bandwidth dominates single-stream decode. At
+<code>m = 1</code>, <code>gdn</code> and <code>hc</code> take nearly
+half the step (Table 1), so tuning attention or the output head alone
+misses the bottleneck. At <code>m = 6</code>, routed experts take 11.95
+ms against an <strong>8.70 ms</strong> bandwidth floor on 329.1 GB/s
+DRAM (1.37× the floor, leaving 3.25 ms of kernel overhead for fusion to
+recover). By <code>m = 16</code>, distinct experts climb steeply and
+routed MoE hits 25.50 ms (1.68× its 15.22 ms floor), warning us to keep
+draft chains narrow.</p>
 <h3 data-number="1.2" id="picking-the-right-drafter-tap-and-testing-a-bad-one"><span class="header-section-number">1.2</span> Picking the right drafter tap
 (and testing a bad one)</h3>
 <p><span class="aside"><strong>Tap control.</strong>
-<code>A</code>–<code>E</code> compare five multi-layer feature sets
-feeding the drafter. The <code>wrong</code> control reverses those five
-projector inputs.</span><a href="https://shriramsunder.com/writing/glossary/#gloss-speculative-decoding">Speculative
+<code>A</code>–<code>E</code> compare five feature sets;
+<code>wrong</code> reverses those inputs.</span><a href="https://shriramsunder.com/writing/glossary/#gloss-speculative-decoding">Speculative
 decoding</a> only works when the drafter reads informative hidden states
 from the target. At width 8, we ran 8 fixed-prefix greedy rounds per
 workload (unlike Experiment 17’s sampled sweep). We compared five
@@ -535,16 +539,17 @@ log-likelihood (NLL)</a> hit +0.0449 (95% CI [−0.0107, +0.1069], past
 shortlisting shrinks the drafter’s scoring table to <strong>65,536
 tokens</strong>, just 26.4% of Qwen4’s 248,320 vocabulary. Unlike Part
 III’s empirical corpus frequency list, Qwen4 sums tokenizer merge rank
-and descending codebook-norm rank. It also reserves fixed anchors such
-as special tokens, punctuation, digits, and keywords like
-<code>def</code> and <code>return</code>. Shortlisting used a separate
-primary-mean promotion rule rather than the 0.97× floor. Primary mean
-rose to 76.39 tok/s, a <strong>+3.47%</strong> geometric-mean gain
-(1.035×, 95% CI [1.004, 1.066]; token-weighted pooled +3.53%). Gains
-were uneven: <code>chat_prose-512</code> (0.997×) and
-<code>long_code-16384</code> (0.995×) stayed flat. Across all 25 blocks,
-the interval included no change (1.027×, 95% CI [0.998, 1.056]). Exact
-paired ratios and legacy drift exceptions appear in Appendix B.</p>
+and descending codebook-norm rank (sorting tokens by embedding-vector
+magnitude). It also reserves fixed anchors such as special tokens,
+punctuation, digits, and keywords like <code>def</code> and
+<code>return</code>. Shortlisting used a separate primary-mean promotion
+rule rather than the 0.97× floor. Primary mean rose to 76.39 tok/s, a
+<strong>+3.47%</strong> geometric-mean gain (1.035×, 95% CI [1.004,
+1.066]; token-weighted pooled +3.53%). Gains were uneven:
+<code>chat_prose-512</code> (0.997×) and <code>long_code-16384</code>
+(0.995×) stayed flat. Across all 25 blocks, the interval included no
+change (1.027×, 95% CI [0.998, 1.056]). Exact paired ratios and legacy
+drift exceptions appear in Appendix B.</p>
 <h3 data-number="2.1" id="calibrating-the-clean-room-oracle-baseline"><span class="header-section-number">2.1</span> Calibrating the clean-room
 oracle baseline</h3>
 <p><span class="aside"><strong>Why calibrate?</strong> Stock width-6
@@ -552,10 +557,11 @@ isolates real bugs from bf16 rounding.</span>Before writing fused
 kernels, we measured unmodified stock width-6 against an independent
 float32 <a href="https://shriramsunder.com/writing/glossary/#gloss-oracle">clean-room
 oracle</a>. Across 5,632 positions, mean <a href="https://shriramsunder.com/writing/glossary/#gloss-kl-divergence">KL
-divergence</a> was <strong>0.01189</strong>, margin &gt; 0.50 flip rate
-<strong>0.515%</strong>, and greedy mismatch <strong>5.10%</strong>.
-Later excess KL and flip checks in Experiment 19 subtract this baseline
-rather than zero.</p>
+divergence</a> was <strong>0.01189</strong>, high-confidence flip rate
+(margin &gt; 0.50, where a runner-up overtook a token leading by over
+0.50 logit points) <strong>0.515%</strong>, and greedy mismatch
+<strong>5.10%</strong>. Later excess KL and flip checks in Experiment 19
+subtract this baseline rather than zero.</p>
 <div class="callout verdict-pass" title="Experiment 17 decision">
 <p>All 35 direct comparison blocks against stock <code>m = 1</code>
 tested <strong>width-6 bf16 without shortlisting</strong> (41.71 → 73.83
@@ -584,29 +590,33 @@ retry gate checks <em>within-arm</em> drift (<code>A1</code> vs
 discarded 11 of 51 attempts. Separately, Table 2 reports <strong>max A/A
 offset</strong>, the largest <em>between-arm</em> mean gap across the
 five retained controls (1.03%).</p>
+<div class="pagebreak">
+
+</div>
 <h3 data-number="3.2" id="direct-fused-metal-kernels-and-constant-time-rollback"><span class="header-section-number">3.2</span> Direct fused Metal kernels and
 constant-time rollback</h3>
 <p><span class="aside"><strong>O(1) rollback.</strong> Rewinds
-<code>GDN</code>, <code>QSA</code>, and <code>PLE</code> state in
-constant time without copying full KV caches.</span>Python hook dispatch
-and separate layer launches left M3 Max bandwidth unused. Our fused
-runtime replaced hooked execution with direct <a href="https://shriramsunder.com/writing/glossary/#gloss-kernel-fusion">kernel
+<code>GDN</code>, <code>QSA</code>, <code>PLE</code> state in place
+without KV copies.</span>Python hook dispatch and separate layer
+launches left M3 Max bandwidth unused. Our fused runtime replaced hooked
+execution with direct <a href="https://shriramsunder.com/writing/glossary/#gloss-kernel-fusion">kernel
 fusion</a> primitives. These fuse hyper-connections, Gated DeltaNet
 norms and recurrence, sparse MoE routing, concatenated 8-bit
 projections, and the sparse attention selector. They pair with
 constant-time rollback across all three stateful subsystems.</p>
 <p>Before timing, all <strong>42</strong> GPU parity and rollback tests
 passed. Forty-layer checks at widths 6 and 8 cleared test tolerances
-(relative L2 ≤ 0.015 and max absolute error ≤ 0.4; per-layer errors were
-not archived in <code>parity.log</code>). Negative controls verified
-offset corruption and skipped rewinds fail. Holding <code>FR-Spec</code>
-off on both arms isolated kernel speed alone. Fusion lifted
-<strong>width-6 without shortlisting</strong> from <strong>76.03 to
-99.32 tok/s</strong> (<strong>1.295×</strong>). Its retry loop discarded
-15 of 55 attempts. Max between-arm A/A offset reached
-<strong>3.24%</strong> after one width-6 chat control passed the 2.00%
-within-arm gate yet drifted between arms, motivating explicit cooldowns
-in Experiment 19. Tables 2 and 3 summarize both stages.</p>
+(relative L2 error, or root-mean-square drift over reference norm, ≤
+0.015; max absolute error ≤ 0.4; per-layer logs absent from
+<code>parity.log</code>). Negative controls confirmed that deliberate
+offset corruption and skipped rewinds trigger immediate failures.
+Holding <code>FR-Spec</code> off on both arms isolated kernel speed
+alone. Fusion lifted <strong>width-6 without shortlisting</strong> from
+<strong>76.03 to 99.32 tok/s</strong> (<strong>1.295×</strong>). Its
+retry loop discarded 15 of 55 attempts. Max between-arm A/A offset
+reached <strong>3.24%</strong> after one width-6 chat control passed the
+2.00% within-arm gate yet drifted between arms, motivating explicit
+cooldowns in Experiment 19. Tables 2 and 3 summarize both stages.</p>
 <table id="tbl-stages" style="width:99%;" data-layout="full">
 <caption>Table 2. Isolated Experiment 18 35/35 ABBA progression (primary
 mean n = 20, T=1, tok/s). Max A/A offset reports the largest between-arm
@@ -823,14 +833,14 @@ hygiene vs 128-token cap in scaling) shows peak memory moving with
 decode budget and repeat noise (Appendix B). Note that scaling also
 timed stock and sampled arms.</p>
 <p>Figure 2 plots the latest valid run
-(<code>20261220T113610Z-scaling</code>, n = 1 per context; clocks
-<strong>1341–1373 MHz</strong>). An earlier guarded run
+(<code>20261220T113610Z-scaling</code>, n = 1 per context; sampled
+champion clocks <strong>1341–1373 MHz</strong>). An earlier guarded run
 (<code>20261220T112331Z-scaling</code>) held lower GPU clocks
 (<code>nominal</code> vs <code>fair</code> at 32K) and stopped early on
-short budgets. It saw a 0.94 GiB span and slower 32K hygiene (Appendix
-B). Because the 1.76 GiB repeat spread exceeds both the 0.46 GiB
-champion span and +1.48 GiB stock shift, treat memory as flat within
-roughly 2 GiB.</p>
+short budgets. That earlier run showed a narrower 0.94 GiB memory span
+and slower 32K prefill hygiene (Appendix B). Because the 1.76 GiB repeat
+spread exceeds both the 0.46 GiB champion span and +1.48 GiB stock
+shift, treat memory as flat within roughly 2 GiB.</p>
 <figure id="fig-qwen4-fig3-context-scaling" class="nc-figure">
 <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjUwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjI1MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDb250ZXh0IHNjYWxpbmcgwrcgVD0xLCBzZWVkIDQyICh0b2svcyBhbmQgcGVhayBHUFUgbWVtb3J5KS4gNTEyIHRva2VuczogRGVjb2RlIHNwZWVkIGF0IFQ9MSAodG9rL3MpIChTdG9jayA0NC4yOSwgQ2hhbXAgMTA3LjM3KSBQZWFrIEdQVSBtZW1vcnkgKEdpQikgKFN0b2NrIDQyLjYxLCBDaGFtcCA0NS40NykuIDQsMDk2IHRva2VuczogRGVjb2RlIHNwZWVkIGF0IFQ9MSAodG9rL3MpIChTdG9jayAzOC4yNywgQ2hhbXAgNjQuMTQpIFBlYWsgR1BVIG1lbW9yeSAoR2lCKSAoU3RvY2sgNDMuODYsIENoYW1wIDQ1LjMzKS4gOCwxOTIgdG9rZW5zOiBEZWNvZGUgc3BlZWQgYXQgVD0xICh0b2svcykgKFN0b2NrIDM3LjYzLCBDaGFtcCA2Ny4wMSkgUGVhayBHUFUgbWVtb3J5IChHaUIpIChTdG9jayA0My45MiwgQ2hhbXAgNDUuNjIpLiAxNiwzODQgdG9rZW5zOiBEZWNvZGUgc3BlZWQgYXQgVD0xICh0b2svcykgKFN0b2NrIDM3LjM3LCBDaGFtcCA2MS42NikgUGVhayBHUFUgbWVtb3J5IChHaUIpIChTdG9jayA0My44OSwgQ2hhbXAgNDUuNzEpLiAzMiw3NjggdG9rZW5zOiBEZWNvZGUgc3BlZWQgYXQgVD0xICh0b2svcykgKFN0b2NrIDM2LjYzLCBDaGFtcCA2Mi4wNykgUGVhayBHUFUgbWVtb3J5IChHaUIpIChTdG9jayA0NC4wOCwgQ2hhbXAgNDUuNzkpLiI+CiAgPHRpdGxlPkNvbnRleHQgc2NhbGluZyDCtyBUPTEsIHNlZWQgNDIgKHRvay9zIGFuZCBwZWFrIEdQVSBtZW1vcnkpLiA1MTIgdG9rZW5zOiBEZWNvZGUgc3BlZWQgYXQgVD0xICh0b2svcykgKFN0b2NrIDQ0LjI5LCBDaGFtcCAxMDcuMzcpIFBlYWsgR1BVIG1lbW9yeSAoR2lCKSAoU3RvY2sgNDIuNjEsIENoYW1wIDQ1LjQ3KS4gNCwwOTYgdG9rZW5zOiBEZWNvZGUgc3BlZWQgYXQgVD0xICh0b2svcykgKFN0b2NrIDM4LjI3LCBDaGFtcCA2NC4xNCkgUGVhayBHUFUgbWVtb3J5IChHaUIpIChTdG9jayA0My44NiwgQ2hhbXAgNDUuMzMpLiA4LDE5MiB0b2tlbnM6IERlY29kZSBzcGVlZCBhdCBUPTEgKHRvay9zKSAoU3RvY2sgMzcuNjMsIENoYW1wIDY3LjAxKSBQZWFrIEdQVSBtZW1vcnkgKEdpQikgKFN0b2NrIDQzLjkyLCBDaGFtcCA0NS42MikuIDE2LDM4NCB0b2tlbnM6IERlY29kZSBzcGVlZCBhdCBUPTEgKHRvay9zKSAoU3RvY2sgMzcuMzcsIENoYW1wIDYxLjY2KSBQZWFrIEdQVSBtZW1vcnkgKEdpQikgKFN0b2NrIDQzLjg5LCBDaGFtcCA0NS43MSkuIDMyLDc2OCB0b2tlbnM6IERlY29kZSBzcGVlZCBhdCBUPTEgKHRvay9zKSAoU3RvY2sgMzYuNjMsIENoYW1wIDYyLjA3KSBQZWFrIEdQVSBtZW1vcnkgKEdpQikgKFN0b2NrIDQ0LjA4LCBDaGFtcCA0NS43OSkuPC90aXRsZT4KICA8ZGVzYz41MTIgdG9rZW5zOiBEZWNvZGUgc3BlZWQgYXQgVD0xICh0b2svcykgKFN0b2NrIDQ0LjI5LCBDaGFtcCAxMDcuMzcpIFBlYWsgR1BVIG1lbW9yeSAoR2lCKSAoU3RvY2sgNDIuNjEsIENoYW1wIDQ1LjQ3KS4gNCwwOTYgdG9rZW5zOiBEZWNvZGUgc3BlZWQgYXQgVD0xICh0b2svcykgKFN0b2NrIDM4LjI3LCBDaGFtcCA2NC4xNCkgUGVhayBHUFUgbWVtb3J5IChHaUIpIChTdG9jayA0My44NiwgQ2hhbXAgNDUuMzMpLiA4LDE5MiB0b2tlbnM6IERlY29kZSBzcGVlZCBhdCBUPTEgKHRvay9zKSAoU3RvY2sgMzcuNjMsIENoYW1wIDY3LjAxKSBQZWFrIEdQVSBtZW1vcnkgKEdpQikgKFN0b2NrIDQzLjkyLCBDaGFtcCA0NS42MikuIDE2LDM4NCB0b2tlbnM6IERlY29kZSBzcGVlZCBhdCBUPTEgKHRvay9zKSAoU3RvY2sgMzcuMzcsIENoYW1wIDYxLjY2KSBQZWFrIEdQVSBtZW1vcnkgKEdpQikgKFN0b2NrIDQzLjg5LCBDaGFtcCA0NS43MSkuIDMyLDc2OCB0b2tlbnM6IERlY29kZSBzcGVlZCBhdCBUPTEgKHRvay9zKSAoU3RvY2sgMzYuNjMsIENoYW1wIDYyLjA3KSBQZWFrIEdQVSBtZW1vcnkgKEdpQikgKFN0b2NrIDQ0LjA4LCBDaGFtcCA0NS43OSkuPC9kZXNjPgo8dGV4dCB4PSIzIiB5PSIxNyIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjYwMCI+Q29udGV4dCBzY2FsaW5nIMK3IFQ9MSwgc2VlZCA0MiAodG9rL3MgYW5kIHBlYWsgR1BVIG1lbW9yeSk8L3RleHQ+CjxwYXRoIGQ9Ik0zIDI3IEw2MzcgMjciIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjAuNzUiLz4KPHBhdGggZD0iTTM2Ni4wIDI3IEwzNjYuMCAyNDgiIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjAuNzUiLz4KPHBhdGggZD0iTTMgNjYgTDYzNyA2NiIgc3Ryb2tlPSJ2YXIoLS1maWctcnVsZSwgI0Q2Q0VCRSkiIHN0cm9rZS13aWR0aD0iMS4wIi8+Cjx0ZXh0IHg9IjEwMC4wIiB5PSI0MiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjYwMCI+RGVjb2RlIHNwZWVkIGF0IFQ9MSAodG9rL3MpPC90ZXh0Pgo8dGV4dCB4PSIyOTguMCIgeT0iNTkiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNjAwIj5TdG9jazwvdGV4dD4KPHRleHQgeD0iMzUyLjAiIHk9IjU5IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPkNoYW1wPC90ZXh0Pgo8cGF0aCBkPSJNMTAwLjAgNjYgTDEwMC4wIDI0OCIgc3Ryb2tlPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiBzdHJva2Utd2lkdGg9IjEuMCIvPgo8dGV4dCB4PSIxMDAuMCIgeT0iNTkiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj4wPC90ZXh0Pgo8dGV4dCB4PSIxNTkuMTMiIHk9IjU5IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+NTA8L3RleHQ+Cjx0ZXh0IHg9IjIxOC4yNiIgeT0iNTkiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj4xMDA8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjkwIiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj41MTIgdG9rZW5zPC90ZXh0Pgo8cmVjdCB4PSIxMDAuMDAiIHk9Ijc2LjUwIiB3aWR0aD0iNTIuMzgiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSIyOTguMCIgeT0iOTAiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NDQuMjk8L3RleHQ+CjxyZWN0IHg9IjEwMC4wMCIgeT0iODcuNTAiIHdpZHRoPSIxMjYuOTgiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBmaWxsLW9wYWNpdHk9IjAuOTIiLz4KPHRleHQgeD0iMzUyLjAiIHk9IjkwIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4xMDcuMzc8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjEyNiIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+NCwwOTYgdG9rZW5zPC90ZXh0Pgo8cmVjdCB4PSIxMDAuMDAiIHk9IjExMi41MCIgd2lkdGg9IjQ1LjI2IiBoZWlnaHQ9IjguMDAiIHJ4PSIxLjIiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBmaWxsLW9wYWNpdHk9IjAuMzgiLz4KPHRleHQgeD0iMjk4LjAiIHk9IjEyNiIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4zOC4yNzwvdGV4dD4KPHJlY3QgeD0iMTAwLjAwIiB5PSIxMjMuNTAiIHdpZHRoPSI3NS44NSIgaGVpZ2h0PSI4LjAwIiByeD0iMS4yIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgo8dGV4dCB4PSIzNTIuMCIgeT0iMTI2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj42NC4xNDwvdGV4dD4KPHRleHQgeD0iMyIgeT0iMTYyIiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj44LDE5MiB0b2tlbnM8L3RleHQ+CjxyZWN0IHg9IjEwMC4wMCIgeT0iMTQ4LjUwIiB3aWR0aD0iNDQuNTAiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSIyOTguMCIgeT0iMTYyIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjM3LjYzPC90ZXh0Pgo8cmVjdCB4PSIxMDAuMDAiIHk9IjE1OS41MCIgd2lkdGg9Ijc5LjI1IiBoZWlnaHQ9IjguMDAiIHJ4PSIxLjIiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjx0ZXh0IHg9IjM1Mi4wIiB5PSIxNjIiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjY3LjAxPC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSIxOTgiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPjE2LDM4NCB0b2tlbnM8L3RleHQ+CjxyZWN0IHg9IjEwMC4wMCIgeT0iMTg0LjUwIiB3aWR0aD0iNDQuMTkiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSIyOTguMCIgeT0iMTk4IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjM3LjM3PC90ZXh0Pgo8cmVjdCB4PSIxMDAuMDAiIHk9IjE5NS41MCIgd2lkdGg9IjcyLjkyIiBoZWlnaHQ9IjguMDAiIHJ4PSIxLjIiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjx0ZXh0IHg9IjM1Mi4wIiB5PSIxOTgiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjYxLjY2PC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSIyMzQiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPjMyLDc2OCB0b2tlbnM8L3RleHQ+CjxyZWN0IHg9IjEwMC4wMCIgeT0iMjIwLjUwIiB3aWR0aD0iNDMuMzIiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSIyOTguMCIgeT0iMjM0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjM2LjYzPC90ZXh0Pgo8cmVjdCB4PSIxMDAuMDAiIHk9IjIzMS41MCIgd2lkdGg9IjczLjQwIiBoZWlnaHQ9IjguMDAiIHJ4PSIxLjIiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjx0ZXh0IHg9IjM1Mi4wIiB5PSIyMzQiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjYyLjA3PC90ZXh0Pgo8dGV4dCB4PSIzODAuMCIgeT0iNDIiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI2MDAiPlBlYWsgR1BVIG1lbW9yeSAoR2lCKTwvdGV4dD4KPHRleHQgeD0iNTc4LjAiIHk9IjU5IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCI+U3RvY2s8L3RleHQ+Cjx0ZXh0IHg9IjYzMi4wIiB5PSI1OSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNjAwIj5DaGFtcDwvdGV4dD4KPHBhdGggZD0iTTM4MC4wIDY2IEwzODAuMCAyNDgiIHN0cm9rZT0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPHRleHQgeD0iMzgwLjAiIHk9IjU5IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+MDwvdGV4dD4KPHRleHQgeD0iNDMyLjMxIiB5PSI1OSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1tdXRlZCwgIzU0NDU2MikiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPjIwPC90ZXh0Pgo8dGV4dCB4PSI0ODQuNjIiIHk9IjU5IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLW11dGVkLCAjNTQ0NTYyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjQwMCI+NDA8L3RleHQ+CjxyZWN0IHg9IjM4MC4wMCIgeT0iNzYuNTAiIHdpZHRoPSIxMTEuNDQiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSI1NzguMCIgeT0iOTAiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+NDIuNjE8L3RleHQ+CjxyZWN0IHg9IjM4MC4wMCIgeT0iODcuNTAiIHdpZHRoPSIxMTguOTIiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBmaWxsLW9wYWNpdHk9IjAuOTIiLz4KPHRleHQgeD0iNjMyLjAiIHk9IjkwIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NS40NzwvdGV4dD4KPHJlY3QgeD0iMzgwLjAwIiB5PSIxMTIuNTAiIHdpZHRoPSIxMTQuNzEiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSI1NzguMCIgeT0iMTI2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjQzLjg2PC90ZXh0Pgo8cmVjdCB4PSIzODAuMDAiIHk9IjEyMy41MCIgd2lkdGg9IjExOC41NiIgaGVpZ2h0PSI4LjAwIiByeD0iMS4yIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgo8dGV4dCB4PSI2MzIuMCIgeT0iMTI2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NS4zMzwvdGV4dD4KPHJlY3QgeD0iMzgwLjAwIiB5PSIxNDguNTAiIHdpZHRoPSIxMTQuODciIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSI1NzguMCIgeT0iMTYyIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjQzLjkyPC90ZXh0Pgo8cmVjdCB4PSIzODAuMDAiIHk9IjE1OS41MCIgd2lkdGg9IjExOS4zMSIgaGVpZ2h0PSI4LjAwIiByeD0iMS4yIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgo8dGV4dCB4PSI2MzIuMCIgeT0iMTYyIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NS42MjwvdGV4dD4KPHJlY3QgeD0iMzgwLjAwIiB5PSIxODQuNTAiIHdpZHRoPSIxMTQuNzkiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSI1NzguMCIgeT0iMTk4IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjQzLjg5PC90ZXh0Pgo8cmVjdCB4PSIzODAuMDAiIHk9IjE5NS41MCIgd2lkdGg9IjExOS41NSIgaGVpZ2h0PSI4LjAwIiByeD0iMS4yIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgo8dGV4dCB4PSI2MzIuMCIgeT0iMTk4IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NS43MTwvdGV4dD4KPHJlY3QgeD0iMzgwLjAwIiB5PSIyMjAuNTAiIHdpZHRoPSIxMTUuMjkiIGhlaWdodD0iOC4wMCIgcng9IjEuMiIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgo8dGV4dCB4PSI1NzguMCIgeT0iMjM0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI0MDAiPjQ0LjA4PC90ZXh0Pgo8cmVjdCB4PSIzODAuMDAiIHk9IjIzMS41MCIgd2lkdGg9IjExOS43NiIgaGVpZ2h0PSI4LjAwIiByeD0iMS4yIiBmaWxsPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgo8dGV4dCB4PSI2MzIuMCIgeT0iMjM0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgJ1NGTW9uby1SZWd1bGFyJywgTWVubG8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj40NS43OTwvdGV4dD4KPHBhdGggZD0iTTMgMjQ4IEw2MzcgMjQ4IiBzdHJva2U9InZhcigtLWZpZy1ydWxlLCAjRDZDRUJFKSIgc3Ryb2tlLXdpZHRoPSIxLjAiLz4KPC9zdmc+Cg==" class="nc-figure" alt="Context scaling · T=1, seed 42 (tok/s and peak GPU memory)" />
 <figcaption>Figure 2. Side-by-side context scaling from 512 to 32,768
@@ -953,10 +963,12 @@ measuring reasoning throughput rather than visible answers. Across all
 including all 20/20 primary math trials (both arms ran <code>fair</code>
 in those blocks; all 280 Experiment 18 trials stayed
 <code>nominal</code>).</li>
-<li><strong>Stock stopped early on three sampled short-code
-seeds.</strong> On seeds 42, 999, and 7777, stock ended at 233, 163, and
-250 tokens while the champion ran to the 256-token cap. Greedy
-short-code lengths appear in Table 6a.</li>
+<li><strong>Stock finished cleanly on three sampled short-code seeds
+while the champion hit the cap.</strong> On seeds 42, 999, and 7777,
+both stock repeats ended on the end-of-sequence token at 233, 163, and
+250 tokens, whereas the champion ran to the 256-token cap mid-answer.
+Raw tok/s hides this completion difference; greedy short-code lengths
+appear in Table 6.</li>
 <li><strong>Shortlisting was not re-isolated.</strong>
 <code>FR-Spec</code> was measured alone only on the unfused path in
 Experiment 17, and the turbo and champion stages ran in separate
@@ -1006,14 +1018,14 @@ checks scored each unique champion greedy trace once (1,952 distinct
 positions). Aggregating those cached margins across both identical
 <code>B1</code>/<code>B2</code> runs (3,904 entries) yielded 1.54%
 mismatch. Primary sampled NLL passed safely, yet the five-pair
-unrestricted lower bound rose past our +0.05-nat limit (Table 6).</p>
+unrestricted lower bound rose past our +0.05-nat limit (Table 7).</p>
 <p>Checking Part III’s <a href="https://shriramsunder.com/writing/glossary/#gloss-f1-f2-f3">F3
 shortlist gate</a> also shows <strong>Qwen4 misses exact greedy
 identity</strong>. Champion greedy outputs diverged from stock on
-<strong>all five workloads</strong> (Table 6a; paired runs matched
+<strong>all five workloads</strong> (Table 6; paired runs matched
 identically within every block).</p>
 <table id="tbl-grd-div" data-layout="full">
-<caption>Table 6a. Greedy output divergences across all five champion
+<caption>Table 6. Greedy output divergences across all five champion
 blocks (<code>20261220T114814Z-champion</code>).
 <code>short_code-512</code> also ended 18 tokens earlier on the
 champion.</caption>
@@ -1086,7 +1098,7 @@ with <code>&#39;orange&#39;</code> and passed the assertion, while the champion
 iterated bits in reverse starting with <code>&#39;blue&#39;</code> and
 failed.</p>
 <table id="tbl-quality" data-layout="full">
-<caption>Table 6. Experiment 19 four-tier contract
+<caption>Table 7. Experiment 19 four-tier contract
 (<code>quality.json</code>, <code>raw_probe.json</code>). Visible math
 speeds and per-category QA counts appear in the Tier 4 paragraph
 above.</caption>
@@ -1153,14 +1165,14 @@ Caveat</span></td>
 </tr>
 </tbody>
 </table>
-<div class="pagebreak">
-
-</div>
 <p>In <code>quality.json</code>, the unrestricted <code>raw</code> check
 (<code>T=1, top_p=1, top_k=0</code>) averaged +0.3464 with lower bound
 <span class="loss">+0.0540</span>, above our limit. Figure 4 plots the
 expanded five-seed probe (<code>n = 25</code>,
 <code>raw_probe.json</code>) against the dashed +0.05-nat threshold.</p>
+<div class="pagebreak">
+
+</div>
 <figure id="fig-qwen4-fig4-raw-probe" class="nc-figure">
 <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OTYgMjU3IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjI1NyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSYXcgdmVyaWZpY2F0aW9uIHByb2JlIMK3IGV4Y2VzcyBOTEwgKG49MjUsIFQ9MSwgdG9wX3A9MSkuIFNob3J0IGNvZGUgKDUxMik6IEV4Y2VzcyBOTEwg4oiSMC4wNzAgKDk1JSBDSSDiiJIwLjM2NiB0byArMC4xNDMpLiBNYXRoICg1MTIpOiBFeGNlc3MgTkxMICswLjAwMiAoOTUlIENJIOKIkjAuMDI2IHRvICswLjAzNikuIENoYXQgKDUxMik6IEV4Y2VzcyBOTEwgKzAuMDA2ICg5NSUgQ0kg4oiSMC4wNzMgdG8gKzAuMDYwKS4gTG9uZyBjb2RlICgxNkspOiBFeGNlc3MgTkxMICswLjAyOCAoOTUlIENJIOKIkjAuMzEwIHRvICswLjM2NSkuIExvbmcgY29kZSAoNEspOiBFeGNlc3MgTkxMICswLjQxMSAoOTUlIENJICswLjE4OCB0byArMC43MDQpLiBPdmVyYWxsIChuPTI1KTogRXhjZXNzIE5MTCArMC4wNzUgKDk1JSBDSSDiiJIwLjA0NCB0byArMC4xOTYpLiBMaW1pdDogKzAuMDUgbGltaXQuIj4KICA8dGl0bGU+UmF3IHZlcmlmaWNhdGlvbiBwcm9iZSDCtyBleGNlc3MgTkxMIChuPTI1LCBUPTEsIHRvcF9wPTEpLiBTaG9ydCBjb2RlICg1MTIpOiBFeGNlc3MgTkxMIOKIkjAuMDcwICg5NSUgQ0kg4oiSMC4zNjYgdG8gKzAuMTQzKS4gTWF0aCAoNTEyKTogRXhjZXNzIE5MTCArMC4wMDIgKDk1JSBDSSDiiJIwLjAyNiB0byArMC4wMzYpLiBDaGF0ICg1MTIpOiBFeGNlc3MgTkxMICswLjAwNiAoOTUlIENJIOKIkjAuMDczIHRvICswLjA2MCkuIExvbmcgY29kZSAoMTZLKTogRXhjZXNzIE5MTCArMC4wMjggKDk1JSBDSSDiiJIwLjMxMCB0byArMC4zNjUpLiBMb25nIGNvZGUgKDRLKTogRXhjZXNzIE5MTCArMC40MTEgKDk1JSBDSSArMC4xODggdG8gKzAuNzA0KS4gT3ZlcmFsbCAobj0yNSk6IEV4Y2VzcyBOTEwgKzAuMDc1ICg5NSUgQ0kg4oiSMC4wNDQgdG8gKzAuMTk2KS4gTGltaXQ6ICswLjA1IGxpbWl0LjwvdGl0bGU+CiAgPGRlc2M+U2hvcnQgY29kZSAoNTEyKTogRXhjZXNzIE5MTCDiiJIwLjA3MCAoOTUlIENJIOKIkjAuMzY2IHRvICswLjE0MykuIE1hdGggKDUxMik6IEV4Y2VzcyBOTEwgKzAuMDAyICg5NSUgQ0kg4oiSMC4wMjYgdG8gKzAuMDM2KS4gQ2hhdCAoNTEyKTogRXhjZXNzIE5MTCArMC4wMDYgKDk1JSBDSSDiiJIwLjA3MyB0byArMC4wNjApLiBMb25nIGNvZGUgKDE2Syk6IEV4Y2VzcyBOTEwgKzAuMDI4ICg5NSUgQ0kg4oiSMC4zMTAgdG8gKzAuMzY1KS4gTG9uZyBjb2RlICg0Syk6IEV4Y2VzcyBOTEwgKzAuNDExICg5NSUgQ0kgKzAuMTg4IHRvICswLjcwNCkuIE92ZXJhbGwgKG49MjUpOiBFeGNlc3MgTkxMICswLjA3NSAoOTUlIENJIOKIkjAuMDQ0IHRvICswLjE5NikuIExpbWl0OiArMC4wNSBsaW1pdC48L2Rlc2M+Cjx0ZXh0IHg9IjMiIHk9IjE3IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNjAwIj5SYXcgdmVyaWZpY2F0aW9uIHByb2JlIMK3IGV4Y2VzcyBOTEwgKG49MjUsIFQ9MSwgdG9wX3A9MSk8L3RleHQ+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSIzOSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiPkV4Y2VzcyBOTEw8L3RleHQ+CjxwYXRoIGQ9Ik0zIDQ2IEw0OTMgNDYiIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjEuMCIvPgo8cGF0aCBkPSJNMjMxLjY4IDQ2IEwyMzEuNjggMjM5IiBzdHJva2U9InZhcigtLWZpZy1tdXRlZCwgIzU0NDU2MikiIHN0cm9rZS13aWR0aD0iMS4wIiBzdHJva2UtZGFzaGFycmF5PSIzLDIiLz4KPHRleHQgeD0iMjMxLjY4IiB5PSIzOSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1tdXRlZCwgIzU0NDU2MikiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPjA8L3RleHQ+Cjx0ZXh0IHg9IjE2MS41MSIgeT0iMzkiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj7iiJIwLjQ8L3RleHQ+Cjx0ZXh0IHg9IjM1NC40NyIgeT0iMzkiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctbXV0ZWQsICM1NDQ1NjIpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNDAwIj4rMC43PC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSI2NyIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCI+U2hvcnQgY29kZSAoNTEyKTwvdGV4dD4KPHBhdGggZD0iTTE2Ny40NyA2MyBMMjU2Ljc2IDYzIiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8cGF0aCBkPSJNMTY3LjQ3IDU5LjUgTDE2Ny40NyA2Ni41IiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8cGF0aCBkPSJNMjU2Ljc2IDU5LjUgTDI1Ni43NiA2Ni41IiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyMTkuNCIgY3k9IjYzIiByPSIzLjEiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSI2NyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj7iiJIwLjA3MDwvdGV4dD4KPHRleHQgeD0iMyIgeT0iOTkiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPk1hdGggKDUxMik8L3RleHQ+CjxwYXRoIGQ9Ik0yMjcuMTIgOTUgTDIzNy45OSA5NSIgc3Ryb2tlPSJ2YXIoLS1maWctdGVhbCwgIzI0NUE0OCkiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik0yMjcuMTIgOTEuNSBMMjI3LjEyIDk4LjUiIHN0cm9rZT0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8cGF0aCBkPSJNMjM3Ljk5IDkxLjUgTDIzNy45OSA5OC41IiBzdHJva2U9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPGNpcmNsZSBjeD0iMjMyLjAzIiBjeT0iOTUiIHI9IjMuMSIgZmlsbD0idmFyKC0tZmlnLXRlYWwsICMyNDVBNDgpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSI5OSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy10ZWFsLCAjMjQ1QTQ4KSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+KzAuMDAyPC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSIxMzEiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPkNoYXQgKDUxMik8L3RleHQ+CjxwYXRoIGQ9Ik0yMTguODcgMTI3IEwyNDIuMiAxMjciIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik0yMTguODcgMTIzLjUgTDIxOC44NyAxMzAuNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHBhdGggZD0iTTI0Mi4yIDEyMy41IEwyNDIuMiAxMzAuNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPGNpcmNsZSBjeD0iMjMyLjczIiBjeT0iMTI3IiByPSIzLjEiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIi8+Cjx0ZXh0IHg9IjQ5MS4wIiB5PSIxMzEiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCAnU0ZNb25vLVJlZ3VsYXInLCBNZW5sbywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+KzAuMDA2PC90ZXh0Pgo8dGV4dCB4PSIzIiB5PSIxNjMiIGZvbnQtZmFtaWx5PSInSW5zdHJ1bWVudCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPkxvbmcgY29kZSAoMTZLKTwvdGV4dD4KPHBhdGggZD0iTTE3Ny4zIDE1OSBMMjk1LjcxIDE1OSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPHBhdGggZD0iTTE3Ny4zIDE1NS41IEwxNzcuMyAxNjIuNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHBhdGggZD0iTTI5NS43MSAxNTUuNSBMMjk1LjcxIDE2Mi41IiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyMzYuNTkiIGN5PSIxNTkiIHI9IjMuMSIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjE2MyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4rMC4wMjg8L3RleHQ+Cjx0ZXh0IHg9IjMiIHk9IjE5NSIgZm9udC1mYW1pbHk9IidJbnN0cnVtZW50IFNhbnMnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0idmFyKC0tZmlnLWNyaW1zb24sICM5QzQ3MjMpIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiPkxvbmcgY29kZSAoNEspPC90ZXh0Pgo8cGF0aCBkPSJNMjY0LjY2IDE5MSBMMzU1LjE4IDE5MSIgc3Ryb2tlPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik0yNjQuNjYgMTg3LjUgTDI2NC42NiAxOTQuNSIgc3Ryb2tlPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0zNTUuMTggMTg3LjUgTDM1NS4xOCAxOTQuNSIgc3Ryb2tlPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxjaXJjbGUgY3g9IjMwMy43OCIgY3k9IjE5MSIgcj0iMy4xIiBmaWxsPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjE5NSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1jcmltc29uLCAjOUM0NzIzKSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjQwMCI+KzAuNDExPC90ZXh0Pgo8cGF0aCBkPSJNMyAyMDcgTDQ5MyAyMDciIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjAuNzUiLz4KPHRleHQgeD0iMyIgeT0iMjI3IiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIj5PdmVyYWxsIChuPTI1KTwvdGV4dD4KPHBhdGggZD0iTTIyMy45NiAyMjMgTDI2Ni4wNiAyMjMiIHN0cm9rZT0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik0yMjMuOTYgMjE5LjUgTDIyMy45NiAyMjYuNSIgc3Ryb2tlPSJ2YXIoLS1maWctaW5rLCAjMzUyNTQxKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHBhdGggZD0iTTI2Ni4wNiAyMTkuNSBMMjY2LjA2IDIyNi41IiBzdHJva2U9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyNDQuODMiIGN5PSIyMjMiIHI9IjMuMSIgZmlsbD0idmFyKC0tZmlnLWluaywgIzM1MjU0MSkiLz4KPHRleHQgeD0iNDkxLjAiIHk9IjIyNyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsICdTRk1vbm8tUmVndWxhcicsIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9InZhcigtLWZpZy1pbmssICMzNTI1NDEpIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIj4rMC4wNzU8L3RleHQ+CjxwYXRoIGQ9Ik0yNDAuNDUgNDYgTDI0MC40NSAyMzkiIHN0cm9rZT0idmFyKC0tZmlnLWNyaW1zb24sICM5QzQ3MjMpIiBzdHJva2Utd2lkdGg9IjEuMCIgc3Ryb2tlLWRhc2hhcnJheT0iMywyIi8+Cjx0ZXh0IHg9IjI0MC40NSIgeT0iMjUyIiBmb250LWZhbWlseT0iJ0luc3RydW1lbnQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSJ2YXIoLS1maWctY3JpbXNvbiwgIzlDNDcyMykiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiPiswLjA1IGxpbWl0PC90ZXh0Pgo8cGF0aCBkPSJNMyAyMzkgTDQ5MyAyMzkiIHN0cm9rZT0idmFyKC0tZmlnLXJ1bGUsICNENkNFQkUpIiBzdHJva2Utd2lkdGg9IjEuMCIvPgo8L3N2Zz4K" class="nc-figure" alt="Raw verification probe · excess NLL (n=25, T=1, top_p=1)" />
 <figcaption>Figure 4. Paired excess negative log-likelihood (95%
@@ -1194,14 +1206,14 @@ ledger and measurement discipline</h2>
 <p><span class="aside"><strong>Hardware guard.</strong> In Experiments
 18–19, checks verified idle GPU ≤ 5%, within-arm drift ≤ 2.00%, and
 nominal starting thermals (allowing <code>fair</code> under load; 32/140
-champion trials).</span>Table 7 compares Series I’s 21 GB looped model
+champion trials).</span>Table 8 compares Series I’s 21 GB looped model
 (<code>Inkling-2-Mini</code>) against the 43.02 GB (40.07 GiB) hybrid
 MoE (<code>Qwen4-35B-A3B</code>), keeping each algorithm and verdict
 distinct. Do not subtract raw tok/s across columns without adjusting for
 the first-token denominator: Series I includes token 1, whereas Qwen4
 excludes it.</p>
 <table id="tbl-transfer" data-layout="full">
-<caption>Table 7. Transfer matrix comparing Series I
+<caption>Table 8. Transfer matrix comparing Series I
 (<code>Inkling-2-Mini</code>) against Experiments 16–19
 (<code>Qwen4-35B-A3B</code>).</caption>
 <colgroup>
@@ -1219,10 +1231,9 @@ excludes it.</p>
 <tbody>
 <tr>
 <td style="text-align: left;">Measurement protocol</td>
-<td style="text-align: left;">Token 1 included;
-<code>top_p = 1.0, top_k = 0</code></td>
-<td style="text-align: left;">Token 1 excluded;
-<code>top_p = 0.95, top_k = 20</code></td>
+<td style="text-align: left;">Token 1 included; top_p 1.0, top_k 0</td>
+<td style="text-align: left;">Token 1 excluded; top_p 0.95, top_k
+20</td>
 </tr>
 <tr>
 <td style="text-align: left;">DFlash 2 + tap screen</td>
@@ -1276,25 +1287,36 @@ index</a> (<code>experiments/16-*</code> to
 <code>experiments/19-*</code>).</p>
 <h3 data-number="6.1" id="where-the-two-series-investigation-stands"><span class="header-section-number">6.1</span> Where the two-series
 investigation stands</h3>
-<p>Returning to our opening question, DFlash 2 drafting and direct fused
-Metal kernels transferred clearly to a 43.02 GB hybrid model.
-<code>FR-Spec</code> shortlisting added a small gain (+3.47%) on unfused
-Experiment 17 primary workloads only. Together they lifted primary
-decode from 42.61 to 98.34 tok/s (2.233× geo-mean). Observed decode on
-matched 256-token code blocks fell from 6.16 to 3.21 s, and memory
-stayed flat within roughly 2 GiB through 32K. Exact greedy identity and
-the unrestricted Tier 3 non-inferiority gate remain unmet.</p>
-<p>This paper’s SHA-256 lock closes at Experiment 19. Outside this lock,
-follow-up Experiment 20
-(<code>experiments/20-qwen4-drafter-alignment-and-gguf/</code>) remains
-unresolved as of December 23. Initial 32,768–65,536 empirical shortlists
-from Qwen4’s 248,320-token vocabulary missed F1. The completed 300-item
-paired QA run missed the −2 pp bound (−0.67 pp, 95% CI [−3.33, +2.00]
-pp). The completed 2,423-item full QA run passed overall (+1.16 pp, 95%
-CI [+0.17, +2.10] pp; 1,865 vs 1,893 passes). Yet it missed −2 pp on
-content overlap (n = 204; −0.98 pp, CI [−3.92, +1.96] pp), coding (−0.55
-pp, CI [−2.03, +0.92] pp), and instruction (0.00 pp, CI [−2.22, +2.40]
-pp).</p>
+<p>Answering our opening question, we found that DFlash 2 drafting and
+direct fused Metal kernels transferred clearly to a 43.02 GB hybrid
+model. <code>FR-Spec</code> shortlisting added a small gain (+3.47%) on
+unfused Experiment 17 primary workloads only. Together they lifted
+primary decode from 42.61 to 98.34 tok/s (2.233× geo-mean). Observed
+decode on matched 256-token code blocks fell from 6.16 to 3.21 s, and
+memory stayed flat within roughly 2 GiB through 32K. Exact greedy
+identity and the unrestricted Tier 3 non-inferiority gate remain
+unmet.</p>
+<p>This paper’s SHA-256 lock closes at Experiment 19. An unpublished
+local Experiment 20 follow-up (not included in this pinned repository
+snapshot) remains unresolved as of December 23 under four open freeze
+blockers. Core quality tiers failed, the timing set lost completed
+visible answers, the same-session speedup gate missed, and timing
+retries hit their cap. Initial 32,768–65,536 empirical shortlists from
+Qwen4’s 248,320-token vocabulary missed F1. A repeated 25-pair
+unrestricted probe again missed +0.05-nat non-inferiority (+0.0900 nats,
+95% CI [−0.0313, +0.2200]). The completed 300-item paired QA run missed
+the −2 pp bound (−0.67 pp, 95% CI [−3.33, +2.00] pp). The completed
+2,423-item run passed overall (+1.16 pp, 95% CI [+0.17, +2.10] pp; 1,865
+vs 1,893 passes). Yet it missed −2 pp on items overlapping the earlier
+smoke and 300-item sets (n = 204; −0.98 pp, CI [−3.92, +1.96] pp),
+coding (−0.55 pp, CI [−2.03, +0.92] pp), and instruction (0.00 pp, CI
+[−2.22, +2.40] pp).</p>
+<p>For engineers running large open-weight models on a laptop, both
+series leave one practical lesson. Fused Metal kernels and DFlash 2
+block drafting deliver repeatable speedups across very different model
+families, while matched controls and strict quality gates remain
+essential to catch silent truncation and tail distribution drift before
+deployment.</p>
 <div class="pagebreak">
 
 </div>
@@ -1321,9 +1343,10 @@ drafter.</p>
 (FR-Spec)</h3>
 <p>A compact list of 65,536 tokens (26.4% of Qwen4’s 248,320 vocabulary)
 scored by the drafter while the target keeps the full vocabulary. Qwen4
-adds tokenizer merge rank to descending codebook-norm rank and reserves
-fixed anchors such as special tokens, punctuation, digits, and keywords
-like <code>def</code> and <code>return</code>.</p>
+adds tokenizer merge rank to descending codebook-norm rank (sorting
+tokens by embedding-vector magnitude) and reserves fixed anchors such as
+special tokens, punctuation, digits, and keywords like <code>def</code>
+and <code>return</code>.</p>
 <h3 data-number="6.8" id="gloss-oracle"><span class="header-section-number">6.8</span> Clean-room oracle</h3>
 <p>An independent float32 reference scorer used to audit candidate token
 probabilities without sharing the optimized runtime path.</p>
@@ -1399,9 +1422,9 @@ the test.</p>
 counterbalanced block to measure baseline variation and session drift
 before judging a candidate change.</p>
 <h3 data-number="6.25" id="gloss-roofline"><span class="header-section-number">6.25</span> Roofline</h3>
-<p>A performance model comparing a device’s memory-bandwidth ceiling
-against its compute ceiling to identify which bottleneck limits a given
-layer or step.</p>
+<p>A performance model comparing measured layer or step times against a
+chip’s memory-bandwidth and compute ceilings to show which hardware
+limit dominates and how much overhead optimization can recover.</p>
 <h3 data-number="6.26" id="gloss-kl-divergence"><span class="header-section-number">6.26</span> Kullback–Leibler divergence
 (KL)</h3>
 <p>A measure of the shift between two next-token probability
@@ -1494,9 +1517,10 @@ telemetry</h3>
 GiB (16K) and 46.22 → 46.02 GiB (32K). Greedy 128-token peaks hit 45.81
 and 45.85 GiB.</li>
 <li><strong>Published scaling
-(<code>20261220T113610Z-scaling</code>):</strong> Clocks spanned
-1330–1376 MHz; verify rose 27.58 → 32.01 ms; stock grew 42.61 → 44.08
-GiB; overhead sat at +2.86 GiB (512) and +1.70 GiB (32K).</li>
+(<code>20261220T113610Z-scaling</code>):</strong> Champion clocks across
+sampled and greedy modes spanned 1330–1376 MHz; verify rose 27.58 →
+32.01 ms; stock grew 42.61 → 44.08 GiB; overhead sat at +2.86 GiB (512)
+and +1.70 GiB (32K).</li>
 <li><strong>Earlier scaling
 (<code>20261220T112331Z-scaling</code>):</strong> Ran at 823–1277 MHz
 (<code>nominal</code> thermals) and spanned 45.01–45.96 GiB sampled. It

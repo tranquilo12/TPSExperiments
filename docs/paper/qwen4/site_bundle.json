@@ -10,7 +10,7 @@
   },
   "evidence_html": {
     "filename": "qwen4-evidence.html",
-    "sha256": "6c02082312fff3e3a28dbbdd4415d012f7915279349e71be9e59fa564e0992ac"
+    "sha256": "aead83f287df9ad61b6518753329bc81f44be4cff2cbfdb193b951894e884346"
   },
   "parts": [
     {
@@ -22,8 +22,8 @@
       "pdf": {
         "filename": "qwen4-35b-a3b-on-metal.pdf",
         "pages": 28,
-        "kb": 361,
-        "sha256": "e130f616e4988b4ba023cbb31dffb23fa6a20b883e8089497b93a98646bfd457"
+        "kb": 363,
+        "sha256": "b7f352099bb0427ef1436f0704dda2a8fea18c6abc0fe0b1231d62a68c908ec6"
       },
       "figures": [
         {

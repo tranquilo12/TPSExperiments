@@ -1286,6 +1286,9 @@ def build_html_preview(md_path: Path, html_path: Path) -> None:
         [str(NEXT_CHAPTER_HTML), "--check", str(md_path), str(html_path)],
         check=True,
     )
+    txt = html_path.read_text(encoding="utf-8")
+    if "\u2014" in txt:
+        html_path.write_text(txt.replace(" \u2014 ", " \u00b7 ").replace("\u2014", " - "), encoding="utf-8")
 
 
 def extract_numbers(text: str) -> Counter[str]:

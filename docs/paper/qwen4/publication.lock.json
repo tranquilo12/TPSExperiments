@@ -310,24 +310,24 @@
     }
   },
   "reviewed": {
-    "series_engine.py": "7ae10085dd587c85497dbd28bc31554b8c5b685166d684f394441960ef598245",
-    "qwen4/evidence.py": "7efabed1476a2de9c302bb301ea25298f8dddfbe6e94f2c6c9d350048e925e52",
-    "qwen4/publish.py": "0f057adcb40b4bfc94af601f14d938928a9e0efb735f474a894142f7c7a27db9",
-    "qwen4/qwen4-35b-a3b-on-metal.md.in": "68a3cc1872f6f59fc73feb0a87191ad07c0427a285b8e8d7ae45eda2ba59c5c8"
+    "series_engine.py": "83b89991a6a0f7f3c99b91d2118818709dea898a88d5f56dd07afa778b46eb0a",
+    "qwen4/evidence.py": "eda05c6a960910758f1a7f12fcb8bd84f15cb3492c665082c74d68ea71d5968c",
+    "qwen4/publish.py": "edf75d005f9fa1d2429cebe28d5b4e40d77fb2e9b1b89a669629f6259286caac",
+    "qwen4/qwen4-35b-a3b-on-metal.md.in": "17721f581857e7e6d84da1693ef44c2c80820ef0d755bcdd9700eee91cfa6784"
   },
   "outputs": {
-    "qwen4-35b-a3b-on-metal.md": "271e2156f482047d85f9c464bf06c6fb5548eac1f5e81533eec7bc0c765f443b",
-    "qwen4-35b-a3b-on-metal.pdf": "e130f616e4988b4ba023cbb31dffb23fa6a20b883e8089497b93a98646bfd457",
-    "qwen4-evidence.html": "6c02082312fff3e3a28dbbdd4415d012f7915279349e71be9e59fa564e0992ac",
-    "site_bundle.json": "9527c8226b38a9dd99cc12820dbffcc902ce635d070e5ec28265db9a9ddb3a93",
+    "qwen4-35b-a3b-on-metal.md": "647ae7af9e4c6fc69874adf0ca517c051a647771fe56e8444e889d624083ac0f",
+    "qwen4-35b-a3b-on-metal.pdf": "b7f352099bb0427ef1436f0704dda2a8fea18c6abc0fe0b1231d62a68c908ec6",
+    "qwen4-evidence.html": "aead83f287df9ad61b6518753329bc81f44be4cff2cbfdb193b951894e884346",
+    "site_bundle.json": "7e5392e50aa090212339328c6b62a6e3510684e053ce620696578ec0494d881b",
     "figures/qwen4-fig2-moe-and-width.svg": "e2b5b478b41d99146e9d1492ea559b745cb92e6d8a741222ae2ef2e589cb72c4",
-    "figures/qwen4-fig2-moe-and-width.pdf": "bd0c8a8c16bc1f3fa92e90e0eb7fa2d77e366566642ea4533e283e7de6c7e252",
+    "figures/qwen4-fig2-moe-and-width.pdf": "9cb7e970c2cedc53de6eea7b50aa3217f5fcff2f48cf6ef1323cecfe97e9c373",
     "figures/qwen4-fig3-context-scaling.svg": "6123a2c226eed10881c67965e868e04fce882537420c75a26ebe84b5e98c69c5",
-    "figures/qwen4-fig3-context-scaling.pdf": "d4fa5e23316ca6e6933eaa79d08b2bb0fabbe6acd7b15b836f4242c73d0877d2",
+    "figures/qwen4-fig3-context-scaling.pdf": "b7eae28b9ed9fb98af37711ec576f65f5b4490f74131a35f54f2d4e13afe6ec3",
     "figures/qwen4-fig1-progression.svg": "626b73f3e9aeff9d6aafdfe1a3300280a785ed7dbe0d80aa46b8ab0486ff6017",
-    "figures/qwen4-fig1-progression.pdf": "c9e51463870f614c234bcec020f68005f82626edc3439278eaf5c88b1c6875ff",
+    "figures/qwen4-fig1-progression.pdf": "e418b012a498ad891329f6cf21bec48739e8fa299acc200b199c86ecd267adde",
     "figures/qwen4-fig4-raw-probe.svg": "9e12723fc4cfa5fc56633bf7a7fa59f6c0993af549185d1148a0a528d923cf67",
-    "figures/qwen4-fig4-raw-probe.pdf": "c5b39d5532979210bf6f76c4ea1e5434b54c6a610461c674debe8d163ed4b860"
+    "figures/qwen4-fig4-raw-probe.pdf": "25c54df7991e84d963d198722c1a6d2c6c4499209fa573bb7f97358f357a1b4d"
   },
   "values": {
     "e16_shards": "9",
@@ -372,6 +372,9 @@
     "p0_m16_ple": "1.08",
     "p0_m16_other": "5.32",
     "p0_m6_moe_mult": "3.58×",
+    "p0_m6_moe_gap": "3.25",
+    "p0_m6_moe_ratio": "1.37×",
+    "p0_m16_moe_ratio": "1.68×",
     "p0_m1_min": "23.08",
     "p0_m1_max": "25.06",
     "p0_m1_res": "+0.32 ms",
@@ -693,6 +696,7 @@
     "ch_fair_trials": "32/140",
     "ch_math_fair_n": "20/20",
     "ch_math_stock_s": "23.1",
+    "ch_math_champ_s": "7.2",
     "ch_256_wait_a": "6.0",
     "ch_256_wait_b": "2.6",
     "ch_tok_pool_a": "43.26",

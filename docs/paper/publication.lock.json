@@ -375,30 +375,30 @@
   },
   "reviewed": {
     "evidence.py": "e4603e3fb44b4aa44a6e7ffe86976b618fd42858ca610929b9ab1183062da007",
-    "publish.py": "31021de3e8c87659e14d9d9e9cf5b7f4e9d7f55646bd53ca84c818c0733afb85",
-    "pdf_navigation.py": "b8349894c7c3c5cda9336c016a7fe338b82458a7cbc47bfb7128c6b9799c44e5",
+    "publish.py": "757cfc23a18286c993857097d16805760a0e5d5b591bd10de3a23e166a02f717",
+    "pdf_navigation.py": "69b3d5f1ab744baaa909bd8765513a97fc21c40bf9f830b627de67166065a6e1",
     "chasing-100-tps-on-metal.md.in": "e852a879682345f2fc64e5f3b983936e4f67b97d874621e2c66f6e011ea90f1e",
-    "m3max-turbo-v2-v3.md.in": "9b258dc13a353c8a05b941bbcea3be8781a81ee41c271e7719e04a82bddbf820",
-    "m3max-ceilings-and-shortlists.md.in": "05e7d25466ac69a0510bca6d24770748d477f25efb76b44217d3cac3b587eb08"
+    "m3max-turbo-v2-v3.md.in": "492edfe2acbe9e5c2b1f0c2546db1957a93724bc2c061f347f7ecb1cb4e3998a",
+    "m3max-ceilings-and-shortlists.md.in": "3942d63412a756251d6c2ae35cff12b6b38406cbdf1fb2753a5183a703d4d647"
   },
   "outputs": {
-    "chasing-100-tps-on-metal.pdf": "4293c3790c79ef9091d89881080a8022f27050b076d2c4c4a4d1aa7b9b0e9ed6",
-    "m3max-turbo-v2-v3.pdf": "dd157b9504d6e93963ed91770cbb6d97d01579f520e5e93584a7f9956578df60",
-    "m3max-ceilings-and-shortlists.pdf": "b0e7d8bf041d8fb3076a2646da52af5170becbd5e6b10689357f8c2bee59568d",
-    "chasing-100-tps-on-metal.preview.html": "25bcf46e85692b900c6a944efcdd74cd3a9a6514db708c469c9c245508071831",
-    "m3max-turbo-v2-v3.preview.html": "ae14fdb3e3be021c717357aa55d620097b6fa580ea285e4cb369f2c9926f008c",
-    "m3max-ceilings-and-shortlists.preview.html": "4c7e821c4e8f6b5dbe39b1cbd11b2b967e953452a1395c66fab6a86859af50ba",
-    "figures/part1-fig1-spine.pdf": "272cd1703b77ae709da161fec889240d0e6f323ab6af7dbe32182f181653b0cd",
-    "figures/part1-fig2-ablation.pdf": "b024fd0bc36ce576381261a6e158ecfe99aecf0976bba908aee0ccc0a0a9747c",
-    "figures/part1-fig3-kl.pdf": "29bd38deebeca8fe5ad777042ce8bc79ad4e463305247328c6cd04377c2d47d6",
-    "figures/part1-fig4-roofline.pdf": "2a50ef2782f3c517a22fbd8559c14ee80fdfa84feee38b58cc9caf8b7c57bb06",
-    "figures/part2-fig1-roadmap-spine.pdf": "11e759c734bb95e68e687c6c4c2d6e1746cada4f044ee2015d4429c7e5a0e6cd",
-    "figures/part2-fig2-dcut-ladder.pdf": "e6e2dfb6df447ec67357fa20bde60162902b6222ca3f86785c7595dd535048e0",
-    "figures/part2-fig3-context-scaling.pdf": "09c0fc04be8f48e1187db3242dbfab5cf1989a1808dae138fd6ec43d75c68928",
-    "figures/part3-fig1-exp12-15-spine.pdf": "6b750b674400fc8230864260e26c5a78ed6e11c9281ccd3908b9b68c5b9bccef",
-    "figures/part3-fig2-verify-and-union.pdf": "5b166aaaa647f9ba46b9e763f30e6d8ccee2836f7ccfa3792c3c3ce419cb35c7",
-    "figures/part3-fig3-distill-vs-shortlist.pdf": "71214935a8a54fe0bc8cf7dd20b7342d52b920774851f09cf60ae1b2c4fa8b4a",
-    "figures/part3-fig4-shortlist-paired-tps.pdf": "5df71a9f43325a0fb33c950f8e2796847109a190610d33c8f2f2a4f970ca3c13"
+    "chasing-100-tps-on-metal.pdf": "9c1ace1790d460fb0e29310ad598132610a9dcfdd4c3a953780aa3396784fc15",
+    "m3max-turbo-v2-v3.pdf": "779fff2a6fdc1236616c69fb0b4ae6a9cb739420d2aecfd8fd5976b859afd83e",
+    "m3max-ceilings-and-shortlists.pdf": "8681588a8c026213a8c8f4d0ed8ca28a4f48ccb487dea78b7457cc7be2d06ad7",
+    "chasing-100-tps-on-metal.preview.html": "3644847da32305ac5df25a79cf22da6108c207a822e1a2688020895be66653c3",
+    "m3max-turbo-v2-v3.preview.html": "3f0aa10b05923a3b7b30b33098923c5b9b1df3b7ec38b207dcb5402d35089e53",
+    "m3max-ceilings-and-shortlists.preview.html": "8e850cea7954cb1d534950f339cab5992ee1d0549731797498299fbe9369082c",
+    "figures/part1-fig1-spine.pdf": "011d1f011cdfb55ffe72f6a4c00493e662fd0e21302e31e5fc982b22e28e8a68",
+    "figures/part1-fig2-ablation.pdf": "8a78a82e3d7a2527eb262b21edaa4a577dec38ea7f8913300a31193f920ac70c",
+    "figures/part1-fig3-kl.pdf": "3b5d02e14270e674928b65f201d1b049ac3e634d85867850a46ac556bc4720a8",
+    "figures/part1-fig4-roofline.pdf": "04bc2b21f6a58910c5c4653146b656ed3e0f01b19b03713ae385410e272ff423",
+    "figures/part2-fig1-roadmap-spine.pdf": "cc5d861d2c4d6408fd1a64f63212c308c218fddf05925e5e4f392da18b090351",
+    "figures/part2-fig2-dcut-ladder.pdf": "345cc720917e5a0750bfbcdc970d338c2254841ef34d5291dd22c9b74eabb923",
+    "figures/part2-fig3-context-scaling.pdf": "601967536281f1de60b9f6e56bef60eefa363d47e17578007d5725daedaafdbe",
+    "figures/part3-fig1-exp12-15-spine.pdf": "940dc601db8fc3def269eff1c9e551fc99e970ae46893a677dfc40e4bccf3aeb",
+    "figures/part3-fig2-verify-and-union.pdf": "87577439272ab311a1882a66240cb2c7dee8b68a0b6b89444e712efa30b9b866",
+    "figures/part3-fig3-distill-vs-shortlist.pdf": "6b0ed4fe6375fd520d6b1733341b975fa8c308559c387d5fb0317e15a84a60c7",
+    "figures/part3-fig4-shortlist-paired-tps.pdf": "69fb59375d3bceebe1051eea5cba91e94396e3ca3544eecbef6bfa37e3e4058f"
   },
   "values": {
     "keysBefore": "1,024",
@@ -2065,10 +2065,10 @@
     }
   },
   "website": {
-    "chasing-100-tps-on-metal.astro": "957c293ff0231b501960af7f5d0bc4eb1e7563a36b56e898abc3185366b894a3",
-    "m3max-turbo-v2-v3.astro": "029347e962005200f229a9651d807c220e0f40c397700b75a76db3e1d5d4a8b4",
-    "m3max-ceilings-and-shortlists.astro": "a9c6c782c7059c40ada7bb3bc0597820a98978524c0b793b5f7900e9d6987e24",
+    "chasing-100-tps-on-metal.astro": "868e877c9df3518cae33452f47ff3faf3b67435b1f1ae0e11bbb85599c7b2489",
+    "m3max-turbo-v2-v3.astro": "26cc10bc2462c132484246940c945ad34e20a73215d86bb9465e2c4be6df8bfe",
+    "m3max-ceilings-and-shortlists.astro": "6519291f132f2dce7a0af7c3b4ee677acee7c5348a8d51efe1f21e5327e33b26",
     "metal-evidence.html": "a6a3801c1d77af299f8be15fbb75532e2ec84bbfb6a53d9976e082c4fe9818ac",
-    "glossary.astro": "aae15cff2bfa8eba11a93a6c64648b7b1c5605f5f096a2398db9eea4a93fc410"
+    "glossary.astro": "8c21d17b3f0fcccfafab2f5580d3f1bb22c036c5bc922b8c6bccb8625d08d7b3"
   }
 }

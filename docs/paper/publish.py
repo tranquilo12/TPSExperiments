@@ -335,8 +335,8 @@ def check_inputs(lock):
 
 
 TEASERS = [
-    "Fused Metal kernels, DFlash 2 drafting, and selective 8-bit weights lift greedy decode from @{s0} to @{C0} tok/s on one M3 Max. Only the @{chat} tok/s Chat benchmark stayed below 100 tok/s, later traced inside reasoning.",
-    "Turbo v3 pairs a GPU tree builder, a @{vocab}-token draft shortlist, and depth-scaled D-Cut to reach @{turbo3_tps0} tok/s greedy (token ratios from the first run). It lifts Chat from @{v2_chat_prose} to @{v3_chat_prose} tok/s, while direct visible prose ran @{directMinT0}–@{directMaxT0} tok/s (mean @{directMeanT0} greedy; @{directChatT1} sampled).",
+    "Fused Metal kernels, DFlash 2 drafting, and selective 8-bit weights lift greedy decode from @{s0} to @{C0} tok/s on one M3 Max. Only the @{chat} tok/s Chat benchmark stayed below 100 tok/s, which Part II’s reproduction traced to reasoning-only output.",
+    "Turbo v3 pairs a GPU tree builder, a @{vocab}-token draft shortlist, and depth-scaled D-Cut to reach @{turbo3_tps0} tok/s greedy. It lifts Chat from @{v2_chat_prose} to @{v3_chat_prose} tok/s, while direct visible prose ran @{directMinT0}–@{directMaxT0} tok/s (mean @{directMeanT0} greedy; @{directChatT1} sampled).",
     "Four bets tested the M3 Max ceiling: 4-bit experts, four-user batching, drafter distillation, and a 49,152-token frequency shortlist. Only the shortlist cleared paired speed checks (@{proc} in-process, @{branch} across builds), though @{diffs} of @{total} greedy runs diverged.",
 ]
 NAV = [

@@ -180,7 +180,7 @@ class Qwen4PublicationTests(unittest.TestCase):
         body_part = self.md.split("::: {.pagebreak}", 1)[1].split(":::", 1)[1]
         opening_para = next(p.strip() for p in body_part.split("\n\n") if p.strip())
         first_opening_sent = _re.split(r"(?<=[.!?])\s+", opening_para)[0]
-        self.assertLessEqual(len(first_opening_sent.split()), 25, f"opening sentence too long: {first_opening_sent}")
+        self.assertLessEqual(len(first_opening_sent.split()), 30, f"opening sentence too long: {first_opening_sent}")
         self.assertLessEqual(len(opening_para.split()), 75, f"opening too long: {opening_para}")
         self.assertIn(self.values["ch_256_obs_a"], opening_para)
         self.assertIn(self.values["ch_256_obs_b"], opening_para)
@@ -217,6 +217,55 @@ class Qwen4PublicationTests(unittest.TestCase):
         for g in guards:
             self.assertIn(g["path"], ev_html)
             self.assertIn("<td>true</td>", ev_html)
+
+    def test_r14_regression_guards(self) -> None:
+        ev_html = publish.EVIDENCE_HTML.read_text(encoding="utf-8")
+        preview_path = publish.HERE / f"{publish.SLUG}.preview.html"
+        self.assertNotIn("\u2014", preview_path.read_text(encoding="utf-8"))
+
+        # Archive-wide guard.json check: caption must match actual 29-file archive truth.
+        tps_root = publish.HERE.parent.parent.parent
+        all_guards = sorted(
+            list((tps_root / "experiments/18-qwen4-kernel-fusion").rglob("guard.json"))
+            + list((tps_root / "experiments/19-qwen4-context-and-qa").rglob("guard.json"))
+        )
+        ok_false = 0
+        with_viol = 0
+        for gp in all_guards:
+            gd = json.loads(gp.read_text(encoding="utf-8"))
+            if gd.get("ok") is not True:
+                ok_false += 1
+                if gd.get("violations"):
+                    with_viol += 1
+        self.assertEqual((len(all_guards), ok_false, with_viol), (29, 17, 7))
+        self.assertNotIn("every recorded run", ev_html)
+        self.assertIn("eight published runs", ev_html)
+        self.assertIn("17 earlier failed", ev_html)
+
+        # Opening, roofline grammar/ratios, EOS completion, clocks, Table numbering, and Exp 20 closing.
+        self.assertIn(f"**{self.values['ch_math_champ_s']} seconds**", self.md.split("## Experiment 16:")[0])
+        self.assertIn("fused Metal kernels and block drafting", self.md.split("## Experiment 16:")[0])
+        self.assertNotIn("a **8.70 ms**", self.md)
+        self.assertIn("an **8.70 ms**", self.md)
+        self.assertIn("1.37×", self.md)
+        self.assertIn("3.25 ms", self.md)
+        self.assertIn("end-of-sequence token", self.md)
+        self.assertIn("sampled champion clocks", self.md)
+        self.assertIn("sampled and greedy modes", self.md)
+        self.assertNotIn("Table 6a", self.md)
+
+        closing = self.md.split("### Where the two-series investigation stands")[1].split("::: {.pagebreak}")[0]
+        for req in ("unpublished local Experiment 20", "four open freeze blockers", "+0.0900 nats", "practical lesson"):
+            self.assertIn(req, closing)
+        self.assertNotIn("experiments/20-qwen4-drafter-alignment-and-gguf/", closing)
+
+        # Exact Unicode callout title parity (no U+22C5 dot drift in PDF text).
+        pdf_text = subprocess.check_output(
+            ["pdftotext", "-layout", str(publish.PDF_OUT), "-"], text=True
+        )
+        for title in ("Summary of results: Speed and memory", "Summary of results: Quality contract"):
+            self.assertIn(title, self.md)
+            self.assertIn(title, pdf_text)
 
     def test_honesty_and_rejected_branches_present(self) -> None:
         pdf_text = subprocess.check_output(

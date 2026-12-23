@@ -104,7 +104,7 @@ The 95% confidence interval for the best checkpoint minus baseline ran from −0
 
 Before input additions, the old list covered 98.36% of 206,451 tokens from chat and structured tasks. The new 49,152-entry frequency list covered 99.32%.
 
-::: {.callout .caveat title="When we changed the rule · After coverage and before the candidate test"}
+::: {.callout .caveat title="When we changed the rule: After coverage and before the candidate test"}
 Our initial rule required all 24 native-language prompts to trigger fallback. Only 14 did, causing every candidate list (including all three old lists) to fail. Fallback depends purely on the input prompt. We therefore amended the rule to match the old list’s fallback decision per prompt. Chat, the mixed set, and code still had to match or beat both coverage rates and top-16 accuracy.
 :::
 
@@ -116,7 +116,7 @@ Figure 3 shows how often the 49,152-entry frequency list preserved the exact sam
 
 At 49,152 entries, the old selection rule matched 12,570 of 17,906 code positions (70.20%); weighted frequency matched 15,886 (88.72%).
 
-::: {.callout .verdict-pass title="Revised coverage and candidate tests · Only the 49,152-entry frequency list passed"}
+::: {.callout .verdict-pass title="Revised coverage and candidate tests: Only the 49,152-entry frequency list passed"}
 Our first choice (32,768 entries) failed coverage: before input additions it covered 19,400 of 19,648 mixed-set tokens versus 19,427 for the old 65,536-entry list. Its top-16 match rates also trailed on code (81.63% vs 83.46%) and the mixed set (81.85% vs 82.30%).
 :::
 

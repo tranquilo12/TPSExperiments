@@ -34,7 +34,7 @@ def main() -> None:
         pdf_path = src.with_suffix("").with_suffix(".pdf")
         repair_and_check_pdf(
             pdf_path,
-            expected_footer=f"Apple Silicon Inference — Part {'I' * part}",
+            expected_footer=f"Apple Silicon Inference · Part {'I' * part}",
             evidence_url=f"https://shriramsunder.com/papers/metal-evidence.html#part-{'i' * part}",
             contact_urls=CONTACT_URLS,
             check_only=check_only,

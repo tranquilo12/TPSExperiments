@@ -145,7 +145,7 @@ def render_evidence_html(sources: dict[str, dict[str, str]], v: dict[str, str]) 
     )
     guards = (
         '<div class="table-wrap"><table>'
-        '<caption>Hardware guard verdicts (Experiments 18–19; ok = true and zero violations on every recorded run)</caption>'
+        '<caption>Hardware guard verdicts for the eight published runs (Experiments 18–19; all 8 selected runs passed with ok = true and zero violations; 17 earlier failed or aborted archive attempts with ok = false, including 7 with hardware guard violations, were excluded from publication)</caption>'
         '<thead><tr><th scope="col">Stage and record</th><th scope="col">ok</th><th scope="col">violations</th></tr></thead>'
         f"<tbody>{guard_rows}</tbody></table></div>"
     )
@@ -160,7 +160,7 @@ p {{margin:.6rem 0}} a,summary {{color:var(--link);text-underline-offset:.2em}}
 details,table {{font:normal .88rem/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}}
 .table-wrap {{overflow-x:auto;max-width:100%}}
 table {{border-collapse:collapse;width:100%;margin:1rem 0}}
-@media (max-width:430px) {{ table {{font-size:.8rem}} td,th {{padding-inline:.25em}} }}
+@media (max-width:430px) {{ table {{font-size:.76rem}} td,th {{padding-inline:.18em}} }}
 .scroll-cue {{font:italic .82rem/1.35 system-ui,sans-serif;opacity:.78;margin:.3rem 0 .2rem}}
 @media (min-width:601px) {{ .scroll-cue {{display:none}} }}
 caption {{text-align:left;padding-bottom:.45em}}

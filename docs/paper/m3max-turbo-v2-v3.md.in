@@ -168,6 +168,10 @@ DSpark and DFlash 2 propose possible continuations. The main model checks their 
 
 Apple’s low-level GPU programming framework for Apple Silicon, used by MLX and our custom fused kernels.
 
+### Turbo kernels {#gloss-turbo}
+
+Custom Metal GPU programs engineered to keep active mixture-of-experts weights and routing closer to L2/system cache across multi-token verification rounds.
+
 ### Mixture of experts (MoE) {#gloss-moe}
 
 A router selects a few small networks, or experts, for each token. Tokens in the same batch can use different experts.

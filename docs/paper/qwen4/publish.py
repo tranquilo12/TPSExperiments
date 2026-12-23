@@ -145,7 +145,7 @@ def render_evidence_html(sources: dict[str, dict[str, str]], v: dict[str, str]) 
     )
     guards = (
         '<div class="table-wrap"><table>'
-        '<caption>Hardware guard verdicts for the eight published runs (Experiments 18–19; all 8 selected runs passed with ok = true and zero violations; 17 earlier failed or aborted archive attempts with ok = false, including 7 with hardware guard violations, were excluded from publication)</caption>'
+        '<caption>Hardware guard verdicts for the eight published runs (Experiments 18–19; all 8 selected runs passed with ok = true and zero violations; of 29 archived guard records, 17 earlier failed or aborted attempts with ok = false, including 7 with hardware guard violations, and 4 diagnostic passes supplying no published timing were excluded, along with one unguarded 34-block confirm run)</caption>'
         '<thead><tr><th scope="col">Stage and record</th><th scope="col">ok</th><th scope="col">violations</th></tr></thead>'
         f"<tbody>{guard_rows}</tbody></table></div>"
     )
@@ -176,7 +176,7 @@ code,dt,dd {{overflow-wrap:anywhere}} dd {{margin:0 0 .75em}}
 {stages}
 {workloads}
 {scaling}
-<p><strong>Locked quality contract (<code>quality.json</code>):</strong> Tier 1 GPU parity, Tier 2 float32 oracle fidelity through 16K, Tier 3 greedy/primary checks, and Tier 4 McNemar’s test passed, while <strong>Tier 3 failed in the locked record</strong> (<code>tier3.passed = false</code>, <code>all_tiers_passed = false</code>; unrestricted <code>n = 5</code> lower bound {escape(v["q_t3_raw5_lo"])} &gt; +0.05 nats). The expanded <code>n = 25</code> probe below spans zero yet fails +0.05 non-inferiority; Tier 4 QA missed its separate −2 pp non-inferiority bound ({escape(v["q_t4_ci_pp"])}).</p>
+<p><strong>Locked quality contract (<code>quality.json</code>):</strong> Tier 1 GPU parity, Tier 2 float32 oracle fidelity through 16K, Tier 3 greedy/primary checks, and Tier 4 McNemar’s test passed, while <strong>Tier 3 failed in the locked record</strong> (<code>tier3.passed = false</code>, <code>all_tiers_passed = false</code>; unrestricted <code>n = 5</code> mean {escape(v["q_t3_raw5_mean"])}, 95% CI [{escape(v["q_t3_raw5_lo"])}, {escape(v["q_t3_raw5_hi"])}], lower bound &gt; +0.05 nats). The expanded <code>n = 25</code> probe below spans zero yet fails +0.05 non-inferiority; Tier 4 QA missed its separate −2 pp non-inferiority bound ({escape(v["q_t4_ci_pp"])}).</p>
 {raw}
 <p>Tier 4 discordant item (36-item visible QA, 29 → 28, McNemar two-sided p = {escape(v["q_t4_p2"])}): <code>{escape(v["q_t4_disc_id"])}</code>.</p>
 {guards}

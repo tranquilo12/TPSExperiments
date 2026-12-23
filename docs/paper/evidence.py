@@ -854,7 +854,7 @@ def part1():
     )
     report = source("05*/README.md", "I · projection tests and AC session")
     require(
-        "fused_projections_m3max_ac.json` — Session 3 on AC power" in report,
+        "fused_projections_m3max_ac.json` \u2014 Session 3 on AC power" in report,
         "AC session",
     )
 

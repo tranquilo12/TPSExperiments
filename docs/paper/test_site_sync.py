@@ -162,6 +162,12 @@ class SiteSyncTests(unittest.TestCase):
             self.assertLessEqual(len(first_s.split()), 26, f"teaser first sentence >26w: {first_s}")
             self.assertLessEqual(len(d.split()), 60, f"teaser >60w: {d}")
 
+    def test_hotfix_turbo_glossary_and_helper_escapes(self) -> None:
+        part2_md = (HERE / "m3max-turbo-v2-v3.md").read_text(encoding="utf-8")
+        self.assertIn("### Turbo kernels {#gloss-turbo}", part2_md)
+        for p in (HERE / "evidence.py", SITE / "src/scripts/reading-layout.js"):
+            self.assertNotIn("\u2014", p.read_text(encoding="utf-8"), f"literal em dash in {p}")
+
 
 if __name__ == "__main__":
     unittest.main()

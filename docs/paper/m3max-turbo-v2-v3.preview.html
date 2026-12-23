@@ -710,13 +710,17 @@ checks their proposals.</p>
 <h3 data-number="7.10" id="gloss-metal"><span class="header-section-number">7.10</span> Metal</h3>
 <p>Apple’s low-level GPU programming framework for Apple Silicon, used
 by MLX and our custom fused kernels.</p>
-<h3 data-number="7.11" id="gloss-moe"><span class="header-section-number">7.11</span> Mixture of experts (MoE)</h3>
+<h3 data-number="7.11" id="gloss-turbo"><span class="header-section-number">7.11</span> Turbo kernels</h3>
+<p>Custom Metal GPU programs engineered to keep active
+mixture-of-experts weights and routing closer to L2/system cache across
+multi-token verification rounds.</p>
+<h3 data-number="7.12" id="gloss-moe"><span class="header-section-number">7.12</span> Mixture of experts (MoE)</h3>
 <p>A router selects a few small networks, or experts, for each token.
 Tokens in the same batch can use different experts.</p>
-<h3 data-number="7.12" id="gloss-bf16"><span class="header-section-number">7.12</span> Bfloat16 (bf16)</h3>
+<h3 data-number="7.13" id="gloss-bf16"><span class="header-section-number">7.13</span> Bfloat16 (bf16)</h3>
 <p>Brain float 16: a 16-bit number format with wide range and coarse
 precision. Two nearly tied scores can round to the exact same value.</p>
-<h3 data-number="7.13" id="gloss-reasoning-channel"><span class="header-section-number">7.13</span> Reasoning channel</h3>
+<h3 data-number="7.14" id="gloss-reasoning-channel"><span class="header-section-number">7.14</span> Reasoning channel</h3>
 <p>Internal <code>&lt;think&gt;</code> tokens emitted before a model
 writes its visible answer. A 256- or 1,024-token timing cap can end
 before any visible prose begins.</p>

@@ -259,6 +259,48 @@ class Qwen4PublicationTests(unittest.TestCase):
             self.assertIn(req, closing)
         self.assertNotIn("experiments/20-qwen4-drafter-alignment-and-gguf/", closing)
 
+    def test_r14_hotfix_regression_guards(self) -> None:
+        ev_html = publish.EVIDENCE_HTML.read_text(encoding="utf-8")
+        lo = self.values["q_t3_raw5_lo"]
+        hi = self.values["q_t3_raw5_hi"]
+        callout = self.md.split('title="Summary of results: Quality contract"}', 1)[1].split(":::", 1)[0]
+        self.assertNotIn("worst plausible", callout)
+        self.assertIn("lower confidence bound", callout)
+        self.assertIn(lo, callout)
+        self.assertIn(hi, callout)
+
+        tbl7_and_after = self.md.split("| Tier 3 (all) |", 1)[1].split("@figure", 1)[0]
+        self.assertIn(hi, tbl7_and_after.splitlines()[0])
+        self.assertIn(f"95% CI [{lo}, {hi}]", tbl7_and_after)
+        self.assertIn(hi, ev_html)
+
+        self.assertNotIn("narrower 0.94", self.md)
+        self.assertNotIn("for fusion to recover", self.md)
+        for req in (
+            "wider 0.94 GiB",
+            "measured gap above the floor",
+            "exceeded their three-attempt limit",
+            "timed decode tokens, excluding token 1",
+            "[F1](https://shriramsunder.com/writing/glossary/#gloss-f1-f2-f3)",
+        ):
+            self.assertIn(req, self.md)
+        self.assertIn("4 diagnostic passes", ev_html)
+        self.assertIn("unguarded 34-block confirm run", ev_html)
+
+        tps_root = publish.HERE.parent.parent.parent
+        all_guards = sorted(
+            list((tps_root / "experiments/18-qwen4-kernel-fusion").rglob("guard.json"))
+            + list((tps_root / "experiments/19-qwen4-context-and-qa").rglob("guard.json"))
+        )
+        ok_true = sum(1 for gp in all_guards if json.loads(gp.read_text(encoding="utf-8")).get("ok") is True)
+        ok_false = sum(1 for gp in all_guards if json.loads(gp.read_text(encoding="utf-8")).get("ok") is not True)
+        with_viol = sum(
+            1
+            for gp in all_guards
+            if (gd := json.loads(gp.read_text(encoding="utf-8"))).get("ok") is not True and gd.get("violations")
+        )
+        self.assertEqual((len(all_guards), ok_false, with_viol, ok_true), (29, 17, 7, 12))
+
         # Exact Unicode callout title parity (no U+22C5 dot drift in PDF text).
         pdf_text = subprocess.check_output(
             ["pdftotext", "-layout", str(publish.PDF_OUT), "-"], text=True

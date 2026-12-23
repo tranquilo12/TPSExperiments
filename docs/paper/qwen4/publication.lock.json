@@ -312,22 +312,22 @@
   "reviewed": {
     "series_engine.py": "83b89991a6a0f7f3c99b91d2118818709dea898a88d5f56dd07afa778b46eb0a",
     "qwen4/evidence.py": "eda05c6a960910758f1a7f12fcb8bd84f15cb3492c665082c74d68ea71d5968c",
-    "qwen4/publish.py": "edf75d005f9fa1d2429cebe28d5b4e40d77fb2e9b1b89a669629f6259286caac",
-    "qwen4/qwen4-35b-a3b-on-metal.md.in": "17721f581857e7e6d84da1693ef44c2c80820ef0d755bcdd9700eee91cfa6784"
+    "qwen4/publish.py": "8f67c7d02c65c12e28764a086b6f6776986ca3283555a3e6a66eef4709af7186",
+    "qwen4/qwen4-35b-a3b-on-metal.md.in": "6b8aa83b527785a3496111b4cbcec2c7c735d0a793db9bf5f14c452d49a309f8"
   },
   "outputs": {
-    "qwen4-35b-a3b-on-metal.md": "647ae7af9e4c6fc69874adf0ca517c051a647771fe56e8444e889d624083ac0f",
-    "qwen4-35b-a3b-on-metal.pdf": "b7f352099bb0427ef1436f0704dda2a8fea18c6abc0fe0b1231d62a68c908ec6",
-    "qwen4-evidence.html": "aead83f287df9ad61b6518753329bc81f44be4cff2cbfdb193b951894e884346",
-    "site_bundle.json": "7e5392e50aa090212339328c6b62a6e3510684e053ce620696578ec0494d881b",
+    "qwen4-35b-a3b-on-metal.md": "d3c213e5d7c90d285bc640cf600d1c430b6787c9242aa1d9ebab5fba12d10ad6",
+    "qwen4-35b-a3b-on-metal.pdf": "2dc6417e63c9c8211da7488d9248174bbe01eb0cfcf4333337868d1541d4a967",
+    "qwen4-evidence.html": "88677d77d05b40570caa91a232284164f0756cb80b8fdd3ba9faf93ef57dfc91",
+    "site_bundle.json": "bb121dcf36d3a9effc3e72e483b89ae53937ee656111bdc1c7587b2d1a07361f",
     "figures/qwen4-fig2-moe-and-width.svg": "e2b5b478b41d99146e9d1492ea559b745cb92e6d8a741222ae2ef2e589cb72c4",
-    "figures/qwen4-fig2-moe-and-width.pdf": "9cb7e970c2cedc53de6eea7b50aa3217f5fcff2f48cf6ef1323cecfe97e9c373",
+    "figures/qwen4-fig2-moe-and-width.pdf": "5fda1b36c89546f0c2c91c2dd29eec199048cf19e0b5742f71e4884d762a8ac8",
     "figures/qwen4-fig3-context-scaling.svg": "6123a2c226eed10881c67965e868e04fce882537420c75a26ebe84b5e98c69c5",
-    "figures/qwen4-fig3-context-scaling.pdf": "b7eae28b9ed9fb98af37711ec576f65f5b4490f74131a35f54f2d4e13afe6ec3",
+    "figures/qwen4-fig3-context-scaling.pdf": "103f6a26bbc7bd7d23f61b9683cff484291d9e76fc6383afb32ee882f20a00d6",
     "figures/qwen4-fig1-progression.svg": "626b73f3e9aeff9d6aafdfe1a3300280a785ed7dbe0d80aa46b8ab0486ff6017",
-    "figures/qwen4-fig1-progression.pdf": "e418b012a498ad891329f6cf21bec48739e8fa299acc200b199c86ecd267adde",
+    "figures/qwen4-fig1-progression.pdf": "c1fbb3db9163e6bd65717ca900c3dd1b3783f17fef39ad7727146662559c2437",
     "figures/qwen4-fig4-raw-probe.svg": "9e12723fc4cfa5fc56633bf7a7fa59f6c0993af549185d1148a0a528d923cf67",
-    "figures/qwen4-fig4-raw-probe.pdf": "25c54df7991e84d963d198722c1a6d2c6c4499209fa573bb7f97358f357a1b4d"
+    "figures/qwen4-fig4-raw-probe.pdf": "fb374fbdd053c2b3752d35447046ff55545c2449e034d2776c21ca182325380f"
   },
   "values": {
     "e16_shards": "9",

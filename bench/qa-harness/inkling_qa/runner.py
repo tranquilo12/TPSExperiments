@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -78,6 +80,50 @@ def _run_subprocess(module: str, cli_args: list[str], env: dict[str, str]) -> No
         raise RuntimeError(f"Worker {module} failed with exit code {res.returncode}: {' '.join(cli_args)}")
 
 
+def _check_resume(path: Path, requested: dict[str, Any]) -> dict[str, Any] | None:
+    """Check the saved run. Return an updated configuration only for an extension."""
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"Cannot resume without a valid {path}. Use a new run directory.") from exc
+    if not isinstance(saved, dict) or requested.keys() - saved.keys():
+        raise ValueError(f"Cannot verify the settings and input hashes in {path}. Use a new run directory.")
+
+    # The resolved arms determine the work, even when the suite name changes.
+    numeric = {"temperatures": float, "seeds": int, "kl_widths": int}
+    fixed = requested.keys() - numeric.keys() - {"host_start", "suite", "arms", "arm_settings"}
+    changed = sorted(key for key in fixed if saved[key] != requested[key])
+    if changed:
+        raise ValueError(f"Cannot resume. Check {', '.join(changed)} in {path} or use a new run directory.")
+
+    original = saved["arms"]
+    if not isinstance(original, list) or not original or not all(a in requested["arms"] for a in original):
+        raise ValueError(f"Cannot resume without all original arms from {path}.")
+    settings = saved["arm_settings"]
+    if not isinstance(settings, dict) or set(settings) != set(original):
+        raise ValueError(f"Cannot verify the original arm settings in {path}.")
+    for arm in original:
+        if settings[arm] != requested["arm_settings"][arm]:
+            raise ValueError(f"Cannot resume with different settings for {arm} in {path}.")
+    # The report reads every arm directory. A new arm must not inherit unverified rows.
+    for directory in (path.parent / "arms").glob("*"):
+        if directory.is_dir() and directory.name not in original:
+            raise ValueError(f"Cannot verify arm {directory.name} against {path}.")
+
+    extended = set(original) != set(requested["arms"])
+    for key, parse in numeric.items():
+        if not isinstance(saved[key], str):
+            raise ValueError(f"Invalid {key} in {path}.")
+        previous = {parse(x) for x in saved[key].split(",") if x.strip()}
+        current = {parse(x) for x in requested[key].split(",") if x.strip()}
+        if not previous <= current:
+            raise ValueError(f"Cannot resume without all original {key} from {path}.")
+        extended = extended or previous != current
+    if not extended:
+        return None
+    return {**saved, **requested, "host_start": saved["host_start"]}
+
+
 def run_qa_suite(
     *,
     profile: str = "standard",
@@ -100,9 +146,6 @@ def run_qa_suite(
     mdir = manifest_dir or DEFAULT_MANIFEST_DIR
     manifest_path = mdir / f"{profile}.jsonl"
     kl_corpus_path = mdir / f"kl_corpus_{profile}.json"
-
-    if not dry_run and not manifest_path.is_file():
-        prepare_manifest(profile, out_dir=mdir)
 
     arms = resolve_arm_list(suite=suite, arm_ids=arm_ids)
     availability: list[tuple[ArmSpec, bool, str]] = [
@@ -128,6 +171,48 @@ def run_qa_suite(
             print(f"  [{arm.stage_order:02d}] {arm.arm_id:30s} | {arm.backend:12s} | {status:7s} | {detail}")
         return target_dir
 
+    config_path = target_dir / "run_config.json"
+    if resume_dir is None and target_dir.is_dir():
+        outputs = (
+            "run_config.json", "arms", "_kl_ref", "oracle_scores.json", "report.json", "report.md", "report.html",
+        )
+        if any((target_dir / name).exists() for name in outputs):
+            raise ValueError(f"{target_dir} contains QA results. Use --resume or a new run directory.")
+    if not manifest_path.is_file():
+        if resume_dir is not None:
+            raise ValueError(f"Cannot resume without the original manifest {manifest_path}.")
+        prepare_manifest(profile, out_dir=mdir)
+
+    use_kl = not skip_kl and kl_corpus_path.is_file()
+    config = {
+        "profile": profile,
+        "suite": suite,
+        "arms": [a.arm_id for a in arms],
+        "arm_settings": {
+            a.arm_id: {
+                "backend": a.backend,
+                "env": a.env,
+                "loader_kwargs": a.loader_kwargs,
+                "gen_kwargs": a.gen_kwargs,
+                "supports_kl": a.supports_kl,
+            }
+            for a in arms
+        },
+        "manifest": str(manifest_path.resolve()),
+        "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        "skip_kl": skip_kl,
+        "skip_oracle": skip_oracle,
+        "kl_corpus": str(kl_corpus_path.resolve()) if use_kl else None,
+        "kl_corpus_sha256": hashlib.sha256(kl_corpus_path.read_bytes()).hexdigest() if use_kl else None,
+        "reasoning_effort": reasoning_effort,
+        "max_tokens": max_tokens,
+        "temperatures": temperatures,
+        "seeds": seeds,
+        "kl_widths": kl_widths,
+        "host_start": host,
+    }
+    extension = _check_resume(config_path, config) if resume_dir is not None else None
+
     missing = [(a.arm_id, d) for a, ok, d in availability if not ok]
     if missing:
         raise RuntimeError(f"Unavailable arm dependencies: {missing}")
@@ -139,28 +224,18 @@ def run_qa_suite(
             file=sys.stderr,
         )
 
-    target_dir.mkdir(parents=True, exist_ok=True)
+    if resume_dir is None:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        with config_path.open("x", encoding="utf-8") as f:
+            json.dump(config, f, indent=2)
+            f.write("\n")
+    elif extension is not None:
+        with tempfile.TemporaryDirectory(dir=target_dir) as tmp:
+            updated = Path(tmp) / config_path.name
+            updated.write_text(json.dumps(extension, indent=2) + "\n", encoding="utf-8")
+            updated.replace(config_path)
+
     kl_ref_dir = target_dir / "_kl_ref"
-    (target_dir / "run_config.json").write_text(
-        json.dumps(
-            {
-                "profile": profile,
-                "suite": suite,
-                "arms": [a.arm_id for a in arms],
-                "manifest": str(manifest_path),
-                "kl_corpus": str(kl_corpus_path) if kl_corpus_path.is_file() else None,
-                "reasoning_effort": reasoning_effort,
-                "max_tokens": max_tokens,
-                "temperatures": temperatures,
-                "seeds": seeds,
-                "kl_widths": kl_widths,
-                "host_start": host,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
 
     try:
         for arm in arms:
@@ -177,7 +252,7 @@ def run_qa_suite(
                     "--seeds", seeds,
                     "--kl-widths", kl_widths,
                 ]
-                if not skip_kl and kl_corpus_path.is_file():
+                if use_kl:
                     cli_args.extend(["--kl-corpus", str(kl_corpus_path), "--kl-ref-dir", str(kl_ref_dir)])
                 _run_subprocess("inkling_qa.worker_mlx", cli_args, arm.env)
             elif arm.backend == "llama_server":

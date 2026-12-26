@@ -77,3 +77,13 @@ export PYTHONPATH="$(pwd)/bench/qa-harness"
 # 6. Regenerate comparative HTML/MD/JSON reports from any completed run directory
 "$PY" -m inkling_qa analyze --run-dir bench/qa-harness/runs/<run-id>
 ```
+
+### Resume an interrupted run
+
+Repeat the original command with `--resume <run-dir>` in place of `--run-dir <run-dir>`.
+Keep the original manifest, KL corpus, arm settings, token limit, reasoning effort, and evaluation options.
+You can add arms, temperatures, seeds, or KL widths if you keep all original values.
+
+The runner checks the settings and input hashes in `run_config.json` before it starts a worker.
+If an older run lacks these records, use a new directory.
+The `analyze` command can still read the older results.
